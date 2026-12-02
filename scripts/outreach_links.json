@@ -283,7 +283,11 @@
     "list-pkoncz",
     "list-kiralyoknyomaban",
     "list-vasemberek",
-    "list-vertour"
+    "list-vertour",
+    "dot-creator",
+    "dot-podcast",
+    "dot-newsletter",
+    "dot-community"
   ],
   "pages": {
     "race-nikolauslauf-tuebingen": {
