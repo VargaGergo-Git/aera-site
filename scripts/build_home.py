@@ -863,6 +863,14 @@ GET_TEXT = {"en": ("Aera on the App Store", "Open Aera on the App Store"),
             "de": ("Aera im App Store", "Aera im App Store öffnen")}
 
 
+# Inside the Facebook, Instagram, Messenger or Threads app, the page can't count on the jump to
+# the App Store: the app's own browser may hold it, or show Apple's web page. So it shows a big
+# button too (a tap always hands over), then tries the jump as usual. (Dot's idea 6, 2 Dec 2026.)
+GET_IAB = {"en": ("Open in the App Store", "If the App Store didn't open by itself, tap the button."),
+           "hu": ("Megnyitás az App Store-ban", "Ha az App Store nem nyílt meg magától, koppints a gombra."),
+           "de": ("Im App Store öffnen", "Falls sich der App Store nicht von selbst öffnet, tippe auf den Button.")}
+
+
 GET_DESK = {
     "en": ("Aera is an iPhone app", "Point your iPhone's camera at the code to open Aera in the App Store.",
            "Or open the App Store page", "Free to start. No account."),
@@ -884,6 +892,7 @@ def get_page(store, lang, ct, ppid=None):
         url += ("&" if "?" in url else "?") + "ppid=" + ppid
     title, link = GET_TEXT.get(lang, GET_TEXT["en"])
     d_title, d_line, d_link, d_fine = GET_DESK.get(lang, GET_DESK["en"])
+    i_btn, i_line = GET_IAB.get(lang, GET_IAB["en"])
     beacon = ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
               "data-cf-beacon='{\"token\": \"%s\"}'></script>" % CF_BEACON) if CF_BEACON else ""
     return """<!doctype html>
@@ -900,6 +909,7 @@ def get_page(store, lang, ct, ppid=None):
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (ios) {
+    if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Barcelona/.test(navigator.userAgent)) document.documentElement.className = 'iab';
     var go = function () { location.replace(%(js)s); };
     addEventListener('load', function () { setTimeout(go, 400); });
     setTimeout(go, 1500);
@@ -915,7 +925,12 @@ def get_page(store, lang, ct, ppid=None):
 </script>
 %(beacon)s
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.4 -apple-system,system-ui,sans-serif;background:#f6f4ef;color:#1c1c1e}@media (prefers-color-scheme:dark){body{background:#0b0b0c;color:#f2f2f2}}a{color:inherit}
-.panel{display:none}.desk .go{display:none}
+.panel,.iabp{display:none}.desk .go,.iab .go{display:none}
+.iab .iabp{display:grid;justify-items:center;gap:16px;text-align:center;max-width:380px;padding:32px 24px}
+.iabp img{width:72px;height:72px;border-radius:17px}
+.iabp h1{margin:4px 0 0;font:700 28px/1.15 -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.iabp .btn{display:block;min-width:260px;padding:16px 24px;border-radius:14px;background:#0a84ff;color:#fff;font-weight:600;text-decoration:none}
+.iabp p{margin:0;color:#5f6368;font-size:15px}@media (prefers-color-scheme:dark){.iabp p{color:#a0a4a8}}
 .desk .panel{display:grid;justify-items:center;gap:14px;text-align:center;max-width:380px;padding:32px 24px}
 .panel img{width:64px;height:64px;border-radius:15px}
 .panel h1{margin:4px 0 0;font:700 28px/1.15 -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
@@ -924,10 +939,11 @@ def get_page(store, lang, ct, ppid=None):
 .panel p{margin:0;color:#5f6368}.panel .fine{font-size:14px}
 @media (prefers-color-scheme:dark){.panel p{color:#a0a4a8}}</style>
 </head><body><p class="go"><a href="%(url)s">%(link)s</a></p>
+<main class="iabp"><img src="/assets/icon.png" alt=""><h1>Aera</h1><a class="btn" href="%(url)s">%(i_btn)s</a><p>%(i_line)s</p></main>
 <main class="panel"><img src="/assets/icon.png" alt=""><h1>%(d_title)s</h1><div id="code" role="img" aria-label="%(d_line)s"></div><p>%(d_line)s</p><p><a href="%(url)s">%(d_link)s</a></p><p class="fine">%(d_fine)s</p></main>
 </body></html>
 """ % {"title": title, "link": link, "lang": lang, "url": url.replace("&", "&amp;"), "js": json.dumps(url), "beacon": beacon,
-       "d_title": d_title, "d_line": d_line, "d_link": d_link, "d_fine": d_fine}
+       "d_title": d_title, "d_line": d_line, "d_link": d_link, "d_fine": d_fine, "i_btn": i_btn, "i_line": i_line}
 
 
 def write_get_pages():
