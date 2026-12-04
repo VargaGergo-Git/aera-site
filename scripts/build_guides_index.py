@@ -71,7 +71,7 @@ def main():
   <h1>Guides</h1>
 </div>
 <div class="wrap legal">
-  <p>Plain answers to questions runners and Apple Watch owners ask, each with the research behind it and the point where a watch stops being reliable. For shorter pieces on single numbers, see <a href="../learn/">Learn</a>. For a quick distance sum, try <a href="../tools/how-far.html">how far will I run?</a></p>
+  <p>Plain answers to questions runners and Apple Watch owners ask, each with the research behind it and the point where a watch stops being reliable. For shorter pieces on single numbers, see <a href="../learn/">Learn</a>. For a quick distance sum, try <a href="../tools/how-far.html">how far will I run?</a> To work out your own HRV range, try the <a href="../tools/hrv-baseline.html">HRV baseline calculator</a>.</p>
 {chr(10).join(sections)}
   <p><a class="btn btn-primary" href="https://apps.apple.com/app/id6762456252">Get Aera on the App Store</a></p>
 </div>

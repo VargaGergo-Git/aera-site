@@ -29,6 +29,7 @@ Facts, stated plainly:
 ## Tools
 
 - [How far will I run?](https://aerahealth.app/tools/how-far.html): free calculator that turns time and pace into distance
+- [HRV baseline calculator](https://aerahealth.app/tools/hrv-baseline.html): works out your own usual HRV range from an Apple Health export or typed values, in the browser, with each step shown
 - [Milyen messzire futok?](https://aerahealth.app/tools/milyen-messze.html): the same calculator in Hungarian
 - [Wie weit laufe ich?](https://aerahealth.app/tools/wie-weit.html): the same calculator in German
 
