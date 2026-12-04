@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<title>HRV baseline calculator: your normal HRV range from Apple Watch</title>
+<meta name="description" content="Work out your own normal HRV range from your Apple Watch readings. Load your Apple Health export or type the numbers. It runs in your browser; nothing is uploaded.">
+<meta property="og:title" content="HRV baseline calculator">
+<meta property="og:description" content="Your own normal HRV range, from your Apple Health export or numbers you type. Worked out in your browser, with every step shown. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aerahealth.app/assets/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="icon" href="../assets/icon.png">
+
+<!--chrome:head--><script>try{var l=localStorage.getItem('aera-look');if(l==='light'||l==='dark')document.documentElement.dataset.theme=l}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var R=document.documentElement;R.classList.add('mo');setTimeout(function(){if(!R.classList.contains('mo-ok'))R.classList.remove('mo')},3500)}}catch(e){}</script><!--/chrome:head-->
+<link rel="stylesheet" href="../styles.css?v=cb4f69dc">
+<style>
+  .hrv { --band: #cfe6d6; --band-mid: #4f8f6b; --dot: #a9a9a4; }
+  html[data-theme="dark"] .hrv { --band: #1c3a28; --band-mid: #7fbf98; --dot: #6c6c69; }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .hrv { --band: #1c3a28; --band-mid: #7fbf98; --dot: #6c6c69; } }
+  .hrv .answer { font-size: 18px; color: var(--ink); }
+  .hrv .seg { margin-bottom: 18px; }
+  .hrv .pane[hidden] { display: none; }
+  .hrv textarea {
+    font: inherit; font-size: 18px; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px;
+    width: 100%; min-height: 9.5em; box-sizing: border-box; resize: vertical; line-height: 1.45;
+  }
+  .hrv .file {
+    display: block; position: relative; border: 1.5px dashed var(--rule); border-radius: 16px;
+    padding: 22px 18px; text-align: center; cursor: pointer; background: var(--paper);
+  }
+  .hrv .file:hover, .hrv .file.over { border-color: var(--ink-3); }
+  .hrv .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .hrv .file b { display: block; color: var(--ink); font-size: 17px; }
+  .hrv .file span { display: block; margin-top: 4px; color: var(--ink-3); font-size: 14.5px; }
+  .hrv .file:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .hrv .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .hrv .linkish { background: none; border: 0; padding: 0; font: inherit; font-size: 15.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); cursor: pointer; }
+  .hrv .status { margin: 12px 0 0; color: var(--ink-2); font-size: 15px; min-height: 1.4em; font-variant-numeric: tabular-nums; }
+  .hrv .status:empty { display: none; }
+  .hrv .src { margin-top: 12px; }
+  .hrv .src[hidden] { display: none; }
+  .hrv .result { margin-top: 22px; }
+  .hrv .result[hidden] { display: none; }
+  .hrv .verdict { margin: 10px 0 0 !important; color: var(--ink) !important; font-size: 17px !important; }
+  .hrv .verdict b { font-weight: 650; }
+  .hrv svg.chart { display: block; width: 100%; height: auto; margin: 18px 0 6px; overflow: visible; }
+  .hrv .chart .band { fill: var(--band); }
+  .hrv .chart .mid { stroke: var(--band-mid); stroke-width: 1.5; stroke-dasharray: 4 5; }
+  .hrv .chart .d { fill: var(--dot); }
+  .hrv .chart .last { fill: var(--ink); }
+  .hrv .chart .t { font: 500 12.5px var(--font); fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .hrv .chart .tb { font: 600 13px var(--font); fill: var(--band-mid); }
+  .hrv .key { margin: 0 !important; font-size: 13.5px !important; color: var(--ink-3) !important; }
+  .hrv .ledger { margin: 18px 0 0; padding: 14px 0 0 1.25em; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .hrv .ledger li { margin: 0 0 8px; }
+  .hrv .ledger b { color: var(--ink); font-weight: 600; }
+  .hrv .help { margin-top: 22px; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .hrv .help ol { padding-left: 1.25em; margin: 12px 0 0; font-size: 15.5px; color: var(--ink-2); }
+  .hrv .help li { margin-bottom: 6px; }
+  .shot-app { margin: 28px 0 8px; display: grid; gap: 18px; align-items: center; }
+  .shot-app .frame { max-width: 320px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: var(--panel); box-shadow: var(--lift); }
+  .shot-app img { display: block; width: 100%; height: auto; }
+  .shot-app p { margin: 0; font-size: 16px; }
+  @media (min-width: 700px) { .shot-app { grid-template-columns: 300px 1fr; gap: 32px; } .shot-app .frame { margin: 0; } }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "HRV baseline calculator", "url": "https://aerahealth.app/tools/hrv-baseline.html", "inLanguage": "en", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Work out your own normal HRV range from your Apple Watch readings. Load your Apple Health export or type the numbers. It runs in your browser; nothing is uploaded.", "author": {"@type": "Person", "name": "Gergő Varga"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+{"@type": "Question", "name": "What is a normal HRV for my age?", "acceptedAnswer": {"@type": "Answer", "text": "There is no agreed normal HRV for an age. HRV falls with age on average, but healthy people of the same age sit tens of milliseconds apart. Averages of healthy adult groups run from about 32 to 93 ms of SDNN, the measure Apple Watch uses. The useful reference is your own usual range, worked out from your own readings."}},
+{"@type": "Question", "name": "How do I find my HRV baseline?", "acceptedAnswer": {"@type": "Answer", "text": "Take one value per day (the middle of that day's readings), then the middle of the last 14 days with readings. The spread around that middle gives your usual range. You need at least 7 days of readings for a fair baseline."}},
+{"@type": "Question", "name": "Is my Apple Health data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculator reads the export file inside your browser and keeps the numbers on your device. Nothing is sent to a server."}}
+]}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4fc0403d67364f1ab92526387bdd0b81"}'></script>
+</head>
+<body>
+<!--chrome:header--><header class="site-head" id="nav"><div class="sh-w"><a class="sh-brand" href="/"><img src="/assets/icon.png" alt="" width="26" height="26">Aera</a><nav aria-label="Site"><a href="/#replay">Replay</a><a href="/#body">Your body</a><a href="/guides/">Guides</a><a href="/whats-new.html">What’s new</a></nav><div class="sh-langs lsw" data-alt="1" role="group" aria-label="Language"><a href="/tools/hrv-baseline.html" lang="en" hreflang="en" data-lsw="en" aria-current="page">EN</a><a href="/hu.html" lang="hu" hreflang="hu" data-lsw="hu">HU</a><a href="/de.html" lang="de" hreflang="de" data-lsw="de">DE</a></div><a class="sh-get" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=tool-hrv-baseline&amp;mt=8">Download</a></div></header><!--/chrome:header-->
+<div class="wrap page-head">
+  <p class="eyebrow">Free tool</p>
+  <h1>HRV baseline calculator</h1>
+  <p class="lede">Your own normal HRV range, from your Apple Watch readings. It runs in this browser. Nothing is uploaded.</p>
+</div>
+<div class="wrap legal hrv">
+<p class="answer"><b>There is no agreed normal HRV for your age.</b> Averages of healthy adult groups run from about 32 to 93 ms, and two healthy people of the same age can sit 40 ms apart. The number that tells you something is your own usual range. Work yours out below.</p>
+
+<div class="tool" id="tool">
+  <div class="seg" role="radiogroup" aria-label="Where your numbers come from">
+    <input type="radio" name="mode" id="mode-file" value="file" checked><label for="mode-file">Apple Health export</label>
+    <input type="radio" name="mode" id="mode-type" value="type"><label for="mode-type">Type numbers</label>
+  </div>
+
+  <div class="pane" id="pane-file">
+    <label class="file" id="drop">
+      <input id="file" type="file" accept=".zip,.xml,application/zip,text/xml,application/xml">
+      <b>Choose export.zip</b>
+      <span>or the export.xml inside it. Read here, on your device.</span>
+    </label>
+    <div class="field src" id="src-box" hidden>
+      <label for="src">Readings from</label>
+      <select id="src"></select>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+
+  <div class="pane" id="pane-type" hidden>
+    <div class="field">
+      <label for="typed">Daily HRV in ms, oldest first. A date in front is fine.</label>
+      <textarea id="typed" spellcheck="false" autocomplete="off" placeholder="2026-11-20  52&#10;2026-11-21  47&#10;2026-11-22  55"></textarea>
+    </div>
+    <div class="acts">
+      <button class="btn btn-primary" type="button" id="go">Work out my range</button>
+      <button class="linkish" type="button" id="example">Fill in example numbers</button>
+    </div>
+    <p class="status" id="type-status" aria-live="polite"></p>
+  </div>
+
+  <div class="result" id="result" aria-live="polite" hidden>
+    <p class="result-head" id="r-head">Your usual HRV</p>
+    <p class="big" id="r-range"></p>
+    <p id="r-sub"></p>
+    <p class="verdict" id="r-verdict"></p>
+    <p id="r-week"></p>
+    <svg class="chart" id="r-chart" viewBox="0 0 640 210" role="img" aria-labelledby="r-chart-t"><title id="r-chart-t">Your daily HRV against your usual range</title></svg>
+    <p class="key" id="r-key"></p>
+    <ol class="ledger" id="r-ledger"></ol>
+  </div>
+
+  <details class="help">
+    <summary>How to export from Apple Health</summary>
+    <ol>
+      <li>On your iPhone, open the Health app and tap your picture at the top right.</li>
+      <li>Tap Export All Health Data, then Export. It can take a few minutes.</li>
+      <li>Save the file (export.zip) to Files, or AirDrop it to a computer, and choose it above.</li>
+    </ol>
+    <p class="tool-note">The file holds all your Health data. This page reads only the heart rate variability readings in it, in your browser, and keeps nothing once you close the page. A big export can take a minute to read. To type numbers instead: in the Health app, open Browse, Heart, Heart Rate Variability, then Show All Data.</p>
+  </details>
+</div>
+
+<h2>How the range is worked out</h2>
+<p>The calculator follows the same steps Aera uses for its HRV tile, so you can check them by hand.</p>
+<p><strong>One number per day.</strong> Apple Watch takes a handful of short HRV readings a day, most of them while you are still or asleep. The day's value is the middle one (the median), so a single odd reading does not move it.</p>
+<p><strong>Your usual is the middle of the last 14 days.</strong> It uses the days before the one being read, never that day itself, and it waits for at least 7 days with readings. A median, not an average, because HRV has the odd very high day, and a median shrugs it off (Leys and colleagues, 2013).</p>
+<p><strong>The range is the usual day-to-day wobble.</strong> The typical distance of each day from the middle (the median absolute deviation), multiplied by 1.4826, gives a spread comparable to a standard deviation. The spread is never narrower than a tenth of your usual or 2 ms, so a very calm fortnight does not turn every small change into news.</p>
+<p><strong>The words.</strong> Within one spread of the middle reads Usual. One to two spreads off reads Below your usual or Above your usual. Further than two reads Notably low or Notably high.</p>
+<p>One low day is mostly noise. Plews and colleagues (2013) suggest reading HRV against your own baseline over about a week. A week under your usual, especially with a resting heart rate creeping up, says more than any single morning.</p>
+
+<h2>Why not a chart for my age?</h2>
+<p>Large studies do show HRV falling with age, on average (Natarajan and colleagues, 2020). But the spread inside each age group is wide, and a 2025 review found there are still no generally accepted HRV reference values (Brozat and colleagues). Apple Watch reads SDNN in short samples, while many rings and straps read RMSSD, a different calculation, so their numbers are not interchangeable either. More in <a href="../guides/apple-watch-hrv-normal-range.html">what is a normal Apple Watch HRV?</a></p>
+<p>The watch is also rough in absolute terms. Against a chest strap, Apple Watch HRV was off by about 29% on average (O'Grady and colleagues, 2024). It follows your own ups and downs far better than it matches a lab value, which is one more reason to compare you with you.</p>
+<p>This page is general information, not medical advice. If a low HRV comes with chest pain, fainting, a racing or irregular heartbeat, or unusual breathlessness, see a doctor, whatever the number says.</p>
+
+<div class="shot-app">
+  <div class="frame"><img src="../assets/tool/hrv-vitals-light.webp" alt="Aera's Vitals page: This morning, your HRV is above your usual. The HRV card shows 71 ms, Above your usual, with the dot past the usual band." width="800" height="980" loading="lazy" decoding="async"></div>
+  <div>
+    <p><strong>Aera does this every morning</strong></p>
+    <p>Aera reads the HRV your Apple Watch saves to Apple Health and holds last night against your usual from the last two weeks, with the steps on this page. Tap the number and it shows how it was read. No account, and your health numbers are worked out on your iPhone. HRV against your usual is free.</p>
+  </div>
+</div>
+<p><a class="btn btn-primary" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=tool-hrv-baseline&amp;mt=8">Get Aera on the App Store</a></p>
+
+  <h2>Sources</h2>
+  <ol class="note-sources">
+    <li>Nunan D, Sandercock GRH, Brodie DA. A quantitative systematic review of normal values for short-term heart rate variability in healthy adults. Pacing and Clinical Electrophysiology. 2010;33(11):1407-1417.</li>
+    <li>Leys C, Ley C, Klein O, Bernard P, Licata L. Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. Journal of Experimental Social Psychology. 2013;49(4):764-766.</li>
+    <li>Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Medicine. 2013;43(9):773-781.</li>
+    <li>Natarajan A, Pantelopoulos A, Emir-Farinas H, Natarajan P. Heart rate variability with photoplethysmography in 8 million individuals: a cross-sectional study. The Lancet Digital Health. 2020;2(12):e650-e657.</li>
+    <li>Brozat M, Böckelmann I, Sammito S. Systematic review on HRV reference values. Journal of Cardiovascular Development and Disease. 2025;12(6):214.</li>
+    <li>Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. Frontiers in Public Health. 2017;5:258.</li>
+    <li>O'Grady B, Lambe R, Baldwin M, Acheson T, Doherty C. The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate. Sensors. 2024;24(19):6220.</li>
+  </ol>
+</div>
+<!--chrome:footer--><section class="site-get"><img class="sg-icon rv" src="/assets/icon.png" alt="The Aera icon" width="84" height="84" loading="lazy"><h2><span>Replay your run.</span> <span>Understand your body.</span></h2><div class="sg-cta rv" style="--d:420ms"><a class="store" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=tool-hrv-baseline&amp;mt=8"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM11.7 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small>App Store</span></a><span class="sg-qr"><img src="/assets/qr-en.svg" alt="QR code that opens Aera on the App Store" width="76" height="76" loading="lazy">Or scan with your iPhone</span></div><p>Free to start. No account. Works with the watch you already wear.</p></section><footer class="site-foot"><div class="sf-w"><div class="sf-about"><a class="sh-brand" href="/"><img src="/assets/icon.png" alt="" width="26" height="26" loading="lazy">Aera</a><p>The health app that shows its work. Made in Hungary.</p></div><div><h4>Aera</h4><ul><li><a href="/#replay">Replay</a></li><li><a href="/#body">Your body</a></li><li><a href="/whats-new.html">What’s new</a></li><li><a href="/plan/">Route planner</a></li></ul></div><div><h4>Read</h4><ul><li><a href="/learn/">Learn</a></li><li><a href="/guides/">Guides</a></li><li><a href="/press/">Press</a></li></ul></div><div><h4>Help</h4><ul><li><a href="/support.html">Support</a></li><li><a href="/requests.html">Feature requests</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div><div class="sf-base"><p>&#169; 2026 Aera</p><div class="sf-langs"><a href="/tools/hrv-baseline.html" lang="en" hreflang="en" data-lsw="en" aria-current="page">English</a><a href="/hu.html" lang="hu" hreflang="hu" data-lsw="hu">Magyar</a><a href="/de.html" lang="de" hreflang="de" data-lsw="de">Deutsch</a></div><div class="sf-look" role="group" aria-label="Appearance"><button type="button" data-look="auto" aria-pressed="true">Auto</button><button type="button" data-look="light" aria-pressed="false">Light</button><button type="button" data-look="dark" aria-pressed="false">Dark</button></div></div></div></footer><!--/chrome:footer-->
+<script type="application/json" id="hrv-strings">{"locale": "en-GB",
+"head": "Your usual HRV",
+"range": "{lo} to {hi} ms",
+"sub": "The middle is {mid} ms, from {n} days with readings between {from} and {to}.",
+"verdict": {"steady": "Your last day, {day}: <b>{v} ms. Usual.</b> Inside your usual range.", "belowUsual": "Your last day, {day}: <b>{v} ms. Below your usual.</b> Under your range, which is mostly noise on a single day.", "notablyLow": "Your last day, {day}: <b>{v} ms. Notably low.</b> Well under your range. Worth watching if it stays there for a week.", "aboveUsual": "Your last day, {day}: <b>{v} ms. Above your usual.</b> Over your range.", "notablyHigh": "Your last day, {day}: <b>{v} ms. Notably high.</b> Well over your range."},
+"week": "Of the last 7 days, {k} of {n} sat under your usual range.",
+"learning": "Learning your usual: {n} of 7 days so far",
+"learningSub": "Aera waits for 7 days with readings in the last 14 before it calls anything usual. Add more days, or load a longer export.",
+"key": "Dots: one day each. Band: your usual range now. Dashed line: its middle.",
+"l1": "<b>Each day's HRV</b> is the middle of that day's readings. {r} readings over {d} days.",
+"l2": "<b>Your usual:</b> the middle (median) of the {n} days with readings from {from} to {to}: <b>{mid} ms</b>.",
+"l3": "<b>Spread:</b> the median distance from that middle is {mad} ms, × 1.4826 = {s1} ms. The floor is a tenth of your usual ({floor} ms). Spread used: <b>{s} ms</b>.",
+"l4": "<b>Usual range:</b> {mid} ± {s} = <b>{lo} to {hi} ms</b>.",
+"l5": "<b>{day}:</b> {v} ms is {z} spreads {dir} the middle. Within 1 reads Usual, 1 to 2 Below or Above your usual, more than 2 Notably low or high.",
+"under": "under", "over": "over",
+"dayN": "Day {n}",
+"reading": "Reading the file… {mb} MB",
+"readingZip": "Unzipping and reading… {mb} MB",
+"found": "Found {r} HRV readings over {d} days.",
+"none": "No heart rate variability readings in this file. Apple Watch saves them to Apple Health on its own; an export from a phone without a watch has none.",
+"noXml": "This zip has no export.xml inside. Choose the export.zip from Apple Health, or the export.xml in it.",
+"noZip": "This browser cannot unzip the file. Unzip it first and choose the export.xml inside.",
+"bad": "That file could not be read. Choose the export.zip from Apple Health, or the export.xml in it.",
+"typedBad": "Type at least two numbers, one per day, in ms.",
+"typedFound": "{d} days read.",
+"sources": "{name} ({n} readings)",
+"example": "2026-11-12 49\n2026-11-13 53\n2026-11-14 46\n2026-11-15 51\n2026-11-16 58\n2026-11-17 44\n2026-11-18 50\n2026-11-19 55\n2026-11-20 48\n2026-11-21 52\n2026-11-22 41\n2026-11-23 47\n2026-11-24 54\n2026-11-25 50\n2026-11-26 45\n2026-11-27 39"
+}</script>
+<script>
+(function (root) {
+  'use strict';
+
+  // The same steps as Aera's HRV tile (VitalsVerdictEngine): median of the prior 14 calendar
+  // days with readings, at least 7 of them; spread = max(1.4826 x MAD, 10% of the median, 2 ms);
+  // within 1 spread Usual, 1 to 2 Below/Above your usual, beyond 2 Notably low/high.
+  var WINDOW_DAYS = 14, MIN_DAYS = 7, MAD_SCALE = 1.4826, REL_FLOOR = 0.10, ABS_FLOOR = 2;
+  var DAY = 86400000;
+
+  function median(xs) {
+    var s = xs.slice().sort(function (a, b) { return a - b; }), n = s.length;
+    if (!n) return null;
+    return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  }
+  // A day's value: the app takes sorted[count / 2], the upper middle.
+  function dayValue(xs) {
+    var s = xs.slice().sort(function (a, b) { return a - b; });
+    return s[Math.floor(s.length / 2)];
+  }
+  function band(z) {
+    var a = Math.abs(z);
+    if (a <= 1) return 'steady';
+    if (a <= 2) return z < 0 ? 'belowUsual' : 'aboveUsual';
+    return z < 0 ? 'notablyLow' : 'notablyHigh';
+  }
+  // days: [{t: dayIndex (integer), v: ms}] sorted by t. Reads day `t` against the 14 days before it.
+  function usualFor(days, t) {
+    var hist = days.filter(function (d) { return d.t >= t - WINDOW_DAYS && d.t < t; });
+    if (hist.length < MIN_DAYS) return { learning: true, n: hist.length };
+    var vals = hist.map(function (d) { return d.v; });
+    var mid = median(vals);
+    var mad = median(vals.map(function (v) { return Math.abs(v - mid); }));
+    var floor = Math.max(ABS_FLOOR, REL_FLOOR * mid);
+    var spread = Math.max(mad * MAD_SCALE, floor);
+    return { learning: false, n: hist.length, from: hist[0].t, to: hist[hist.length - 1].t,
+             mid: mid, mad: mad, raw: mad * MAD_SCALE, floor: floor, spread: spread,
+             lo: mid - spread, hi: mid + spread };
+  }
+  function read(days) {
+    if (!days.length) return null;
+    var last = days[days.length - 1];
+    var u = usualFor(days, last.t);
+    var out = { last: last, usual: u };
+    if (u.learning) return out;
+    out.z = (last.v - u.mid) / u.spread;
+    out.band = band(out.z);
+    // The last 7 calendar days, each read against its own prior 14.
+    var k = 0, n = 0;
+    days.forEach(function (d) {
+      if (d.t <= last.t - 7) return;
+      var w = usualFor(days, d.t);
+      if (w.learning) return;
+      n++;
+      if ((d.v - w.mid) / w.spread < -1) k++;
+    });
+    out.week = { k: k, n: n };
+    return out;
+  }
+  // Readings {day: 'YYYY-MM-DD', v} -> one value per day.
+  function toDays(byDay) {
+    return Object.keys(byDay).sort().map(function (k) {
+      return { key: k, t: Math.round(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / DAY), v: dayValue(byDay[k]) };
+    });
+  }
+  // Typed text: "2026-11-20 52" lines, or plain numbers (dot decimals) one per day.
+  function parseTyped(text) {
+    var lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var dated = lines.length > 0 && lines.every(function (l) { return /\d{4}-\d{2}-\d{2}/.test(l); });
+    if (dated) {
+      var byDay = {};
+      lines.forEach(function (l) {
+        var m = l.match(/(\d{4}-\d{2}-\d{2})/), rest = l.replace(m[1], ' ');
+        var nums = rest.match(/\d+(?:[.,]\d+)?/g);
+        if (!nums) return;
+        var v = Number(nums[nums.length - 1].replace(',', '.'));
+        if (v >= 1 && v <= 500) (byDay[m[1]] = byDay[m[1]] || []).push(v);
+      });
+      return { dated: true, days: toDays(byDay) };
+    }
+    var vals = text.split(/[\s;,]+/).map(Number).filter(function (v) { return v >= 1 && v <= 500; });
+    return { dated: false, days: vals.map(function (v, i) { return { t: i, v: v }; }) };
+  }
+
+  // ---- Apple Health export: streamed, never held whole. ----
+  var TYPE = 'HKQuantityTypeIdentifierHeartRateVariabilitySDNN';
+  function makeScanner() {
+    var buf = '', bySource = {};
+    function attr(tag, name) {
+      var i = tag.indexOf(' ' + name + '="');
+      if (i < 0) return null;
+      i += name.length + 3;
+      return tag.slice(i, tag.indexOf('"', i));
+    }
+    function push(text) {
+      buf += text;
+      var pos = 0, lastEnd = 0;
+      for (;;) {
+        var i = buf.indexOf(TYPE, pos);
+        if (i < 0) break;
+        var start = buf.lastIndexOf('<', i), end = buf.indexOf('>', i);
+        if (end < 0) break;
+        pos = lastEnd = end + 1;
+        var tag = buf.slice(start, end);
+        if (tag.slice(0, 7) !== '<Record') continue;
+        var v = Number(attr(tag, 'value')), d = attr(tag, 'startDate');
+        if (!(v >= 1 && v <= 500) || !d || !/^\d{4}-\d{2}-\d{2}/.test(d)) continue;
+        var src = (attr(tag, 'sourceName') || '?').replace(/&amp;/g, '&').replace(/&#x([0-9a-f]+);/gi, function (_, h) { return String.fromCharCode(parseInt(h, 16)); });
+        var s = bySource[src] || (bySource[src] = { n: 0, byDay: {} });
+        s.n++;
+        (s.byDay[d.slice(0, 10)] = s.byDay[d.slice(0, 10)] || []).push(v);
+      }
+      var cut = buf.lastIndexOf('<');
+      if (cut < lastEnd) cut = lastEnd;
+      buf = buf.slice(cut);
+    }
+    return { push: push, sources: function () { return bySource; } };
+  }
+
+  root.AeraHrv = { median: median, dayValue: dayValue, band: band, usualFor: usualFor, read: read,
+                   toDays: toDays, parseTyped: parseTyped, makeScanner: makeScanner };
+  if (typeof document === 'undefined') return;
+
+  var T = JSON.parse(document.getElementById('hrv-strings').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  function fill(tpl, map) { return tpl.replace(/\{(\w+)\}/g, function (_, k) { return map[k]; }); }
+  var n0 = new Intl.NumberFormat(T.locale, { maximumFractionDigits: 0 });
+  var n1 = new Intl.NumberFormat(T.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var dfmt = new Intl.DateTimeFormat(T.locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  var dfmtY = new Intl.DateTimeFormat(T.locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  var dated = true, thisYear = new Date().getUTCFullYear();
+  function dayName(t) {
+    if (!dated) return fill(T.dayN, { n: t + 1 });
+    var dt = new Date(t * DAY);
+    return (dt.getUTCFullYear() === thisYear ? dfmt : dfmtY).format(dt);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function chart(days, r) {
+    var svg = $('r-chart'), W = Math.max(280, Math.round(svg.getBoundingClientRect().width) || 640),
+        H = W < 480 ? 190 : 220, L = 30, R = 6, Tp = 22, B = 26;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    lastChart = [days, r];
+    var last = r.last.t, first = last - 27;
+    var shown = days.filter(function (d) { return d.t >= first; });
+    if (days[0].t > first) first = Math.min(days[0].t, last - 6);
+    var u = r.usual, vals = shown.map(function (d) { return d.v; }).concat(u.learning ? [] : [u.lo, u.hi]);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = Math.max(3, (hi - lo) * 0.12);
+    lo = Math.max(0, Math.floor((lo - pad) / 5) * 5); hi = Math.ceil((hi + pad) / 5) * 5;
+    var x = function (t) { return L + (W - L - R) * (last === first ? 0.5 : (t - first) / (last - first)); };
+    var y = function (v) { return Tp + (H - Tp - B) * (1 - (v - lo) / (hi - lo)); };
+    var s = '<title id="r-chart-t">' + esc(T.key) + '</title>';
+    if (!u.learning) {
+      s += '<rect class="band" x="' + L + '" y="' + y(u.hi).toFixed(1) + '" width="' + (W - L - R) + '" height="' + (y(u.lo) - y(u.hi)).toFixed(1) + '" rx="6"/>';
+      s += '<line class="mid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(u.mid).toFixed(1) + '" y2="' + y(u.mid).toFixed(1) + '"/>';
+      s += '<text class="tb" x="' + (W - R - 4) + '" y="' + (y(u.hi) - 5).toFixed(1) + '" text-anchor="end">' + n0.format(u.lo) + '–' + n0.format(u.hi) + ' ms</text>';
+    }
+    [lo, (lo + hi) / 2, hi].forEach(function (v) {
+      s += '<text class="t" x="0" y="' + (y(v) + 4).toFixed(1) + '">' + n0.format(v) + '</text>';
+    });
+    shown.forEach(function (d) {
+      var isLast = d.t === last;
+      s += '<circle class="' + (isLast ? 'last' : 'd') + '" cx="' + x(d.t).toFixed(1) + '" cy="' + y(d.v).toFixed(1) + '" r="' + (isLast ? 6.5 : 4.5) + '"/>';
+    });
+    s += '<text class="t" x="' + L + '" y="' + (H - 6) + '">' + esc(dayName(first)) + '</text>';
+    s += '<text class="t" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + esc(dayName(last)) + '</text>';
+    svg.innerHTML = s;
+    svg.setAttribute('aria-label', T.key);
+  }
+
+  var lastChart = null;
+  window.addEventListener('resize', function () { if (lastChart && !$('result').hidden) chart(lastChart[0], lastChart[1]); });
+
+  function show(days, totalReadings) {
+    var res = $('result');
+    if (days.length < 2) { res.hidden = true; return false; }
+    var r = read(days), u = r.usual;
+    res.hidden = false;
+    if (u.learning) {
+      $('r-head').textContent = '';
+      $('r-range').textContent = fill(T.learning, { n: Math.min(u.n, 7) });
+      $('r-sub').textContent = T.learningSub;
+      $('r-verdict').innerHTML = ''; $('r-week').textContent = ''; $('r-ledger').innerHTML = '';
+      $('r-key').textContent = T.key;
+      chart(days, r);
+      return true;
+    }
+    var m = { lo: n0.format(u.lo), hi: n0.format(u.hi), mid: n0.format(u.mid), n: u.n,
+              from: dayName(u.from), to: dayName(u.to), day: dayName(r.last.t), v: n0.format(r.last.v) };
+    $('r-head').textContent = T.head;
+    $('r-range').textContent = fill(T.range, m);
+    $('r-sub').textContent = fill(T.sub, m);
+    $('r-verdict').innerHTML = fill(T.verdict[r.band], { day: esc(m.day), v: m.v });
+    $('r-week').textContent = r.week.n >= 3 ? fill(T.week, r.week) : '';
+    $('r-key').textContent = T.key;
+    chart(days, r);
+    var L = [];
+    if (totalReadings) L.push(fill(T.l1, { r: n0.format(totalReadings), d: n0.format(days.length) }));
+    L.push(fill(T.l2, m));
+    L.push(fill(T.l3, { mad: n1.format(u.mad), s1: n1.format(u.raw), floor: n1.format(u.floor), s: n1.format(u.spread) }));
+    L.push(fill(T.l4, { mid: n0.format(u.mid), s: n1.format(u.spread), lo: m.lo, hi: m.hi }));
+    L.push(fill(T.l5, { day: esc(m.day), v: m.v, z: n1.format(Math.abs(r.z)), dir: r.z < 0 ? T.under : T.over }));
+    $('r-ledger').innerHTML = L.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    return true;
+  }
+
+  // ---- modes ----
+  function mode() { return $('mode-type').checked ? 'type' : 'file'; }
+  function onMode() {
+    $('pane-file').hidden = mode() !== 'file';
+    $('pane-type').hidden = mode() !== 'type';
+    $('result').hidden = true;
+    if (mode() === 'file' && fileSources) renderSource();
+  }
+  $('mode-file').addEventListener('change', onMode);
+  $('mode-type').addEventListener('change', onMode);
+
+  function runTyped() {
+    var p = parseTyped($('typed').value);
+    dated = p.dated;
+    if (p.days.length < 2) { $('type-status').textContent = T.typedBad; $('result').hidden = true; return; }
+    $('type-status').textContent = fill(T.typedFound, { d: p.days.length });
+    show(p.days, 0);
+  }
+  $('go').addEventListener('click', runTyped);
+  $('example').addEventListener('click', function () { $('typed').value = T.example; runTyped(); });
+
+  // ---- file ----
+  var fileSources = null;
+  function renderSource() {
+    var name = $('src').value, s = fileSources[name];
+    if (!s) return;
+    dated = true;
+    var days = toDays(s.byDay);
+    show(days, s.n);
+  }
+  $('src').addEventListener('change', renderSource);
+
+  function u32(dv, o) { return dv.getUint32(o, true); }
+  function u64(dv, o) { return dv.getUint32(o, true) + dv.getUint32(o + 4, true) * 4294967296; }
+  function bytes(file, a, b) { return file.slice(a, b).arrayBuffer().then(function (ab) { return new DataView(ab); }); }
+
+  // Find export.xml in the zip's central directory; return {offset, size, method}.
+  function findInZip(file) {
+    var tailLen = Math.min(file.size, 65557 + 20);
+    return bytes(file, file.size - tailLen, file.size).then(function (dv) {
+      var e = -1;
+      for (var i = dv.byteLength - 22; i >= 0; i--) if (u32(dv, i) === 0x06054b50) { e = i; break; }
+      if (e < 0) throw new Error('bad');
+      var cdSize = u32(dv, e + 12), cdOff = u32(dv, e + 16);
+      var z64 = e - 20 >= 0 && u32(dv, e - 20) === 0x07064b50 ? u64(dv, e - 12) : -1;
+      var next = z64 >= 0 && (cdOff === 0xFFFFFFFF || cdSize === 0xFFFFFFFF)
+        ? bytes(file, z64, z64 + 56).then(function (z) { return { size: u64(z, 40), off: u64(z, 48) }; })
+        : Promise.resolve({ size: cdSize, off: cdOff });
+      return next;
+    }).then(function (cd) {
+      return bytes(file, cd.off, cd.off + cd.size);
+    }).then(function (dv) {
+      var p = 0, dec = new TextDecoder();
+      while (p + 46 <= dv.byteLength && u32(dv, p) === 0x02014b50) {
+        var method = dv.getUint16(p + 10, true), comp = u32(dv, p + 20), unc = u32(dv, p + 24);
+        var nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+        var loc = u32(dv, p + 42);
+        var name = dec.decode(new Uint8Array(dv.buffer, dv.byteOffset + p + 46, nl));
+        if (/(^|\/)export\.xml$/.test(name)) {
+          var x = p + 46 + nl, xe = x + xl;
+          while (x + 4 <= xe) {
+            var id = dv.getUint16(x, true), sz = dv.getUint16(x + 2, true), q = x + 4;
+            if (id === 1) {
+              if (unc === 0xFFFFFFFF) { unc = u64(dv, q); q += 8; }
+              if (comp === 0xFFFFFFFF) { comp = u64(dv, q); q += 8; }
+              if (loc === 0xFFFFFFFF) { loc = u64(dv, q); q += 8; }
+            }
+            x += 4 + sz;
+          }
+          return { loc: loc, comp: comp, unc: unc, method: method };
+        }
+        p += 46 + nl + xl + cl;
+      }
+      throw new Error('noXml');
+    }).then(function (ent) {
+      return bytes(file, ent.loc, ent.loc + 30).then(function (h) {
+        if (u32(h, 0) !== 0x04034b50) throw new Error('bad');
+        var start = ent.loc + 30 + h.getUint16(26, true) + h.getUint16(28, true);
+        return { start: start, comp: ent.comp, unc: ent.unc, method: ent.method };
+      });
+    });
+  }
+
+  function status(t) { $('status').textContent = t; }
+
+  function scan(stream, tpl) {
+    var sc = makeScanner(), reader = stream.pipeThrough(new TextDecoderStream()).getReader(), seen = 0, tick = 0;
+    function step() {
+      return reader.read().then(function (r) {
+        if (r.done) return sc.sources();
+        seen += r.value.length; sc.push(r.value);
+        if (++tick % 40 === 0) status(fill(tpl, { mb: n0.format(seen / 1048576) }));
+        return step();
+      });
+    }
+    return step();
+  }
+
+  function load(file) {
+    if (!file) return;
+    $('result').hidden = true; $('src-box').hidden = true; fileSources = null;
+    var isZip = /\.zip$/i.test(file.name) || file.type === 'application/zip';
+    var p;
+    if (isZip) {
+      if (typeof DecompressionStream === 'undefined' || typeof TextDecoderStream === 'undefined') { status(T.noZip); return; }
+      status(fill(T.readingZip, { mb: 0 }));
+      p = findInZip(file).then(function (e) {
+        var s = file.slice(e.start, e.start + e.comp).stream();
+        if (e.method === 8) {
+          try { s = s.pipeThrough(new DecompressionStream('deflate-raw')); } catch (x) { throw new Error('noZip'); }
+        } else if (e.method !== 0) throw new Error('noZip');
+        return scan(s, T.readingZip);
+      });
+    } else {
+      if (typeof TextDecoderStream === 'undefined') { status(T.bad); return; }
+      status(fill(T.reading, { mb: 0 }));
+      p = scan(file.stream(), T.reading);
+    }
+    p.then(function (src) {
+      var names = Object.keys(src).sort(function (a, b) { return src[b].n - src[a].n; });
+      if (!names.length) { status(T.none); return; }
+      fileSources = src;
+      $('src').innerHTML = names.map(function (n) {
+        return '<option value="' + esc(n) + '">' + esc(fill(T.sources, { name: n, n: n0.format(src[n].n) })) + '</option>';
+      }).join('');
+      $('src-box').hidden = names.length < 2;
+      var top = src[names[0]];
+      status(fill(T.found, { r: n0.format(top.n), d: n0.format(Object.keys(top.byDay).length) }));
+      renderSource();
+    }).catch(function (e) {
+      status(T[e && e.message] || T.bad);
+    });
+  }
+  $('file').addEventListener('change', function () { load(this.files && this.files[0]); });
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); load(e.dataTransfer && e.dataTransfer.files[0]); });
+})(this);
+</script>
+<!--chrome:js--><script>(function(){var d=document,r=d.documentElement,b=[].slice.call(d.querySelectorAll('[data-look]')),K='aera-lang';
+var mq=matchMedia('(prefers-color-scheme: dark)');
+function tc(){var k=r.dataset.theme==='dark'||(!r.dataset.theme&&mq.matches);[].slice.call(d.querySelectorAll('meta[name="theme-color"]')).forEach(function(m){m.parentNode.removeChild(m)});var m=d.createElement('meta');m.name='theme-color';m.content=k?'#000000':'#f5f5f3';d.head.appendChild(m)}
+try{mq.addEventListener('change',tc)}catch(e){}
+function set(v){if(v==='light'||v==='dark')r.dataset.theme=v;else delete r.dataset.theme;tc();b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.look===(v==='light'||v==='dark'?v:'auto')))})}
+var s=null;try{s=localStorage.getItem('aera-look')}catch(e){}set(s);
+b.forEach(function(x){x.addEventListener('click',function(ev){var go=function(){set(x.dataset.look)};try{localStorage.setItem('aera-look',x.dataset.look)}catch(e){}if(d.startViewTransition&&r.classList.contains('mo')){r.style.setProperty('--lx',ev.clientX+'px');r.style.setProperty('--ly',ev.clientY+'px');r.classList.add('vt-look');var t=d.startViewTransition(go);t.finished.then(function(){r.classList.remove('vt-look')},function(){r.classList.remove('vt-look')})}else go()})});
+if(r.classList.contains('mo')){try{var split=function(el){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.nodeValue.split(/( +|\n+)/).forEach(function(w){if(!w)return;if(/^[ \n]+$/.test(w)){f.appendChild(d.createTextNode(' '));return}var o=d.createElement('span'),k=d.createElement('i');o.className='kw';k.textContent=w;k.style.setProperty('--i',i++);o.appendChild(k);f.appendChild(o)});n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='SUP'&&c.tagName!=='BR')walk(c)})})(el)};[].forEach.call(d.querySelectorAll('.page-head h1,.site-get h2'),function(e){e.classList.add('kin')});[].forEach.call(d.querySelectorAll('.page-head .eyebrow,.page-head .lede,.page-head .meta'),function(e,i){e.classList.add('rv');e.style.setProperty('--d',(120+i*90)+'ms')});[].forEach.call(d.querySelectorAll('.kin'),split);var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});void r.offsetWidth;[].forEach.call(d.querySelectorAll('.kin,.rv'),function(e){io.observe(e)});r.classList.add('mo-ok')}catch(e){r.classList.remove('mo')}}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lsw]');if(a){try{localStorage.setItem(K,a.getAttribute('data-lsw'))}catch(x){}}});
+d.addEventListener('touchstart',function(){},{passive:true});
+var w=d.querySelector('.lsw');if(!w)return;
+var l;try{l=localStorage.getItem(K)}catch(x){}
+var H={hu:['Magyarul is olvashatod.','Magyar','Bez\u00e1r\u00e1s'],de:['Gibt es auch auf Deutsch.','Deutsch','Schlie\u00dfen']},HK='aera-lang-hint';
+try{var nv=(navigator.languages||[navigator.language||''])[0].slice(0,2).toLowerCase(),seen=localStorage.getItem(HK),to=w.querySelector('[data-lsw="'+nv+'"]');
+if(!l&&!seen&&H[nv]&&r.lang==='en'&&to&&w.getAttribute('data-hint')!=='0')setTimeout(function(){var c=d.createElement('div');c.className='lsw-hint';c.setAttribute('role','region');c.setAttribute('aria-label',H[nv][1]);c.setAttribute('lang',nv);
+c.innerHTML='<span></span><a data-lsw="'+nv+'" hreflang="'+nv+'"></a><button type="button">\u00d7</button>';
+c.firstChild.textContent=H[nv][0];c.children[1].textContent=H[nv][1];c.children[1].href=to.getAttribute('href');c.lastChild.setAttribute('aria-label',H[nv][2]);
+c.lastChild.onclick=function(){try{localStorage.setItem(HK,'1')}catch(x){}c.classList.add('out');setTimeout(function(){c.remove()},320)};d.body.appendChild(c)},1200)}catch(x){}
+if(w.getAttribute('data-alt')!=='0')return;
+var home={hu:'/hu.html',de:'/de.html'}[l];if(!home||r.lang===l)return;
+[].forEach.call(d.querySelectorAll('a[href]'),function(a){if(a.closest('.lsw,.sf-langs'))return;
+var u=new URL(a.href,location.href);if(u.origin===location.origin&&(u.pathname==='/'||u.pathname==='/index.html'))a.setAttribute('href',home+u.hash)})})();</script><!--/chrome:js-->
+</body>
+</html>
