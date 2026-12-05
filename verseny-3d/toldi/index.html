@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Toldi Andris Emlékfutás 3D-ben · Aera</title>
+<meta name="description" content="A verseny pályája 3D-ben, a neveddel és a hivatalos időddel. A film az Aerában készült.">
+<meta property="og:title" content="Toldi Andris Emlékfutás 3D-ben">
+<meta property="og:description" content="A pálya 3D-ben, a neveddel és a hivatalos időddel.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aera">
+<meta property="og:image" content="https://aerahealth.app/verseny-3d/toldi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="icon" href="/assets/icon.png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4fc0403d67364f1ab92526387bdd0b81"}'></script>
+<style>
+/* Sample page for timing firms (5 Dec 2026). One race, one course film made in the real app.
+   The runner's name and official time arrive in the link (?n=&t=&h=); nothing is stored. */
+:root{--paper:#F6F4EF;--card:#fff;--ink:rgba(0,0,0,.88);--ink2:rgba(0,0,0,.6);--ink3:rgba(0,0,0,.45);--hair:rgba(0,0,0,.1);
+  --route:#E8601C;--head:#C9500F;
+  --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.45 var(--text);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.col{max-width:440px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 20px 44px}
+[hidden]{display:none!important}
+.view{animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+
+.tag{display:inline-block;font:600 12px/1 var(--text);letter-spacing:.02em;color:var(--ink2);background:rgba(0,0,0,.06);border-radius:999px;padding:7px 11px}
+.race{font:700 30px/1.1 var(--round);letter-spacing:-.02em;margin:16px 0 6px}
+.meta{color:var(--ink2);font-size:15px}
+
+/* the results list */
+.list{background:var(--card);border-radius:20px;margin-top:22px;overflow:hidden;box-shadow:0 1px 0 var(--hair),0 14px 34px -26px rgba(0,0,0,.35)}
+.lh,.row{display:grid;grid-template-columns:38px 1fr auto 58px;align-items:center;gap:8px;padding:0 14px 0 16px}
+.lh{height:36px;font:600 12px/1 var(--text);color:var(--ink3);border-bottom:1px solid var(--hair)}
+.lh span:nth-child(3){text-align:right}
+.row{height:60px;width:100%;border:0;background:none;text-align:left;cursor:pointer;border-bottom:1px solid var(--hair);-webkit-tap-highlight-color:transparent;transition:background .2s}
+.row:last-child{border-bottom:0}
+.row:active,.row.press{background:rgba(232,96,28,.09)}
+.row .pl{font:600 15px/1 var(--round);color:var(--ink3);font-variant-numeric:tabular-nums}
+.row .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tm{font:600 17px/1 var(--round);font-variant-numeric:tabular-nums;text-align:right}
+.pill{justify-self:end;display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 9px 0 10px;border-radius:999px;background:var(--route);color:#fff;font:700 13px/1 var(--round)}
+.pill svg{width:7px;height:11px}
+.fine{color:var(--ink3);font-size:13px;line-height:1.45;margin-top:12px;text-wrap:pretty}
+
+.try{margin-top:30px}
+.try h2,.firm h2{font:700 19px/1.2 var(--round);letter-spacing:-.01em}
+.try form{display:grid;grid-template-columns:1fr 104px;gap:8px;margin-top:12px}
+.try input{height:50px;border-radius:14px;border:1px solid var(--hair);background:var(--card);padding:0 14px;min-width:0;outline:none}
+.try input:focus{border-color:var(--route)}
+.try button{grid-column:1/-1;height:50px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
+.firm{margin-top:34px;padding-top:26px;border-top:1px solid var(--hair)}
+.firm ul{list-style:none;margin-top:10px;color:var(--ink2);font-size:15.5px}
+.firm li{padding:7px 0 7px 18px;position:relative}
+.firm li:before{content:"";position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:50%;background:var(--route)}
+
+/* the runner's page */
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink2);font-size:15px;cursor:pointer;padding:6px 0}
+.back svg{width:8px;height:13px}
+.who{margin-top:10px}
+.who .rc{color:var(--ink2);font-size:15px}
+.who h1{font:700 32px/1.08 var(--round);letter-spacing:-.02em;margin-top:6px;overflow-wrap:anywhere}
+.res{display:flex;align-items:flex-end;gap:14px;margin-top:12px;flex-wrap:wrap}
+.res .big{font:700 58px/.95 var(--round);letter-spacing:-.03em;color:var(--head);font-variant-numeric:tabular-nums}
+.res .lab{font:600 12px/1 var(--text);color:var(--ink3);margin-bottom:7px}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.06);font:600 14px/1 var(--round);font-variant-numeric:tabular-nums}
+
+.film{margin-top:10px;border-radius:26px;overflow:hidden;background:#10130f;position:relative;aspect-ratio:9/16;box-shadow:0 22px 50px -30px rgba(0,0,0,.55)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film .play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;transition:opacity .3s,transform .3s var(--ease);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.film .play svg{width:26px;height:30px;margin-left:5px}
+.film.on .play{opacity:0;transform:scale(.8);pointer-events:none}
+
+.live{background:var(--card);border-radius:20px;margin-top:18px;padding:14px 16px 15px;box-shadow:0 1px 0 var(--hair)}
+.live .top{display:flex;justify-content:space-between;align-items:baseline}
+.live .v{font:700 24px/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.live .v small{font:600 13px/1 var(--text);color:var(--ink3);margin-left:3px;letter-spacing:0}
+.live .l{font:600 12px/1 var(--text);color:var(--ink3);margin-bottom:6px}
+.live .r{text-align:right}
+.bar{height:4px;border-radius:2px;background:rgba(0,0,0,.09);margin-top:14px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--route);width:0}
+.bar b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px var(--ink);left:0}
+.share{margin-top:14px;width:100%;height:50px;border-radius:14px;border:1px solid var(--hair);background:var(--card);font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.share svg{width:16px;height:20px}
+
+.bridge{margin-top:40px;padding-top:34px;border-top:1px solid var(--hair)}
+.bridge h2{font:700 30px/1.1 var(--round);letter-spacing:-.02em}
+.bridge h2 em{font-style:normal;color:var(--head)}
+.bridge p{color:var(--ink2);margin-top:12px;text-wrap:pretty}
+.phone{margin:24px auto 0;width:74%;border-radius:38px;padding:7px;background:#16171a;box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
+.phone img{display:block;width:100%;height:auto;border-radius:31px}
+.cap{text-align:center;color:var(--ink3);font-size:13px;margin-top:12px}
+.get{display:flex;flex-direction:column;align-items:center;margin-top:26px}
+.store{display:inline-flex;align-items:center;gap:9px;height:56px;background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:0 24px 0 20px;line-height:1.1}
+.store svg{width:20px;height:24px;flex:none;margin-top:-2px}
+.store span{display:flex;flex-direction:column;font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.store small{font-size:10.5px;font-weight:500;letter-spacing:0;margin-bottom:1px}
+.get p{color:var(--ink3);font-size:13px;margin-top:12px;text-align:center;text-wrap:balance}
+.foot{margin-top:38px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--ink3);font-size:13px}
+.foot img{width:22px;height:22px;border-radius:5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;opacity:0;transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="col">
+
+<!-- 1. What the timing firm's results list would look like -->
+<section id="list" class="view" hidden>
+  <span class="tag">Minta · így működne az eredménylistán</span>
+  <h1 class="race">Toldi Andris Emlékfutás</h1>
+  <p class="meta">11 km · Sényő–Napkor · 2026. november 28.</p>
+  <div class="list" id="rows">
+    <div class="lh"><span>Hely</span><span>Név</span><span>Idő</span><span></span></div>
+  </div>
+  <p class="fine">Mintaadatok, nem a verseny valódi eredményei. Koppints egy névre.</p>
+
+  <div class="try">
+    <h2>Próbáld ki a saját neveddel</h2>
+    <form id="try" autocomplete="off">
+      <input id="fn" name="n" placeholder="Név" maxlength="40" aria-label="Név">
+      <input id="ft" name="t" placeholder="55:30" inputmode="numeric" maxlength="8" aria-label="Idő">
+      <button type="submit">Megnézem 3D-ben</button>
+    </form>
+  </div>
+
+  <div class="firm">
+    <h2>Időmérőknek</h2>
+    <ul>
+      <li>Soronként egy link. A név és az idő a linkben utazik, az Aera nem tárol eredményt.</li>
+      <li>A pálya filmje az Aera appban készül, versenyenként egyszer.</li>
+      <li>Ingyenes, és a futónak sem kell hozzá fiók.</li>
+    </ul>
+  </div>
+  <div class="foot"><img src="/assets/icon.png" alt=""><span>Aera · aerahealth.app</span></div>
+</section>
+
+<!-- 2. The page one runner opens from their row -->
+<section id="run" class="view" hidden>
+  <button class="back" id="back" type="button"><svg viewBox="0 0 8 13" aria-hidden="true"><path d="M6.5 1 1.5 6.5l5 5.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Eredmények</button>
+  <div class="who">
+    <p class="rc">Toldi Andris Emlékfutás · 11 km</p>
+    <h1 id="name"></h1>
+    <div class="res"><div><div class="lab">Hivatalos idő</div><div class="big" id="time"></div></div></div>
+    <div class="chips"><span class="chip" id="place" hidden></span><span class="chip" id="pace"></span></div>
+  </div>
+
+  <div class="live" aria-live="off">
+    <div class="top">
+      <div><div class="l">A pályán</div><div class="v"><span id="km">0,0</span><small>km</small></div></div>
+      <div class="r"><div class="l">Az időd</div><div class="v" id="clock">0:00</div></div>
+    </div>
+    <div class="bar"><i id="fill"></i><b id="dot"></b></div>
+  </div>
+  <div class="film" id="film">
+    <video id="v" muted playsinline preload="metadata" poster="poszter.webp"><source src="palya.mp4" type="video/mp4"></video>
+    <button class="play" id="play" type="button" aria-label="Lejátszás"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2.600v24.800a1.500 1.500 0 0 0 2.300 1.300l20-12.400a1.500 1.500 0 0 0 0-2.600L4.300 1.300A1.500 1.500 0 0 0 2 2.600z" fill="#111"/></svg></button>
+  </div>
+
+  <p class="fine">A helyedet a pályán a hivatalos idődből számoljuk, egyenletes tempóval. A pálya a versenykiírás alapján készült, a film az Aera appban.</p>
+
+  <button class="share" id="share" type="button"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 13V1.500M8 1.500 4.300 5.200M8 1.500l3.700 3.700M3.500 8.500h-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Megosztom</button>
+
+  <div class="bridge" id="bridge">
+    <h2>Ez a pálya volt. <em>A saját futásod az Aerában van.</em></h2>
+    <p>Apple Watch-csal vagy iPhone-nal mérted? Az Aera a te útvonaladat repüli végig 3D‑ben, a saját tempóddal. Apple Watch-csal a pulzusod is ott van.</p>
+    <div class="phone"><img src="/h/hu/replay.webp" width="828" height="1800" alt="Egy futás 3D-ben az Aerában: táv, idő, tempó és pulzus" loading="lazy"></div>
+    <p class="cap">Egy saját futás az Aerában</p>
+    <div class="get">
+      <a class="store" href="/get/race-3d-toldi/hu/"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.400-2.900 0 0-2.700-1-2.700-4.200zM11.7 3c.7-.9 1.2-2 1-3.200-1 0-2.300.7-3 1.600-.7.8-1.300 2-1.100 3.100 1.100.1 2.300-.6 3.100-1.500z"/></svg><span><small>Letölthető az</small>App Store-ból</span></a>
+      <p>iPhone-ra és Apple Watch-ra. Ingyen letölthető, fiók nélkül.</p>
+    </div>
+  </div>
+  <div class="foot"><img src="/assets/icon.png" alt=""><span>Aera · aerahealth.app · mintaoldal</span></div>
+</section>
+
+</div>
+<div class="toast" id="toast">Link másolva</div>
+
+<script>
+(function () {
+  // The race: official distance, and where the flight over the course starts and ends inside the film (seconds).
+  var KM = 11, FLY0 = 4.5, FLY1 = 77.5;
+  // Sample rows only. A real list would come from the timing firm's own page.
+  var SAMPLE = [[1, 'Kiss Bálint', '41:07'], [2, 'Nagy Dávid', '42:33'], [12, 'Szabó Réka', '49:58'],
+                [37, 'Kovács Anna', '58:42'], [64, 'Tóth Péter', '1:06:15']];
+  var $ = function (id) { return document.getElementById(id); };
+  var v = $('v'), total = 0;
+
+  function secs(t) {            // "58:42" or "1:06:15" -> seconds, 0 when it is not a time
+    var m = /^\s*(?:(\d{1,2}):)?(\d{1,3}):([0-5]\d)\s*$/.exec(t || '');
+    return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) : 0;
+  }
+  function clock(s) {
+    s = Math.round(s);
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x;
+  }
+  function link(n, t, h) {
+    var q = new URLSearchParams(); q.set('n', n); q.set('t', t); if (h) q.set('h', h);
+    return location.pathname + '?' + q.toString();
+  }
+
+  // The bar under the film: how far along the course, and what the runner's own clock showed there.
+  function tick() {
+    var f = Math.min(1, Math.max(0, (v.currentTime - FLY0) / (FLY1 - FLY0)));
+    $('km').textContent = (KM * f).toFixed(1).replace('.', ',');
+    $('clock').textContent = clock(total * f);
+    $('fill').style.width = $('dot').style.left = (f * 100) + '%';
+  }
+  window.aeraTick = tick;
+  var raf = 0;
+  function loop() { tick(); raf = v.paused || v.ended ? 0 : requestAnimationFrame(loop); }
+  v.addEventListener('play', function () { $('film').classList.add('on'); if (!raf) loop(); });
+  v.addEventListener('pause', function () { if (!v.ended) $('film').classList.remove('on'); tick(); });
+  v.addEventListener('ended', function () { $('film').classList.remove('on'); tick(); });
+  v.addEventListener('seeked', tick);
+  $('film').addEventListener('click', function () {
+    if (v.ended) v.currentTime = 0;
+    if (v.paused) v.play(); else v.pause();
+  });
+
+  function show() {
+    var q = new URLSearchParams(location.search);
+    var n = (q.get('n') || '').trim().slice(0, 40), t = (q.get('t') || '').trim(), s = secs(t);
+    var run = !!(n && s);
+    $('list').hidden = run; $('run').hidden = !run;
+    if (!run) { v.pause(); return; }
+    total = s;
+    $('name').textContent = n;
+    $('time').textContent = clock(s);
+    var h = parseInt(q.get('h'), 10);
+    $('place').hidden = !(h > 0);
+    if (h > 0) $('place').textContent = h + '. hely';
+    $('pace').textContent = clock(s / KM) + ' /km átlag';
+    document.title = n + ' · ' + clock(s) + ' · Toldi Andris Emlékfutás 3D-ben';
+    v.currentTime = 0; tick();
+    scrollTo(0, 0);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function go(url) { history.pushState(null, '', url); show(); }
+
+  SAMPLE.forEach(function (r) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'row';
+    var c = [['pl', r[0] + '.'], ['nm', r[1]], ['tm', r[2]]];
+    c.forEach(function (x) { var s = document.createElement('span'); s.className = x[0]; s.textContent = x[1]; b.appendChild(s); });
+    var p = document.createElement('span'); p.className = 'pill';
+    p.innerHTML = '3D<svg viewBox="0 0 7 11" aria-hidden="true"><path d="m1.500 1 4 4.500-4 4.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.appendChild(p);
+    b.addEventListener('click', function () { go(link(r[1], r[2], r[0])); });
+    $('rows').appendChild(b);
+  });
+  $('try').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('fn').value.trim(), t = $('ft').value.trim();
+    if (!n) { $('fn').focus(); return; }
+    if (!secs(t)) { $('ft').value = ''; $('ft').focus(); return; }
+    go(link(n, t, ''));
+  });
+  $('back').addEventListener('click', function () { go(location.pathname); scrollTo(0, 0); });
+  $('share').addEventListener('click', function () {
+    var data = { title: document.title, text: $('name').textContent + ' · ' + $('time').textContent + ' · Toldi Andris Emlékfutás 3D-ben', url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    var done = function () { var t = $('toast'); t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {});
+  });
+  addEventListener('popstate', show);
+  show();
+})();
+</script>
+</body></html>
