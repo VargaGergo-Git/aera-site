@@ -1,5 +1,5 @@
 {
-  "_about": "Trackable paths for links in letters, posts and listings. Cloudflare Web Analytics drops query strings, so every channel gets its own path. /hi/<channel>/<lang>/ forwards to the homepage in that language; /get/<channel>/<lang>/ forwards to the App Store. Add a channel here (lowercase, a-z 0-9 and -), run python3 scripts/build_outreach_links.py, commit. One channel per letter type, and one per club or outlet that posts about Aera. \"pages\" maps a channel to an Apple-approved custom product page per language (ppid); \"*\" gives every channel a page for that language unless the channel names its own. Add one only after Apple approves it, then rebuild.",
+  "_about": "Trackable paths for links in letters, posts and listings. Cloudflare Web Analytics drops query strings, so every channel gets its own path. /hi/<channel>/<lang>/ forwards to the homepage in that language; /get/<channel>/<lang>/ forwards to the App Store. Add a channel here (lowercase, a-z 0-9 and -), run python3 scripts/build_outreach_links.py, commit. One channel per letter type, and one per club or outlet that posts about Aera. \"pages\" maps a channel to an Apple-approved custom product page per language (ppid); \"*\" gives every channel a page for that language unless the channel names its own. Add one only after Apple approves it, then rebuild. Hungarian runner links that the marketing flow puts in letters (every race-* page, and each partner page in the flow record) open the \"Race replay\" page (ppid d62218fb), 5 Dec 2026; the flow gate holds a Hungarian letter whose page does not.",
   "channels": [
     "mail-club",
     "mail-race",
@@ -336,6 +336,72 @@
     },
     "*": {
       "hu": "adffeb68-8b4f-47de-bad0-d325f6843dd0"
+    },
+    "race-*": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "club-pentele": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "club-vasemberek": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "finisher-hegyesd": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "list-fittbike": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "list-krumplifutam": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "list-novakemlekfutas": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "list-nyulcipobolt": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "list-szelrozsa": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "list-szigetfutas": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "list-vasiterepfuto": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "list-zalatri": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-albatriatlon": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-dorogi": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-egrispartacus": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-felfamaraton": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-flowrunning": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-futapecs": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-gulyakor": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-mountainman": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-oxigenkupa": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
+    },
+    "post-pezsgofutas": {
+      "hu": "d62218fb-db9b-4a94-be0e-3ed60cdd5876"
     }
   }
 }

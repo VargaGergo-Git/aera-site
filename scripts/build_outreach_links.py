@@ -43,6 +43,17 @@ def hi_page(lang, url):
 """ % {"lang": lang, "url": url, "js": json.dumps(url), "beacon": beacon}
 
 
+def page_for(pages, ch, lang):
+    """The channel's own page, else the longest "<prefix>*" key that matches it (e.g. "race-*"), else "*"."""
+    own = pages.get(ch, {}).get(lang)
+    if own:
+        return own
+    for key in sorted((k for k in pages if k.endswith("*") and k != "*" and ch.startswith(k[:-1])), key=len, reverse=True):
+        if pages[key].get(lang):
+            return pages[key][lang]
+    return pages.get("*", {}).get(lang)
+
+
 def main():
     spec = json.load(open(os.path.join(ROOT, "scripts", "outreach_links.json")))
     channels = spec["channels"]
@@ -55,7 +66,7 @@ def main():
             raise SystemExit("bad channel name: %r" % ch)
         for c in COPY.values():
             lang = c["lang"]
-            for kind, body in (("hi", hi_page(lang, HOME[lang])), ("get", get_page(c["store"], lang, "%s-%s" % (ch, lang), pages.get(ch, {}).get(lang) or pages.get("*", {}).get(lang)))):
+            for kind, body in (("hi", hi_page(lang, HOME[lang])), ("get", get_page(c["store"], lang, "%s-%s" % (ch, lang), page_for(pages, ch, lang)))):
                 d = os.path.join(ROOT, kind, ch, lang)
                 os.makedirs(d, exist_ok=True)
                 with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
