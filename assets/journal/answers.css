@@ -1,0 +1,33 @@
+.support .vista h1 { max-width: 9.8em; text-wrap: balance }
+.support .panorama img { object-position: 70% 59% }
+.support .find { width: min(45%,440px); align-self: center }
+.directory { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0,1.65fr); gap: 7%; margin-top: 45px }
+.answers { grid-column: 2 }
+.topics { position: sticky; top: 108px; align-self: start; display: grid; gap: 6px }
+.topics a { display: flex; align-items: center; gap: 13px; font: 745 clamp(17px,1.4vw,21px)/1.21 var(--round); min-height: 55px; letter-spacing: -.025em }
+.topics a span { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 14px; color: #aa494f; background: #f9dedc }
+.topics a:nth-child(2) span { color: #246653; background: #ceebdd }
+.topics a:nth-child(3) span { color: #77400d; background: #f9e3bd }
+.topics a:nth-child(4) span { color: #275b81; background: #d7e9f4 }
+.topics a:hover,.topics a:focus-visible { color: var(--green) }
+.topic { margin-bottom: clamp(44px,5.2vw,80px) }
+.topic:last-of-type { margin-bottom: 0 }
+.topic h3 { font-size: clamp(24px,2.1vw,32px); padding: 8px 0 17px; border-bottom: 1px solid var(--rule) }
+.topic summary { font-size: clamp(18px,1.42vw,22px); font-weight: 685 }
+.topic details[open] summary { color: var(--green); padding-bottom: 12px }
+.topic p { padding-right: 1em; overflow-wrap: anywhere }
+.topic details .read { margin: -11px 0 18px }
+.topic details[open]:has(.read) p { padding-bottom: 18px }
+.support .prompts { padding-top: clamp(43px,6.6vw,112px); border-top: 1px solid var(--rule) }
+@media (max-width: 850px) {
+  .support .find { width: 100%; margin-top: 10px }
+  .directory { margin-top: 24px; display: block }
+  .topics { position: static; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-bottom: 28px }
+  .topics a { font-size: 15px; gap: 9px; min-height: 46px; overflow-wrap: anywhere }
+  .topics a span { width: 34px; height: 34px; border-radius: 12px }
+  .topics svg { width: 19px }
+  .topic p { padding-right: 2px }
+  .support .vista-actions .read { border-radius: 22px; padding: 0 12px; background: color-mix(in srgb,var(--paper) 78%,transparent) }
+  .support .vista-actions { gap: 7px }
+  .support .panorama img { object-position: 78% bottom }
+}

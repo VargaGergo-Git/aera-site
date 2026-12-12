@@ -1,49 +1,62 @@
 #!/usr/bin/env python3
-"""Add a 'Related guides' line above Sources on field notes that a guide expands on.
+"""Pair field notes with the next practical question in the reader's language."""
+from html import escape, unescape
+import re
 
-Idempotent: the line is marked with data-related-guides and replaced on each run.
-Edit MAP and re-run after adding a guide.
-"""
-import pathlib, re
+from journal.languages import BASE, DISTANCE, HRV, LANGUAGES, ROOT, translate
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-MAP = {
-    "what-is-hrv": [("apple-watch-hrv-normal-range", "Apple Watch HRV: what is normal, and why is mine low?")],
-    "why-should-a-watch-compare-me-to-myself": [("apple-watch-hrv-normal-range", "Apple Watch HRV: what is normal, and why is mine low?")],
-    "what-does-a-sleep-score-mean": [("what-is-a-good-sleep-score", "What is a good sleep score on Apple Watch?")],
-    "how-much-sleep-you-actually-need": [("what-is-a-good-sleep-score", "What is a good sleep score on Apple Watch?")],
-    "watch-sleep-stages-are-an-estimate": [("what-is-a-good-sleep-score", "What is a good sleep score on Apple Watch?"),
-                                           ("apple-watch-sleep-and-training-without-a-subscription", "Apple Watch sleep and training, no subscription needed")],
-    "what-is-sleep-debt": [("should-i-run-after-bad-sleep", "Should I run after a bad night's sleep?")],
-    "what-does-a-readiness-score-mean": [("should-i-run-after-bad-sleep", "Should I run after a bad night's sleep?")],
-    "how-long-will-this-route-take-me": [("plan-a-running-route", "How to plan a running route")],
-    "what-is-zone-2-training": [("zone-2-heart-rate-running", "Zone 2 heart rate: find yours, run it with Apple Watch")],
-    "what-are-heart-rate-zones": [("zone-2-heart-rate-running", "Zone 2 heart rate: find yours, run it with Apple Watch")],
-    "why-is-my-resting-heart-rate-up": [("apple-watch-resting-heart-rate", "Apple Watch resting heart rate: what's normal for runners")],
-    "what-is-sleeping-heart-rate": [("apple-watch-resting-heart-rate", "Apple Watch resting heart rate: what's normal for runners")],
-    "what-is-vo2max-on-a-watch": [("apple-watch-vo2-max", "Apple Watch VO2 max: how accurate, what's good, how to raise it")],
+
+TOPICS = {
+    'apple-watch-hrv-normal-range': ('what-is-hrv', 'why-should-a-watch-compare-me-to-myself'),
+    'what-is-a-good-sleep-score': ('what-does-a-sleep-score-mean', 'watch-sleep-stages-are-an-estimate',
+                                  'how-much-time-asleep-vs-time-in-bed'),
+    'how-much-sleep-do-i-need': ('how-much-sleep-you-actually-need', 'what-is-a-bedtime-window'),
+    'should-i-run-after-bad-sleep': ('what-is-sleep-debt', 'what-does-a-readiness-score-mean'),
+    'plan-a-running-route': ('how-long-will-this-route-take-me', 'how-long-will-this-climb-take-me'),
+    'zone-2-heart-rate-running': ('what-is-zone-2-training', 'what-are-heart-rate-zones'),
+    'apple-watch-resting-heart-rate': ('why-is-my-resting-heart-rate-up', 'what-is-sleeping-heart-rate'),
+    'apple-watch-vo2-max': ('what-is-vo2max-on-a-watch',),
+    'biological-age-apple-watch': ('what-is-biological-age', 'why-does-biological-age-move-slowly'),
+}
+TOOLS = {
+    'what-is-hrv': HRV,
+    'how-long-will-this-route-take-me': DISTANCE,
 }
 
-def main():
+
+def editions(folder, slug):
+    page = (ROOT / folder / (slug + '.html')).read_text()
+    links = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', page)
+    return {lang: url.removeprefix(BASE) for lang, url in links if lang in LANGUAGES}
+
+
+def link(url):
+    title = re.search(r'<h1[^>]*>(.*?)</h1>', (ROOT / url[1:]).read_text(), re.S)[1]
+    return f'<a href="{url}">{escape(unescape(title), quote=False)}</a>'
+
+
+def build():
     changed = 0
-    for note, guides in MAP.items():
-        p = ROOT / "notes" / f"{note}.html"
-        if not p.exists():
-            continue
-        guides = [(g, t) for g, t in guides if (ROOT / "guides" / f"{g}.html").exists()]
-        if not guides:
-            continue
-        s = p.read_text(encoding="utf-8")
-        orig = s
-        s = re.sub(r'\n[ ]*<p class="meta" data-related-guides>.*?</p>', "", s)
-        links = " · ".join(f'<a href="../guides/{g}.html">{t}</a>' for g, t in guides)
-        line = f'<p class="meta" data-related-guides>Related guide{"s" if len(guides) > 1 else ""}: {links}</p>\n'
-        new, n = re.subn(r"(\n[ ]*<h2>Sources</h2>)", "\n  " + line.rstrip("\n") + r"\1", s, count=1)
-        if n and new != orig:
-            p.write_text(new, encoding="utf-8")
-            changed += 1
-    print(f"notes updated: {changed}")
+    for guide, notes in TOPICS.items():
+        guides = editions('guides', guide)
+        for note in notes:
+            pages = editions('notes', note)
+            for lang in LANGUAGES:
+                path = ROOT / pages[lang][1:]
+                old = path.read_text()
+                doc = re.sub(r' *<(p|div) class="(?:meta|next-reading)" data-related-guides>.*?</\1>\n', '', old)
+                links = link(guides[lang])
+                if note in TOOLS:
+                    links += link(TOOLS[note][lang])
+                heading = translate('Guides', lang, 'home')
+                block = f'<div class="next-reading" data-related-guides><span>{heading}</span>{links}</div>\n'
+                start = re.search(r'^<section id="sources">|^ *<h2[^>]*>[^<]+</h2>\s*<ol class="note-sources"', doc, re.M)
+                new = doc[:start.start()] + block + doc[start.start():]
+                if old != new:
+                    path.write_text(new)
+                    changed += 1
+    print(f'Updated {changed} field notes.')
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    build()

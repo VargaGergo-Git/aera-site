@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>App Store 上的 Aera</title>
+<link rel="icon" href="/assets/icon-180.png">
+<noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-flyover-zh-hant&amp;mt=8"></noscript>
+<script>
+// iPhone or iPad: on to the App Store after a moment, so the Cloudflare beacon can count
+// the tap first (go anyway at 1.5 s). Anything else: stay, and show the scan code.
+(function () {
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) {
+    if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Barcelona/.test(navigator.userAgent)) document.documentElement.className = 'iab';
+    var go = function () { location.replace("https://apps.apple.com/tw/app/id6762456252?pt=128795793&ct=site-flyover-zh-hant&mt=8"); };
+    addEventListener('load', function () { setTimeout(go, 400); });
+    setTimeout(go, 1500);
+    return;
+  }
+  document.documentElement.className = 'desk';
+  addEventListener('DOMContentLoaded', function () {
+    import('/plan/qr.mjs').then(function (m) {
+      document.getElementById('code').innerHTML = m.qrSvg(location.origin + location.pathname, { dark: '#173c30', light: '#ffffff' });
+    });
+  });
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4fc0403d67364f1ab92526387bdd0b81"}'></script>
+<link rel="stylesheet" href="/assets/home/install.css">
+</head><body><p class="go"><a href="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-flyover-zh-hant&amp;mt=8">在 App Store 開啟 Aera</a></p>
+<main class="iabp"><div class="land"><img src="/assets/icon-180.png" width="72" height="72" alt=""></div><h1>Aera</h1><p>如果 App Store 沒有自動開啟，請點一下按鈕。</p><a class="btn" href="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-flyover-zh-hant&amp;mt=8">在 App Store 開啟</a></main>
+<main class="panel"><div class="land"><img src="/assets/icon-180.png" width="72" height="72" alt=""></div><h1>Aera 是一款 iPhone App</h1><div id="code" role="img" aria-label="用 iPhone 相機掃描 QR 碼，就能在 App Store 開啟 Aera 的頁面。"></div><p>用 iPhone 相機掃描 QR 碼，就能在 App Store 開啟 Aera 的頁面。</p><p><a href="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-flyover-zh-hant&amp;mt=8">或開啟 App Store 頁面</a></p><p class="fine">免費開始使用，不需要帳號。</p></main>
+</body></html>

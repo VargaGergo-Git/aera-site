@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="aera-site" content="2026-12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<title>Calcola l’HRV di riferimento e il tuo intervallo abituale con Apple Watch</title>
+<meta name="description" content="Calcola il tuo intervallo abituale di HRV dalle misurazioni di Apple Watch. Apri il file esportato dall’app Salute o inserisci i valori. Il calcolo avviene nel browser e non viene inviato nulla.">
+<meta property="og:title" content="Calcola l’HRV di riferimento">
+<meta property="og:description" content="Ricava il tuo intervallo abituale di HRV dal file esportato dall’app Salute o dai valori che inserisci. Il calcolo avviene nel browser e puoi vedere ogni passaggio. Gratis, senza registrazione.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aera">
+<meta property="og:url" content="https://aerahealth.app/tools/hrv-baseline-it.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/range-it.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Nel grafico dell’HRV, 71 ms è il limite superiore dell’intervallo abituale di questa persona, da 58 a 71 ms.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aerahealth.app/tools/hrv-baseline-it.html">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/tools/hrv-kalkulator.html">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/tools/hrv-normalwert-rechner.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/tools/hrv-baseline-es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/tools/hrv-baseline-fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/tools/hrv-baseline-it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/tools/hrv-baseline-ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/tools/hrv-baseline-pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/tools/hrv-baseline-pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/tools/hrv-baseline-zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="icon" href="../assets/icon-180.png">
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/reading/hrv.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","image":"https://aerahealth.app/assets/covers/range-it.jpg","name":"Calcola l’HRV di riferimento","url":"https://aerahealth.app/tools/hrv-baseline-it.html","inLanguage":"it","applicationCategory":"HealthApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calcola il tuo intervallo abituale di HRV dalle misurazioni di Apple Watch. Apri il file esportato dall’app Salute o inserisci i valori. Il calcolo avviene nel browser e non viene inviato nulla.","author":{"@type":"Person","name":"Gergő Varga"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual è l’HRV normale alla mia età?","acceptedAnswer":{"@type":"Answer","text":"Non esiste un unico valore di HRV normale per la tua età. Due persone della stessa età possono avere valori molto diversi. Confronta le tue misurazioni nel tempo usando lo stesso dispositivo e lo stesso metodo."}},{"@type":"Question","name":"Come trovo la mia HRV di riferimento?","acceptedAnswer":{"@type":"Answer","text":"Il calcolatore considera i 14 giorni di calendario precedenti la tua ultima misurazione. Servono dati per almeno 7 di quei giorni. Per ogni giorno prende il valore centrale di SDNN. La mediana dei valori giornalieri diventa il tuo riferimento."}},{"@type":"Question","name":"I dati dell’app Salute vengono inviati a un server?","acceptedAnswer":{"@type":"Answer","text":"No. Il calcolatore legge il file esportato nel browser. Il file e i dati rimangono sul tuo dispositivo."}}]}</script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!--reader-->
+<link rel="preload" href="../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../assets/home/shell.css">
+<link rel="stylesheet" href="../assets/reading/paper.css">
+<script defer src="../assets/home/shell.js"></script>
+<script defer src="../assets/reading/share.js"></script>
+</head>
+<body class="reading-page" id="top">
+<a class="skip" href="#body">Vai al contenuto</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/it.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="Navigazione principale"><a href="/it.html#body">Dentro Aera</a><a href="/learn/it/" aria-current="page">Impara</a><a href="/whats-new-it.html">Novità</a><a href="/requests-it.html">Proponi una funzione</a><a href="/support-it.html">Aiuto</a><div class="sky" role="group" aria-label="Aspetto"><button type="button" aria-label="Alba" title="Alba" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Giorno" title="Giorno" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Notte" title="Notte" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="Lingua · IT"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>IT</span></summary><div><a lang="en" hreflang="en" href="/tools/hrv-baseline.html">English</a><a lang="hu" hreflang="hu" href="/tools/hrv-kalkulator.html">Magyar</a><a lang="de" hreflang="de" href="/tools/hrv-normalwert-rechner.html">Deutsch</a><a lang="es" hreflang="es" href="/tools/hrv-baseline-es.html">Español</a><a lang="fr" hreflang="fr" href="/tools/hrv-baseline-fr.html">Français</a><a lang="ja" hreflang="ja" href="/tools/hrv-baseline-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/tools/hrv-baseline-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/tools/hrv-baseline-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/tools/hrv-baseline-zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/it/">Scarica <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="body" class="reader">
+<div class="wrap page-head">
+  <p class="eyebrow">Strumento gratuito</p>
+  <h1>Calcola l’HRV di riferimento</h1>
+  <p class="lede">Il tuo intervallo abituale di HRV dalle misurazioni di Apple Watch. Il calcolo avviene in questo browser. Non viene inviato nulla.</p>
+</div>
+<div class="wrap legal hrv">
+
+<div class="tool" id="tool">
+  <div class="seg" role="radiogroup" aria-label="Origine dei dati">
+    <input type="radio" name="mode" id="mode-file" value="file" checked><label for="mode-file">Esportazione da Salute</label>
+    <input type="radio" name="mode" id="mode-type" value="type"><label for="mode-type">Inserisci i valori</label>
+  </div>
+
+  <div class="pane" id="pane-file">
+    <label class="file" id="drop">
+      <input id="file" type="file" accept=".zip,.xml,application/zip,text/xml,application/xml">
+      <b>Scegli export.zip</b>
+      <span>oppure il file export.xml al suo interno. La lettura avviene qui, sul tuo dispositivo.</span>
+    </label>
+    <div class="field src" id="src-box" hidden>
+      <label for="src">Origine delle misurazioni</label>
+      <select id="src"></select>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+
+  <div class="pane" id="pane-type" hidden>
+    <div class="field">
+      <label for="typed">HRV giornaliera in ms, dalla più vecchia alla più recente. Puoi scrivere la data prima del valore.</label>
+      <textarea id="typed" spellcheck="false" autocomplete="off" placeholder="2026-11-20  52&#10;2026-11-21  47&#10;2026-11-22  55"></textarea>
+    </div>
+    <div class="acts">
+      <button class="btn btn-primary" type="button" id="go">Calcola il mio intervallo</button>
+    </div>
+    <p class="status" id="type-status" aria-live="polite"></p>
+  </div>
+
+  <button class="linkish" type="button" id="example" data-sample="Intervallo HRV di esempio" aria-controls="result">Prova con dati di esempio</button>
+  <div class="result" id="result" tabindex="-1" aria-live="polite" hidden>
+    <p class="result-head" id="r-head">La tua HRV abituale</p>
+    <p class="big" id="r-range"></p>
+    <p id="r-sub"></p>
+    <p class="verdict" id="r-verdict"></p>
+    <p id="r-week"></p>
+    <svg class="chart" id="r-chart" viewBox="0 0 640 210" role="img" aria-labelledby="r-chart-t"><title id="r-chart-t">La tua HRV giornaliera rispetto al tuo intervallo abituale</title></svg>
+    <p class="key" id="r-key"></p>
+    <ol class="ledger" id="r-ledger"></ol>
+  </div>
+
+  <details class="help">
+    <summary>Come esportare i dati dall’app Salute</summary>
+    <ol>
+      <li>Sull’iPhone, apri l’app Salute e tocca la tua foto in alto a destra.</li>
+      <li>Tocca «Esporta tutti i dati sanitari», poi «Esporta». L’operazione può richiedere qualche minuto.</li>
+      <li>Salva il file export.zip nell’app File o trasferiscilo su un computer con AirDrop, poi selezionalo qui sopra.</li>
+    </ol>
+    <p class="tool-note">Il file contiene tutti i tuoi dati dell’app Salute. Questa pagina legge solo le misurazioni della variabilità della frequenza cardiaca nel browser e non conserva nulla quando la chiudi. La lettura di un file grande può richiedere un minuto. Per inserire i valori a mano, apri l’app Salute e scegli Sfoglia, Cuore, Variabilità della frequenza cardiaca e infine Mostra tutti i dati.</p>
+  </details>
+</div>
+
+<div class="range-questions">
+<details><summary>Qual è l’HRV normale alla mia età?</summary><p>Non esiste un unico valore di HRV normale per la tua età. Due persone della stessa età possono avere valori molto diversi. Confronta le tue misurazioni nel tempo usando lo stesso dispositivo e lo stesso metodo.</p></details>
+<details><summary>Come trovo la mia HRV di riferimento?</summary><p>Il calcolatore considera i 14 giorni di calendario precedenti la tua ultima misurazione. Servono dati per almeno 7 di quei giorni. Per ogni giorno prende il valore centrale di SDNN. La mediana dei valori giornalieri diventa il tuo riferimento.</p></details>
+<details><summary>I dati dell’app Salute vengono inviati a un server?</summary><p>No. Il calcolatore legge il file esportato nel browser. Il file e i dati rimangono sul tuo dispositivo.</p></details>
+</div>
+
+<h2>Come si calcola l’intervallo</h2>
+<p>Questo calcolatore applica la formula di Aera ai valori giornalieri di SDNN. Aera può conservare la misurazione del mattino e separare i dati dei diversi dispositivi. Per questo i risultati possono differire.</p>
+<p><strong>Un valore al giorno.</strong> Apple Watch effettua alcune brevi misurazioni dell’HRV ogni giorno, soprattutto quando sei a riposo o dormi. Il valore della giornata è quello centrale, la mediana, così una singola misurazione anomala non altera il risultato.</p>
+<p><strong>Il tuo valore abituale è la mediana degli ultimi 14 giorni.</strong> Il calcolo considera solo i giorni precedenti a quello in esame, esclude sempre il giorno stesso e richiede almeno 7 giorni con misurazioni. Si usa la mediana perché un giorno con un’HRV eccezionalmente alta può far salire la media, ma incide poco sulla mediana (Leys e colleghi, 2013).</p>
+<p><strong>L’intervallo riflette le normali oscillazioni da un giorno all’altro.</strong> Si calcola la distanza di ogni valore giornaliero dalla mediana. La mediana di queste distanze, detta deviazione assoluta mediana, moltiplicata per 1,4826 dà una misura della dispersione paragonabile a una deviazione standard. Lo scarto è almeno un decimo del tuo valore abituale e non scende mai sotto i 2 ms. Così, dopo due settimane molto stabili, una piccola variazione non sembra subito insolita.</p>
+<p><strong>Come leggere le diciture.</strong> Entro uno scarto dalla mediana Aera indica «Abituale». Tra uno e due scarti indica «Sotto il solito» o «Sopra il solito». Oltre due scarti indica «Molto basso» o «Molto alto».</p>
+<p>Un solo giorno con un valore basso è spesso una semplice oscillazione. Plews e colleghi (2013) suggeriscono di confrontare l’HRV con il proprio valore di riferimento per circa una settimana. Una settimana sotto il solito, soprattutto se la frequenza cardiaca a riposo aumenta poco alla volta, dice più di una singola mattina.</p>
+
+<h2>Perché non c’è una tabella per la mia età?</h2>
+<p>Grandi studi mostrano che in media l’HRV diminuisce con l’età (Natarajan e colleghi, 2020). Ma in ogni fascia d’età le differenze sono ampie. Una rassegna del 2025 di Brozat e colleghi ha rilevato che non esistono ancora valori di riferimento per l’HRV generalmente accettati. Apple Watch misura l’SDNN su brevi intervalli, mentre molti anelli e fasce usano l’RMSSD, che si calcola in modo diverso. I valori quindi non sono intercambiabili. Leggi la guida <a href="../guides/apple-watch-hrv-normal-range-it.html">Qual è l’HRV normale su Apple Watch?</a></p>
+<p>Anche la precisione dell’orologio in termini assoluti è limitata. L’HRV di Apple Watch si discostava in media di circa il 29% da quella di una fascia toracica (O’Grady e colleghi, 2024). L’orologio segue le tue oscillazioni molto meglio di quanto riesca a riprodurre un valore di laboratorio. Un motivo in più per confrontare i dati con il tuo storico.</p>
+<p>Questa pagina offre informazioni generali e non sostituisce un parere medico. Se un’HRV bassa si accompagna a dolore al petto, svenimenti, battito accelerato o irregolare o un affanno insolito, consulta un medico, qualunque sia il valore indicato.</p>
+
+<div class="shot-app">
+  <div class="frame"><picture class="app-detail app-range"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/screens/it/vitals-night.webp"><img src="../assets/screens/it/vitals.webp" width="828" height="1800" alt="Nel grafico dell’HRV, 71 ms è il limite superiore dell’intervallo abituale di questa persona, da 58 a 71 ms." loading="lazy" decoding="async"></picture></div>
+  <div>
+    <p><strong>La notte scorsa in Aera</strong></p>
+    <p>Tocca HRV in Segni vitali per vedere dove si colloca il valore della notte scorsa nel tuo intervallo abituale. Qui 71 ms è il limite superiore dell’intervallo 58–71 ms. <a href="/learn/it/how-aera-works-out-your-usual.html">Come Aera calcola il tuo intervallo</a></p>
+  </div>
+</div>
+<p><a class="btn btn-primary" href="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=tool-hrv-it&amp;mt=8">Scarica Aera su App Store</a></p>
+
+  <h2>Fonti</h2>
+  <ol class="note-sources">
+    <li>Nunan D, Sandercock GRH, Brodie DA. A quantitative systematic review of normal values for short-term heart rate variability in healthy adults. Pacing and Clinical Electrophysiology. 2010;33(11):1407-1417. <a href="https://doi.org/10.1111/j.1540-8159.2010.02841.x">DOI 10.1111/j.1540-8159.2010.02841.x</a></li>
+    <li>Leys C, Ley C, Klein O, Bernard P, Licata L. Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. Journal of Experimental Social Psychology. 2013;49(4):764-766. <a href="https://doi.org/10.1016/j.jesp.2013.03.013">DOI 10.1016/j.jesp.2013.03.013</a></li>
+    <li>Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Medicine. 2013;43(9):773-781. <a href="https://doi.org/10.1007/s40279-013-0071-8">DOI 10.1007/s40279-013-0071-8</a></li>
+    <li>Natarajan A, Pantelopoulos A, Emir-Farinas H, Natarajan P. Heart rate variability with photoplethysmography in 8 million individuals: a cross-sectional study. The Lancet Digital Health. 2020;2(12):e650-e657. <a href="https://doi.org/10.1016/s2589-7500(20)30246-6">DOI 10.1016/s2589-7500(20)30246-6</a></li>
+    <li>Brozat M, Böckelmann I, Sammito S. Systematic review on HRV reference values. Journal of Cardiovascular Development and Disease. 2025;12(6):214. <a href="https://doi.org/10.3390/jcdd12060214">DOI 10.3390/jcdd12060214</a></li>
+    <li>Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. Frontiers in Public Health. 2017;5:258. <a href="https://doi.org/10.3389/fpubh.2017.00258">DOI 10.3389/fpubh.2017.00258</a></li>
+    <li>O'Grady B, Lambe R, Baldwin M, Acheson T, Doherty C. The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate. Sensors. 2024;24(19):6220. <a href="https://doi.org/10.3390/s24196220">DOI 10.3390/s24196220</a></li>
+  </ol>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/it.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>L’app</h3><a href="/it.html#body">Dentro Aera</a><a href="/flyover-it.html">Flyover</a><a href="/film/it/">Aera in un minuto</a><a href="/plan/it/">Pianifica un percorso</a><a id="new" href="/whats-new-it.html">Novità</a></div>
+      <div><h3>Altro</h3><a href="/learn/it/">Impara</a><a href="/guides/it/">Guide</a><a href="/press/it/">Stampa</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>Aiuto</h3><a href="/support-it.html">Aiuto</a><a href="/requests-it.html">Proponi una funzione</a><a href="/privacy-it.html">Privacy</a><a href="/terms-it.html">Termini d’uso</a></div>
+      <div><h3>Lingua</h3><details class="language"><summary aria-label="Lingua · IT"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>IT</span></summary><div><a lang="en" hreflang="en" href="/tools/hrv-baseline.html">English</a><a lang="hu" hreflang="hu" href="/tools/hrv-kalkulator.html">Magyar</a><a lang="de" hreflang="de" href="/tools/hrv-normalwert-rechner.html">Deutsch</a><a lang="es" hreflang="es" href="/tools/hrv-baseline-es.html">Español</a><a lang="fr" hreflang="fr" href="/tools/hrv-baseline-fr.html">Français</a><a lang="ja" hreflang="ja" href="/tools/hrv-baseline-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/tools/hrv-baseline-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/tools/hrv-baseline-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/tools/hrv-baseline-zh-hant.html">繁體中文</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple Health e Apple Watch sono marchi di Apple Inc.</p>
+      <div class="themes" role="group" aria-label="Aspetto"><button data-look="auto" type="button">Auto</button><button data-look="dawn" type="button">Alba</button><button data-look="light" type="button">Chiaro</button><button data-look="dark" type="button">Scuro</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-nav-it&amp;mt=8" data-hero="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-hero-it&amp;mt=8" data-closing="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-closing-it&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">Scarica Aera su iPhone</h2>
+  <p id="scan-help">Inquadra il codice con la fotocamera dell’iPhone per aprire la pagina di Aera su App Store.</p>
+  <img class="qr" src="../assets/qr-it.svg" width="222" height="222" alt="Scarica su App Store">
+  <a class="get" href="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-hero-it&amp;mt=8">Apri l’App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">Inizia gratis, senza account.</p>
+</dialog>
+<template id="share-link">
+  <span class="share-link">
+    <button type="button" data-share="Condividi link" data-copy="Copia link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m10 13.9 4-4M7.5 10l-3.3 3.3a4.6 4.6 0 1 0 6.5 6.5l3.3-3.3M10 7.5l3.3-3.3a4.6 4.6 0 0 1 6.5 6.5L16.5 14"/></svg></button>
+    <span role="status" data-copied="Copiato"></span>
+    <input type="text" aria-label="Copia link" readonly hidden>
+  </span>
+</template>
+<!--/reader-->
+<script type="application/json" id="hrv-strings">{"locale":"it-IT","head":"La tua HRV abituale","range":"Da {lo} a {hi} ms","sub":"La mediana è di {mid} ms, calcolata sui {n} giorni con misurazioni ({from} – {to}).","verdict":{"steady":"Ultimo giorno ({day}) · \u003cb>{v} ms. Abituale.\u003c/b> L’HRV rientra nel tuo intervallo abituale.","belowUsual":"Ultimo giorno ({day}) · \u003cb>{v} ms. Sotto il solito.\u003c/b> L’HRV è sotto il tuo intervallo abituale. Su un solo giorno è spesso una semplice oscillazione.","notablyLow":"Ultimo giorno ({day}) · \u003cb>{v} ms. Molto basso.\u003c/b> L’HRV è molto al di sotto del tuo intervallo abituale. Tienila d’occhio se resta a questo livello per una settimana.","aboveUsual":"Ultimo giorno ({day}) · \u003cb>{v} ms. Sopra il solito.\u003c/b> L’HRV supera il tuo intervallo abituale.","notablyHigh":"Ultimo giorno ({day}) · \u003cb>{v} ms. Molto alto.\u003c/b> L’HRV è molto al di sopra del tuo intervallo abituale."},"week":"Negli ultimi 7 giorni l’HRV è stata sotto il tuo intervallo abituale in {k} dei {n} giorni valutati.","learning":"Calcolo del tuo riferimento in corso · {n} su 7 giorni","learningSub":"Per definire il tuo intervallo abituale, Aera aspetta di avere misurazioni per almeno 7 degli ultimi 14 giorni. Aggiungi altri giorni o apri un file che copra un periodo più lungo.","key":"Ogni punto rappresenta un giorno. La fascia indica il tuo intervallo abituale di oggi e la linea tratteggiata la mediana.","l1":"\u003cb>L’HRV giornaliera\u003c/b> è il valore centrale tra le misurazioni della giornata. Il calcolo comprende {r} misurazioni in {d} giorni.","l2":"\u003cb>Il tuo valore abituale\u003c/b> è la mediana dei {n} giorni con misurazioni ({from} – {to}), pari a \u003cb>{mid} ms\u003c/b>.","l3":"\u003cb>Dispersione.\u003c/b> La distanza mediana dal valore centrale è di {mad} ms. Moltiplicandola per 1,4826 si ottengono {s1} ms. Come minimo si sceglie il valore più alto fra il 10% del tuo valore abituale e 2 ms. In questo caso è {floor} ms. Lo scarto usato è di \u003cb>{s} ms\u003c/b>.","l4":"\u003cb>Intervallo abituale\u003c/b> · {mid} ± {s} = \u003cb>da {lo} a {hi} ms\u003c/b>.","l5":"\u003cb>{day}\u003c/b> · Con {v} ms sei di {z} scarti {dir} mediana. Entro 1 scarto l’app indica «Abituale». Tra 1 e 2, «Sotto il solito» o «Sopra il solito». Oltre 2, «Molto basso» o «Molto alto».","under":"sotto la","over":"sopra la","dayN":"Giorno {n}","reading":"Lettura del file… {mb} MB","readingZip":"Decompressione e lettura… {mb} MB","found":"Trovate {r} misurazioni di HRV in {d} giorni.","none":"Il file non contiene misurazioni della variabilità della frequenza cardiaca. Apple Watch le salva automaticamente nell’app Salute. Un file esportato da un iPhone senza orologio non ne contiene.","noXml":"L’archivio non contiene il file export.xml. Scegli il file export.zip dell’app Salute o il file export.xml al suo interno.","noZip":"Questo browser non può decomprimere il file. Decomprimilo prima e scegli il file export.xml al suo interno.","bad":"Impossibile leggere il file. Scegli il file export.zip dell’app Salute o il file export.xml al suo interno.","typedBad":"Inserisci almeno due valori in ms, uno per giorno.","typedFound":"Letti i dati di {d} giorni.","sources":"{name} ({n} misurazioni)","example":"2026-11-12 49\n2026-11-13 53\n2026-11-14 46\n2026-11-15 51\n2026-11-16 58\n2026-11-17 44\n2026-11-18 50\n2026-11-19 55\n2026-11-20 48\n2026-11-21 52\n2026-11-22 41\n2026-11-23 47\n2026-11-24 54\n2026-11-25 50\n2026-11-26 45\n2026-11-27 39"}</script>
+<script src="../assets/reading/hrv.js"></script>
+</body>
+</html>

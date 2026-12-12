@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="aera-site" content="2026-12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<title>Calculadora de VFC habitual con datos del Apple Watch</title>
+<meta name="description" content="Calcula tu intervalo habitual de VFC con las mediciones del Apple Watch. Abre el archivo exportado de la app Salud o introduce los valores a mano. Todo se calcula en tu navegador. No se sube ningún dato.">
+<meta property="og:title" content="Calculadora de VFC habitual">
+<meta property="og:description" content="Calcula tu intervalo habitual de VFC con los datos exportados de Salud o con los valores que introduzcas. Verás cada paso del cálculo en tu navegador. Gratis y sin registro.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aera">
+<meta property="og:url" content="https://aerahealth.app/tools/hrv-baseline-es.html">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/range-es.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="En el gráfico de VFC, 71 ms es el límite superior del intervalo habitual de esta persona, de 58 a 71 ms.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aerahealth.app/tools/hrv-baseline-es.html">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/tools/hrv-kalkulator.html">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/tools/hrv-normalwert-rechner.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/tools/hrv-baseline-es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/tools/hrv-baseline-fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/tools/hrv-baseline-it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/tools/hrv-baseline-ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/tools/hrv-baseline-pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/tools/hrv-baseline-pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/tools/hrv-baseline-zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="icon" href="../assets/icon-180.png">
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/reading/hrv.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","image":"https://aerahealth.app/assets/covers/range-es.jpg","name":"Calculadora de VFC habitual","url":"https://aerahealth.app/tools/hrv-baseline-es.html","inLanguage":"es","applicationCategory":"HealthApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calcula tu intervalo habitual de VFC con las mediciones del Apple Watch. Abre el archivo exportado de la app Salud o introduce los valores a mano. Todo se calcula en tu navegador. No se sube ningún dato.","author":{"@type":"Person","name":"Gergő Varga"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué VFC es normal a mi edad?","acceptedAnswer":{"@type":"Answer","text":"No hay un único valor normal de VFC para tu edad. Dos personas de la misma edad pueden tener valores muy distintos. Compara tus lecturas de varios días con el mismo dispositivo y el mismo método."}},{"@type":"Question","name":"¿Cómo calculo mi VFC de referencia?","acceptedAnswer":{"@type":"Answer","text":"La calculadora examina los 14 días naturales anteriores a tu última lectura. Necesita datos de al menos 7 de esos días. Toma el valor central de SDNN de cada día y calcula la mediana de esos valores diarios para obtener tu referencia."}},{"@type":"Question","name":"¿Se suben mis datos de la app Salud?","acceptedAnswer":{"@type":"Answer","text":"No. La calculadora lee el archivo exportado en tu navegador. Tanto el archivo como las mediciones se quedan en tu dispositivo."}}]}</script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!--reader-->
+<link rel="preload" href="../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../assets/home/shell.css">
+<link rel="stylesheet" href="../assets/reading/paper.css">
+<script defer src="../assets/home/shell.js"></script>
+<script defer src="../assets/reading/share.js"></script>
+</head>
+<body class="reading-page" id="top">
+<a class="skip" href="#body">Ir al contenido</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/es.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="Principal"><a href="/es.html#body">Así es Aera</a><a href="/learn/es/" aria-current="page">Aprender</a><a href="/whats-new-es.html">Novedades</a><a href="/requests-es.html">Proponer mejoras</a><a href="/support-es.html">Ayuda</a><div class="sky" role="group" aria-label="Aspecto"><button type="button" aria-label="Amanecer" title="Amanecer" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Día" title="Día" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Noche" title="Noche" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="Idioma · ES"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>ES</span></summary><div><a lang="en" hreflang="en" href="/tools/hrv-baseline.html">English</a><a lang="hu" hreflang="hu" href="/tools/hrv-kalkulator.html">Magyar</a><a lang="de" hreflang="de" href="/tools/hrv-normalwert-rechner.html">Deutsch</a><a lang="fr" hreflang="fr" href="/tools/hrv-baseline-fr.html">Français</a><a lang="it" hreflang="it" href="/tools/hrv-baseline-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/tools/hrv-baseline-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/tools/hrv-baseline-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/tools/hrv-baseline-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/tools/hrv-baseline-zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/es/">Descargar <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="Menú" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="body" class="reader">
+<div class="wrap page-head">
+  <p class="eyebrow">Herramienta gratuita</p>
+  <h1>Calculadora de VFC habitual</h1>
+  <p class="lede">Calcula tu intervalo habitual de VFC con las mediciones del Apple Watch. Todo se calcula en este navegador. No se sube ningún dato.</p>
+</div>
+<div class="wrap legal hrv">
+
+<div class="tool" id="tool">
+  <div class="seg" role="radiogroup" aria-label="Origen de los datos">
+    <input type="radio" name="mode" id="mode-file" value="file" checked><label for="mode-file">Archivo de Salud</label>
+    <input type="radio" name="mode" id="mode-type" value="type"><label for="mode-type">Introducir valores</label>
+  </div>
+
+  <div class="pane" id="pane-file">
+    <label class="file" id="drop">
+      <input id="file" type="file" accept=".zip,.xml,application/zip,text/xml,application/xml">
+      <b>Elige export.zip</b>
+      <span>o el archivo export.xml que contiene. Se lee aquí, en tu dispositivo.</span>
+    </label>
+    <div class="field src" id="src-box" hidden>
+      <label for="src">Origen de las mediciones</label>
+      <select id="src"></select>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+
+  <div class="pane" id="pane-type" hidden>
+    <div class="field">
+      <label for="typed">VFC diaria en ms, de la más antigua a la más reciente. Puedes poner la fecha delante de cada valor.</label>
+      <textarea id="typed" spellcheck="false" autocomplete="off" placeholder="2026-11-20  52&#10;2026-11-21  47&#10;2026-11-22  55"></textarea>
+    </div>
+    <div class="acts">
+      <button class="btn btn-primary" type="button" id="go">Calcular mi intervalo</button>
+    </div>
+    <p class="status" id="type-status" aria-live="polite"></p>
+  </div>
+
+  <button class="linkish" type="button" id="example" data-sample="Intervalo de VFC del ejemplo" aria-controls="result">Probar con datos de ejemplo</button>
+  <div class="result" id="result" tabindex="-1" aria-live="polite" hidden>
+    <p class="result-head" id="r-head">Tu VFC habitual</p>
+    <p class="big" id="r-range"></p>
+    <p id="r-sub"></p>
+    <p class="verdict" id="r-verdict"></p>
+    <p id="r-week"></p>
+    <svg class="chart" id="r-chart" viewBox="0 0 640 210" role="img" aria-labelledby="r-chart-t"><title id="r-chart-t">Tu VFC diaria comparada con tu intervalo habitual</title></svg>
+    <p class="key" id="r-key"></p>
+    <ol class="ledger" id="r-ledger"></ol>
+  </div>
+
+  <details class="help">
+    <summary>Cómo exportar los datos de la app Salud</summary>
+    <ol>
+      <li>Abre la app Salud en el iPhone y toca tu foto arriba a la derecha.</li>
+      <li>Toca «Exportar todos los datos de salud» y luego «Exportar». Puede tardar unos minutos.</li>
+      <li>Guarda el archivo export.zip en Archivos o envíalo a un ordenador por AirDrop. Luego selecciónalo arriba.</li>
+    </ol>
+    <p class="tool-note">El archivo contiene todos tus datos de Salud. Esta página solo lee las mediciones de variabilidad de la frecuencia cardiaca. Lo hace en tu navegador y no conserva nada al cerrarla. Si el archivo es grande, leerlo puede llevar un minuto. Si prefieres introducir los valores a mano, abre Salud y ve a Explorar › Corazón › Variabilidad de la frecuencia cardiaca › Mostrar todos los datos.</p>
+  </details>
+</div>
+
+<div class="range-questions">
+<details><summary>¿Qué VFC es normal a mi edad?</summary><p>No hay un único valor normal de VFC para tu edad. Dos personas de la misma edad pueden tener valores muy distintos. Compara tus lecturas de varios días con el mismo dispositivo y el mismo método.</p></details>
+<details><summary>¿Cómo calculo mi VFC de referencia?</summary><p>La calculadora examina los 14 días naturales anteriores a tu última lectura. Necesita datos de al menos 7 de esos días. Toma el valor central de SDNN de cada día y calcula la mediana de esos valores diarios para obtener tu referencia.</p></details>
+<details><summary>¿Se suben mis datos de la app Salud?</summary><p>No. La calculadora lee el archivo exportado en tu navegador. Tanto el archivo como las mediciones se quedan en tu dispositivo.</p></details>
+</div>
+
+<h2>Cómo se calcula el intervalo</h2>
+<p>Esta calculadora aplica la fórmula de Aera a los valores diarios de SDNN. Aera puede conservar la lectura de la mañana y separar las mediciones por dispositivo, por lo que los resultados pueden variar.</p>
+<p><strong>Un valor por día.</strong> El Apple Watch hace varias mediciones breves de VFC al día, casi siempre mientras estás en reposo o duermes. El valor del día es el central, la mediana. Así, una lectura aislada fuera de lo común apenas influye.</p>
+<p><strong>Tu valor habitual es la mediana de los últimos 14 días.</strong> El cálculo solo incluye los días anteriores al que se analiza. Se excluye ese mismo día y hacen falta al menos 7 días con mediciones. A veces la VFC es excepcionalmente alta un día. Esa subida apenas altera la mediana, pero sí puede afectar a la media (Leys y cols., 2013).</p>
+<p><strong>El intervalo refleja cuánto suele variar tu VFC de un día a otro.</strong> Se calcula la mediana de las distancias de cada valor diario al valor central, llamada desviación absoluta mediana. Al multiplicarla por 1,4826 se obtiene una medida de dispersión comparable a la desviación estándar. La dispersión nunca baja de una décima parte de tu valor habitual ni de 2 ms. Así, tras dos semanas muy estables, no se destaca cualquier cambio pequeño.</p>
+<p><strong>Qué significa cada resultado.</strong> Si el valor se aleja de la mediana hasta una unidad de dispersión, verás «Habitual». Si se aleja más de una y hasta dos, verás «Menos de lo habitual» o «Más de lo habitual». Si se aleja más de dos, verás «Muy por debajo» o «Muy por encima».</p>
+<p>Un día aislado con la VFC baja suele ser una fluctuación normal. Plews y cols. (2013) sugieren comparar la VFC con tu valor de referencia durante una semana aproximadamente. Una semana por debajo de lo habitual, sobre todo si el pulso en reposo va subiendo, dice más que el dato de una sola mañana.</p>
+
+<h2>¿Por qué no usar una tabla por edades?</h2>
+<p>Los estudios con muchos participantes muestran que, de media, la VFC baja con la edad (Natarajan y cols., 2020). Pero hay mucha variación dentro de cada grupo de edad y una revisión de 2025 concluyó que aún no hay valores de referencia de VFC aceptados de forma general (Brozat y cols.). El Apple Watch mide la SDNN en muestras breves. Muchos anillos y bandas miden la RMSSD, que se calcula de otra forma, así que sus cifras tampoco son intercambiables. Más información en <a href="../guides/apple-watch-hrv-normal-range-es.html">¿Qué VFC es normal en el Apple Watch?</a></p>
+<p>El reloj también tiene una precisión limitada en valores absolutos. Al comparar la VFC del Apple Watch con la de una banda pectoral, la diferencia media fue de alrededor del 29 % (O’Grady y cols., 2024). El reloj refleja tus subidas y bajadas mucho mejor de lo que reproduce un valor de laboratorio. Es un motivo más para comparar tu VFC con tu propio historial.</p>
+<p>Esta página ofrece información general y no sustituye el consejo médico. Si la VFC baja va acompañada de dolor en el pecho, desmayos, latidos rápidos o irregulares o una falta de aire fuera de lo habitual, consulta a un médico, sea cual sea la cifra.</p>
+
+<div class="shot-app">
+  <div class="frame"><picture class="app-detail app-range"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/screens/es/vitals-night.webp"><img src="../assets/screens/es/vitals.webp" width="828" height="1800" alt="En el gráfico de VFC, 71 ms es el límite superior del intervalo habitual de esta persona, de 58 a 71 ms." loading="lazy" decoding="async"></picture></div>
+  <div>
+    <p><strong>Anoche en Aera</strong></p>
+    <p>Toca VFC en Constantes para ver dónde se sitúa la lectura de anoche en tu intervalo habitual. En este ejemplo, 71 ms es el límite superior del intervalo de 58–71 ms. <a href="/learn/es/how-aera-works-out-your-usual.html">Cómo calcula Aera tu intervalo</a></p>
+  </div>
+</div>
+<p><a class="btn btn-primary" href="https://apps.apple.com/es/app/id6762456252?pt=128795793&amp;ct=tool-hrv-es&amp;mt=8">Descargar Aera en el App Store</a></p>
+
+  <h2>Fuentes</h2>
+  <ol class="note-sources">
+    <li>Nunan D, Sandercock GRH, Brodie DA. A quantitative systematic review of normal values for short-term heart rate variability in healthy adults. Pacing and Clinical Electrophysiology. 2010;33(11):1407-1417. <a href="https://doi.org/10.1111/j.1540-8159.2010.02841.x">DOI 10.1111/j.1540-8159.2010.02841.x</a></li>
+    <li>Leys C, Ley C, Klein O, Bernard P, Licata L. Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. Journal of Experimental Social Psychology. 2013;49(4):764-766. <a href="https://doi.org/10.1016/j.jesp.2013.03.013">DOI 10.1016/j.jesp.2013.03.013</a></li>
+    <li>Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Medicine. 2013;43(9):773-781. <a href="https://doi.org/10.1007/s40279-013-0071-8">DOI 10.1007/s40279-013-0071-8</a></li>
+    <li>Natarajan A, Pantelopoulos A, Emir-Farinas H, Natarajan P. Heart rate variability with photoplethysmography in 8 million individuals: a cross-sectional study. The Lancet Digital Health. 2020;2(12):e650-e657. <a href="https://doi.org/10.1016/s2589-7500(20)30246-6">DOI 10.1016/s2589-7500(20)30246-6</a></li>
+    <li>Brozat M, Böckelmann I, Sammito S. Systematic review on HRV reference values. Journal of Cardiovascular Development and Disease. 2025;12(6):214. <a href="https://doi.org/10.3390/jcdd12060214">DOI 10.3390/jcdd12060214</a></li>
+    <li>Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. Frontiers in Public Health. 2017;5:258. <a href="https://doi.org/10.3389/fpubh.2017.00258">DOI 10.3389/fpubh.2017.00258</a></li>
+    <li>O'Grady B, Lambe R, Baldwin M, Acheson T, Doherty C. The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate. Sensors. 2024;24(19):6220. <a href="https://doi.org/10.3390/s24196220">DOI 10.3390/s24196220</a></li>
+  </ol>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/es.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>La app</h3><a href="/es.html#body">Así es Aera</a><a href="/flyover-es.html">Flyover</a><a href="/film/es/">Aera en un minuto</a><a href="/plan/es/">Planificar una ruta</a><a id="new" href="/whats-new-es.html">Novedades</a></div>
+      <div><h3>Más</h3><a href="/learn/es/">Aprender</a><a href="/guides/es/">Guías</a><a href="/press/es/">Prensa</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>Ayuda</h3><a href="/support-es.html">Ayuda</a><a href="/requests-es.html">Proponer mejoras</a><a href="/privacy-es.html">Privacidad</a><a href="/terms-es.html">Condiciones</a></div>
+      <div><h3>Idioma</h3><details class="language"><summary aria-label="Idioma · ES"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>ES</span></summary><div><a lang="en" hreflang="en" href="/tools/hrv-baseline.html">English</a><a lang="hu" hreflang="hu" href="/tools/hrv-kalkulator.html">Magyar</a><a lang="de" hreflang="de" href="/tools/hrv-normalwert-rechner.html">Deutsch</a><a lang="fr" hreflang="fr" href="/tools/hrv-baseline-fr.html">Français</a><a lang="it" hreflang="it" href="/tools/hrv-baseline-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/tools/hrv-baseline-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/tools/hrv-baseline-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/tools/hrv-baseline-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/tools/hrv-baseline-zh-hant.html">繁體中文</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple Health y Apple Watch son marcas comerciales de Apple Inc.</p>
+      <div class="themes" role="group" aria-label="Aspecto"><button data-look="auto" type="button">Automático</button><button data-look="dawn" type="button">Amanecer</button><button data-look="light" type="button">Claro</button><button data-look="dark" type="button">Oscuro</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/es/app/id6762456252?pt=128795793&amp;ct=site-nav-es&amp;mt=8" data-hero="https://apps.apple.com/es/app/id6762456252?pt=128795793&amp;ct=site-hero-es&amp;mt=8" data-closing="https://apps.apple.com/es/app/id6762456252?pt=128795793&amp;ct=site-closing-es&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">Descarga Aera en tu iPhone</h2>
+  <p id="scan-help">Escanea el código con la cámara del iPhone para abrir Aera en el App Store.</p>
+  <img class="qr" src="../assets/qr-es.svg" width="222" height="222" alt="Descargar en el App Store">
+  <a class="get" href="https://apps.apple.com/es/app/id6762456252?pt=128795793&amp;ct=site-hero-es&amp;mt=8">Abrir el App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">Empieza gratis, sin cuenta.</p>
+</dialog>
+<template id="share-link">
+  <span class="share-link">
+    <button type="button" data-share="Compartir enlace" data-copy="Copiar enlace"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m10 13.9 4-4M7.5 10l-3.3 3.3a4.6 4.6 0 1 0 6.5 6.5l3.3-3.3M10 7.5l3.3-3.3a4.6 4.6 0 0 1 6.5 6.5L16.5 14"/></svg></button>
+    <span role="status" data-copied="Copiado"></span>
+    <input type="text" aria-label="Copiar enlace" readonly hidden>
+  </span>
+</template>
+<!--/reader-->
+<script type="application/json" id="hrv-strings">{"locale":"es-ES","head":"Tu VFC habitual","range":"De {lo} a {hi} ms","sub":"La mediana es de {mid} ms, calculada con {n} días de mediciones entre el {from} y el {to}.","verdict":{"steady":"Último día ({day}) · \u003cb>{v} ms. Habitual.\u003c/b> Tu VFC está dentro de tu intervalo habitual.","belowUsual":"Último día ({day}) · \u003cb>{v} ms. Menos de lo habitual.\u003c/b> Tu VFC está por debajo de tu intervalo. Si ocurre un solo día, suele ser una fluctuación normal.","notablyLow":"Último día ({day}) · \u003cb>{v} ms. Muy por debajo.\u003c/b> Tu VFC está muy por debajo de tu intervalo. Conviene seguirla de cerca si se mantiene así una semana.","aboveUsual":"Último día ({day}) · \u003cb>{v} ms. Más de lo habitual.\u003c/b> Tu VFC está por encima de tu intervalo.","notablyHigh":"Último día ({day}) · \u003cb>{v} ms. Muy por encima.\u003c/b> Tu VFC está muy por encima de tu intervalo."},"week":"En los últimos 7 días, tu VFC quedó por debajo de tu intervalo habitual en {k} de los {n} días con datos.","learning":"Calculando tu intervalo habitual · {n} de 7 días","learningSub":"Para saber qué es habitual para ti, Aera necesita 7 días con mediciones en los últimos 14. Añade más días o abre un archivo que abarque más tiempo.","key":"Cada punto representa un día. La franja muestra tu intervalo habitual actual y la línea discontinua, su mediana.","l1":"\u003cb>La VFC de cada día\u003c/b> es la mediana de las mediciones de ese día. Hay {r} mediciones en {d} días.","l2":"\u003cb>Tu valor habitual\u003c/b> es la mediana de los {n} días con mediciones entre el {from} y el {to}. El resultado es \u003cb>{mid} ms\u003c/b>.","l3":"\u003cb>Dispersión.\u003c/b> La mediana de las distancias al valor central es de {mad} ms. Al multiplicarla por 1,4826 se obtienen {s1} ms. El mínimo es el mayor de estos dos valores, el 10 % de tu valor habitual o 2 ms. En tu caso son {floor} ms. Se usa una dispersión de \u003cb>{s} ms\u003c/b>.","l4":"\u003cb>Intervalo habitual.\u003c/b> {mid} ± {s} = \u003cb>{lo} a {hi} ms\u003c/b>.","l5":"\u003cb>{day}.\u003c/b> Tu VFC de {v} ms está {z} unidades de dispersión {dir} la mediana. Hasta 1, «Habitual». Más de 1 y hasta 2, «Menos de lo habitual» o «Más de lo habitual». Más de 2, «Muy por debajo» o «Muy por encima».","under":"por debajo de","over":"por encima de","dayN":"Día {n}","reading":"Leyendo el archivo… {mb} MB","readingZip":"Descomprimiendo y leyendo… {mb} MB","found":"Se han encontrado {r} mediciones de VFC en {d} días.","none":"Este archivo no contiene mediciones de variabilidad de la frecuencia cardiaca. El Apple Watch las guarda automáticamente en Salud. Si exportas los datos de un iPhone sin reloj, el archivo no las incluye.","noXml":"El archivo ZIP no contiene export.xml. Elige el archivo export.zip de la app Salud o el archivo export.xml que contiene.","noZip":"Este navegador no puede descomprimir el archivo. Descomprímelo primero y elige el archivo export.xml que contiene.","bad":"No se ha podido leer el archivo. Elige el archivo export.zip de la app Salud o el archivo export.xml que contiene.","typedBad":"Introduce al menos dos valores en ms, uno por día.","typedFound":"Se han leído {d} días.","sources":"{name} ({n} mediciones)","example":"2026-11-12 49\n2026-11-13 53\n2026-11-14 46\n2026-11-15 51\n2026-11-16 58\n2026-11-17 44\n2026-11-18 50\n2026-11-19 55\n2026-11-20 48\n2026-11-21 52\n2026-11-22 41\n2026-11-23 47\n2026-11-24 54\n2026-11-25 50\n2026-11-26 45\n2026-11-27 39"}</script>
+<script src="../assets/reading/hrv.js"></script>
+</body>
+</html>

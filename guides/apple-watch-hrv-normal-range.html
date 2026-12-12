@@ -2,27 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="aera-site" content="2026-12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-itunes-app" content="app-id=6762456252">
 <title>Apple Watch HRV normal range: what is a good HRV, why it's low</title>
 <meta name="description" content="There is no single normal Apple Watch HRV. It reads SDNN, varies hugely by age and person, and matters most against your own range. Why yours is low.">
 <meta property="og:title" content="Apple Watch HRV: what is normal, and why is mine low?">
 <meta property="og:description" content="Apple Watch reports HRV as SDNN in milliseconds. Why there is no single good number, what pulls yours down, and how to read it against your own range.">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://aerahealth.app/assets/icon.png">
+<meta property="og:site_name" content="Aera">
+<meta property="og:url" content="https://aerahealth.app/guides/apple-watch-hrv-normal-range.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/range-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="An HRV chart puts 71 ms at the top of a personal range of 58–71 ms.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range.html">
 <link rel="alternate" hreflang="en" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range.html">
 <link rel="alternate" hreflang="hu" href="https://aerahealth.app/guides/apple-watch-hrv-ertek.html">
 <link rel="alternate" hreflang="de" href="https://aerahealth.app/guides/apple-watch-hrv-normalwert.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range-es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range-fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range-it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range-ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range-pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range-pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range-zh-hant.html">
 <link rel="alternate" hreflang="x-default" href="https://aerahealth.app/guides/apple-watch-hrv-normal-range.html">
-<link rel="icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon-180.png">
 
-<!--chrome:head--><script>try{var l=localStorage.getItem('aera-look');if(l==='light'||l==='dark')document.documentElement.dataset.theme=l}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var R=document.documentElement;R.classList.add('mo');setTimeout(function(){if(!R.classList.contains('mo-ok'))R.classList.remove('mo')},3500)}}catch(e){}</script><!--/chrome:head-->
-<link rel="stylesheet" href="../styles.css?v=cb4f69dc">
-<link rel="stylesheet" href="../article.css?v=543d3656">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../article.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Apple Watch HRV: what is normal, and why is mine low?", "name": "Apple Watch HRV normal range: what's good, why it's low", "inLanguage": "en", "datePublished": "2026-10-09", "dateModified": "2026-10-27", "image": "https://aerahealth.app/assets/icon.png", "author": {"@type": "Person", "name": "Gergő Varga"}, "publisher": {"@type": "Organization", "name": "Aera", "url": "https://aerahealth.app/"}, "mainEntityOfPage": "https://aerahealth.app/guides/apple-watch-hrv-normal-range.html", "description": "What Apple Watch HRV (SDNN) measures, why there is no single normal value, what lowers it, how to read it as a rolling average against your own range, and when to see a doctor.", "citation": [
+{"@context": "https://schema.org", "@type": "Article", "headline": "Apple Watch HRV: what is normal, and why is mine low?", "name": "Apple Watch HRV normal range: what's good, why it's low", "inLanguage": "en", "datePublished": "2026-10-09", "dateModified": "2026-12-12", "image": "https://aerahealth.app/assets/covers/range-en.jpg", "author": {"@type": "Person", "name": "Gergő Varga"}, "publisher": {"@type": "Organization", "name": "Aera", "url": "https://aerahealth.app/"}, "mainEntityOfPage": "https://aerahealth.app/guides/apple-watch-hrv-normal-range.html", "description": "What Apple Watch HRV (SDNN) measures, why there is no single normal value, what lowers it, how to read it as a rolling average against your own range, and when to see a doctor.", "citation": [
 {"@type": "CreativeWork", "name": "HKQuantityTypeIdentifier.heartRateVariabilitySDNN (HealthKit documentation)", "author": "Apple Inc.", "datePublished": "2026"},
 {"@type": "CreativeWork", "name": "A quantitative systematic review of normal values for short-term heart rate variability in healthy adults", "author": "Nunan D et al.", "datePublished": "2010"},
 {"@type": "CreativeWork", "name": "An overview of heart rate variability metrics and norms", "author": "Shaffer F, Ginsberg JP", "datePublished": "2017"},
@@ -45,17 +59,42 @@
 ]}
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4fc0403d67364f1ab92526387bdd0b81"}'></script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!--reader-->
+<link rel="preload" href="../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../assets/home/shell.css">
+<link rel="stylesheet" href="../assets/reading/paper.css">
+<script defer src="../assets/home/shell.js"></script>
+<script defer src="../assets/reading/share.js"></script>
 </head>
-<body>
-<!--chrome:header--><header class="site-head" id="nav"><div class="sh-w"><a class="sh-brand" href="/"><img src="/assets/icon.png" alt="" width="26" height="26">Aera</a><nav aria-label="Site"><a href="/#replay">Replay</a><a href="/#body">Your body</a><a href="/guides/" aria-current="page">Guides</a><a href="/whats-new.html">What’s new</a></nav><div class="sh-langs lsw" data-alt="1" role="group" aria-label="Language"><a href="/guides/apple-watch-hrv-normal-range.html" lang="en" hreflang="en" data-lsw="en" aria-current="page">EN</a><a href="/guides/apple-watch-hrv-ertek.html" lang="hu" hreflang="hu" data-lsw="hu">HU</a><a href="/guides/apple-watch-hrv-normalwert.html" lang="de" hreflang="de" data-lsw="de">DE</a></div><a class="sh-get" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=guide-apple-watch-hrv-normal-range&amp;mt=8">Download</a></div></header><!--/chrome:header-->
+<body class="reading-page" id="top">
+<a class="skip" href="#body">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="Main"><a href="/#body">Inside Aera</a><a href="/learn/">Learn</a><a href="/whats-new.html">What’s new</a><a href="/requests.html">Feature requests</a><a href="/support.html">Help</a><div class="sky" role="group" aria-label="Appearance"><button type="button" aria-label="Dawn" title="Dawn" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Day" title="Day" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Night" title="Night" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/guides/apple-watch-hrv-ertek.html">Magyar</a><a lang="de" hreflang="de" href="/guides/apple-watch-hrv-normalwert.html">Deutsch</a><a lang="es" hreflang="es" href="/guides/apple-watch-hrv-normal-range-es.html">Español</a><a lang="fr" hreflang="fr" href="/guides/apple-watch-hrv-normal-range-fr.html">Français</a><a lang="it" hreflang="it" href="/guides/apple-watch-hrv-normal-range-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/guides/apple-watch-hrv-normal-range-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/guides/apple-watch-hrv-normal-range-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/guides/apple-watch-hrv-normal-range-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/guides/apple-watch-hrv-normal-range-zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/en/">Get Aera <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="body" class="reader">
 <div class="wrap page-head">
   <p class="g-type">Concept · Heart</p>
   <h1>What is a normal Apple Watch HRV?</h1>
-  <p class="meta lang-switch"><a href="apple-watch-hrv-normal-range.html" hreflang="en" lang="en" aria-current="page">English</a> · <a href="apple-watch-hrv-ertek.html" hreflang="hu" lang="hu">Magyar</a> · <a href="apple-watch-hrv-normalwert.html" hreflang="de" lang="de">Deutsch</a></p>
-<figure class="g-hero"><img src="../assets/article/hrv-card-light.webp" alt="Aera's HRV card: 71 ms, Above your usual, with the dot past the person's own usual band" width="704" height="340" decoding="async"><figcaption class="g-cap">Aera's own HRV card.</figcaption></figure>
+<figure class="evidence"><picture class="app-detail app-range"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/vitals-night.webp"><img src="../assets/screens/en/vitals.webp" width="828" height="1800" alt="An HRV chart puts 71 ms at the top of a personal range of 58–71 ms." decoding="async"></picture><figcaption>Here, 71 ms is right at the top of this person’s normal range of 58–71 ms.<a href="/tools/hrv-baseline.html">Find your own HRV range</a></figcaption></figure>
 </div>
 <div class="wrap legal">
-<p class="g-answer"><strong>There is no single normal HRV.</strong> Healthy people range from about 30 to over 90 ms. A good number is one inside your own usual range, and a low one only matters when it stays low for more than a morning or two.</p>
+<p class="g-answer"><strong>There’s no single normal HRV.</strong> Apple Watch measures it in milliseconds using SDNN. Compare readings taken in similar conditions over several days to see what’s normal for you.</p>
 <!--art:keys--><ul class="keys"><li><b>32–93 ms</b>range of average SDNN across 44 studies of healthy adults<small>Nunan et al. 2010</small></li><li><b>~29%</b>average gap between Apple Watch HRV and a chest strap<small>O'Grady et al. 2024</small></li><li><b>7 days</b>of your readings before Aera calls anything usual or low<small>Aera</small></li></ul><!--/art:keys-->
 
 
@@ -94,7 +133,6 @@
 <p>Single readings are noisy, and the watch's reading is especially rough in absolute terms: against a chest strap, Apple Watch HRV was off by about 29% on average and read slightly lower (O'Grady and colleagues, 2024). It follows your own ups and downs better than it matches a lab value.</p>
 <!--art:fig--><figure class="fig"><p class="fig-h">One low night is noise. A low week is a signal.</p><svg viewBox="0 0 360 230" role="img" aria-label="One low night is noise. A low week is a signal."><line class="grid" x1="26" x2="354" y1="169.4" y2="169.4"/><text class="t" x="18" y="173.4" text-anchor="end">35</text><line class="grid" x1="26" x2="354" y1="116.3" y2="116.3"/><text class="t" x="18" y="120.3" text-anchor="end">45</text><line class="grid" x1="26" x2="354" y1="63.2" y2="63.2"/><text class="t" x="18" y="67.2" text-anchor="end">55</text><rect class="band" x="26" y="59.4" width="328" height="39.4" rx="6"/><line class="mid" x1="26" x2="354" y1="79.1" y2="79.1"/><text class="t" x="354" y="53.4" text-anchor="end">your usual range</text><circle class="dot" cx="26.0" cy="73.8" r="3.2"/><circle class="dot" cx="38.1" cy="95.1" r="3.2"/><circle class="dot" cx="50.3" cy="57.9" r="3.2"/><circle class="dot" cx="62.4" cy="84.4" r="3.2"/><circle class="dot" cx="74.6" cy="105.7" r="3.2"/><circle class="dot" cx="86.7" cy="63.2" r="3.2"/><circle class="dot" cx="98.9" cy="79.1" r="3.2"/><circle class="dot" cx="111.0" cy="89.8" r="3.2"/><circle class="dot" cx="123.2" cy="68.5" r="3.2"/><circle class="dot lo" cx="135.3" cy="169.4" r="3.2"/><circle class="dot" cx="147.5" cy="79.1" r="3.2"/><circle class="dot" cx="159.6" cy="52.6" r="3.2"/><circle class="dot" cx="171.8" cy="95.1" r="3.2"/><circle class="dot" cx="183.9" cy="73.8" r="3.2"/><circle class="dot" cx="196.1" cy="84.4" r="3.2"/><circle class="dot" cx="208.2" cy="63.2" r="3.2"/><circle class="dot" cx="220.4" cy="89.8" r="3.2"/><circle class="dot" cx="232.5" cy="79.1" r="3.2"/><circle class="dot" cx="244.7" cy="100.4" r="3.2"/><circle class="dot lo" cx="256.8" cy="132.2" r="3.2"/><circle class="dot lo" cx="269.0" cy="142.9" r="3.2"/><circle class="dot lo" cx="281.1" cy="126.9" r="3.2"/><circle class="dot lo" cx="293.3" cy="148.2" r="3.2"/><circle class="dot lo" cx="305.4" cy="137.6" r="3.2"/><circle class="dot lo" cx="317.6" cy="121.6" r="3.2"/><circle class="dot lo" cx="329.7" cy="142.9" r="3.2"/><circle class="dot" cx="341.9" cy="105.7" r="3.2"/><circle class="dot" cx="354.0" cy="89.8" r="3.2"/><path class="avg" style="--len:292" d="M98.9 79.9 L111.0 82.2 L123.2 78.4 L135.3 94.3 L147.5 93.5 L159.6 86.0 L171.8 90.5 L183.9 89.8 L196.1 89.0 L208.2 88.2 L220.4 76.8 L232.5 76.8 L244.7 83.7 L256.8 89.0 L269.0 98.9 L281.1 104.9 L293.3 117.1 L305.4 123.9 L317.6 130.0 L329.7 136.0 L341.9 132.2 L354.0 124.7"/><path class="ann" d="M135.3 177.4 L135.3 200.0"/><text class="t ann-t" x="135.3" y="214.0" text-anchor="middle">one low night</text><path class="ann" d="M256.8 162.2 L329.7 162.2"/><text class="t ann-t" x="293.3" y="181.2" text-anchor="middle">a week below your usual</text><text class="t" x="354" y="226" text-anchor="end">28 nights →</text><path class="avg-key" d="M32 14 L48 14"/><text class="t" x="54" y="18">7-night average</text></svg><figcaption><b>Illustration with example nights.</b> Dots are single nights; the shaded band is this person's own usual range from earlier weeks; the green line is a 7-night rolling average, the way Plews and colleagues (2013) suggest reading HRV.</figcaption></figure><!--/art:fig-->
 <p>Plews and colleagues (2013), working with elite endurance athletes, recommended reading HRV as a rolling average over about a week against the person's own baseline rather than reacting to any one day. One low morning after a party says little. A week-long average sliding well below your usual says more, especially if your resting heart rate is creeping up at the same time. If you train, <a href="should-i-run-after-bad-sleep.html">should I run after a bad night's sleep?</a> covers what to do with that.</p>
-<p>To see your own range, load your Apple Health export into the free <a href="../tools/hrv-baseline.html">HRV baseline calculator</a>. It works it out in your browser and shows each step.</p>
 
 <h2 id="doctor">When to see a doctor</h2>
 <ul>
@@ -104,11 +142,11 @@
 </ul>
 
 <h2 id="aera">How Aera shows it</h2>
-<!--art:shot--><div class="shot"><div class="frame"><picture><img src="../assets/article/hrv-card-light.webp" alt="Aera's HRV card: 71 ms, Above your usual, with the dot past the person's own usual band" width="704" height="340" loading="lazy" decoding="async"></picture></div><p><b>HRV in Aera</b>The card holds last night against your own usual range from the last two weeks, and says Usual, Below your usual or Notably low (or the same above). No population scale.</p></div><!--/art:shot-->
+<!--art:shot--><div class="shot"><div class="frame"><picture class="app-detail app-vitals"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/screens/en/vitals-night.webp"><img src="../assets/screens/en/vitals.webp" width="828" height="1800" alt="Five overnight readings in Aera. HRV is 71 ms and resting heart rate is 50 bpm." loading="lazy" decoding="async"></picture></div><p><b>One night, five readings</b>Open Vitals and tap HRV. The dot shows last night’s reading inside the range Aera has learned from your recent nights.</p></div><!--/art:shot-->
 <div class="note">
 <p><strong>Aera, for iPhone and Apple Watch</strong></p>
-<p>Aera shows your overnight HRV against your own usual and explains where the number stops being reliable. It reads the HRV readings your Apple Watch saves to Apple Health, including the ones taken while you sleep, and holds them against your own usual from the last two weeks. The HRV card then says Usual, Below your usual or Notably low (or the same above), and the Sleep screen notes when last night's HRV ran under your usual. Until it has at least seven days of your readings, it says Learning your usual instead of guessing.</p>
-<p>Aera never puts HRV on a population "good for your age" scale, because no agreed reference exists. Tap the number and the Field Guide explains how it was read, why the watch differs from a chest strap, and why one night is mostly noise. The HRV sheet can also show the raw readings the watch took, hour by hour, gaps included. There is no account, and health numbers are worked out on your iPhone. Your HRV against your usual is free.</p>
+<p>Aera reads your Apple Watch data from Apple Health. It looks back over the previous 14 days and needs readings on at least 7 of them before showing a personal range.</p>
+<p>In Learn you can see how the range is calculated and why a wrist reading can differ from a chest strap. Aera works it out on your iPhone. No account needed.</p>
 <p>Aera is not a medical device.</p>
 </div>
 <p><a class="btn btn-primary" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=guide-apple-watch-hrv-normal-range&amp;mt=8">Get Aera on the App Store</a></p>
@@ -128,43 +166,52 @@
 
   <h2 id="sources">Sources</h2>
   <ol class="note-sources">
-    <li>Apple Inc. heartRateVariabilitySDNN. HealthKit developer documentation. developer.apple.com, accessed October 2026.</li>
-    <li>Nunan D, Sandercock GRH, Brodie DA. A quantitative systematic review of normal values for short-term heart rate variability in healthy adults. Pacing and Clinical Electrophysiology. 2010;33(11):1407-1417.</li>
-    <li>Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. Frontiers in Public Health. 2017;5:258.</li>
-    <li>Natarajan A, Pantelopoulos A, Emir-Farinas H, Natarajan P. Heart rate variability with photoplethysmography in 8 million individuals: a cross-sectional study. The Lancet Digital Health. 2020;2(12):e650-e657.</li>
-    <li>Altini M, Plews D. What is behind changes in resting heart rate and heart rate variability? A large-scale analysis of longitudinal measurements acquired in free-living. Sensors. 2021;21(23):7932.</li>
-    <li>Brozat M, Böckelmann I, Sammito S. Systematic review on HRV reference values. Journal of Cardiovascular Development and Disease. 2025;12(6):214.</li>
-    <li>Pietilä J, Helander E, Korhonen I, Myllymäki T, Kujala UM, Lindholm H. Acute effect of alcohol intake on cardiovascular autonomic regulation during the first hours of sleep in a large real-world sample of Finnish employees: observational study. JMIR Mental Health. 2018;5(1):e23.</li>
-    <li>Kim HG, Cheon EJ, Bai DS, Lee YH, Koo BH. Stress and heart rate variability: a meta-analysis and review of the literature. Psychiatry Investigation. 2018;15(3):235-245.</li>
-    <li>O'Connor FK, Bach AJE, Forbes C, et al. Effect of nighttime bedroom temperature on heart rate variability in older adults: an observational study. BMC Medicine. 2025;23:703.</li>
-    <li>Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Medicine. 2013;43(9):773-781.</li>
-    <li>O'Grady B, Lambe R, Baldwin M, Acheson T, Doherty C. The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate. Sensors. 2024;24(19):6220.</li>
+    <li><a href="https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilitysdnn">Apple Inc. heartRateVariabilitySDNN. HealthKit developer documentation. developer.apple.com, accessed October 2026.</a></li>
+    <li>Nunan D, Sandercock GRH, Brodie DA. A quantitative systematic review of normal values for short-term heart rate variability in healthy adults. Pacing and Clinical Electrophysiology. 2010;33(11):1407-1417. <a href="https://doi.org/10.1111/j.1540-8159.2010.02841.x">DOI 10.1111/j.1540-8159.2010.02841.x</a></li>
+    <li>Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. Frontiers in Public Health. 2017;5:258. <a href="https://doi.org/10.3389/fpubh.2017.00258">DOI 10.3389/fpubh.2017.00258</a></li>
+    <li>Natarajan A, Pantelopoulos A, Emir-Farinas H, Natarajan P. Heart rate variability with photoplethysmography in 8 million individuals: a cross-sectional study. The Lancet Digital Health. 2020;2(12):e650-e657. <a href="https://doi.org/10.1016/s2589-7500(20)30246-6">DOI 10.1016/s2589-7500(20)30246-6</a></li>
+    <li>Altini M, Plews D. What is behind changes in resting heart rate and heart rate variability? A large-scale analysis of longitudinal measurements acquired in free-living. Sensors. 2021;21(23):7932. <a href="https://doi.org/10.3390/s21237932">DOI 10.3390/s21237932</a></li>
+    <li>Brozat M, Böckelmann I, Sammito S. Systematic review on HRV reference values. Journal of Cardiovascular Development and Disease. 2025;12(6):214. <a href="https://doi.org/10.3390/jcdd12060214">DOI 10.3390/jcdd12060214</a></li>
+    <li>Pietilä J, Helander E, Korhonen I, Myllymäki T, Kujala UM, Lindholm H. Acute effect of alcohol intake on cardiovascular autonomic regulation during the first hours of sleep in a large real-world sample of Finnish employees: observational study. JMIR Mental Health. 2018;5(1):e23. <a href="https://doi.org/10.2196/mental.9519">DOI 10.2196/mental.9519</a></li>
+    <li>Kim HG, Cheon EJ, Bai DS, Lee YH, Koo BH. Stress and heart rate variability: a meta-analysis and review of the literature. Psychiatry Investigation. 2018;15(3):235-245. <a href="https://doi.org/10.30773/pi.2017.08.17">DOI 10.30773/pi.2017.08.17</a></li>
+    <li>O'Connor FK, Bach AJE, Forbes C, et al. Effect of nighttime bedroom temperature on heart rate variability in older adults: an observational study. BMC Medicine. 2025;23:703. <a href="https://doi.org/10.1186/s12916-025-04513-0">DOI 10.1186/s12916-025-04513-0</a></li>
+    <li>Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Medicine. 2013;43(9):773-781. <a href="https://doi.org/10.1007/s40279-013-0071-8">DOI 10.1007/s40279-013-0071-8</a></li>
+    <li>O'Grady B, Lambe R, Baldwin M, Acheson T, Doherty C. The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate. Sensors. 2024;24(19):6220. <a href="https://doi.org/10.3390/s24196220">DOI 10.3390/s24196220</a></li>
   </ol>
 </div>
-<!--chrome:footer--><section class="site-get"><img class="sg-icon rv" src="/assets/icon.png" alt="The Aera icon" width="84" height="84" loading="lazy"><h2><span>Aera knows your normal.</span> <span>And shows its work.</span></h2><div class="sg-cta rv" style="--d:420ms"><a class="store" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=guide-apple-watch-hrv-normal-range&amp;mt=8"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM11.7 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small>App Store</span></a><span class="sg-qr"><img src="/assets/qr-en.svg" alt="QR code that opens Aera on the App Store" width="76" height="76" loading="lazy">Or scan with your iPhone</span></div><p>Free to start. No account. Works with the watch you already wear.</p></section><footer class="site-foot"><div class="sf-w"><div class="sf-about"><a class="sh-brand" href="/"><img src="/assets/icon.png" alt="" width="26" height="26" loading="lazy">Aera</a><p>The health app that shows its work. Made in Hungary.</p></div><div><h4>Aera</h4><ul><li><a href="/#replay">Replay</a></li><li><a href="/#body">Your body</a></li><li><a href="/whats-new.html">What’s new</a></li><li><a href="/plan/">Route planner</a></li></ul></div><div><h4>Read</h4><ul><li><a href="/learn/">Learn</a></li><li><a href="/guides/">Guides</a></li><li><a href="/press/">Press</a></li></ul></div><div><h4>Help</h4><ul><li><a href="/support.html">Support</a></li><li><a href="/requests.html">Feature requests</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div><div class="sf-base"><p>&#169; 2026 Aera</p><div class="sf-langs"><a href="/guides/apple-watch-hrv-normal-range.html" lang="en" hreflang="en" data-lsw="en" aria-current="page">English</a><a href="/guides/apple-watch-hrv-ertek.html" lang="hu" hreflang="hu" data-lsw="hu">Magyar</a><a href="/guides/apple-watch-hrv-normalwert.html" lang="de" hreflang="de" data-lsw="de">Deutsch</a></div><div class="sf-look" role="group" aria-label="Appearance"><button type="button" data-look="auto" aria-pressed="true">Auto</button><button type="button" data-look="light" aria-pressed="false">Light</button><button type="button" data-look="dark" aria-pressed="false">Dark</button></div></div></div></footer><!--/chrome:footer-->
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>The app</h3><a href="/#body">Inside Aera</a><a href="/flyover.html">Flyover</a><a href="/film/">Aera in a minute</a><a href="/plan/">Plan a route</a><a id="new" href="/whats-new.html">What’s new</a></div>
+      <div><h3>More</h3><a href="/learn/">Learn</a><a href="/guides/">Guides</a><a href="/press/">Press</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>Help</h3><a href="/support.html">Help</a><a href="/requests.html">Feature requests</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+      <div><h3>Language</h3><details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/guides/apple-watch-hrv-ertek.html">Magyar</a><a lang="de" hreflang="de" href="/guides/apple-watch-hrv-normalwert.html">Deutsch</a><a lang="es" hreflang="es" href="/guides/apple-watch-hrv-normal-range-es.html">Español</a><a lang="fr" hreflang="fr" href="/guides/apple-watch-hrv-normal-range-fr.html">Français</a><a lang="it" hreflang="it" href="/guides/apple-watch-hrv-normal-range-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/guides/apple-watch-hrv-normal-range-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/guides/apple-watch-hrv-normal-range-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/guides/apple-watch-hrv-normal-range-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/guides/apple-watch-hrv-normal-range-zh-hant.html">繁體中文</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple Health and Apple Watch are trademarks of Apple Inc.</p>
+      <div class="themes" role="group" aria-label="Appearance"><button data-look="auto" type="button">Auto</button><button data-look="dawn" type="button">Dawn</button><button data-look="light" type="button">Light</button><button data-look="dark" type="button">Dark</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-nav-en&amp;mt=8" data-hero="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-hero-en&amp;mt=8" data-closing="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-closing-en&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="Close"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">Get Aera on iPhone</h2>
+  <p id="scan-help">Scan with your iPhone camera to open Aera in the App Store.</p>
+  <img class="qr" src="../assets/qr-en.svg" width="222" height="222" alt="Download on the App Store">
+  <a class="get" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-hero-en&amp;mt=8">Open the App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">Free to start. No account.</p>
+</dialog>
+<template id="share-link">
+  <span class="share-link">
+    <button type="button" data-share="Share link" data-copy="Copy link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m10 13.9 4-4M7.5 10l-3.3 3.3a4.6 4.6 0 1 0 6.5 6.5l3.3-3.3M10 7.5l3.3-3.3a4.6 4.6 0 0 1 6.5 6.5L16.5 14"/></svg></button>
+    <span role="status" data-copied="Copied"></span>
+    <input type="text" aria-label="Copy link" readonly hidden>
+  </span>
+</template>
+<!--/reader-->
 <script src="../article.js" defer></script>
-
-<!--chrome:js--><script>(function(){var d=document,r=d.documentElement,b=[].slice.call(d.querySelectorAll('[data-look]')),K='aera-lang';
-var mq=matchMedia('(prefers-color-scheme: dark)');
-function tc(){var k=r.dataset.theme==='dark'||(!r.dataset.theme&&mq.matches);[].slice.call(d.querySelectorAll('meta[name="theme-color"]')).forEach(function(m){m.parentNode.removeChild(m)});var m=d.createElement('meta');m.name='theme-color';m.content=k?'#000000':'#f5f5f3';d.head.appendChild(m)}
-try{mq.addEventListener('change',tc)}catch(e){}
-function set(v){if(v==='light'||v==='dark')r.dataset.theme=v;else delete r.dataset.theme;tc();b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.look===(v==='light'||v==='dark'?v:'auto')))})}
-var s=null;try{s=localStorage.getItem('aera-look')}catch(e){}set(s);
-b.forEach(function(x){x.addEventListener('click',function(ev){var go=function(){set(x.dataset.look)};try{localStorage.setItem('aera-look',x.dataset.look)}catch(e){}if(d.startViewTransition&&r.classList.contains('mo')){r.style.setProperty('--lx',ev.clientX+'px');r.style.setProperty('--ly',ev.clientY+'px');r.classList.add('vt-look');var t=d.startViewTransition(go);t.finished.then(function(){r.classList.remove('vt-look')},function(){r.classList.remove('vt-look')})}else go()})});
-if(r.classList.contains('mo')){try{var split=function(el){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.nodeValue.split(/( +|\n+)/).forEach(function(w){if(!w)return;if(/^[ \n]+$/.test(w)){f.appendChild(d.createTextNode(' '));return}var o=d.createElement('span'),k=d.createElement('i');o.className='kw';k.textContent=w;k.style.setProperty('--i',i++);o.appendChild(k);f.appendChild(o)});n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='SUP'&&c.tagName!=='BR')walk(c)})})(el)};[].forEach.call(d.querySelectorAll('.page-head h1,.site-get h2'),function(e){e.classList.add('kin')});[].forEach.call(d.querySelectorAll('.page-head .eyebrow,.page-head .lede,.page-head .meta'),function(e,i){e.classList.add('rv');e.style.setProperty('--d',(120+i*90)+'ms')});[].forEach.call(d.querySelectorAll('.kin'),split);var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});void r.offsetWidth;[].forEach.call(d.querySelectorAll('.kin,.rv'),function(e){io.observe(e)});r.classList.add('mo-ok')}catch(e){r.classList.remove('mo')}}
-d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lsw]');if(a){try{localStorage.setItem(K,a.getAttribute('data-lsw'))}catch(x){}}});
-d.addEventListener('touchstart',function(){},{passive:true});
-var w=d.querySelector('.lsw');if(!w)return;
-var l;try{l=localStorage.getItem(K)}catch(x){}
-var H={hu:['Magyarul is olvashatod.','Magyar','Bez\u00e1r\u00e1s'],de:['Gibt es auch auf Deutsch.','Deutsch','Schlie\u00dfen']},HK='aera-lang-hint';
-try{var nv=(navigator.languages||[navigator.language||''])[0].slice(0,2).toLowerCase(),seen=localStorage.getItem(HK),to=w.querySelector('[data-lsw="'+nv+'"]');
-if(!l&&!seen&&H[nv]&&r.lang==='en'&&to&&w.getAttribute('data-hint')!=='0')setTimeout(function(){var c=d.createElement('div');c.className='lsw-hint';c.setAttribute('role','region');c.setAttribute('aria-label',H[nv][1]);c.setAttribute('lang',nv);
-c.innerHTML='<span></span><a data-lsw="'+nv+'" hreflang="'+nv+'"></a><button type="button">\u00d7</button>';
-c.firstChild.textContent=H[nv][0];c.children[1].textContent=H[nv][1];c.children[1].href=to.getAttribute('href');c.lastChild.setAttribute('aria-label',H[nv][2]);
-c.lastChild.onclick=function(){try{localStorage.setItem(HK,'1')}catch(x){}c.classList.add('out');setTimeout(function(){c.remove()},320)};d.body.appendChild(c)},1200)}catch(x){}
-if(w.getAttribute('data-alt')!=='0')return;
-var home={hu:'/hu.html',de:'/de.html'}[l];if(!home||r.lang===l)return;
-[].forEach.call(d.querySelectorAll('a[href]'),function(a){if(a.closest('.lsw,.sf-langs'))return;
-var u=new URL(a.href,location.href);if(u.origin===location.origin&&(u.pathname==='/'||u.pathname==='/index.html'))a.setAttribute('href',home+u.hash)})})();</script><!--/chrome:js-->
 </body>
 </html>

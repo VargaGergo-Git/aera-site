@@ -1,0 +1,218 @@
+{
+  "how-a-watch-measures-you": [
+    "ウォッチは何をどう測っているか",
+    "手首の光には、何がわかるのでしょう？"
+  ],
+  "how-sleep-works": [
+    "睡眠のしくみ",
+    "夜の睡眠では、段階ごとに何が起きているのでしょう？"
+  ],
+  "how-much-sleep-you-need": [
+    "必要な睡眠時間",
+    "8時間の睡眠は、自分に合っているでしょうか？"
+  ],
+  "how-your-body-clock-works": [
+    "体内時計",
+    "毎日同じ時間帯に目が冴えるのはなぜでしょう？"
+  ],
+  "what-resting-heart-rate-says": [
+    "安静時心拍数",
+    "安静時心拍数が低いと、何がわかるのでしょう？"
+  ],
+  "what-is-heart-rate-variability": [
+    "心拍変動",
+    "心拍が一定でないことが、なぜ良いサインになりうるのでしょう？"
+  ],
+  "recovery": [
+    "回復",
+    "回復しているとは、どういうことでしょう？"
+  ],
+  "stress": [
+    "ストレス",
+    "ストレスが体によいのは、どんなときでしょう？"
+  ],
+  "how-muscle-grows": [
+    "筋肉はどう成長するか",
+    "筋トレは、筋肉に日々どんな変化をもたらすのでしょう？"
+  ],
+  "why-strength-matters-with-age": [
+    "筋力",
+    "年齢を重ねるほど筋力が大切になるのはなぜでしょう？"
+  ],
+  "vo2-max": [
+    "VO₂max",
+    "医師は、なぜ体力を気にするのでしょう？"
+  ],
+  "what-is-exercise-intensity": [
+    "強度",
+    "きついとは、どのくらいきついのでしょう？"
+  ],
+  "what-is-training-load": [
+    "トレーニング負荷",
+    "トレーニングは、どこから多すぎになるのでしょう？"
+  ],
+  "how-many-steps-are-enough": [
+    "歩数",
+    "1日何歩あれば十分でしょう？"
+  ],
+  "where-your-calories-go": [
+    "カロリー",
+    "消費したカロリーは、どこへ行くのでしょう？"
+  ],
+  "breathing-rate-in-sleep": [
+    "呼吸数",
+    "眠っている間、呼吸はどうなっているのでしょう？"
+  ],
+  "blood-oxygen-what-the-numbers-mean": [
+    "血中酸素",
+    "手首に表示される数値は、何を意味するのでしょう？"
+  ],
+  "wrist-temperature-explained": [
+    "手首皮膚温",
+    "夜になると皮膚が温かくなるのはなぜでしょう？"
+  ],
+  "blood-pressure-two-numbers": [
+    "血圧",
+    "二つの数字は、何を意味するのでしょう？"
+  ],
+  "biological-age": [
+    "生物学的年齢",
+    "体は、実年齢より若くなれるのでしょうか？"
+  ],
+  "how-aera-works-out-your-usual": [
+    "普段の値",
+    "「普段」の範囲は、どう決まるのでしょう？"
+  ],
+  "how-sleep-score-works": [
+    "睡眠スコア",
+    "ひと晩の睡眠は、どうやって1つの数値になるのでしょう？"
+  ],
+  "how-sleep-need-and-debt-work": [
+    "睡眠の必要量と負債",
+    "Aeraは、睡眠負債をどうやって割り出すのでしょう？"
+  ],
+  "how-aera-sets-bedtime-regularity-daylight": [
+    "就寝時刻、規則性、日光",
+    "就寝時刻、規則性、日光は、何を示すのでしょう？"
+  ],
+  "how-aera-works-out-your-recovery-score": [
+    "回復スコア",
+    "夜の睡眠から、Aeraは回復をどう導くのでしょう？"
+  ],
+  "how-stress-score-works": [
+    "ストレススコア",
+    "今日のストレススコアが高いのはなぜでしょう？"
+  ],
+  "how-energy-works": [
+    "エネルギー",
+    "バッテリーの残量は、実際どのくらいでしょう？"
+  ],
+  "how-strain-score-works": [
+    "負荷スコア",
+    "今日は心臓にとって、どれくらいきつい1日だったのでしょう？"
+  ],
+  "how-room-to-train-works": [
+    "トレーニングの目安",
+    "今日は、どれくらいトレーニングできるでしょう？"
+  ],
+  "how-workout-effort-works": [
+    "ワークアウトの強度",
+    "そのワークアウトは、どれくらいきつかったのでしょう？"
+  ],
+  "how-heart-rate-zones-work": [
+    "心拍ゾーン",
+    "ゾーンは、どこから決まるのでしょう？"
+  ],
+  "how-cardio-load-works": [
+    "心肺負荷",
+    "この1週間は、実際どれくらいきつかったのでしょう？"
+  ],
+  "what-is-heart-drift-on-a-run": [
+    "心拍ドリフト",
+    "ランの終盤に、心臓は余計に頑張っているのでしょうか？"
+  ],
+  "how-fitness-trends-work": [
+    "フィットネスの傾向",
+    "Aeraは、フィットネスの変化をどう判定するのでしょう？"
+  ],
+  "how-blood-pressure-average-works": [
+    "血圧の平均",
+    "血圧の平均は、どのように算出されるのでしょう？"
+  ],
+  "how-body-age-works": [
+    "体の年齢",
+    "ウォッチの信号は、どうやって1つの年齢になるのでしょう？"
+  ],
+  "where-aera-gets-your-numbers": [
+    "数値の出どころ",
+    "データは、どこから来るのでしょう？"
+  ],
+  "what-stays-on-your-phone": [
+    "iPhoneに残る情報",
+    "健康データは、iPhoneの外に出るのでしょうか？"
+  ],
+  "six-hours-of-sleep-lab-study": [
+    "6時間睡眠",
+    "6時間睡眠だと、何か損をするのでしょうか？"
+  ],
+  "regular-sleep-schedule-vs-hours-of-sleep": [
+    "規則的な睡眠",
+    "長く眠るより、規則正しく眠るほうが良いのでしょうか？"
+  ],
+  "does-sleeping-in-at-the-weekend-make-up-for-lost-sleep": [
+    "週末の寝だめ",
+    "寝だめで、睡眠不足は取り戻せるのでしょうか？"
+  ],
+  "does-afternoon-coffee-affect-sleep": [
+    "午後のコーヒー",
+    "午後のコーヒーは、睡眠を削るのでしょうか？"
+  ],
+  "does-evening-room-light-delay-melatonin": [
+    "ランプの明かり",
+    "夜の光で、体内時計は遅れるのでしょうか？"
+  ],
+  "do-bright-days-and-dark-nights-lower-risk-of-dying": [
+    "明るい昼",
+    "明るい昼と暗い夜は、大切なのでしょうか？"
+  ],
+  "does-camping-reset-your-body-clock": [
+    "1週間のキャンプ",
+    "1週間の屋外生活で、体内時計はリセットされるのでしょうか？"
+  ],
+  "how-did-people-sleep-before-electric-light": [
+    "自然のなかの睡眠",
+    "電気のない暮らしの人は、もっと長く眠っていたのでしょうか？"
+  ],
+  "does-alcohol-affect-sleep": [
+    "アルコールと睡眠",
+    "お酒1杯でも、睡眠に響くのでしょうか？"
+  ],
+  "heart-rate-recovery-after-exercise": [
+    "運動後の最初の1分",
+    "心拍は、どのくらいの速さで落ち着くのが良いのでしょう？"
+  ],
+  "smartwatch-irregular-pulse-alert-atrial-fibrillation": [
+    "不規則な脈",
+    "不規則な脈の通知は、心配すべきでしょうか？"
+  ],
+  "220-minus-age-max-heart-rate-formula": [
+    "220マイナス年齢",
+    "「220から年齢を引く」は、良い目安でしょうか？"
+  ],
+  "does-any-running-lower-risk-of-dying": [
+    "少しでも走ること",
+    "少しでも走れば、効果があるのでしょうか？"
+  ],
+  "how-long-should-a-taper-be": [
+    "テーパー",
+    "テーパーは、どのくらいの期間、どれだけ減らすのでしょう？"
+  ],
+  "light-weights-vs-heavy-weights-muscle": [
+    "軽い重量",
+    "軽い重量でも、同じだけ筋肉はつくのでしょうか？"
+  ],
+  "how-aera-predicts-your-race-times": [
+    "レースタイム予測",
+    "今の自分なら、どのくらいのタイムで走れる？"
+  ]
+}

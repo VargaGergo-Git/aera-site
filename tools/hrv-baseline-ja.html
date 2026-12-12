@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="aera-site" content="2026-12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<title>HRVの基準値を計算 | Apple Watchの記録から自分の普段の範囲を知る</title>
+<meta name="description" content="Apple Watchの測定値から、自分の普段のHRVの範囲を計算。「ヘルスケア」から書き出したファイルを選ぶか、数値を入力してください。計算はブラウザ内で行い、データはアップロードされません。">
+<meta property="og:title" content="HRVの基準値を計算">
+<meta property="og:description" content="「ヘルスケア」から書き出したファイルか、入力した数値から、普段のHRVの範囲を求めます。計算はブラウザ内で行い、すべての手順を表示します。無料で登録も不要です。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aera">
+<meta property="og:url" content="https://aerahealth.app/tools/hrv-baseline-ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/range-ja.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="HRVのグラフで、71ミリ秒はこの人の普段の範囲（58〜71ミリ秒）の上限にあたる。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aerahealth.app/tools/hrv-baseline-ja.html">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/tools/hrv-kalkulator.html">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/tools/hrv-normalwert-rechner.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/tools/hrv-baseline-es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/tools/hrv-baseline-fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/tools/hrv-baseline-it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/tools/hrv-baseline-ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/tools/hrv-baseline-pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/tools/hrv-baseline-pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/tools/hrv-baseline-zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="icon" href="../assets/icon-180.png">
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/reading/hrv.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","image":"https://aerahealth.app/assets/covers/range-ja.jpg","name":"HRVの基準値を計算","url":"https://aerahealth.app/tools/hrv-baseline-ja.html","inLanguage":"ja","applicationCategory":"HealthApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Apple Watchの測定値から、自分の普段のHRVの範囲を計算。「ヘルスケア」から書き出したファイルを選ぶか、数値を入力してください。計算はブラウザ内で行い、データはアップロードされません。","author":{"@type":"Person","name":"Gergő Varga"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"自分の年齢でのHRVの正常値は？","acceptedAnswer":{"@type":"Answer","text":"年齢だけでHRVの正常値は決まりません。同い年でも測定値には大きな個人差があります。同じデバイスと方法で数日間測定し、自分の値の変化を比べてみましょう。"}},{"@type":"Question","name":"自分のHRVの基準値を求めるには？","acceptedAnswer":{"@type":"Answer","text":"最新の測定日の前日までの14日間で、少なくとも7日分のデータが必要です。日ごとにSDNNの測定値を小さい順に並べ、中央の値を使います。この日ごとの値の中央値が基準値です。"}},{"@type":"Question","name":"「ヘルスケア」のデータはアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。書き出したファイルはブラウザ内で読み込みます。ファイルも測定値もデバイスの外に送信されません。"}}]}</script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!--reader-->
+<link rel="preload" href="../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../assets/home/shell.css">
+<link rel="stylesheet" href="../assets/reading/paper.css">
+<script defer src="../assets/home/shell.js"></script>
+<script defer src="../assets/reading/share.js"></script>
+</head>
+<body class="reading-page" id="top">
+<a class="skip" href="#body">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/ja.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="メイン"><a href="/ja.html#body">Aeraの機能</a><a href="/learn/ja/" aria-current="page">学ぶ</a><a href="/whats-new-ja.html">新着情報</a><a href="/requests-ja.html">機能のリクエスト</a><a href="/support-ja.html">ヘルプ</a><div class="sky" role="group" aria-label="外観"><button type="button" aria-label="夜明け" title="夜明け" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="昼" title="昼" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="夜" title="夜" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="言語 · 日本語"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>日本語</span></summary><div><a lang="en" hreflang="en" href="/tools/hrv-baseline.html">English</a><a lang="hu" hreflang="hu" href="/tools/hrv-kalkulator.html">Magyar</a><a lang="de" hreflang="de" href="/tools/hrv-normalwert-rechner.html">Deutsch</a><a lang="es" hreflang="es" href="/tools/hrv-baseline-es.html">Español</a><a lang="fr" hreflang="fr" href="/tools/hrv-baseline-fr.html">Français</a><a lang="it" hreflang="it" href="/tools/hrv-baseline-it.html">Italiano</a><a lang="pt-BR" hreflang="pt-BR" href="/tools/hrv-baseline-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/tools/hrv-baseline-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/tools/hrv-baseline-zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/ja/">入手 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="メニュー" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="body" class="reader">
+<div class="wrap page-head">
+  <p class="eyebrow">無料ツール</p>
+  <h1>HRVの基準値を計算</h1>
+  <p class="lede">Apple Watchの測定値から自分の普段のHRVの範囲を求めます。計算はこのブラウザ内で行い、データはアップロードされません。</p>
+</div>
+<div class="wrap legal hrv">
+
+<div class="tool" id="tool">
+  <div class="seg" role="radiogroup" aria-label="数値の入力方法">
+    <input type="radio" name="mode" id="mode-file" value="file" checked><label for="mode-file">「ヘルスケア」のファイル</label>
+    <input type="radio" name="mode" id="mode-type" value="type"><label for="mode-type">数値を入力</label>
+  </div>
+
+  <div class="pane" id="pane-file">
+    <label class="file" id="drop">
+      <input id="file" type="file" accept=".zip,.xml,application/zip,text/xml,application/xml">
+      <b>export.zipを選択</b>
+      <span>中にあるexport.xmlも使えます。このデバイス内で読み込みます。</span>
+    </label>
+    <div class="field src" id="src-box" hidden>
+      <label for="src">記録元</label>
+      <select id="src"></select>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+
+  <div class="pane" id="pane-type" hidden>
+    <div class="field">
+      <label for="typed">1日ごとのHRVをミリ秒（ms）で、古い順に入力してください。数値の前に日付があってもかまいません。</label>
+      <textarea id="typed" spellcheck="false" autocomplete="off" placeholder="2026-11-20  52&#10;2026-11-21  47&#10;2026-11-22  55"></textarea>
+    </div>
+    <div class="acts">
+      <button class="btn btn-primary" type="button" id="go">普段の範囲を計算</button>
+    </div>
+    <p class="status" id="type-status" aria-live="polite"></p>
+  </div>
+
+  <button class="linkish" type="button" id="example" data-sample="サンプルのHRV範囲" aria-controls="result">サンプルデータで試す</button>
+  <div class="result" id="result" tabindex="-1" aria-live="polite" hidden>
+    <p class="result-head" id="r-head">普段のHRV</p>
+    <p class="big" id="r-range"></p>
+    <p id="r-sub"></p>
+    <p class="verdict" id="r-verdict"></p>
+    <p id="r-week"></p>
+    <svg class="chart" id="r-chart" viewBox="0 0 640 210" role="img" aria-labelledby="r-chart-t"><title id="r-chart-t">毎日のHRVと普段の範囲の比較</title></svg>
+    <p class="key" id="r-key"></p>
+    <ol class="ledger" id="r-ledger"></ol>
+  </div>
+
+  <details class="help">
+    <summary>「ヘルスケア」から書き出す方法</summary>
+    <ol>
+      <li>iPhoneの「ヘルスケア」を開き、右上のプロフィール写真をタップします。</li>
+      <li>「すべてのヘルスケアデータを書き出す」をタップし、「書き出す」を選びます。数分かかることがあります。</li>
+      <li>ファイル（export.zip）を「ファイル」に保存するか、AirDropでパソコンに送ってから、上で選択します。</li>
+    </ol>
+    <p class="tool-note">このファイルには「ヘルスケア」の全データが入っています。このページがブラウザ内で読み取るのは心拍変動の記録だけです。ページを閉じるとデータは残りません。大きなファイルは読み込みに1分ほどかかることがあります。数値を手入力する場合は、「ヘルスケア」で「ブラウズ」›「心臓」›「心拍変動」›「すべてのデータを表示」の順に開きます。</p>
+  </details>
+</div>
+
+<div class="range-questions">
+<details><summary>自分の年齢でのHRVの正常値は？</summary><p>年齢だけでHRVの正常値は決まりません。同い年でも測定値には大きな個人差があります。同じデバイスと方法で数日間測定し、自分の値の変化を比べてみましょう。</p></details>
+<details><summary>自分のHRVの基準値を求めるには？</summary><p>最新の測定日の前日までの14日間で、少なくとも7日分のデータが必要です。日ごとにSDNNの測定値を小さい順に並べ、中央の値を使います。この日ごとの値の中央値が基準値です。</p></details>
+<details><summary>「ヘルスケア」のデータはアップロードされますか？</summary><p>いいえ。書き出したファイルはブラウザ内で読み込みます。ファイルも測定値もデバイスの外に送信されません。</p></details>
+</div>
+
+<h2>普段の範囲の求め方</h2>
+<p>この計算ツールは、毎日のSDNNの値にAeraと同じ計算式を使って、普段の範囲を求めます。Aeraでは朝の値をそのまま使ったり、デバイスごとに測定値を分けたりすることがあるため、結果が異なる場合があります。</p>
+<p><strong>1日につき1つの値。</strong> Apple Watchは1日に数回、短い時間でHRVを測定します。多くはじっとしているときや睡眠中です。測定値を並べたときの真ん中の値（中央値）をその日の値にするので、1回だけ極端な値が出ても影響を受けにくくなります。</p>
+<p><strong>普段の値は直前の14日間の中央値。</strong> 比較する当日は含めず、前日までに少なくとも7日分の記録がたまるのを待ちます。HRVはまれにとても高くなる日があるため、平均値よりも極端な値の影響を受けにくい中央値を使います（Leysら、2013年）。</p>
+<p><strong>普段の範囲は、日々の自然なばらつきから。</strong> 各日の値が中央値からどれだけ離れているかを求め、その差の中央値（中央絶対偏差）に1.4826を掛けると、標準偏差に相当する変動幅が得られます。下限は、普段の値の10分の1と2 msのうち大きい方です。こうすれば、値がとても安定した2週間の後でも、小さな変化を過大に捉えずに済みます。</p>
+<p><strong>結果の見方。</strong> 中央値との差が変動幅の1倍以内なら「普段どおり」、1倍を超えて2倍以内なら「普段より低め」または「普段を上回る」と表示します。2倍を超えると「かなり低め」または「かなり高め」です。</p>
+<p>1日だけ低い場合、多くは一時的なばらつきです。Plewsら（2013年）は、1週間ほどのHRVを自分の基準値と比べることを勧めています。ある朝の値だけを見るよりも、普段より低い状態が1週間続き、特に安静時心拍数も少しずつ上がっている場合のほうが参考になります。</p>
+
+<h2>年齢別の表を使わないのはなぜ？</h2>
+<p>大規模な研究では、平均するとHRVは年齢とともに下がります（Natarajanら、2020年）。ただし、同じ年齢層でも個人差は大きく、Brozatらの2025年のレビューでも、広く合意されたHRVの基準値はまだないとされています。Apple Watchは短時間の測定からSDNNを求めますが、多くのスマートリングや胸部ストラップは別の計算方法のRMSSDを使うため、数値をそのまま置き換えることはできません。詳しくはこちら。 <a href="../guides/apple-watch-hrv-normal-range-ja.html">Apple WatchのHRVはどれくらいが正常？</a></p>
+<p>測定値そのものにも誤差があります。胸部ストラップと比べると、Apple WatchのHRVには平均で約29%のずれがありました（O’Gradyら、2024年）。検査室での測定値との一致度に比べ、自分の数値の上がり下がりはずっとよく捉えられます。これも過去の自分と比べる理由です。</p>
+<p>このページは一般的な情報を提供するもので、医学的な助言ではありません。HRVが低く、胸の痛み、失神、脈が速い・不規則などの症状や普段と違う息切れがある場合は、数値にかかわらず医師の診察を受けてください。</p>
+
+<div class="shot-app">
+  <div class="frame"><picture class="app-detail app-range"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/screens/ja/vitals-night.webp"><img src="../assets/screens/ja/vitals.webp" width="828" height="1800" alt="HRVのグラフで、71ミリ秒はこの人の普段の範囲（58〜71ミリ秒）の上限にあたる。" loading="lazy" decoding="async"></picture></div>
+  <div>
+    <p><strong>Aeraで昨夜の値を見る</strong></p>
+    <p>「バイタル」で「HRV」をタップすると、昨夜の値が普段の範囲のどこにあるかを確認できます。この例では、71ミリ秒は普段の範囲（58〜71ミリ秒）の上限です。 <a href="/learn/ja/how-aera-works-out-your-usual.html">Aeraが普段の範囲を求める方法</a></p>
+  </div>
+</div>
+<p><a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=tool-hrv-ja&amp;mt=8">App StoreでAeraを入手</a></p>
+
+  <h2>出典</h2>
+  <ol class="note-sources">
+    <li>Nunan D, Sandercock GRH, Brodie DA. A quantitative systematic review of normal values for short-term heart rate variability in healthy adults. Pacing and Clinical Electrophysiology. 2010;33(11):1407-1417. <a href="https://doi.org/10.1111/j.1540-8159.2010.02841.x">DOI 10.1111/j.1540-8159.2010.02841.x</a></li>
+    <li>Leys C, Ley C, Klein O, Bernard P, Licata L. Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. Journal of Experimental Social Psychology. 2013;49(4):764-766. <a href="https://doi.org/10.1016/j.jesp.2013.03.013">DOI 10.1016/j.jesp.2013.03.013</a></li>
+    <li>Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Medicine. 2013;43(9):773-781. <a href="https://doi.org/10.1007/s40279-013-0071-8">DOI 10.1007/s40279-013-0071-8</a></li>
+    <li>Natarajan A, Pantelopoulos A, Emir-Farinas H, Natarajan P. Heart rate variability with photoplethysmography in 8 million individuals: a cross-sectional study. The Lancet Digital Health. 2020;2(12):e650-e657. <a href="https://doi.org/10.1016/s2589-7500(20)30246-6">DOI 10.1016/s2589-7500(20)30246-6</a></li>
+    <li>Brozat M, Böckelmann I, Sammito S. Systematic review on HRV reference values. Journal of Cardiovascular Development and Disease. 2025;12(6):214. <a href="https://doi.org/10.3390/jcdd12060214">DOI 10.3390/jcdd12060214</a></li>
+    <li>Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. Frontiers in Public Health. 2017;5:258. <a href="https://doi.org/10.3389/fpubh.2017.00258">DOI 10.3389/fpubh.2017.00258</a></li>
+    <li>O'Grady B, Lambe R, Baldwin M, Acheson T, Doherty C. The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate. Sensors. 2024;24(19):6220. <a href="https://doi.org/10.3390/s24196220">DOI 10.3390/s24196220</a></li>
+  </ol>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/ja.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>アプリ</h3><a href="/ja.html#body">Aeraの機能</a><a href="/flyover-ja.html">Flyover</a><a href="/film/ja/">1分でわかるAera</a><a href="/plan/ja/">ルートを計画</a><a id="new" href="/whats-new-ja.html">新着情報</a></div>
+      <div><h3>その他</h3><a href="/learn/ja/">学ぶ</a><a href="/guides/ja/">ガイド</a><a href="/press/ja/">プレス</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>ヘルプ</h3><a href="/support-ja.html">ヘルプ</a><a href="/requests-ja.html">機能のリクエスト</a><a href="/privacy-ja.html">プライバシー</a><a href="/terms-ja.html">利用規約</a></div>
+      <div><h3>言語</h3><details class="language"><summary aria-label="言語 · 日本語"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>日本語</span></summary><div><a lang="en" hreflang="en" href="/tools/hrv-baseline.html">English</a><a lang="hu" hreflang="hu" href="/tools/hrv-kalkulator.html">Magyar</a><a lang="de" hreflang="de" href="/tools/hrv-normalwert-rechner.html">Deutsch</a><a lang="es" hreflang="es" href="/tools/hrv-baseline-es.html">Español</a><a lang="fr" hreflang="fr" href="/tools/hrv-baseline-fr.html">Français</a><a lang="it" hreflang="it" href="/tools/hrv-baseline-it.html">Italiano</a><a lang="pt-BR" hreflang="pt-BR" href="/tools/hrv-baseline-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/tools/hrv-baseline-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/tools/hrv-baseline-zh-hant.html">繁體中文</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple HealthおよびApple WatchはApple Inc.の商標です。</p>
+      <div class="themes" role="group" aria-label="外観"><button data-look="auto" type="button">自動</button><button data-look="dawn" type="button">夜明け</button><button data-look="light" type="button">ライト</button><button data-look="dark" type="button">ダーク</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-nav-ja&amp;mt=8" data-hero="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-hero-ja&amp;mt=8" data-closing="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-closing-ja&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="閉じる"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">iPhoneでAeraを入手</h2>
+  <p id="scan-help">iPhoneのカメラでコードを読み取ると、App StoreでAeraのページが開きます。</p>
+  <img class="qr" src="../assets/qr-ja.svg" width="222" height="222" alt="App Storeからダウンロード">
+  <a class="get" href="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-hero-ja&amp;mt=8">App Storeを開く<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">無料で始められます。アカウント不要。</p>
+</dialog>
+<template id="share-link">
+  <span class="share-link">
+    <button type="button" data-share="リンクを共有" data-copy="リンクをコピー"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m10 13.9 4-4M7.5 10l-3.3 3.3a4.6 4.6 0 1 0 6.5 6.5l3.3-3.3M10 7.5l3.3-3.3a4.6 4.6 0 0 1 6.5 6.5L16.5 14"/></svg></button>
+    <span role="status" data-copied="コピーしました"></span>
+    <input type="text" aria-label="リンクをコピー" readonly hidden>
+  </span>
+</template>
+<!--/reader-->
+<script type="application/json" id="hrv-strings">{"locale":"ja-JP","head":"普段のHRV","range":"{lo}〜{hi} ms","sub":"{from}から{to}までのうち、記録がある{n}日間の中央値は{mid} msです。","verdict":{"steady":"直近の記録（{day}）は\u003cb>{v} ms。普段どおり。\u003c/b>普段の範囲内です。","belowUsual":"直近の記録（{day}）は\u003cb>{v} ms。普段より低め。\u003c/b>普段の範囲を下回っていますが、1日だけなら多くは一時的なばらつきです。","notablyLow":"直近の記録（{day}）は\u003cb>{v} ms。かなり低め。\u003c/b>普段の範囲を大きく下回っています。1週間続くようなら、推移に注目しましょう。","aboveUsual":"直近の記録（{day}）は\u003cb>{v} ms。普段を上回る。\u003c/b>普段の範囲より高い値です。","notablyHigh":"直近の記録（{day}）は\u003cb>{v} ms。かなり高め。\u003c/b>普段の範囲を大きく上回っています。"},"week":"直近7日間で記録がある{n}日のうち、{k}日は普段の範囲を下回りました。","learning":"普段の範囲を学習中（7日分のうち{n}日分）","learningSub":"Aeraが普段の範囲を示すには、直前の14日間に少なくとも7日分の記録が必要です。日数を増やすか、より長い期間の記録を書き出して読み込んでください。","key":"点はそれぞれ1日分。帯は今のあなたの普段の範囲、破線はその中央値です。","l1":"\u003cb>各日のHRV\u003c/b>には、その日の測定値を順に並べたときの真ん中の値を使います。{d}日間で計{r}回の測定がありました。","l2":"\u003cb>普段の値\u003c/b>は、{from}から{to}までのうち、記録がある{n}日間の中央値で、\u003cb>{mid} ms\u003c/b>です。","l3":"\u003cb>変動幅\u003c/b>を求めるには、各日の値が中央値からどれだけ離れているかを調べます。その差の中央値は{mad} msで、1.4826を掛けると{s1} msです。下限には、普段の値の10%と2 msのうち大きい方を使います。今回は{floor} msです。実際に使う変動幅は\u003cb>{s} ms\u003c/b>です。","l4":"\u003cb>普段の範囲\u003c/b>は {mid} ± {s} = \u003cb>{lo}〜{hi} ms\u003c/b>です。","l5":"\u003cb>{day}\u003c/b>の{v} msは中央値より{dir}、差は変動幅の{z}倍です。差が変動幅の1倍以内なら「普段どおり」、1倍を超えて2倍以内なら「普段より低め」か「普段を上回る」、2倍を超えると「かなり低め」か「かなり高め」です。","under":"低く","over":"高く","dayN":"{n}日目","reading":"ファイルを読み込み中… {mb} MB","readingZip":"展開して読み込み中… {mb} MB","found":"{d}日間で{r}回分のHRVの記録が見つかりました。","none":"このファイルには心拍変動の記録がありません。Apple Watchは心拍変動を「ヘルスケア」に自動で保存します。ウォッチを使っていないiPhoneから書き出したファイルにはこの記録がありません。","noXml":"このZIPファイルにはexport.xmlがありません。「ヘルスケア」から書き出したexport.zipか、その中のexport.xmlを選んでください。","noZip":"このブラウザではファイルを展開できません。先に展開してから、中にあるexport.xmlを選んでください。","bad":"ファイルを読み込めませんでした。「ヘルスケア」から書き出したexport.zipか、その中のexport.xmlを選んでください。","typedBad":"1日につき1つ、少なくとも2日分の数値をミリ秒（ms）で入力してください。","typedFound":"{d}日分を読み込みました。","sources":"{name}（{n}回分）","example":"2026-11-12 49\n2026-11-13 53\n2026-11-14 46\n2026-11-15 51\n2026-11-16 58\n2026-11-17 44\n2026-11-18 50\n2026-11-19 55\n2026-11-20 48\n2026-11-21 52\n2026-11-22 41\n2026-11-23 47\n2026-11-24 54\n2026-11-25 50\n2026-11-26 45\n2026-11-27 39"}</script>
+<script src="../assets/reading/hrv.js"></script>
+</body>
+</html>

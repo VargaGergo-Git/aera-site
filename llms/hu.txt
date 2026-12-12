@@ -1,0 +1,432 @@
+# Aera · Magyar
+
+Két éjszaka, mindkétszer hét óra 46 perc alvás. Miért lehet mégis más reggel a Regenerálódás pontszáma? Az Aera a pulzusodtól a légzésedig megmutatja, mely éjszakai értékeid változtak, és összeveti őket a korábbi adataiddal.
+
+Az Aera az Egészség appból olvassa ki az iPhone-od, az órád vagy a gyűrűd adatait. Jelzi, ha már van elég adat az összehasonlításhoz, és azt is, ha még tanul. Koppints egy értékre, hogy lásd, miből áll össze, és hol lehet pontatlan a becslés.
+
+Túra közben az Aera segít útvonalat tervezni. Otthon a Flyoverrel 3D-ben nézheted vissza, merre futottál, sétáltál vagy bringáztál. Követheted az emelkedőt, és láthatod, hogyan változott útközben a tempód és a pulzusod.
+
+Az Aerát Varga Gergő független fejlesztő készíti Magyarországon. Ingyen elkezdheted, a Premium választható. Az egészségadataid az iPhone-odon maradnak. Fiók nélkül.
+
+[Aera](https://aerahealth.app/hu.html) · [Megnyitás az App Store-ban](https://apps.apple.com/app/id6762456252)
+
+## [Sajtó](https://aerahealth.app/press/hu/#facts)
+
+- **Név** · Aera. Az amerikai App Store-ban „Aera: Biological Age & HRV” néven találod.
+- **Fejlesztő** · Varga Gergő, Magyarországon dolgozó független iOS-fejlesztő.
+- **Platformok** · iPhone iOS 26-tal vagy újabb rendszerrel. Az Apple Watchra készült kiegészítő app használatához watchOS 26 vagy újabb rendszer kell.
+- **Eszközök** · A lépések és a megtett távolság méréséhez elég egy iPhone. Egy kompatibilis óra vagy gyűrű az Egészség appon keresztül alvás- és szívadatokat is megoszthat. Az elérhető adatoktól függ, mely értékeket látod.
+- **Megjelenés** · Az első kiadás az Aera 1.0 (2026. április 21.), az itt felsorolt legújabb pedig az Aera 4.2 (2026. november 27.).
+- **Ár** · Ingyen elkezdheted. A Premium választható. A helyi árakat az App Store-ban látod.
+- **Mit tartalmaz?** · Látod az elmúlt 30 nap pontszámait és a mostani Testkor-becslésedet, és öt útvonalat menthetsz. Új telepítésnél a Flyover a legutóbbi útvonalas edzésedet játssza vissza ingyen. Ha eddig ingyen visszanézhetted az előző hét nap edzéseit, ezután is megteheted. A Premiummal eléred a teljes előzményedet és az összes Flyovert.
+- **Adatvédelem** · Az egészségadataid az iPhone-odon maradnak. Fiók nélkül. Az Aerában külön kapcsolhatod be a használati adatok megosztását és az összeomlási jelentések küldését.
+- **Kategória** · Egészség és fitnesz. Az Aera életmódapp. A testkor és az alvásfázisok becslések. Az Aera nem állít fel diagnózist, és nem kezel betegséget.
+
+[Adatvédelem](https://aerahealth.app/adatvedelem.html) · [Feltételek](https://aerahealth.app/felhasznalasi-feltetelek.html) · [Ötletek](https://aerahealth.app/otletek.html) · hello@aerahealth.app
+
+## [Az appban](https://aerahealth.app/hu.html#faq)
+
+### [Mi az Aera?](https://aerahealth.app/hu.html#what-is-aera)
+
+Az Aera egy egészség- és fitneszapp iPhone-ra. Az alvásodat, a szíved működését és a mozgásodat az Egészség appban tárolt korábbi adataidhoz hasonlítja. Koppints egy értékre, és látod, miből áll össze. A GPS-szel rögzített útvonaladat 3D-ben is visszanézheted. Az Aerához iOS 26 vagy újabb rendszer kell.
+
+### [Kell hozzá Apple Watch?](https://aerahealth.app/hu.html#apple-watch)
+
+Nem. Az Aera az iPhone-odon lévő Egészség appból olvas. Kezdheted a lépéseiddel és az edzéseiddel. A pulzusodat és az alvásodat egy kompatibilis óra, gyűrű vagy app is rögzítheti. Az ezekre épülő értékek akkor jelennek meg, ha már van hozzájuk adat.
+
+### [Mi ingyenes?](https://aerahealth.app/hu.html#free)
+
+Ingyen láthatod az elmúlt 30 nap pontszámait és a mostani testkorodat, és öt útvonalat menthetsz. Ha most telepíted az Aerát, a Flyoverben a legutóbbi útvonalas edzésedet nézheted vissza. Ha eddig az utolsó hét nap Flyovereihez fértél hozzá, ez így is marad. A Premiummal eléred a teljes előzményedet, a régebbi Flyovereket és a testkorod alakulását is.
+
+### [Mi alapján méri az Aera a regenerálódást?](https://aerahealth.app/hu.html#recovery-score)
+
+Az Aera az éjszakai szívadataidat, köztük a HRV-t és a nyugalmi pulzust, a korábbi értékeidhez hasonlítja. Az alváspontszám azt mutatja, hogyan telt az éjszakád. Ezért a két pontszám eltérhet.
+
+### [Hogyan becsüli meg az Aera a testkoromat?](https://aerahealth.app/hu.html#body-age)
+
+Az Aera az erőnlétedet, az aktivitásodat, a nyugalmi pulzusodat és az alvásodat kutatásokban közzétett népességi adatokhoz hasonlítja. Látod, melyik tényező mennyit számít. A testkor tájékoztató becslés, orvosi vizsgálatot nem helyettesít.
+
+### [Hová kerülnek az adataim?](https://aerahealth.app/hu.html#health-data)
+
+Az Aera a pontszámokat az iPhone-odon számolja ki. Te döntöd el, mit olvashat az Egészség appból, és mit exportálsz vagy osztasz meg. Fiók nélkül használhatod.
+
+## [Súgó](https://aerahealth.app/sugo.html)
+
+### [Hogyan kapcsolódhatok az Apple Healthhez?](https://aerahealth.app/sugo.html#connect)
+
+Az Aerában nyisd meg a Beállítások › Apple Health › Apple Health engedélyezése menüpontot. Válaszd ki, mit osztasz meg. Később az iPhone Egészség appjában koppints a profilképedre, majd az Adatvédelem alatt az Appok elemre, és válaszd az Aerát.
+
+### [Miért hiányzik egy éjszaka vagy edzés?](https://aerahealth.app/sugo.html#missing)
+
+Először nézd meg az Egészség appban. Ha ott sincs meg, nyisd meg azt az appot, amelyikkel rögzítetted, és várd meg a szinkronizálást. Ha ott megvan, ellenőrizd, hogy az Aera olvashatja-e az alvást vagy az edzéseket. Nyisd meg újra az Aerát, és húzd lefelé a képernyőt a frissítéshez.
+
+### [Kell hozzá Apple Watch?](https://aerahealth.app/sugo.html#watch)
+
+Nem. Az iPhone önmagában is méri a lépéseidet és a megtett távolságot. Az Apple Healthbe író óra vagy gyűrű alvás- és pulzusadatokat is adhat hozzá. Az Aerában azt látod, amit az eszközöd megoszt.
+
+### [Miért írja az Aera, hogy „Még tanul”?](https://aerahealth.app/sugo.html#learning)
+
+Az Aera a korábbi adataidban keres mintát. Az összehasonlításhoz minden értéknél kell néhány nap vagy éjszaka. Ha az Apple Healthben már megvannak ezek az adatok, néhány értéket rögtön össze tudsz hasonlítani.
+
+### [Ugyanannyit aludtam. Miért más a regenerálódási pontszámom?](https://aerahealth.app/sugo.html#recovery)
+
+Az éjszakai pulzusod, a szívritmus-változékonyságod (HRV), a légzésed és a csuklóhőmérsékleted akkor is változhat, ha ugyanannyit aludtál. A Regenerálódás képernyőn megnézheted, mi tért el a megszokott tartományodtól.
+
+### [A Testkor orvosi eredmény?](https://aerahealth.app/sugo.html#medical)
+
+Nem. A Testkor az elérhető méréseken alapuló becslés. Az Aera életmódapp, nem állít fel diagnózist, és nem kezel betegséget. Ha aggódsz az egészséged miatt, fordulj orvoshoz.
+
+### [Mit használhatok ingyen?](https://aerahealth.app/sugo.html#free)
+
+Látod az elmúlt 30 nap pontszámait és a mostani Testkor-becslésedet, és öt útvonalat menthetsz. Új telepítésnél a Flyover a legutóbbi útvonalas edzésedet játssza vissza ingyen. Ha eddig ingyen visszanézhetted az előző hét nap edzéseit, ezután is megteheted. A Premiummal eléred a teljes előzményedet és az összes Flyovert.
+
+### [Hogyan állíthatom vissza a vásárlásomat?](https://aerahealth.app/sugo.html#restore)
+
+Ellenőrizd, hogy a vásárláskor használt Apple-fiókkal jelentkeztél-e be. Az Aerában nyisd meg a Beállítások › Premium › Vásárlás visszaállítása menüpontot.
+
+### [Hogyan mondhatom le az előfizetést?](https://aerahealth.app/sugo.html#cancel)
+
+Az iPhone Beállítások appjában koppints a nevedre, majd válaszd az Előfizetések › Aera › Előfizetés lemondása lehetőséget. Ha lejárati dátum látszik, és nincs lemondás gomb, már lemondtad. Az app törlése nem mondja le az előfizetést.
+
+### [Kérhetek visszatérítést?](https://aerahealth.app/sugo.html#refund)
+
+Az App Store-os vásárlások visszatérítését az Apple intézi. Jelentkezz be a reportaproblem.apple.com oldalon, kérj visszatérítést, és válaszd ki az Aera-vásárlást. A jogosultságról az Apple dönt.
+
+### [Kell fiók? Ki láthatja az adataimat?](https://aerahealth.app/sugo.html#privacy)
+
+Nem kell Aera-fiók. Az egészségadataid az iPhone-odon maradnak. A Beállítások › Adatvédelem alatt külön kapcsolhatod be az Elemzések megosztása és az Összeomlási jelentések küldése lehetőséget. Ha megosztasz egy exportált fájlt, te döntöd el, kivel.
+
+### [Hogyan exportálhatom az adataimat?](https://aerahealth.app/sugo.html#export)
+
+Az Aerában nyisd meg a Beállítások › Adatok exportálása menüpontot. Válassz időszakot és formátumot. Készíthetsz PDF-jelentést, táblázatot vagy JSON-fájlt. Az iPhone-odon létrejövő fájlt elmentheted vagy megoszthatod.
+
+### [Mit töröl az „Összes adat törlése”?](https://aerahealth.app/sugo.html#delete)
+
+Az Aerában a Beállítások › Adatvédelem › Összes adat törlése eltávolítja az Aera adatait az iPhone-odról, az órádról és a widgetekből, a beállításokkal, útvonalakkal, fotókkal és exportokkal együtt. Ez nem vonható vissza. Az Apple Health adatai és a hibajelentések, használati adatok külön törléséhez szükséges kód megmaradnak.
+
+### [Hogyan kérhetem a hibajelentések vagy használati adatok törlését?](https://aerahealth.app/sugo.html#erasure)
+
+Az Aerában nyisd meg a Beállítások › Adatvédelem › Adatvédelmi másolat és kódok › Adatok törlésének kérése menüpontot. Nézd át a kódokat tartalmazó e-mailt, majd küldd el a kérést. Egészségügyi adatokat nem kell megadnod.
+
+## [Aera útvonaltervező](https://aerahealth.app/plan/hu/)
+
+Tervezz útvonalat a térképen valódi utakon és ösvényeken. Küldd át az iPhone-odra QR-kóddal, vagy töltsd le GPX-fájlként. Ingyen, regisztráció nélkül.
+
+[Adatvédelem](https://aerahealth.app/adatvedelem.html#planner)
+
+## [Flyover](https://aerahealth.app/flyover-hu.html#your-route)
+
+### Melyik edzéseimet nézhetem vissza?
+
+Nyiss meg egy sétát, futást, túrát vagy bringázást, amelyhez GPS-útvonalat is rögzítettél, és koppints a Flyoverre. A vonal a készüléked által mentett útvonalat követi. Útvonal nélküli beltéri edzést nem tudsz térképen visszanézni.
+
+### Mi van, ha másik órával rögzítettem a futásomat?
+
+Nézd meg, tartozik-e útvonal az edzéshez. Egyes appok a GPS-nyomvonal nélkül küldik át az edzést az Egészség appba. Ilyenkor importáld az Aerába az útvonalat is tartalmazó eredeti edzésfájlt.
+
+### Melyik Flyover ingyenes?
+
+Ha most telepíted az Aerát, a legutóbbi útvonalas edzésedet nézheted vissza ingyen. Ha eddig ingyen visszanézhetted az előző hét nap edzéseit, ezután is megteheted. Amit egyszer már ingyen visszanéztél, az ezen az iPhone-on később is ingyenes marad. A Premiummal eléred a teljes előzményedet, és már indulás előtt végigrepülhetsz a megtervezett útvonaladon.
+
+### Megoszthatom videóként?
+
+Igen. Nyisd meg az edzést, majd válaszd a Megosztás › Flyover-videó lehetőséget. Az ingyenes visszajátszáshoz videó is jár, a végén az Aera záróképével. A Premiummal a videó az edzésed összesített adataival zárul. Küldés előtt ellenőrizd az útvonalat és a megosztani kívánt adatokat.
+
+## [Az Aera egy percben](https://aerahealth.app/film/hu/)
+
+A példában mintaadatok szerepelnek.
+
+### [Ugyanannyi alvás. Más regenerálódás.](https://aerahealth.app/film/hu/#mornings)
+
+Mindkét éjjel 7 óra 46 perc volt az alvásidő. A Regenerálódás pontszáma szombaton 89, hétfőn 81 volt. Az Aera az éjszakai szívritmust és légzést is figyelembe veszi.
+
+### [Normális a 71 ms?](https://aerahealth.app/film/hu/#range)
+
+Itt igen. A korábbi éjszakák alapján ennél a személynél az 58–71 ms-os tartomány a megszokott. A 71 ms épp a felső határ.
+
+### [Több lépés, mint más szerdákon ilyenkor.](https://aerahealth.app/film/hu/#steps)
+
+Eddig 4 622 lépés. Az Aera megmutatja, hány lépésnél jártál más szerdákon ugyanebben az időpontban.
+
+### [Fel a Secedára.](https://aerahealth.app/film/hu/#climb)
+
+Körtúra a Dolomitokban. Kövesd végig a 10,23 km-es út emelkedőit és lejtőit.
+
+### [Újra az ösvény fölött.](https://aerahealth.app/film/hu/#flyover)
+
+A Flyover a rögzített útvonaladat követi. Ahogy haladsz, azt is láthatod, hol álltál meg fényképezni.
+
+### [1 perc 39 másodperccel gyorsabban.](https://aerahealth.app/film/hu/#record)
+
+Az 5 km-t 23:40 alatt futottad le. Az Aera átnézte a korábbi futásaidat. 1 perccel és 39 másodperccel javítottál a rekordodon.
+
+### [Négy perc különbség.](https://aerahealth.app/film/hu/#night)
+
+Hétfőre az Aera 7 óra 50 percre becsülte az alvásigényt. Az óra 7 óra 46 perc alvást mért.
+
+### [A szívvel jelölt szirom.](https://aerahealth.app/film/hu/#heart)
+
+A nyugalmi pulzus itt négy hónappal csökkenti a becsült testkort. Nyisd meg a virágot, és nézd meg, mi számít még bele.
+
+### [Az Aera tudja, mi a megszokott nálad. És megmutatja, hogyan számol.](https://aerahealth.app/film/hu/#aera)
+
+Az egészségadataid az iPhone-odon maradnak. Fiók nélkül.
+
+## [Újdonságok](https://aerahealth.app/ujdonsagok.html)
+
+[Atom](https://aerahealth.app/updates/hu.xml) · [JSON](https://aerahealth.app/updates/hu.json)
+
+### [Aera 4.2 · Egy szó az alváspontszámod mellett](https://aerahealth.app/ujdonsagok.html#v4-2)
+
+2026-11-27
+
+- Eddig 95 pont mellett azt láttad, hogy „Kiváló”. Most azt is megtudod, aludtál-e eleget.
+- Teljes vagy rövid éjszaka? Az Alvás oldalon egymás mellett látod, mennyit aludtál és mennyire volt szükséged. Ha eleget aludtál, vagy legfeljebb fél óra hiányzott, a felirat „Teljes éjszaka”. Ha ennél több hiányzott, „Rövid éjszaka”.
+- Alvásadósság a zárolási képernyőn. Egy teljes éjszaka után is maradhat alvásadósságod. Tedd ki az új widgetet a zárolási képernyőre vagy a Főképernyőre, és látni fogod, mennyi alvást kell még bepótolnod.
+- Nappal és éjjel. A Mozgás és az Életjelek oldalnak is saját tája van. Koppints valamelyikre a nappali és az éjszakai nézet közti váltáshoz.
+- Regenerálódás és a ciklusod. Kapcsold be „A ciklusod” lehetőséget a Regenerálódás oldal alján. Az Aera így a ciklusod azonos felére eső éjszakákhoz hasonlítja az éjszakai értékeidet.
+- Az Otthon, az Alvás és a Regenerálódás elmondja, milyen napod van. Azt, hogy mikor fekszel le, rád bízza.
+- Tarts lenyomva egy kártyát vagy kitűzött számot az Otthon oldalon, majd húzd a helyére.
+- Ha csak iPhone-t használsz, az üres helyeken most láthatod, mit tudna még mérni egy óra vagy egy gyűrű.
+- A szervező linkjéről megnyitott versenypálya most pontosan a megrajzolt vonalat követi.
+- Javítottam egy összeomlást az Apple Watchon, és három hibát, amitől az Aera leállhatott vagy lefagyhatott.
+
+### [Aera 4.1 · Offline térképek és útvonalak az Apple Watchon](https://aerahealth.app/ujdonsagok.html#v4-1)
+
+2026-11-25
+
+- Arra mész, ahol már nincs térerő? Indulás előtt töltsd le a város, a régió vagy akár az egész ország térképét.
+- Útvonalrajzolás. Húzd végig az ujjad a térképen. Az Aera az utakhoz és ösvényekhez igazítja a vonalat, és megmutatja a távot és a szintemelkedést. Idő vagy táv alapján kört is kérhetsz.
+- Útbaigazítás az órádon. Nyisd meg az iPhone-on tervezett útvonalat az Apple Watchon, és látod a következő kanyart. Ha beállítasz egy tempó- vagy pulzustartományt, az órád finoman jelez, amikor kilépsz belőle.
+- Az Otthon oldalon legfeljebb négy számot tűzhetsz ki, és elrejtheted a ritkán használt részeket.
+- A saját futásaid alapján kapsz becsült időt 5 és 10 km-re, félmaratonra és maratonra.
+- A súlyzós edzéseidet a Hevyből vagy a Strongból exportált fájlból is betöltheted.
+
+### [Aera 4.0.1 · Javítottam az indításkori lefagyást](https://aerahealth.app/ujdonsagok.html#v4-0-1)
+
+2026-11-12
+
+- A 4.0-s frissítés után az Aera néhány másodperccel az indítás után lefagyhatott. Ezt és az útvonaltervező egy ritkább hibáját is javítottam. Sajnálom, ha nálad is előfordult.
+
+### [Aera 4.0 · 3D-s visszajátszás és az edzés értékelése](https://aerahealth.app/ujdonsagok.html#v4-0)
+
+2026-11-09
+
+- Nyiss meg egy futást, és koppints a Flyover gombra. Ahogy a kamera követi az útvonalat, együtt változik a táv, a tempó, a pulzus és az eltelt idő.
+- Film a futásodról. Válts kameraállást vagy térképstílust, majd oszd meg a 20 másodperces álló videót. Ebben a verzióban az előző hét nap bármelyik edzésének Flyover-videóját ingyen megoszthattad az Aera záróképével.
+- Mennyire volt nehéz? Értékeld az edzést 1-től 10-ig. Ha engedélyezed, az Aera elmenti az értéket az Apple Egészségbe. Azt is láthatod, hányadik legjobb futásod volt ez a korábbiakhoz képest.
+- GPS-nyomvonalat tartalmazó FIT-, GPX- vagy TCX-fájlból is visszanézheted az edzést.
+- Jelöld a betegséget vagy a távollétet, hogy az Aera számolhasson vele a pontszámoknál.
+- Sirivel is elindíthatod, szüneteltetheted vagy befejezheted az edzést.
+
+### [Aera 3.3 · Városi körök és vérnyomás](https://aerahealth.app/ujdonsagok.html#v3-3)
+
+2026-10-11
+
+- Már a belvárosból indulva is tervezhetsz kört. Keress egy helyet vagy kapcsold be az ivókutakat. Ha félbehagyod a rajzolást, a térképen ott vár a megkezdett útvonal.
+- Három gyűrű mutatja a regenerálódást, a stresszt és a terhelést. Hosszan megérintve a pontszám is látszik.
+- Az Apple Egészségből beolvasott vérnyomásértékeket napszak szerint is megnézheted, reggeli és esti átlaggal.
+
+### [Aera 3.2 · Útvonal szerkesztése a térképen](https://aerahealth.app/ujdonsagok.html#v3-2)
+
+2026-09-29
+
+- A folyó másik partján futnál? Húzd át oda az útvonal adott szakaszát. Nagyító mutatja az ujjad alatti utat, és minden változtatást visszavonhatsz.
+- A Flyover videóként is megosztható lett. Meredek emelkedőn tovább ketyeg az óra, és a Regenerálódás üres marad, ha egy nap kimarad a mérésből.
+
+### [Aera 3.1.1 · Az Apple Watchon rögzített séták javítása](https://aerahealth.app/ujdonsagok.html#v3-1-1)
+
+2026-09-26
+
+- Az iPhone-on indított, Apple Watchon rögzített séta ideje és távja megmarad. Ha a telefonodon befejezed az edzést, az órádon is leáll.
+- A javasolt körök sportáganként követik a beállításaidat. A Fitnesz és a Regenerálódás hiányos vagy ismétlődő adatokkal is megnyílik.
+
+### [Aera 3.1 · Javasolt körök és hangos útbaigazítás](https://aerahealth.app/ujdonsagok.html#v3-1)
+
+2026-09-26
+
+- Add meg a távot, az Aera pedig akár három kört is javasol onnan, ahol vagy. A hangos útbaigazítást lezárt képernyőnél is hallod.
+- Nyiss meg egy GPX-fájlt az üzeneteidből vagy a Fájlokból. Az Apple Watch az iPhone nélkül is rögzíti az útvonalat.
+
+### [Aera 3.0 · A Térkép lap és az útközben készült fotók](https://aerahealth.app/ujdonsagok.html#v3-0)
+
+2026-09-20
+
+- A negyedik lapon egy térképen látod a sétáidat, futásaidat és kerékpározásaidat. Nyiss meg egy edzést, és ott találod a fotókat, ahol készítetted őket.
+- Sirivel és a Spotlight keresővel megkereshetsz egy éjszakát vagy edzést. Új widgetek mutatják a lépéseidet, az alvásfázisaidat és az éjszakai életjeleidet.
+
+### [Aera 2.3 · Testkor és havi visszatekintés](https://aerahealth.app/ujdonsagok.html#v2-3)
+
+2026-08-08
+
+- A Testkor a becslés mellett megmutatja, mennyit ad hozzá vagy vesz el belőle egy-egy tényező. A havi visszatekintésben az alvásod, a lépéseid és egy emlékezetes edzés visszajátszása is helyet kapott.
+- Az útmutatóban elolvashatod, hogyan számol az Aera, milyen kutatásokra támaszkodik, és hol vannak a becslések határai.
+
+### [Aera 1.3.5 · Gördülékenyebb görgetés ProMotion kijelzőn](https://aerahealth.app/ujdonsagok.html#v1-3-5)
+
+2026-04-29
+
+- A Terhelés, a Stressz és az Alvás gördülékenyebben görgethető a ProMotion kijelzőkön. Az Aera gyorsabban nyílik meg, az első beállítás és a szinkronizálás animációi rövidebbek.
+
+### [Aera 1.3 · Edzések exportálása PDF-be](https://aerahealth.app/ujdonsagok.html#v1-3)
+
+2026-04-28
+
+- Az összes edzésedet egyetlen PDF-be mentheted. A lefekvési emlékeztetőre koppintva most egyből az Alvás oldal nyílik meg.
+
+### [Aera 1.2 · Lefekvési emlékeztető](https://aerahealth.app/ujdonsagok.html#v1-2)
+
+2026-04-26
+
+- Add meg, mikor szeretnél felkelni, és ha kéred, előző este emlékeztetőt kapsz. A távrekordok mellé előzmények és megosztható PDF került.
+
+### [Aera 1.0 · Az első kiadás](https://aerahealth.app/ujdonsagok.html#v1-0)
+
+2026-04-21
+
+- Az Aera iPhone-on indult. Az Apple Egészség adataiból egy helyen mutatta meg az alvásodat, a terhelhetőségedet és az edzéseidet.
+
+## [Útmutatók](https://aerahealth.app/guides/hu/)
+
+- [HRV-kalkulátor](https://aerahealth.app/tools/hrv-kalkulator.html)
+- [Milyen messzire futok?](https://aerahealth.app/tools/milyen-messze.html)
+- [Mennyit kell aludnom?](https://aerahealth.app/guides/mennyit-kell-aludnom.html)
+- [Mennyi a jó alváspontszám?](https://aerahealth.app/guides/jo-alvas-pontszam.html)
+- [Fussak ma, ha rosszul aludtam?](https://aerahealth.app/guides/fussak-ha-rosszul-aludtam.html)
+- [Mit mutat az órád egy alkohol nélküli hónapról?](https://aerahealth.app/guides/alkohol-alvas-pulzus-apple-watch.html)
+- [Mennyi a normális HRV az Apple Watch-on?](https://aerahealth.app/guides/apple-watch-hrv-ertek.html)
+- [Mennyi a normális nyugalmi pulzus?](https://aerahealth.app/guides/nyugalmi-pulzus-apple-watch.html)
+- [Mit jelent a biológiai életkor, amit az órád mutat?](https://aerahealth.app/guides/biologiai-eletkor-apple-watch.html)
+- [Az Apple Watch magas vérnyomásra utaló jelet lát. Mi a teendő?](https://aerahealth.app/guides/apple-watch-magas-vernyomas-ertesites.html)
+- [Hogyan vezess vérnyomásnaplót, amit az orvosod is használni tud?](https://aerahealth.app/guides/vernyomasnaplo-iphone.html)
+- [Hogyan tervezzek futóútvonalat?](https://aerahealth.app/guides/futoutvonal-tervezes.html)
+- [Mennyi a pulzusom a 2-es zónában?](https://aerahealth.app/guides/zona-2-pulzus-futas.html)
+- [Mennyire pontos az Apple Watch VO2 max-becslése?](https://aerahealth.app/guides/vo2-max-apple-watch-pontossag.html)
+- [Hogyan játszhatom vissza 3D-ben a Garminnal futott futásomat?](https://aerahealth.app/guides/garmin-futas-3d-visszajatszasa.html)
+- [Hogyan nézhetem vissza a futásomat 3D-ben?](https://aerahealth.app/guides/futas-3d-visszajatszas.html)
+- [Működik az Aera Garminnal, Ourával vagy WHOOP-pal?](https://aerahealth.app/guides/aera-garmin-oura-whoop-vel.html)
+- [Miért mást mutat a Garmin, mint az Apple Health?](https://aerahealth.app/guides/garmin-adatok-iphone-on.html)
+- [Mit mérhetek az Apple Watch órámmal előfizetés nélkül?](https://aerahealth.app/guides/apple-watch-sleep-and-training-without-a-subscription-hu.html)
+- [Bevel, Athlytic vagy Aera?](https://aerahealth.app/guides/bevel-athlytic-or-aera-hu.html)
+- [Az Apple Health Age és az Aera Testkor funkciója](https://aerahealth.app/guides/apple-health-age-vs-aera-hu.html)
+- [Melyik iPhone-app becsüli meg a testkoromat?](https://aerahealth.app/guides/biological-age-apps-iphone-hu.html)
+- [Melyik appban nézhetem vissza a futásomat 3D-ben iPhone-on?](https://aerahealth.app/guides/run-replay-apps-3d-iphone-hu.html)
+
+## [Tudástár](https://aerahealth.app/learn/hu/)
+
+- [Hogyan mér az óra](https://aerahealth.app/learn/hu/how-a-watch-measures-you.html)
+- [Hogyan működik az alvás](https://aerahealth.app/learn/hu/how-sleep-works.html)
+- [Mennyi alvásra van szükséged](https://aerahealth.app/learn/hu/how-much-sleep-you-need.html)
+- [A belső órád](https://aerahealth.app/learn/hu/how-your-body-clock-works.html)
+- [Nyugalmi pulzus](https://aerahealth.app/learn/hu/what-resting-heart-rate-says.html)
+- [Szívritmus-változékonyság](https://aerahealth.app/learn/hu/what-is-heart-rate-variability.html)
+- [Regenerálódás](https://aerahealth.app/learn/hu/recovery.html)
+- [Stressz](https://aerahealth.app/learn/hu/stress.html)
+- [Hogyan nő az izom](https://aerahealth.app/learn/hu/how-muscle-grows.html)
+- [Erő](https://aerahealth.app/learn/hu/why-strength-matters-with-age.html)
+- [VO₂max](https://aerahealth.app/learn/hu/vo2-max.html)
+- [Intenzitás](https://aerahealth.app/learn/hu/what-is-exercise-intensity.html)
+- [Edzésterhelés](https://aerahealth.app/learn/hu/what-is-training-load.html)
+- [Lépések](https://aerahealth.app/learn/hu/how-many-steps-are-enough.html)
+- [Kalória](https://aerahealth.app/learn/hu/where-your-calories-go.html)
+- [Légzésszám](https://aerahealth.app/learn/hu/breathing-rate-in-sleep.html)
+- [Véroxigén](https://aerahealth.app/learn/hu/blood-oxygen-what-the-numbers-mean.html)
+- [Csuklóhőmérséklet](https://aerahealth.app/learn/hu/wrist-temperature-explained.html)
+- [Vérnyomás](https://aerahealth.app/learn/hu/blood-pressure-two-numbers.html)
+- [Biológiai kor](https://aerahealth.app/learn/hu/biological-age.html)
+- [A megszokott tartományod](https://aerahealth.app/learn/hu/how-aera-works-out-your-usual.html)
+- [Alváspontszám](https://aerahealth.app/learn/hu/how-sleep-score-works.html)
+- [Alvásigény és adósság](https://aerahealth.app/learn/hu/how-sleep-need-and-debt-work.html)
+- [Lefekvés, rendszeresség és napfény](https://aerahealth.app/learn/hu/how-aera-sets-bedtime-regularity-daylight.html)
+- [Regenerálódás pontszám](https://aerahealth.app/learn/hu/how-aera-works-out-your-recovery-score.html)
+- [Stressz pontszám](https://aerahealth.app/learn/hu/how-stress-score-works.html)
+- [Energia](https://aerahealth.app/learn/hu/how-energy-works.html)
+- [Terhelés pontszám](https://aerahealth.app/learn/hu/how-strain-score-works.html)
+- [Mennyit edzhetsz](https://aerahealth.app/learn/hu/how-room-to-train-works.html)
+- [Edzés erőkifejtése](https://aerahealth.app/learn/hu/how-workout-effort-works.html)
+- [Pulzuszónák](https://aerahealth.app/learn/hu/how-heart-rate-zones-work.html)
+- [Kardioterhelés](https://aerahealth.app/learn/hu/how-cardio-load-works.html)
+- [Pulzuscsúszás](https://aerahealth.app/learn/hu/what-is-heart-drift-on-a-run.html)
+- [Várható versenyidők](https://aerahealth.app/learn/hu/how-aera-predicts-your-race-times.html)
+- [Fittségi trendek](https://aerahealth.app/learn/hu/how-fitness-trends-work.html)
+- [Vérnyomásátlag](https://aerahealth.app/learn/hu/how-blood-pressure-average-works.html)
+- [Testkor](https://aerahealth.app/learn/hu/how-body-age-works.html)
+- [Honnan jönnek a számaid](https://aerahealth.app/learn/hu/where-aera-gets-your-numbers.html)
+- [Ami a telefonodon marad](https://aerahealth.app/learn/hu/what-stays-on-your-phone.html)
+- [Hat óra alvás](https://aerahealth.app/learn/hu/six-hours-of-sleep-lab-study.html)
+- [Rendszeres alvás](https://aerahealth.app/learn/hu/regular-sleep-schedule-vs-hours-of-sleep.html)
+- [Hétvégi kialvás](https://aerahealth.app/learn/hu/does-sleeping-in-at-the-weekend-make-up-for-lost-sleep.html)
+- [A délutáni kávé](https://aerahealth.app/learn/hu/does-afternoon-coffee-affect-sleep.html)
+- [Lámpafény](https://aerahealth.app/learn/hu/does-evening-room-light-delay-melatonin.html)
+- [Fényes napok](https://aerahealth.app/learn/hu/do-bright-days-and-dark-nights-lower-risk-of-dying.html)
+- [Egy hét kempingezés](https://aerahealth.app/learn/hu/does-camping-reset-your-body-clock.html)
+- [Alvás a vadonban](https://aerahealth.app/learn/hu/how-did-people-sleep-before-electric-light.html)
+- [Alkohol és alvás](https://aerahealth.app/learn/hu/does-alcohol-affect-sleep.html)
+- [Az első perc edzés után](https://aerahealth.app/learn/hu/heart-rate-recovery-after-exercise.html)
+- [Szabálytalan pulzus](https://aerahealth.app/learn/hu/smartwatch-irregular-pulse-alert-atrial-fibrillation.html)
+- [220 mínusz a korod](https://aerahealth.app/learn/hu/220-minus-age-max-heart-rate-formula.html)
+- [Bármennyi futás](https://aerahealth.app/learn/hu/does-any-running-lower-risk-of-dying.html)
+- [A tapering](https://aerahealth.app/learn/hu/how-long-should-a-taper-be.html)
+- [Könnyű súlyok](https://aerahealth.app/learn/hu/light-weights-vs-heavy-weights-muscle.html)
+
+## [Jegyzetek](https://aerahealth.app/learn/hu/#field-notes)
+
+- [Terheléstűrés](https://aerahealth.app/notes/terhelestures.html) · 2026-10-27
+- [Szokásos](https://aerahealth.app/notes/szokasos.html) · 2026-10-27
+- [Regenerálódás](https://aerahealth.app/notes/regeneralodas.html) · 2026-10-27
+- [Alváspontszám](https://aerahealth.app/notes/alvaspontszam.html) · 2026-10-27
+- [Pulzuszónák](https://aerahealth.app/notes/pulzuszonak.html) · 2026-10-20
+- [Kardioterhelés](https://aerahealth.app/notes/kardioterheles.html) · 2026-10-20
+- [Edzéskészenlét](https://aerahealth.app/notes/edzeskeszenlet.html) · 2026-10-20
+- [A stressz mint jel](https://aerahealth.app/notes/stressz-mint-jel.html) · 2026-10-20
+- [A belső órád](https://aerahealth.app/notes/belso-orad.html) · 2026-10-20
+- [Mennyi idő van még a csúcsig?](https://aerahealth.app/notes/how-long-will-this-climb-take-me-hu.html) · 2026-10-01
+- [Futóútvonalaid](https://aerahealth.app/notes/what-is-a-repeated-running-route-hu.html) · 2026-10-01
+- [A szakaszaid](https://aerahealth.app/notes/what-are-running-segments-hu.html) · 2026-10-01
+- [Útvonaltervezés](https://aerahealth.app/notes/how-long-will-this-route-take-me-hu.html) · 2026-09-30
+- [Miért épp most javasol edzéstervet az Aera?](https://aerahealth.app/notes/when-should-i-start-a-training-plan-hu.html) · 2026-09-30
+- [Mikor fér bele egy kis ráadás?](https://aerahealth.app/notes/should-i-sometimes-push-harder-on-an-easy-day-hu.html) · 2026-09-30
+- [Mit tud mérni az órád, és mit nem?](https://aerahealth.app/notes/what-can-a-consumer-watch-not-measure-hu.html) · 2026-09-29
+- [Az edzésterved](https://aerahealth.app/notes/should-i-make-up-a-missed-workout-hu.html) · 2026-09-29
+- [Miért változik lassan a testkorod?](https://aerahealth.app/notes/why-does-biological-age-move-slowly-hu.html) · 2026-09-28
+- [Mit mutat a pulzusmegnyugvásod?](https://aerahealth.app/notes/how-should-i-read-heart-rate-recovery-hu.html) · 2026-09-28
+- [Hogyan becsüli meg az Aera a testkorodat?](https://aerahealth.app/notes/what-is-biological-age-hu.html) · 2026-09-28
+- [Mennyire rendszeresen edzel?](https://aerahealth.app/notes/what-does-a-training-streak-mean-hu.html) · 2026-09-27
+- [Időjárás futás közben](https://aerahealth.app/notes/why-does-heat-raise-my-heart-rate-hu.html) · 2026-09-27
+- [Hogy érzed majd magad holnap?](https://aerahealth.app/notes/how-will-training-affect-tomorrows-recovery-hu.html) · 2026-09-27
+- [Mélyebb alvás edzés után](https://aerahealth.app/notes/does-exercise-help-you-sleep-deeper-hu.html) · 2026-09-26
+- [Milyen távokon mér rekordot az Aera?](https://aerahealth.app/notes/what-are-record-distances-hu.html) · 2026-09-26
+- [Egyéni rekord és a közelmúlt legjobb ideje](https://aerahealth.app/notes/what-is-a-recent-best-vs-a-record-hu.html) · 2026-09-26
+- [Részidők és tempóbeosztás](https://aerahealth.app/notes/what-are-splits-hu.html) · 2026-09-25
+- [Lejtéskorrigált tempó](https://aerahealth.app/notes/what-is-grade-adjusted-pace-hu.html) · 2026-09-25
+- [Futótechnika](https://aerahealth.app/notes/what-is-running-form-hu.html) · 2026-09-25
+- [Tempóbeosztás](https://aerahealth.app/notes/what-is-pacing-hu.html) · 2026-09-24
+- [Résztávok és pihenők](https://aerahealth.app/notes/what-are-intervals-hu.html) · 2026-09-24
+- [Munka és pihenő](https://aerahealth.app/notes/what-is-work-and-rest-hu.html) · 2026-09-24
+- [Mikor mennyit mozogsz?](https://aerahealth.app/notes/what-is-movement-rhythm-hu.html) · 2026-09-23
+- [Az edzésidő megoszlása intenzitás szerint](https://aerahealth.app/notes/what-is-effort-mix-hu.html) · 2026-09-23
+- [Erőkifejtés](https://aerahealth.app/notes/what-is-workout-effort-hu.html) · 2026-09-22
+- [A járástempód](https://aerahealth.app/notes/what-does-walking-pace-say-about-fitness-hu.html) · 2026-09-22
+- [Véroxigénszint](https://aerahealth.app/notes/what-does-blood-oxygen-on-a-watch-mean-hu.html) · 2026-09-21
+- [Napi mozgás](https://aerahealth.app/notes/how-much-daily-movement-matters-hu.html) · 2026-09-21
+- [Mit jelez a csuklóhőmérséklet változása?](https://aerahealth.app/notes/what-does-wrist-skin-temperature-mean-hu.html) · 2026-09-21
+- [Éjszakai légzésszám](https://aerahealth.app/notes/what-is-overnight-breathing-rate-hu.html) · 2026-09-20
+- [Aerob alapozás](https://aerahealth.app/notes/what-is-zone-2-training-hu.html) · 2026-09-20
+- [Miért számít az egész heted?](https://aerahealth.app/notes/why-does-the-week-matter-for-stress-hu.html) · 2026-09-19
+- [Mi változott a regenerálódásoddal együtt?](https://aerahealth.app/notes/what-moved-my-recovery-hu.html) · 2026-09-19
+- [A pulzusod a nap folyamán](https://aerahealth.app/notes/what-does-all-day-heart-rate-tell-me-hu.html) · 2026-09-19
+- [Mi számít az alvás hosszán kívül?](https://aerahealth.app/notes/what-is-sleep-architecture-hu.html) · 2026-09-18
+- [Hogyan hat rád általában egy nehéz nap?](https://aerahealth.app/notes/what-does-a-hard-day-cost-me-hu.html) · 2026-09-18
+- [A terhelés és a pihenés egyensúlya](https://aerahealth.app/notes/how-do-i-balance-push-and-rest-hu.html) · 2026-09-18
+- [VO₂max](https://aerahealth.app/notes/what-is-vo2max-on-a-watch-hu.html) · 2026-09-17
+- [Pulzusmegnyugvás edzés után](https://aerahealth.app/notes/how-fast-should-my-heart-settle-after-exercise-hu.html) · 2026-09-17
+- [Alvásidő](https://aerahealth.app/notes/how-much-time-asleep-vs-time-in-bed-hu.html) · 2026-09-17
+- [Terhelés és edzésterhelés](https://aerahealth.app/notes/what-is-training-strain-hu.html) · 2026-09-15
+- [Mikor érdemes lefeküdnöd?](https://aerahealth.app/notes/what-is-a-bedtime-window-hu.html) · 2026-09-15
+- [Alvási pulzus](https://aerahealth.app/notes/what-is-sleeping-heart-rate-hu.html) · 2026-09-14
+- [Az alvás rendszeressége](https://aerahealth.app/notes/does-sleep-regularity-matter-more-than-duration-hu.html) · 2026-09-12
+- [Alvásadósság és tartalék](https://aerahealth.app/notes/what-is-sleep-debt-hu.html) · 2026-09-12
+- [Szívritmus-változékonyság (HRV)](https://aerahealth.app/notes/what-is-hrv-hu.html) · 2026-09-11
+- [Miért emelkedhet a nyugalmi pulzusom?](https://aerahealth.app/notes/why-is-my-resting-heart-rate-up-hu.html) · 2026-09-11
+- [Mennyi alvásra van valójában szükséged?](https://aerahealth.app/notes/how-much-sleep-you-actually-need-hu.html) · 2026-09-10
+- [Mély alvás, REM-alvás és felületes alvás](https://aerahealth.app/notes/watch-sleep-stages-are-an-estimate-hu.html) · 2026-09-09

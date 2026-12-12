@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="glass" x2="1" y2="0">
+      <stop stop-color="#293453" stop-opacity=".07"/>
+      <stop offset=".09" stop-color="#fff" stop-opacity=".17"/>
+      <stop offset=".33" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".66" stop-color="#24304d" stop-opacity="0"/>
+      <stop offset=".98" stop-color="#263352" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="ground" x2="0" y2="1">
+      <stop stop-color="#384268" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#172740" stop-opacity=".42"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fff6d8" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#fff9ee" stop-opacity="0"/>
+    </radialGradient>
+    <g id="land">
+      <ellipse cx="372" cy="158" rx="462" ry="116" fill="url(#sun)"/>
+      <path d="M0 204C287 254 611 68 900 157V300H0Z" fill="#6a5a85" opacity=".19"/>
+      <path d="M0 137C261 31 492 282 900 202V300H0Z" fill="#fff" opacity=".18"/>
+      <path d="M0 161C306 77 558 256 900 198V300H0Z" fill="url(#ground)"/>
+      <path d="M0 161C306 77 558 256 900 198" fill="none" stroke="#fff" opacity=".56"/>
+      <path d="M0 256C342 314 594 135 900 177V300H0Z" fill="url(#ground)" opacity=".72"/>
+    </g>
+    <pattern id="reeds" width="100" height="300" patternUnits="userSpaceOnUse">
+      <rect width="100" height="300" fill="url(#glass)"/>
+    </pattern>
+  </defs>
+  <svg x="0" width="100" height="300" viewBox="11.54 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <svg x="100" width="100" height="300" viewBox="111.53999999999999 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <svg x="200" width="100" height="300" viewBox="211.54 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <svg x="300" width="100" height="300" viewBox="311.54 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <svg x="400" width="100" height="300" viewBox="411.54 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <svg x="500" width="100" height="300" viewBox="511.54 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <svg x="600" width="100" height="300" viewBox="611.54 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <svg x="700" width="100" height="300" viewBox="711.54 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <svg x="800" width="100" height="300" viewBox="811.54 0 76.92 300" preserveAspectRatio="none"><use href="#land"/></svg>
+  <rect width="900" height="300" fill="url(#reeds)"/>
+</svg>

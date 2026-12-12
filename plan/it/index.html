@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<title>Pianifica gratis un percorso su strade e sentieri per correre, camminare, fare un’escursione o andare in bici</title>
+<meta name="description" content="Traccia sulla mappa un percorso che segue strade e sentieri esistenti. Invialo al tuo iPhone con un codice QR oppure scaricalo come file GPX. Gratis, senza registrazione.">
+<meta property="og:title" content="Pianifica un percorso">
+<meta property="og:description" content="Un percorso su strade e sentieri esistenti, inviato al tuo iPhone con un codice QR. Gratis, senza registrazione.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aera">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/trail.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Un sentiero tortuoso porta a una bandiera ai piedi di cime innevate.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aerahealth.app/plan/it/">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/plan/">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/plan/hu/">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/plan/de/">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/plan/es/">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/plan/fr/">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/plan/it/">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/plan/ja/">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/plan/pt-br/">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/plan/pt-pt/">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/plan/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/plan/">
+<link rel="icon" href="../../assets/icon-180.png">
+<meta name="aera-site" content="2026-12">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="no-referrer">
+<meta property="og:url" content="https://aerahealth.app/plan/it/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://aerahealth.app/plan/it/","url":"https://aerahealth.app/plan/it/","name":"Pianificatore di percorsi di Aera","description":"Traccia sulla mappa un percorso che segue strade e sentieri esistenti. Invialo al tuo iPhone con un codice QR oppure scaricalo come file GPX. Gratis, senza registrazione.","applicationCategory":"SportsApplication","browserRequirements":"Per visualizzare la mappa serve JavaScript.","inLanguage":"it","isAccessibleForFree":true,"featureList":["Pianifica una corsa, una camminata, un’escursione o un giro in bici","Controlla la distanza","Apri un percorso su iPhone","Scarica un file GPX"],"publisher":{"@id":"https://aerahealth.app/#org","@type":"Organization","name":"Aera"},"isPartOf":{"@id":"https://aerahealth.app/#site"},"image":"https://aerahealth.app/assets/covers/trail.jpg"}</script>
+<link rel="preload" href="../../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../../assets/home/shell.css">
+<link rel="stylesheet" href="../maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="../plan.css">
+<!-- The route lives in the URL fragment. Keep analytics off this page. -->
+<script defer src="../../assets/home/shell.js"></script>
+</head>
+<body>
+<button type="button" class="skip">Vai ai comandi del percorso</button>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/it.html"><img alt="" src="../../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="Navigazione principale"><a href="/it.html#body">Dentro Aera</a><a href="/learn/it/">Impara</a><a href="/whats-new-it.html">Novità</a><a href="/requests-it.html">Proponi una funzione</a><a href="/support-it.html">Aiuto</a><div class="sky" role="group" aria-label="Aspetto"><button type="button" aria-label="Alba" title="Alba" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Giorno" title="Giorno" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Notte" title="Notte" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="Lingua · IT"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>IT</span></summary><div><a lang="en" hreflang="en" href="/plan/">English</a><a lang="hu" hreflang="hu" href="/plan/hu/">Magyar</a><a lang="de" hreflang="de" href="/plan/de/">Deutsch</a><a lang="es" hreflang="es" href="/plan/es/">Español</a><a lang="fr" hreflang="fr" href="/plan/fr/">Français</a><a lang="ja" hreflang="ja" href="/plan/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/plan/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/plan/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/plan/zh-hant/">繁體中文</a></div></details>
+      <a class="get" href="/get/planner/it/">Scarica <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="planner">
+  <div id="map" role="region" aria-label="Mappa del percorso"></div>
+  <section class="workbench" aria-labelledby="title">
+    <div class="crest">
+      <h1 id="title">Pianifica un percorso</h1>
+      <p>Segui strade e sentieri esistenti e porta il percorso con te su iPhone.</p>
+    </div>
+    <div class="settings">
+      <div class="sports" role="radiogroup" aria-label="Attività">
+        <input type="radio" name="sport" id="s-run" value="run" checked><label for="s-run"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM6 10l3-3 4 1 3 4 3-1M13 8l-3 6 5 2 2 5M10 14l-2 4H4"/></svg>Corsa</label>
+        <input type="radio" name="sport" id="s-walk" value="walk"><label for="s-walk"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM6 14l1-4 5-2 3 4 3 1M12 8l-2 6 4 2 2 5M10 14l-1 4-3 3"/></svg>Camminata</label>
+        <input type="radio" name="sport" id="s-hike" value="hike"><label for="s-hike"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM12 8l-2 6 4 2 1 5M10 14l-2 4-3 3m7-13 3 4 4-2M20 7l-3 14M8 7l-2 6"/></svg>Escursione</label>
+        <input type="radio" name="sport" id="s-ride" value="ride"><label for="s-ride"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM8.5 16.8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM22.5 16.8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM12 17l-3-5 4-4 3 3h3"/></svg>Bici</label>
+      </div>
+      <div class="readout">
+        <p id="dist">0,00 km</p>
+        <p id="status" aria-live="polite">Fai clic sulla mappa per fissare il punto di partenza.</p>
+      </div>
+      <label class="field" for="name">Nome del percorso
+        <input id="name" type="text" maxlength="80" placeholder="Giro del mattino" autocomplete="off">
+      </label>
+      <div class="outputs">
+        <button id="send" type="button" disabled><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 5h2m-2 14h2"/></svg><span>Invia a iPhone</span></button>
+        <button id="download" type="button" aria-label="Scarica il file GPX" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>GPX</button>
+      </div>
+      <div class="edits">
+        <button type="button" id="undo" disabled><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h11a5 5 0 0 1 0 10h-2"/></svg>Annulla l’ultimo punto</button>
+        <button type="button" id="clear" disabled>Cancella percorso</button>
+      </div>
+      <a class="privacy" href="../../privacy-it.html#planner"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 1 1 10 0v2M5 10h14v9q0 2-2 2H7q-2 0-2-2Zm7 5v2"/></svg>Il percorso resta in questo browser</a>
+    </div>
+  </section>
+</main>
+<dialog id="qr" aria-labelledby="qr-title">
+  <form method="dialog"><button aria-label="Chiudi"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+  <h2 id="qr-title">Aprilo sul tuo iPhone</h2>
+  <p>Inquadra il codice con la fotocamera dell’iPhone per aprire il percorso.</p>
+  <div class="code" id="qr-code" role="img" aria-label="Codice QR del percorso"></div>
+  <p class="details">I punti sono nel link, dopo il simbolo #. Quando apri il link, il browser non invia quella parte.</p>
+  <p>Non hai ancora Aera? <a href="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-planner-it&amp;mt=8">Scarica su App Store</a></p>
+</dialog>
+<noscript><p>Al pianificatore serve JavaScript per visualizzare la mappa.</p></noscript>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-nav-it&amp;mt=8" data-hero="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-hero-it&amp;mt=8" data-closing="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-closing-it&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">Scarica Aera su iPhone</h2>
+  <p id="scan-help">Inquadra il codice con la fotocamera dell’iPhone per aprire la pagina di Aera su App Store.</p>
+  <img class="qr" src="../../assets/qr-it.svg" width="222" height="222" alt="Scarica su App Store">
+  <a class="get" href="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-hero-it&amp;mt=8">Apri l’App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">Inizia gratis, senza account.</p>
+</dialog>
+<script id="planner-copy" type="application/json">{"start":"Fai clic sulla mappa per fissare il punto di partenza.","startTouch":"Tocca la mappa per fissare il punto di partenza.","next":"Fai clic sul prossimo punto da cui vuoi passare.","nextTouch":"Tocca il prossimo punto da cui vuoi passare.","ready":"Trascina un punto per spostarlo o fai clic sulla mappa per aggiungerne altri.","readyTouch":"Trascina un punto per spostarlo o tocca la mappa per aggiungerne altri.","zoom":"Ingrandisci ancora la mappa per inserire un punto.","finding":"Ricerca del percorso","far":"Questi punti sono troppo distanti. Aggiungine uno in mezzo.","snap":"Non ci sono strade o sentieri vicino a questo punto.","nopath":"Nessun percorso tra questi punti. Prova più vicino a una strada o a un sentiero.","sport":"Nessun percorso adatto a questa attività tra i due punti.","offline":"Impossibile caricare la mappa. Controlla la connessione e riprova.","full":"Hai raggiunto il numero massimo di punti per un percorso.","long":"Aera accetta percorsi fino a 200 km. Rimuovi un punto per inviare il tuo.","fromLink":"Ecco il percorso creato sul computer. Aprilo in Aera per conservarlo.","open":"Apri in Aera","map":{"AttributionControl.ToggleAttribution":"Mostra o nascondi i crediti","AttributionControl.MapFeedback":"Invia un commento sulla mappa","GeolocateControl.FindMyLocation":"Trova la mia posizione","GeolocateControl.LocationNotAvailable":"Posizione non disponibile","Map.Title":"Mappa","Marker.Title":"Segnaposto sulla mappa","NavigationControl.ZoomIn":"Ingrandisci","NavigationControl.ZoomOut":"Riduci"}}</script>
+<script type="module" src="../app.mjs"></script>
+</body>
+</html>

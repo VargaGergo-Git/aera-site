@@ -1,0 +1,154 @@
+[
+  {
+    "version": "4.2",
+    "published": "2026-11-27T17:14:25Z",
+    "title": "A word beside your sleep score",
+    "changes": [
+      "Aera used to call a 95 “Excellent”. Now you can see if you got the sleep you needed.",
+      "Full night or short night? Open Sleep to compare the time you slept with your sleep need. If you met your need or came within half an hour, you’ll see “Full night”. If you fell more than 30 minutes short, you’ll see “Short night”.",
+      "Sleep debt on your Lock Screen. A full night can follow a string of short ones. Add the Sleep debt widget to your Lock Screen or Home Screen to see how much sleep you’re still catching up on.",
+      "Day and night. Movement and Vitals each have their own sky. Tap either screen to see it change from day to night.",
+      "Recovery and your cycle. Turn on “Your cycle” at the bottom of Recovery. Aera will compare your overnight readings with nights in the same half of your cycle.",
+      "Home, Sleep and Recovery now describe your day and leave decisions like when to go to bed to you.",
+      "Hold a card or a pinned number on Home and drag it into place.",
+      "If you only use an iPhone, Aera now explains which missing readings a watch or ring could add.",
+      "Race links now open the exact course the organiser drew.",
+      "Fixed a crash on Apple Watch and three issues that could make Aera quit or freeze."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v4-2"
+  },
+  {
+    "version": "4.1",
+    "published": "2026-11-25T07:39:46Z",
+    "title": "Offline maps and routes on Apple Watch",
+    "changes": [
+      "Download a city, region or country before you leave. You can still see the map when you lose signal.",
+      "Draw a route. Trace a rough line on the map with your finger. Aera follows paths and streets, then shows you the distance and climb. You can also ask for a loop by time or distance.",
+      "Follow it on your wrist. Open a route from your iPhone on Apple Watch to see the next turn. Set a pace or heart rate range and your watch will tap you when you drift outside it.",
+      "Pin up to four numbers on Home and hide sections you don’t use.",
+      "See estimated times for a 5K, 10K, half marathon or marathon based on your own runs.",
+      "Import lifts from Hevy or a Strong export."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v4-1"
+  },
+  {
+    "version": "4.0.1",
+    "published": "2026-11-12T00:13:34Z",
+    "title": "Fixed a freeze at launch",
+    "changes": [
+      "After the 4.0 update, Aera could freeze a few seconds after you opened it. I’ve fixed that and a rarer freeze in the route planner. I’m sorry if this happened to you."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v4-0-1"
+  },
+  {
+    "version": "4.0",
+    "published": "2026-11-09T22:37:07Z",
+    "title": "3D replays and workout effort",
+    "changes": [
+      "Open a run and tap Flyover. As the camera follows your route, you can see your distance, pace, heart rate and time change together.",
+      "A film of your run. Switch the camera angle or map style, then share a 20-second vertical video. In this version, sharing a Flyover with the Aera end card was free for any outing from the previous seven days.",
+      "How hard did it feel? Give a workout an effort rating from 1 to 10. With your permission, Aera saves it to Apple Health. Best efforts also tells you where this run ranks among your own.",
+      "Import a FIT, GPX or TCX file with its GPS track to replay a workout.",
+      "Mark illness or time away so Aera can take it into account when calculating your scores.",
+      "Start, pause or end a workout with Siri."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v4-0"
+  },
+  {
+    "version": "3.3",
+    "published": "2026-10-11T23:39:44Z",
+    "title": "City loops and blood pressure",
+    "changes": [
+      "Start a loop in a busy city centre, search for places or turn on drinking fountains. If you leave halfway through drawing a route, the map keeps your work.",
+      "Today gained three rings for Recovery, Stress and Strain. A long press reveals each score.",
+      "Blood pressure readings from Apple Health can be viewed by time of day, with morning and evening averages."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v3-3"
+  },
+  {
+    "version": "3.2",
+    "published": "2026-09-29T21:38:46Z",
+    "title": "Edit a route on the map",
+    "changes": [
+      "Picked the wrong side of the river? Drag that stretch to the other bank. A magnifier shows the path under your finger, and you can undo each change.",
+      "Flyover gained video sharing. Aera also kept the clock running on steep climbs and left Recovery blank when a watch missed a day."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v3-2"
+  },
+  {
+    "version": "3.1.1",
+    "published": "2026-09-26T23:07:53Z",
+    "title": "A fix for walks recorded on Apple Watch",
+    "changes": [
+      "A walk started on iPhone and recorded on Apple Watch now keeps its time and distance. Ending a workout on iPhone ends it on the watch too.",
+      "Suggested loops respect your route preferences for each sport. Fitness and Recovery open even with missing or duplicate readings."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v3-1-1"
+  },
+  {
+    "version": "3.1",
+    "published": "2026-09-26T07:37:35Z",
+    "title": "Suggested loops and spoken directions",
+    "changes": [
+      "Choose a distance and Aera suggests up to three loops from where you are. Spoken directions guide you even with the screen locked.",
+      "Open a GPX file from a message or Files, or record a route on Apple Watch with your iPhone at home."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v3-1"
+  },
+  {
+    "version": "3.0",
+    "published": "2026-09-20T10:32:28Z",
+    "title": "The Map tab and photos along your route",
+    "changes": [
+      "Aera’s fourth tab brings your past walks, runs and rides together on one map. Open an outing to see photos pinned to the spots where you took them.",
+      "Siri and Spotlight can find a workout or a night of sleep. New widgets show your steps, sleep stages and overnight vitals."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v3-0"
+  },
+  {
+    "version": "2.3",
+    "published": "2026-08-08T08:59:58Z",
+    "title": "Body age and monthly reviews",
+    "changes": [
+      "Body age estimates how old your body is and shows how much each factor adds or takes away. The monthly review brings together your sleep, steps and a replay of a standout workout.",
+      "The Field Guide opened up the methods behind the numbers, with research and the limits of each estimate."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v2-3"
+  },
+  {
+    "version": "1.3.5",
+    "published": "2026-04-29T16:11:37Z",
+    "title": "Smoother scrolling on ProMotion displays",
+    "changes": [
+      "Strain, Stress and Sleep scroll more smoothly on ProMotion displays. Aera also opens faster, with shorter transitions during setup and the first sync."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v1-3-5"
+  },
+  {
+    "version": "1.3",
+    "published": "2026-04-28T08:51:41Z",
+    "title": "Export workouts as a PDF",
+    "changes": [
+      "Save your entire workout library as one PDF. Tapping a bedtime reminder now takes you straight to Sleep."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v1-3"
+  },
+  {
+    "version": "1.2",
+    "published": "2026-04-26T03:34:55Z",
+    "title": "Bedtime reminders",
+    "changes": [
+      "Choose when you want to wake up and get an optional reminder the night before. Distance records gained a history and a PDF you could share."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v1-2"
+  },
+  {
+    "version": "1.0",
+    "published": "2026-04-21T20:11:18Z",
+    "title": "The first release",
+    "changes": [
+      "Aera launched on iPhone with sleep, readiness and workout details from Apple Health."
+    ],
+    "url": "https://aerahealth.app/whats-new.html#v1-0"
+  }
+]

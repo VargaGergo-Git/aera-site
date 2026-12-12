@@ -1,80 +1,55 @@
 # Aera
 
-> Aera (App Store name "Aera: Biological Age & HRV") is an iPhone and Apple Watch app that estimates your body age (biological age) from Apple Health, reads HRV, sleep and every run against your own usual range, and replays runs in 3D over the real ground. Every number in the app opens a short article that shows how it was worked out and where it stops being reliable. There is no account, and health numbers are worked out and kept on the iPhone.
+> Aera is an iPhone health app that uses your Apple Health history to put today’s numbers in context. You can see what changed overnight, how your walk compares with a typical Wednesday and where you ran your fastest mile. Your health numbers stay on your iPhone. No account.
 
-Facts, stated plainly:
+- **Name** · Aera. Listed on the App Store as Aera: Biological Age & HRV.
+- **Developer** · Gergő Varga, an independent iOS developer in Hungary.
+- **Platforms** · iPhone with iOS 26 or later. Optional Apple Watch app for watchOS 26 or later.
+- **Devices** · Start with steps and distance on an iPhone. A compatible watch or ring can share sleep and heart readings through Apple Health. Each reading depends on the data available.
+- **Availability** · Aera 1.0 came out on April 21, 2026. The latest release in this history is 4.2, released on November 27, 2026.
+- **Price** · Free to start. Premium is optional. The App Store shows local prices.
+- **Included** · See your scores for the last 30 days, your current Body age estimate and up to five saved routes. On a new installation, Flyover replays your latest workout with a route for free. If you already had free access to the last seven days of Flyovers, you keep it. Premium opens your full history and every Flyover.
+- **Privacy** · Your health numbers stay on your iPhone. No account. Aera has separate controls for usage analytics and crash reports.
+- **Category** · Health & Fitness. Aera is a wellness app. Body age and sleep stages are estimates. Aera does not diagnose or treat medical conditions.
 
-- Platform: iPhone and Apple Watch (reads Apple Health). Made by one person, Gergő Varga.
-- Price: free to download and free to use. Premium is optional (monthly, yearly with a 7-day trial, or a one-time purchase).
-- Free: Your scores every day with their last 30 days (recovery, stress, strain, sleep); body age; a route planner on real paths with turn-by-turn directions on iPhone or Apple Watch and five saved routes; every workout read and every personal best; the 3D replay of any workout with a GPS route from the last seven days; the last 30 days of every export.
-- Premium: Your whole history; body age month by month; the 3D replay of older workouts, as a video to share, and of a route before you go; more than five saved routes; the report for yourself and the longer reports for your doctor.
-- Privacy: no account, no sign-in, no language model in the app. Usage counts stay off until the user turns them on (in the UK and Switzerland, until the user turns them off), and neither they nor crash reports include health values.
-- Without an Apple Watch, Aera works from what the iPhone records (steps, workouts); reads that need overnight watch data wait until there is data.
-- Not a medical device. Watch measurements such as sleep stages are estimates.
-- Languages: English, Hungarian, German, Spanish and French in full; Italian, Japanese, Portuguese and Traditional Chinese in part.
+## Official sources
 
-## Main pages
+- [Aera for iPhone](https://aerahealth.app/) · Product tour and everyday examples
+- [Aera on the App Store](https://apps.apple.com/app/id6762456252) · Download, compatibility and local prices
+- [What is free?](https://aerahealth.app/#free) · Daily scores, saved routes, Flyover and optional Premium
+- [Aera press kit](https://aerahealth.app/press/#facts) · Developer, platform, limitations and original screenshots
+- [Privacy policy](https://aerahealth.app/privacy.html) · Apple Health, permissions and optional data sharing
+- [Terms](https://aerahealth.app/terms.html) · App terms and subscription conditions
+- [Help](https://aerahealth.app/support.html) · Apple Health, purchases and data controls. Contact hello@aerahealth.app
+- [Feature requests](https://aerahealth.app/requests.html) · Public suggestions and voting
+- [Aera in a minute](https://aerahealth.app/film/) · Nine illustrated examples, from two mornings to a hike in the Dolomites
+- [Release history](https://aerahealth.app/whats-new.html) · Public versions, dates and changes
+- [Answers and sources](https://aerahealth.app/llms-full.txt) · Product questions, support, examples, releases and reading list
+- [Public sitemap](https://aerahealth.app/sitemap.xml) · Canonical pages in every available language
 
-- [Aera homepage (English)](https://aerahealth.app/): what the app does, free and Premium, questions and answers
-- [Aera (Magyar)](https://aerahealth.app/hu.html): the homepage in Hungarian
-- [Aera (Deutsch)](https://aerahealth.app/de.html): the homepage in German
-- [Aera on the App Store](https://apps.apple.com/app/id6762456252): download
-- [Aera full text for AI agents](https://aerahealth.app/llms-full.txt): this file expanded with the homepage and its questions and answers, the Flyover page, free and Premium, a privacy summary and support, each with its URL
+## How Aera works
 
-## Field notes
+- [Heart rate variability and personal ranges](https://aerahealth.app/learn/how-aera-works-out-your-usual.html)
+- [Sleep need and sleep debt](https://aerahealth.app/learn/how-sleep-need-and-debt-work.html)
+- [How Aera works out Recovery](https://aerahealth.app/learn/how-aera-works-out-your-recovery-score.html)
+- [Movement and personal bests](https://aerahealth.app/#motion)
+- [3D Flyover and video sharing](https://aerahealth.app/flyover.html)
+- [Plan a route](https://aerahealth.app/plan/)
+- [What goes into a body age estimate](https://aerahealth.app/learn/how-body-age-works.html)
+- [HRV calculator](https://aerahealth.app/tools/hrv-baseline.html)
+- [Running distance calculator](https://aerahealth.app/tools/how-far.html)
+- [Field notes](https://aerahealth.app/learn/#field-notes)
+- [Field notes RSS](https://aerahealth.app/notes/feed.xml)
 
-- [Learn](https://aerahealth.app/learn/): articles on sleep, recovery, heart rate variability, training load and what a consumer watch can and cannot measure, with the research and the error bars left in; also in Hungarian, German and seven other languages
-- [Notes feed](https://aerahealth.app/notes/feed.xml): RSS
+## Local editions
 
-## Tools
-
-- [How far will I run?](https://aerahealth.app/tools/how-far.html): free calculator that turns time and pace into distance
-- [HRV baseline calculator](https://aerahealth.app/tools/hrv-baseline.html): works out your own usual HRV range from an Apple Health export or typed values, in the browser, with each step shown
-- [Milyen messzire futok?](https://aerahealth.app/tools/milyen-messze.html): the same calculator in Hungarian
-- [Wie weit laufe ich?](https://aerahealth.app/tools/wie-weit.html): the same calculator in German
-
-## Guides
-
-- [All guides](https://aerahealth.app/guides/): every guide in English, Hungarian and German
-- [How much sleep do I need?](https://aerahealth.app/guides/how-much-sleep-do-i-need.html): expert ranges (7+ hours, usually 7-9), why need is personal, why timing matters, how to find yours; also in Hungarian and German
-- [Apple Watch HRV normal range](https://aerahealth.app/guides/apple-watch-hrv-normal-range.html): why there is no single normal HRV, what Apple Watch measures (SDNN), why yours is low, and why your own range matters most
-- [Apple Watch HRV érték](https://aerahealth.app/guides/apple-watch-hrv-ertek.html): the same guide in Hungarian
-- [Apple Watch HRV Normalwert](https://aerahealth.app/guides/apple-watch-hrv-normalwert.html): the same guide in German
-- [What is a good sleep score on Apple Watch?](https://aerahealth.app/guides/what-is-a-good-sleep-score.html): Apple's 0-100 Sleep Score bands, what moves the score, and how Aera's own sleep score differs
-- [Apple Watch alváspontszám](https://aerahealth.app/guides/jo-alvas-pontszam.html): the same guide in Hungarian
-- [Guter Schlafscore auf der Apple Watch](https://aerahealth.app/guides/guter-schlafscore.html): the same guide in German
-- [Apple Watch sleep and training, no subscription needed](https://aerahealth.app/guides/apple-watch-sleep-and-training-without-a-subscription.html): what Apple Watch tracks on its own, what an app adds and costs (Aera is free to use, with optional Premium by month, year or a one-time Lifetime purchase), and when a dedicated strap suits better
-- [Whoop Alternative für Apple Watch: kein Abo nötig](https://aerahealth.app/guides/whoop-alternative-apple-watch.html): the same guide in German
-- [Zone 2 heart rate for running](https://aerahealth.app/guides/zone-2-heart-rate-running.html): four ways to find your own zone 2 range, running it with Apple Watch, why it feels slow, cardiac drift and the 80/20 research
-- [Zóna 2 pulzus](https://aerahealth.app/guides/zona-2-pulzus-futas.html): the same guide in Hungarian
-- [Zone 2 Puls berechnen](https://aerahealth.app/guides/zone-2-puls-laufen.html): the same guide in German
-- [Apple Watch resting heart rate](https://aerahealth.app/guides/apple-watch-resting-heart-rate.html): what is normal, why runners read lower, what raises it and when to see a doctor
-- [Nyugalmi pulzus normál érték](https://aerahealth.app/guides/nyugalmi-pulzus-apple-watch.html): the same guide in Hungarian
-- [Ruhepuls und Apple Watch](https://aerahealth.app/guides/ruhepuls-apple-watch.html): the same guide in German
-- [Apple Watch VO2 max](https://aerahealth.app/guides/apple-watch-vo2-max.html): how Cardio Fitness is estimated, how close it gets to a lab test, what is good for your age and how to raise it
-- [VO2 max Apple Watch (magyar)](https://aerahealth.app/guides/vo2-max-apple-watch-pontossag.html): the same guide in Hungarian
-- [VO2max Apple Watch Genauigkeit](https://aerahealth.app/guides/vo2max-apple-watch-genauigkeit.html): the same guide in German
-- [Replay a run in 3D on iPhone](https://aerahealth.app/flyover.html): Flyover, free for workouts from the last seven days
-- [Futás 3D visszajátszás iPhone-on](https://aerahealth.app/guides/futas-3d-visszajatszas.html): the 3D replay guide in Hungarian
-- [Lauf in 3D abspielen](https://aerahealth.app/guides/lauf-in-3d-abspielen.html): the 3D replay guide in German
-- [Should I run after a bad night's sleep?](https://aerahealth.app/guides/should-i-run-after-bad-sleep.html): what a short night, a raised resting heart rate and lower HRV against your own usual mean for today's run, with a rest, easy, normal or hard guide
-- [Fussak ma, ha rosszul aludtam?](https://aerahealth.app/guides/fussak-ha-rosszul-aludtam.html): the same guide in Hungarian
-- [Heute laufen nach schlechtem Schlaf?](https://aerahealth.app/guides/laufen-nach-schlechtem-schlaf.html): the same guide in German
-- [How to plan a running route](https://aerahealth.app/guides/plan-a-running-route.html): distance from your door, out-and-back, loop or point-to-point, how hills change your time, surface, light and water, how to estimate how long it takes, and how to follow a route turn by turn on iPhone and Apple Watch (free in Aera, even with no signal)
-- [Hogyan tervezz futóútvonalat?](https://aerahealth.app/guides/futoutvonal-tervezes.html): the same guide in Hungarian
-- [Laufroute planen: so geht's](https://aerahealth.app/guides/laufroute-planen.html): the same guide in German
-- [Aera with Garmin, Oura, WHOOP and other trackers](https://aerahealth.app/guides/aera-with-garmin-oura-whoop.html): Aera reads Apple Health, so it explains what any tracker writes there; what reaches it, what may not (HRV from Oura and WHOOP, Garmin routes), how to connect. Not yet tested on real Garmin, Oura or WHOOP accounts
-- [Az Aera Garminnal, Ourával, WHOOP-pal és más eszközökkel](https://aerahealth.app/guides/aera-garmin-oura-whoop-vel.html): the same guide in Hungarian
-- [Aera mit Garmin, Oura, WHOOP](https://aerahealth.app/guides/aera-mit-garmin-oura-whoop.html): the same guide in German
-- [Garmin data on iPhone, explained](https://aerahealth.app/guides/garmin-data-on-iphone-explained.html): why Garmin, Oura and WHOOP numbers differ from Apple Health (SDNN vs RMSSD, sleep stages and scores) and how to read them against your own normal
-- [Garmin-adatok az iPhone-on](https://aerahealth.app/guides/garmin-adatok-iphone-on.html): the same guide in Hungarian
-- [Garmin-Daten auf dem iPhone, erklärt](https://aerahealth.app/guides/garmin-daten-auf-dem-iphone-erklaert.html): the same guide in German
-- [Replay a Garmin run in 3D](https://aerahealth.app/guides/replay-a-garmin-run-in-3d.html): Garmin Connect sends runs to Apple Health without the route; export the FIT, GPX or TCX file (also from Polar, COROS, Suunto), open it in Aera 4.0 or later, and Aera keeps the route on the iPhone for the 3D replay
-- [Garmin-futás visszajátszása 3D-ben](https://aerahealth.app/guides/garmin-futas-3d-visszajatszasa.html): the same guide in Hungarian
-- [Einen Garmin-Lauf in 3D abspielen](https://aerahealth.app/guides/garmin-lauf-in-3d-abspielen.html): the same guide in German
-
-## Legal and support
-
-- [Privacy policy](https://aerahealth.app/privacy.html)
-- [Terms of use](https://aerahealth.app/terms.html)
-- [Support](https://aerahealth.app/support.html)
+- [English](https://aerahealth.app/) · [Answers and sources](https://aerahealth.app/llms-full.txt) · [Help](https://aerahealth.app/support.html) · [Learn](https://aerahealth.app/learn/) · [Guides](https://aerahealth.app/guides/) · [Releases](https://aerahealth.app/whats-new.html)
+- [Magyar](https://aerahealth.app/hu.html) · [Answers and sources](https://aerahealth.app/llms/hu.txt) · [Help](https://aerahealth.app/sugo.html) · [Learn](https://aerahealth.app/learn/hu/) · [Guides](https://aerahealth.app/guides/hu/) · [Releases](https://aerahealth.app/ujdonsagok.html)
+- [Deutsch](https://aerahealth.app/de.html) · [Answers and sources](https://aerahealth.app/llms/de.txt) · [Help](https://aerahealth.app/hilfe.html) · [Learn](https://aerahealth.app/learn/de/) · [Guides](https://aerahealth.app/guides/de/) · [Releases](https://aerahealth.app/neuigkeiten.html)
+- [Español](https://aerahealth.app/es.html) · [Answers and sources](https://aerahealth.app/llms/es.txt) · [Help](https://aerahealth.app/support-es.html) · [Learn](https://aerahealth.app/learn/es/) · [Guides](https://aerahealth.app/guides/es/) · [Releases](https://aerahealth.app/whats-new-es.html)
+- [Français](https://aerahealth.app/fr.html) · [Answers and sources](https://aerahealth.app/llms/fr.txt) · [Help](https://aerahealth.app/support-fr.html) · [Learn](https://aerahealth.app/learn/fr/) · [Guides](https://aerahealth.app/guides/fr/) · [Releases](https://aerahealth.app/whats-new-fr.html)
+- [Italiano](https://aerahealth.app/it.html) · [Answers and sources](https://aerahealth.app/llms/it.txt) · [Help](https://aerahealth.app/support-it.html) · [Learn](https://aerahealth.app/learn/it/) · [Guides](https://aerahealth.app/guides/it/) · [Releases](https://aerahealth.app/whats-new-it.html)
+- [日本語](https://aerahealth.app/ja.html) · [Answers and sources](https://aerahealth.app/llms/ja.txt) · [Help](https://aerahealth.app/support-ja.html) · [Learn](https://aerahealth.app/learn/ja/) · [Guides](https://aerahealth.app/guides/ja/) · [Releases](https://aerahealth.app/whats-new-ja.html)
+- [Português (Brasil)](https://aerahealth.app/pt-br.html) · [Answers and sources](https://aerahealth.app/llms/pt-br.txt) · [Help](https://aerahealth.app/support-pt-br.html) · [Learn](https://aerahealth.app/learn/pt-br/) · [Guides](https://aerahealth.app/guides/pt-br/) · [Releases](https://aerahealth.app/whats-new-pt-br.html)
+- [Português (Portugal)](https://aerahealth.app/pt-pt.html) · [Answers and sources](https://aerahealth.app/llms/pt-pt.txt) · [Help](https://aerahealth.app/support-pt-pt.html) · [Learn](https://aerahealth.app/learn/pt-pt/) · [Guides](https://aerahealth.app/guides/pt-pt/) · [Releases](https://aerahealth.app/whats-new-pt-pt.html)
+- [繁體中文](https://aerahealth.app/zh-hant.html) · [Answers and sources](https://aerahealth.app/llms/zh-hant.txt) · [Help](https://aerahealth.app/support-zh-hant.html) · [Learn](https://aerahealth.app/learn/zh-hant/) · [Guides](https://aerahealth.app/guides/zh-hant/) · [Releases](https://aerahealth.app/whats-new-zh-hant.html)

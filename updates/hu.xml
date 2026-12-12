@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xml:lang="hu" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://aerahealth.app/ujdonsagok.html</id>
+  <title>Újdonságok · Aera</title>
+  <updated>2026-11-27T17:14:25Z</updated>
+  <author>
+    <name>Aera</name>
+  </author>
+  <link rel="self" type="application/atom+xml" href="https://aerahealth.app/updates/hu.xml" />
+  <link rel="alternate" href="https://aerahealth.app/ujdonsagok.html" />
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v4-2</id>
+    <title>Aera 4.2 · Egy szó az alváspontszámod mellett</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v4-2" />
+    <updated>2026-11-27T17:14:25Z</updated>
+    <published>2026-11-27T17:14:25Z</published>
+    <summary>Eddig 95 pont mellett azt láttad, hogy „Kiváló”. Most azt is megtudod, aludtál-e eleget.
+
+Teljes vagy rövid éjszaka? Az Alvás oldalon egymás mellett látod, mennyit aludtál és mennyire volt szükséged. Ha eleget aludtál, vagy legfeljebb fél óra hiányzott, a felirat „Teljes éjszaka”. Ha ennél több hiányzott, „Rövid éjszaka”.
+
+Alvásadósság a zárolási képernyőn. Egy teljes éjszaka után is maradhat alvásadósságod. Tedd ki az új widgetet a zárolási képernyőre vagy a Főképernyőre, és látni fogod, mennyi alvást kell még bepótolnod.
+
+Nappal és éjjel. A Mozgás és az Életjelek oldalnak is saját tája van. Koppints valamelyikre a nappali és az éjszakai nézet közti váltáshoz.
+
+Regenerálódás és a ciklusod. Kapcsold be „A ciklusod” lehetőséget a Regenerálódás oldal alján. Az Aera így a ciklusod azonos felére eső éjszakákhoz hasonlítja az éjszakai értékeidet.
+
+Az Otthon, az Alvás és a Regenerálódás elmondja, milyen napod van. Azt, hogy mikor fekszel le, rád bízza.
+
+Tarts lenyomva egy kártyát vagy kitűzött számot az Otthon oldalon, majd húzd a helyére.
+
+Ha csak iPhone-t használsz, az üres helyeken most láthatod, mit tudna még mérni egy óra vagy egy gyűrű.
+
+A szervező linkjéről megnyitott versenypálya most pontosan a megrajzolt vonalat követi.
+
+Javítottam egy összeomlást az Apple Watchon, és három hibát, amitől az Aera leállhatott vagy lefagyhatott.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v4-1</id>
+    <title>Aera 4.1 · Offline térképek és útvonalak az Apple Watchon</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v4-1" />
+    <updated>2026-11-25T07:39:46Z</updated>
+    <published>2026-11-25T07:39:46Z</published>
+    <summary>Arra mész, ahol már nincs térerő? Indulás előtt töltsd le a város, a régió vagy akár az egész ország térképét.
+
+Útvonalrajzolás. Húzd végig az ujjad a térképen. Az Aera az utakhoz és ösvényekhez igazítja a vonalat, és megmutatja a távot és a szintemelkedést. Idő vagy táv alapján kört is kérhetsz.
+
+Útbaigazítás az órádon. Nyisd meg az iPhone-on tervezett útvonalat az Apple Watchon, és látod a következő kanyart. Ha beállítasz egy tempó- vagy pulzustartományt, az órád finoman jelez, amikor kilépsz belőle.
+
+Az Otthon oldalon legfeljebb négy számot tűzhetsz ki, és elrejtheted a ritkán használt részeket.
+
+A saját futásaid alapján kapsz becsült időt 5 és 10 km-re, félmaratonra és maratonra.
+
+A súlyzós edzéseidet a Hevyből vagy a Strongból exportált fájlból is betöltheted.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v4-0-1</id>
+    <title>Aera 4.0.1 · Javítottam az indításkori lefagyást</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v4-0-1" />
+    <updated>2026-11-12T00:13:34Z</updated>
+    <published>2026-11-12T00:13:34Z</published>
+    <summary>A 4.0-s frissítés után az Aera néhány másodperccel az indítás után lefagyhatott. Ezt és az útvonaltervező egy ritkább hibáját is javítottam. Sajnálom, ha nálad is előfordult.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v4-0</id>
+    <title>Aera 4.0 · 3D-s visszajátszás és az edzés értékelése</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v4-0" />
+    <updated>2026-11-09T22:37:07Z</updated>
+    <published>2026-11-09T22:37:07Z</published>
+    <summary>Nyiss meg egy futást, és koppints a Flyover gombra. Ahogy a kamera követi az útvonalat, együtt változik a táv, a tempó, a pulzus és az eltelt idő.
+
+Film a futásodról. Válts kameraállást vagy térképstílust, majd oszd meg a 20 másodperces álló videót. Ebben a verzióban az előző hét nap bármelyik edzésének Flyover-videóját ingyen megoszthattad az Aera záróképével.
+
+Mennyire volt nehéz? Értékeld az edzést 1-től 10-ig. Ha engedélyezed, az Aera elmenti az értéket az Apple Egészségbe. Azt is láthatod, hányadik legjobb futásod volt ez a korábbiakhoz képest.
+
+GPS-nyomvonalat tartalmazó FIT-, GPX- vagy TCX-fájlból is visszanézheted az edzést.
+
+Jelöld a betegséget vagy a távollétet, hogy az Aera számolhasson vele a pontszámoknál.
+
+Sirivel is elindíthatod, szüneteltetheted vagy befejezheted az edzést.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v3-3</id>
+    <title>Aera 3.3 · Városi körök és vérnyomás</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v3-3" />
+    <updated>2026-10-11T23:39:44Z</updated>
+    <published>2026-10-11T23:39:44Z</published>
+    <summary>Már a belvárosból indulva is tervezhetsz kört. Keress egy helyet vagy kapcsold be az ivókutakat. Ha félbehagyod a rajzolást, a térképen ott vár a megkezdett útvonal.
+
+Három gyűrű mutatja a regenerálódást, a stresszt és a terhelést. Hosszan megérintve a pontszám is látszik.
+
+Az Apple Egészségből beolvasott vérnyomásértékeket napszak szerint is megnézheted, reggeli és esti átlaggal.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v3-2</id>
+    <title>Aera 3.2 · Útvonal szerkesztése a térképen</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v3-2" />
+    <updated>2026-09-29T21:38:46Z</updated>
+    <published>2026-09-29T21:38:46Z</published>
+    <summary>A folyó másik partján futnál? Húzd át oda az útvonal adott szakaszát. Nagyító mutatja az ujjad alatti utat, és minden változtatást visszavonhatsz.
+
+A Flyover videóként is megosztható lett. Meredek emelkedőn tovább ketyeg az óra, és a Regenerálódás üres marad, ha egy nap kimarad a mérésből.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v3-1-1</id>
+    <title>Aera 3.1.1 · Az Apple Watchon rögzített séták javítása</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v3-1-1" />
+    <updated>2026-09-26T23:07:53Z</updated>
+    <published>2026-09-26T23:07:53Z</published>
+    <summary>Az iPhone-on indított, Apple Watchon rögzített séta ideje és távja megmarad. Ha a telefonodon befejezed az edzést, az órádon is leáll.
+
+A javasolt körök sportáganként követik a beállításaidat. A Fitnesz és a Regenerálódás hiányos vagy ismétlődő adatokkal is megnyílik.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v3-1</id>
+    <title>Aera 3.1 · Javasolt körök és hangos útbaigazítás</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v3-1" />
+    <updated>2026-09-26T07:37:35Z</updated>
+    <published>2026-09-26T07:37:35Z</published>
+    <summary>Add meg a távot, az Aera pedig akár három kört is javasol onnan, ahol vagy. A hangos útbaigazítást lezárt képernyőnél is hallod.
+
+Nyiss meg egy GPX-fájlt az üzeneteidből vagy a Fájlokból. Az Apple Watch az iPhone nélkül is rögzíti az útvonalat.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v3-0</id>
+    <title>Aera 3.0 · A Térkép lap és az útközben készült fotók</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v3-0" />
+    <updated>2026-09-20T10:32:28Z</updated>
+    <published>2026-09-20T10:32:28Z</published>
+    <summary>A negyedik lapon egy térképen látod a sétáidat, futásaidat és kerékpározásaidat. Nyiss meg egy edzést, és ott találod a fotókat, ahol készítetted őket.
+
+Sirivel és a Spotlight keresővel megkereshetsz egy éjszakát vagy edzést. Új widgetek mutatják a lépéseidet, az alvásfázisaidat és az éjszakai életjeleidet.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v2-3</id>
+    <title>Aera 2.3 · Testkor és havi visszatekintés</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v2-3" />
+    <updated>2026-08-08T08:59:58Z</updated>
+    <published>2026-08-08T08:59:58Z</published>
+    <summary>A Testkor a becslés mellett megmutatja, mennyit ad hozzá vagy vesz el belőle egy-egy tényező. A havi visszatekintésben az alvásod, a lépéseid és egy emlékezetes edzés visszajátszása is helyet kapott.
+
+Az útmutatóban elolvashatod, hogyan számol az Aera, milyen kutatásokra támaszkodik, és hol vannak a becslések határai.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v1-3-5</id>
+    <title>Aera 1.3.5 · Gördülékenyebb görgetés ProMotion kijelzőn</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v1-3-5" />
+    <updated>2026-04-29T16:11:37Z</updated>
+    <published>2026-04-29T16:11:37Z</published>
+    <summary>A Terhelés, a Stressz és az Alvás gördülékenyebben görgethető a ProMotion kijelzőkön. Az Aera gyorsabban nyílik meg, az első beállítás és a szinkronizálás animációi rövidebbek.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v1-3</id>
+    <title>Aera 1.3 · Edzések exportálása PDF-be</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v1-3" />
+    <updated>2026-04-28T08:51:41Z</updated>
+    <published>2026-04-28T08:51:41Z</published>
+    <summary>Az összes edzésedet egyetlen PDF-be mentheted. A lefekvési emlékeztetőre koppintva most egyből az Alvás oldal nyílik meg.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v1-2</id>
+    <title>Aera 1.2 · Lefekvési emlékeztető</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v1-2" />
+    <updated>2026-04-26T03:34:55Z</updated>
+    <published>2026-04-26T03:34:55Z</published>
+    <summary>Add meg, mikor szeretnél felkelni, és ha kéred, előző este emlékeztetőt kapsz. A távrekordok mellé előzmények és megosztható PDF került.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/ujdonsagok.html#v1-0</id>
+    <title>Aera 1.0 · Az első kiadás</title>
+    <link href="https://aerahealth.app/ujdonsagok.html#v1-0" />
+    <updated>2026-04-21T20:11:18Z</updated>
+    <published>2026-04-21T20:11:18Z</published>
+    <summary>Az Aera iPhone-on indult. Az Apple Egészség adataiból egy helyen mutatta meg az alvásodat, a terhelhetőségedet és az edzéseidet.</summary>
+  </entry>
+</feed>

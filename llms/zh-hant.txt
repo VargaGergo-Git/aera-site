@@ -1,0 +1,432 @@
+# Aera · 繁體中文
+
+兩晚都睡了 7 小時 46 分鐘，為什麼醒來時的恢復分數卻不一樣？從心率到呼吸，Aera 會顯示哪些夜間數值有變化，以及這些數值和你過去的紀錄有什麼不同。
+
+Aera 會讀取 iPhone、手錶或智慧戒指記錄在「健康」App 裡的資料。你能看出哪些項目已累積足夠的紀錄可以比較，哪些還需要時間才能看出平常的規律。點一下數字，就能看到計算依據和估計值的限制。
+
+在步道上，Aera 可以幫你規劃路線。回到家，用 Flyover 以 3D 重溫跑步、步行或騎車的過程。沿著上坡路段，看看一路上的配速和心率怎麼變化。
+
+Aera 由 Gergő Varga 在匈牙利獨立開發。可以免費開始使用，也能選擇升級到 Premium。健康資料留在你的 iPhone 上。不需要帳號。
+
+[Aera](https://aerahealth.app/zh-hant.html) · [開啟 App Store](https://apps.apple.com/app/id6762456252)
+
+## [媒體專區](https://aerahealth.app/press/zh-hant/#facts)
+
+- **名稱** · Aera。在美國 App Store 上架的名稱為「Aera: Biological Age & HRV」。
+- **開發者** · Gergő Varga，來自匈牙利的獨立 iOS 開發者。
+- **支援平台** · 搭載 iOS 26 或以上版本的 iPhone。也可搭配 Apple Watch 版 App，需使用 watchOS 26 或以上版本。
+- **支援裝置** · 只要有 iPhone 記錄的步數和距離就能開始使用。相容的手錶或智慧戒指可以透過「健康」App 分享睡眠和心率紀錄。能顯示哪些數值，取決於有哪些資料。
+- **發行資訊** · Aera 1.0 於 2026 年 4 月 21 日 推出。這份紀錄中的最新版本是 4.2，於 2026 年 11 月 27 日 推出。
+- **價格** · 免費開始使用，可自行選擇是否升級到 Premium。當地價格請見 App Store。
+- **包含哪些功能** · 可以查看最近 30 天的每日分數和目前估計的身體年齡，還能儲存最多 5 條路線。第一次安裝 Aera，可以用 Flyover 免費重溫最近一次有路線紀錄的訓練。如果你原本就能免費觀看最近 7 天的 Flyover，現在仍可繼續享有這項權益。使用 Premium 可以查看完整紀錄和所有 Flyover。
+- **隱私權** · 健康資料留在你的 iPhone 上。不需要帳號。你可以在 Aera 分別設定是否分享使用情況分析資料和傳送當機報告。
+- **類別** · 健康與健身。Aera 是日常健康管理 App。身體年齡和睡眠階段都是估計值。Aera 無法診斷或治療疾病。
+
+[隱私權](https://aerahealth.app/privacy-zh-hant.html) · [使用條款](https://aerahealth.app/terms-zh-hant.html) · [功能建議](https://aerahealth.app/requests-zh-hant.html) · hello@aerahealth.app
+
+## [認識 Aera](https://aerahealth.app/zh-hant.html#faq)
+
+### [Aera 是什麼？](https://aerahealth.app/zh-hant.html#what-is-aera)
+
+Aera 是一款 iPhone 上的健康與健身 App，會將今天的睡眠、心率和活動量，與「健康」App 裡的過往紀錄相比。點一下數字，就能看到計算依據。你也能用 3D 重溫有 GPS 路線的訓練。需要 iOS 26 或以上版本。
+
+### [需要 Apple Watch 嗎？](https://aerahealth.app/zh-hant.html#apple-watch)
+
+不用。Aera 會讀取 iPhone 上「健康」App 的資料。只要有步數和訓練紀錄就能開始使用。搭配相容的手錶、智慧戒指或 App，還能加入睡眠和心率資料。需要這些資料才能計算的項目會等到有紀錄後才顯示。
+
+### [哪些功能免費？](https://aerahealth.app/zh-hant.html#free)
+
+可以免費查看最近 30 天的每日分數和目前的身體年齡，還能儲存最多 5 條路線。第一次安裝 Aera，可以用 Flyover 免費重溫最近一次有路線紀錄的訓練。如果你原本就能免費觀看最近 7 天的 Flyover，現在仍可繼續享有這項權益。使用 Premium 可以查看完整紀錄、重溫更早的 Flyover，並追蹤身體年齡的變化。
+
+### [恢復分數會參考哪些資料？](https://aerahealth.app/zh-hant.html#recovery-score)
+
+Aera 會把睡眠時的心率變異（HRV）、靜止心率等資料和過去的紀錄相比。睡眠分數反映的是當晚睡得如何，所以兩個分數可能不同。
+
+### [身體年齡是怎麼估算的？](https://aerahealth.app/zh-hant.html#body-age)
+
+Aera 會將心適能、活動量、靜止心率和睡眠等資料，與已發表的群體統計資料相比。你可以看到各項數值對估計結果的影響。身體年齡只用來了解日常健康狀況，不能當作醫療評估。
+
+### [我的資料會去哪裡？](https://aerahealth.app/zh-hant.html#health-data)
+
+Aera 在你的 iPhone 上計算分數。你可以選擇讓 Aera 讀取「健康」App 裡的哪些資料，也能決定要匯出或分享哪些內容。不需要建立帳號就能使用。
+
+## [使用說明](https://aerahealth.app/support-zh-hant.html)
+
+### [怎麼連接「健康」App？](https://aerahealth.app/support-zh-hant.html#connect)
+
+在 Aera 打開「設定」›「Apple Health」›「連接 Apple Health」，選擇想分享的類別。之後想要更改時，在 iPhone 上打開「健康」App，點一下個人照片，再到「隱私權」下方的「App」選擇 Aera。
+
+### [為什麼少了一晚的睡眠或一次訓練紀錄？](https://aerahealth.app/support-zh-hant.html#missing)
+
+先在「健康」App 裡找找看。如果那裡也沒有，請打開當初記錄的 App，讓它完成同步。如果已有紀錄，請確認 Aera 有權讀取「睡眠」或「體能訓練」。重新打開 Aera，往下拉就能更新。
+
+### [需要 Apple Watch 嗎？](https://aerahealth.app/support-zh-hant.html#watch)
+
+不用。iPhone 可以記錄步數和距離。能將資料寫入「健康」App 的手錶或智慧戒指，還可以記錄睡眠和心率。Aera 能顯示哪些項目，取決於裝置分享了哪些資料。
+
+### [為什麼 Aera 顯示「還在學習」？](https://aerahealth.app/support-zh-hant.html#learning)
+
+Aera 會從過去的紀錄找出你的規律。每個項目都要累積足夠的白天或夜間紀錄，才有比較的意義。如果「健康」App 已經有這些紀錄，有些項目一開始就能比較。
+
+### [睡得一樣久，為什麼恢復分數不同？](https://aerahealth.app/support-zh-hant.html#recovery)
+
+睡眠時間相同，夜間的心率、心率變異（HRV）、呼吸和手腕溫度還是可能不一樣。打開「恢復」，就能看到哪些數值超出自己平常的範圍。
+
+### [身體年齡算是醫療評估結果嗎？](https://aerahealth.app/support-zh-hant.html#medical)
+
+不是。身體年齡是根據 Aera 能讀取的測量資料估算的。Aera 是日常健康管理 App，無法診斷或治療疾病。如果擔心自己的健康，請諮詢醫療專業人員。
+
+### [哪些功能免費？](https://aerahealth.app/support-zh-hant.html#free)
+
+可以查看最近 30 天的每日分數和目前估計的身體年齡，還能儲存最多 5 條路線。第一次安裝 Aera，可以用 Flyover 免費重溫最近一次有路線紀錄的訓練。如果你原本就能免費觀看最近 7 天的 Flyover，現在仍可繼續享有這項權益。使用 Premium 可以查看完整紀錄和所有 Flyover。
+
+### [怎麼回復購買項目？](https://aerahealth.app/support-zh-hant.html#restore)
+
+請確認已登入購買時使用的 Apple 帳號。在 Aera 打開「設定」›「Premium」›「回復購買」。
+
+### [怎麼取消訂閱？](https://aerahealth.app/support-zh-hant.html#cancel)
+
+在 iPhone 打開「設定」，點一下你的姓名，再選擇「訂閱項目」›「Aera」›「取消訂閱」。如果有顯示到期日，卻沒有取消按鈕，表示已經取消訂閱。刪除 App 不會取消訂閱。
+
+### [可以申請退款嗎？](https://aerahealth.app/support-zh-hant.html#refund)
+
+App Store 購買項目的退款申請由 Apple 處理。請登入 reportaproblem.apple.com，選擇「要求退款」，再選取 Aera 的購買項目。是否符合退款資格由 Apple 決定。
+
+### [需要帳號嗎？誰能看到我的健康資料？](https://aerahealth.app/support-zh-hant.html#privacy)
+
+不需要 Aera 帳號。健康資料留在你的 iPhone 上。到「設定」›「隱私權」，可以分別設定「分享分析資料」和「傳送當機報告」。如果要分享匯出的資料，由你決定分享給誰。
+
+### [怎麼匯出資料？](https://aerahealth.app/support-zh-hant.html#export)
+
+在 Aera 打開「設定」›「輸出資料」，選好日期範圍，再選擇 PDF 報告、試算表或 JSON 檔案。iPhone 會建立檔案，讓你儲存或分享。
+
+### [「刪除所有資料」會刪掉哪些內容？](https://aerahealth.app/support-zh-hant.html#delete)
+
+在 Aera 選擇「設定」›「隱私權」›「刪除所有資料」，會移除 Aera 儲存在 iPhone、手錶和小工具中的資料，包括設定、路線、照片和匯出的檔案。這個操作無法復原。「健康」App 會保留原本的紀錄。手機上會留下一組查詢碼，方便你另外申請刪除當機和使用紀錄。
+
+### [怎麼申請刪除當機或使用紀錄？](https://aerahealth.app/support-zh-hant.html#erasure)
+
+在 Aera 打開「設定」›「隱私權」›「你的隱私紀錄」›「申請刪除資料」。Aera 會備好一封含有查詢碼的電子郵件。確認內容後寄出，就能提出申請。不必附上任何健康資料。
+
+## [Aera 路線規劃工具](https://aerahealth.app/plan/zh-hant/)
+
+在地圖上沿著實際道路和步道規劃路線。用 QR 碼傳到 iPhone，或下載 GPX 檔案。免費使用，不必註冊。
+
+[隱私權](https://aerahealth.app/privacy-zh-hant.html#planner)
+
+## [Flyover](https://aerahealth.app/flyover-zh-hant.html#your-route)
+
+### 哪些訓練可以重播？
+
+打開一筆有 GPS 路線的步行、跑步、健行或騎車紀錄，點一下 Flyover。線條會沿著裝置儲存的路線前進。沒有路線的室內訓練無法在地圖上重播。
+
+### 用其他手錶記錄的跑步也能重播嗎？
+
+先確認訓練紀錄裡有路線。有些 App 只會把訓練紀錄傳到「健康」App，沒有一起傳送 GPS 軌跡。這時可以把含有路線的原始活動檔案匯入 Aera。
+
+### 哪些 Flyover 可以免費看？
+
+第一次安裝 Aera，可以免費重溫最近一次有路線紀錄的訓練。如果你原本就能免費觀看最近 7 天的 Flyover，現在仍可繼續享有這項權益。已免費重播過的行程，之後在同一部 iPhone 上也能免費重播。使用 Premium 可以查看完整紀錄，還能在出發前從空中預覽規劃好的路線。
+
+### 可以分享成影片嗎？
+
+可以。打開訓練紀錄，選擇「分享」，再選「Flyover 影片」。免費重播也能分享附有 Aera 片尾的影片。Premium 影片則會在片尾顯示這次訓練的各項總計。傳送前，請先確認路線和想分享的細節。
+
+## [一分鐘認識 Aera](https://aerahealth.app/film/zh-hant/)
+
+畫面使用範例資料。
+
+### [睡得一樣久，恢復程度卻不同。](https://aerahealth.app/film/zh-hant/#mornings)
+
+兩晚都睡了 7 小時 46 分鐘。週六的恢復分數是 89 分，週一則是 81 分。Aera 也會把睡眠期間的心跳和呼吸納入考量。
+
+### [71 毫秒算正常嗎？](https://aerahealth.app/film/zh-hant/#range)
+
+對這個人來說很平常。從過去的夜間紀錄來看，平常範圍是 58 到 71 毫秒，71 毫秒正好是上限。
+
+### [比平常的週三走得更多。](https://aerahealth.app/film/zh-hant/#steps)
+
+今天到目前為止走了 4,622 步。Aera 會把今天的步數和以往週三同一時間的累計步數相比。
+
+### [登上 Seceda](https://aerahealth.app/film/zh-hant/#climb)
+
+沿著多洛米蒂山脈的環狀步道走一圈，全長 10.23 公里。看看沿途哪裡上坡、哪裡下坡。
+
+### [從空中重溫這條路](https://aerahealth.app/film/zh-hant/#flyover)
+
+Flyover 會沿著你記錄的路線飛行。順著步道前進，還能看到你當時停下來拍照的地方。
+
+### [快了 1 分 39 秒](https://aerahealth.app/film/zh-hant/#record)
+
+你花了 23 分 40 秒跑完 5 公里。Aera 比對過去的跑步紀錄，發現這次比原本的個人最佳紀錄快了 1 分 39 秒。
+
+### [相差 4 分鐘](https://aerahealth.app/film/zh-hant/#night)
+
+Aera 估計週一需要睡 7 小時 50 分鐘，手錶記錄到的睡眠時間是 7 小時 46 分鐘。
+
+### [有愛心圖示的花瓣](https://aerahealth.app/film/zh-hant/#heart)
+
+在這個例子中，靜止心率讓推算出的身體年齡年輕了 4 個月。點開花朵，看看還有哪些因素會影響估算結果。
+
+### [Aera 懂你平常的狀態。也告訴你每個數字怎麼算。](https://aerahealth.app/film/zh-hant/#aera)
+
+健康資料留在你的 iPhone 上。不需要帳號。
+
+## [最新消息](https://aerahealth.app/whats-new-zh-hant.html)
+
+[Atom](https://aerahealth.app/updates/zh-hant.xml) · [JSON](https://aerahealth.app/updates/zh-hant.json)
+
+### [Aera 4.2 · 睡眠分數旁多了一句話](https://aerahealth.app/whats-new-zh-hant.html#v4-2)
+
+2026-11-27
+
+- 以前，睡眠分數 95 分會顯示「極佳」。現在，你可以直接看出自己有沒有睡夠。
+- 「整晚足夠」還是「稍短的一晚」？打開「睡眠」，就能比較實際睡眠時間和睡眠需求。睡足了，或差距在 30 分鐘以內，會顯示「整晚足夠」。如果少睡超過 30 分鐘，則會顯示「稍短的一晚」。
+- 在鎖定畫面查看睡眠負債。連續幾晚沒睡夠，之後就算睡足一晚，也可能還欠些睡眠。把「睡眠負債」小工具加到鎖定畫面或主畫面，就能看到還差多少。
+- 白天與夜晚。「活動」和「生命徵象」各有一片天空。點一下其中一個畫面，看看天空從白天變成夜晚。
+- 恢復與生理週期。在「恢復」頁面最下方開啟「你的週期」。Aera 會依照你目前在生理週期的前半段或後半段，將夜間數值與過去同一階段的紀錄相比。
+- 「首頁」、「睡眠」和「恢復」會告訴你今天的狀態。幾點上床之類的決定，留給你自己。
+- 在「首頁」按住卡片或釘選的數字，就能拖到想放的位置。
+- 如果你只用 iPhone，Aera 會說明哪些缺少的數值可以透過手錶或智慧戒指取得。
+- 現在點開賽事連結，就能看到主辦單位畫的原始路線。
+- 修正了 Apple Watch 上的 1 個當機問題，以及另外 3 個可能讓 Aera 意外關閉或卡住的問題。
+
+### [Aera 4.1 · 離線地圖與 Apple Watch 路線](https://aerahealth.app/whats-new-zh-hant.html#v4-1)
+
+2026-11-25
+
+- 出發前，先下載城市、地區或國家的地圖。就算收不到訊號，還是能查看地圖。
+- 畫出路線。用手指在地圖上畫出大致走向，Aera 就會沿著步道和街道規劃路線，顯示距離和爬升。也可以指定時間或距離，請 Aera 規劃一條環線。
+- 抬起手腕看路線。在 Apple Watch 上打開從 iPhone 傳來的路線，就能看到下一個轉彎。設定配速或心率範圍後，一旦超出範圍，手錶就會輕點手腕提醒你。
+- 在「首頁」最多可釘選 4 個數字，也能隱藏用不到的區塊。
+- 根據你自己的跑步紀錄，估算 5 公里、10 公里、半馬或全馬的完賽時間。
+- 可以從 Hevy 匯入重量訓練紀錄，也能使用 Strong 匯出的檔案。
+
+### [Aera 4.0.1 · 修正開啟時畫面卡住的問題](https://aerahealth.app/whats-new-zh-hant.html#v4-0-1)
+
+2026-11-12
+
+- 更新到 4.0 後，Aera 有時會在開啟幾秒後卡住。我已經修正這個問題，也處理了規劃路線時偶爾卡住的情況。如果你遇到了這些問題，很抱歉造成困擾。
+
+### [Aera 4.0 · 3D 重播與訓練強度](https://aerahealth.app/whats-new-zh-hant.html#v4-0)
+
+2026-11-09
+
+- 打開一筆跑步紀錄，點一下 Flyover。鏡頭沿著路線前進時，就能一起看到距離、配速、心率和時間的變化。
+- 把這趟跑步變成影片。切換鏡頭角度或地圖樣式，再分享一段 20 秒的直式影片。在這個版本中，只要保留 Aera 片尾，就能免費分享最近 7 天內任何一次戶外訓練的 Flyover。
+- 這次有多吃力？用 1 到 10 分記下這次訓練的體感強度。經你允許，Aera 會把分數存進「健康」App。「最佳表現」也會告訴你這趟跑步在自己的紀錄中排第幾。
+- 匯入含有 GPS 軌跡的 FIT、GPX 或 TCX 檔案，就能重播訓練紀錄。
+- 標記生病或出門在外的日子，Aera 計算分數時就會把這些情況考慮進去。
+- 用 Siri 開始、暫停或結束訓練。
+
+### [Aera 3.3 · 市區環線與血壓](https://aerahealth.app/whats-new-zh-hant.html#v3-3)
+
+2026-10-11
+
+- 可以從熱鬧的市中心規劃環線、搜尋地點，或顯示飲水機的位置。路線畫到一半離開，地圖也會保留已經畫好的部分。
+- 「今天」新增了恢復、壓力和負荷 3 個圓環。按住圓環就能看到各項分數。
+- 可以分時段查看「健康」App 的血壓紀錄，也能看到早晚的平均值。
+
+### [Aera 3.2 · 在地圖上編輯路線](https://aerahealth.app/whats-new-zh-hant.html#v3-2)
+
+2026-09-29
+
+- 路線畫錯邊了嗎？把那一段拖到河的對岸就好。放大鏡會顯示手指下方的路，每一步修改都能復原。
+- Flyover 新增了影片分享功能。現在爬陡坡時會繼續計時。如果手錶少記了一天，「恢復」就會留白。
+
+### [Aera 3.1.1 · 修正 Apple Watch 步行紀錄的問題](https://aerahealth.app/whats-new-zh-hant.html#v3-1-1)
+
+2026-09-26
+
+- 在 iPhone 開始、用 Apple Watch 記錄的步行，現在會保留時間和距離。在 iPhone 結束訓練時，手錶上的訓練也會一起結束。
+- Aera 會依照各項運動的路線偏好來建議環線。即使有數值遺漏或重複，也能打開「體能」和「恢復」。
+
+### [Aera 3.1 · 環線建議與語音導航](https://aerahealth.app/whats-new-zh-hant.html#v3-1)
+
+2026-09-26
+
+- 選好距離，Aera 會從你所在的位置規劃最多 3 條環線。即使鎖定螢幕，也能聽到語音導航。
+- 可以從「訊息」或「檔案」打開 GPX 檔案。就算把 iPhone 留在家裡，也能用 Apple Watch 記錄路線。
+
+### [Aera 3.0 · 「地圖」標籤頁與沿途照片](https://aerahealth.app/whats-new-zh-hant.html#v3-0)
+
+2026-09-20
+
+- Aera 的第 4 個標籤頁把過去步行、跑步和騎車的路線放在同一張地圖上。打開一筆紀錄，就能看到照片標在當時拍攝的地點。
+- 用 Siri 和 Spotlight 就能找出某一次訓練或某一晚的睡眠紀錄。新的小工具可以顯示步數、睡眠階段和夜間生命徵象。
+
+### [Aera 2.3 · 身體年齡與每月回顧](https://aerahealth.app/whats-new-zh-hant.html#v2-3)
+
+2026-08-08
+
+- 「身體年齡」會估算你的身體相當於幾歲，並顯示各項因素讓估計值增加或減少多少。每月回顧會整理睡眠和步數，並重播一次特別出色的訓練。
+- 「指南」介紹各項數字的計算方式、背後的研究，以及每種估計方法的限制。
+
+### [Aera 1.3.5 · 在 ProMotion 顯示器上捲動更流暢](https://aerahealth.app/whats-new-zh-hant.html#v1-3-5)
+
+2026-04-29
+
+- 使用 ProMotion 顯示器時，「負荷」、「壓力」和「睡眠」頁面捲動起來更流暢。Aera 開啟更快，初始設定和第一次同步時的畫面切換也更快。
+
+### [Aera 1.3 · 將訓練紀錄匯出成 PDF](https://aerahealth.app/whats-new-zh-hant.html#v1-3)
+
+2026-04-28
+
+- 可以把所有訓練紀錄存成一份 PDF。現在點一下就寢提醒，就能直接打開「睡眠」。
+
+### [Aera 1.2 · 就寢提醒](https://aerahealth.app/whats-new-zh-hant.html#v1-2)
+
+2026-04-26
+
+- 選好起床時間，還能設定在前一晚收到就寢提醒。各距離的最佳成績現在可以回顧歷次紀錄，也能用 PDF 分享。
+
+### [Aera 1.0 · 第一版](https://aerahealth.app/whats-new-zh-hant.html#v1-0)
+
+2026-04-21
+
+- Aera 在 iPhone 上推出了。透過「健康」App 的資料，就能查看睡眠、準備度和訓練詳情。
+
+## [實用指南](https://aerahealth.app/guides/zh-hant/)
+
+- [HRV 基準值計算機](https://aerahealth.app/tools/hrv-baseline-zh-hant.html)
+- [我會跑多遠？](https://aerahealth.app/tools/how-far-zh-hant.html)
+- [我需要睡幾個小時？](https://aerahealth.app/guides/how-much-sleep-do-i-need-zh-hant.html)
+- [睡眠分數多少才算好？](https://aerahealth.app/guides/what-is-a-good-sleep-score-zh-hant.html)
+- [昨晚沒睡好，今天還能跑步嗎？](https://aerahealth.app/guides/should-i-run-after-bad-sleep-zh-hant.html)
+- [晚上喝了酒，睡眠會有什麼變化？](https://aerahealth.app/guides/alcohol-sleep-heart-rate-apple-watch-zh-hant.html)
+- [Apple Watch 的心率變異（HRV）多少算正常？](https://aerahealth.app/guides/apple-watch-hrv-normal-range-zh-hant.html)
+- [我的靜止心率為什麼變了？](https://aerahealth.app/guides/apple-watch-resting-heart-rate-zh-hant.html)
+- [從手錶的紀錄能看出身體年齡嗎？](https://aerahealth.app/guides/biological-age-apple-watch-zh-hant.html)
+- [Apple Watch 提醒我可能有高血壓，接下來該怎麼辦？](https://aerahealth.app/guides/apple-watch-hypertension-notification-zh-hant.html)
+- [怎麼記錄血壓，方便醫師判讀？](https://aerahealth.app/guides/blood-pressure-log-for-your-doctor-zh-hant.html)
+- [怎麼規劃跑步路線？](https://aerahealth.app/guides/plan-a-running-route-zh-hant.html)
+- [跑步時，怎麼找出自己的 Zone 2 心率範圍？](https://aerahealth.app/guides/zone-2-heart-rate-running-zh-hant.html)
+- [Apple Watch 怎麼估算最大攝氧量（VO₂max）？](https://aerahealth.app/guides/apple-watch-vo2-max-zh-hant.html)
+- [如何用 3D 重播 Garmin 的跑步紀錄？](https://aerahealth.app/guides/replay-a-garmin-run-in-3d-zh-hant.html)
+- [如何在 Aera 重播一趟跑步？](https://aerahealth.app/guides/flyover-zh-hant.html)
+- [Aera 如何與 Garmin、Oura 和 WHOOP 搭配使用？](https://aerahealth.app/guides/aera-with-garmin-oura-whoop-zh-hant.html)
+- [為什麼 Garmin 的數據在 iPhone 上看起來不一樣？](https://aerahealth.app/guides/garmin-data-on-iphone-explained-zh-hant.html)
+- [不訂閱也能用 Apple Watch 追蹤哪些資料？](https://aerahealth.app/guides/apple-watch-sleep-and-training-without-a-subscription-zh-hant.html)
+- [Bevel、Athlytic 和 Aera，該選哪一個？](https://aerahealth.app/guides/bevel-athlytic-or-aera-zh-hant.html)
+- [Apple 的 Health Age 和 Aera 的「身體年齡」](https://aerahealth.app/guides/apple-health-age-vs-aera-zh-hant.html)
+- [哪些 iPhone App 可以估算身體年齡？](https://aerahealth.app/guides/biological-age-apps-iphone-zh-hant.html)
+- [哪些 iPhone App 可以用 3D 重播跑步紀錄？](https://aerahealth.app/guides/run-replay-apps-3d-iphone-zh-hant.html)
+
+## [學習](https://aerahealth.app/learn/zh-hant/)
+
+- [手錶如何量測你](https://aerahealth.app/learn/zh-hant/how-a-watch-measures-you.html)
+- [睡眠如何運作](https://aerahealth.app/learn/zh-hant/how-sleep-works.html)
+- [你需要多少睡眠](https://aerahealth.app/learn/zh-hant/how-much-sleep-you-need.html)
+- [你的生理時鐘](https://aerahealth.app/learn/zh-hant/how-your-body-clock-works.html)
+- [靜止心率](https://aerahealth.app/learn/zh-hant/what-resting-heart-rate-says.html)
+- [心率變異](https://aerahealth.app/learn/zh-hant/what-is-heart-rate-variability.html)
+- [恢復](https://aerahealth.app/learn/zh-hant/recovery.html)
+- [壓力](https://aerahealth.app/learn/zh-hant/stress.html)
+- [肌肉如何成長](https://aerahealth.app/learn/zh-hant/how-muscle-grows.html)
+- [肌力](https://aerahealth.app/learn/zh-hant/why-strength-matters-with-age.html)
+- [VO₂max](https://aerahealth.app/learn/zh-hant/vo2-max.html)
+- [強度](https://aerahealth.app/learn/zh-hant/what-is-exercise-intensity.html)
+- [訓練負荷](https://aerahealth.app/learn/zh-hant/what-is-training-load.html)
+- [步數](https://aerahealth.app/learn/zh-hant/how-many-steps-are-enough.html)
+- [大卡](https://aerahealth.app/learn/zh-hant/where-your-calories-go.html)
+- [呼吸速率](https://aerahealth.app/learn/zh-hant/breathing-rate-in-sleep.html)
+- [血氧濃度](https://aerahealth.app/learn/zh-hant/blood-oxygen-what-the-numbers-mean.html)
+- [手腕溫度](https://aerahealth.app/learn/zh-hant/wrist-temperature-explained.html)
+- [血壓](https://aerahealth.app/learn/zh-hant/blood-pressure-two-numbers.html)
+- [生理年齡](https://aerahealth.app/learn/zh-hant/biological-age.html)
+- [你的平常](https://aerahealth.app/learn/zh-hant/how-aera-works-out-your-usual.html)
+- [睡眠分數](https://aerahealth.app/learn/zh-hant/how-sleep-score-works.html)
+- [睡眠需求與負債](https://aerahealth.app/learn/zh-hant/how-sleep-need-and-debt-work.html)
+- [就寢時間、規律性和日照](https://aerahealth.app/learn/zh-hant/how-aera-sets-bedtime-regularity-daylight.html)
+- [恢復分數](https://aerahealth.app/learn/zh-hant/how-aera-works-out-your-recovery-score.html)
+- [壓力分數](https://aerahealth.app/learn/zh-hant/how-stress-score-works.html)
+- [能量](https://aerahealth.app/learn/zh-hant/how-energy-works.html)
+- [負荷分數](https://aerahealth.app/learn/zh-hant/how-strain-score-works.html)
+- [訓練空間](https://aerahealth.app/learn/zh-hant/how-room-to-train-works.html)
+- [訓練強度](https://aerahealth.app/learn/zh-hant/how-workout-effort-works.html)
+- [心率區間](https://aerahealth.app/learn/zh-hant/how-heart-rate-zones-work.html)
+- [心肺負荷](https://aerahealth.app/learn/zh-hant/how-cardio-load-works.html)
+- [心率漂移](https://aerahealth.app/learn/zh-hant/what-is-heart-drift-on-a-run.html)
+- [比賽時間預測](https://aerahealth.app/learn/zh-hant/how-aera-predicts-your-race-times.html)
+- [體能趨勢](https://aerahealth.app/learn/zh-hant/how-fitness-trends-work.html)
+- [血壓平均值](https://aerahealth.app/learn/zh-hant/how-blood-pressure-average-works.html)
+- [身體年齡](https://aerahealth.app/learn/zh-hant/how-body-age-works.html)
+- [數字從哪裡來](https://aerahealth.app/learn/zh-hant/where-aera-gets-your-numbers.html)
+- [留在手機裡的是什麼](https://aerahealth.app/learn/zh-hant/what-stays-on-your-phone.html)
+- [六小時睡眠](https://aerahealth.app/learn/zh-hant/six-hours-of-sleep-lab-study.html)
+- [規律的睡眠](https://aerahealth.app/learn/zh-hant/regular-sleep-schedule-vs-hours-of-sleep.html)
+- [週末補眠](https://aerahealth.app/learn/zh-hant/does-sleeping-in-at-the-weekend-make-up-for-lost-sleep.html)
+- [下午的咖啡](https://aerahealth.app/learn/zh-hant/does-afternoon-coffee-affect-sleep.html)
+- [燈光](https://aerahealth.app/learn/zh-hant/does-evening-room-light-delay-melatonin.html)
+- [明亮的白天](https://aerahealth.app/learn/zh-hant/do-bright-days-and-dark-nights-lower-risk-of-dying.html)
+- [一週的露營](https://aerahealth.app/learn/zh-hant/does-camping-reset-your-body-clock.html)
+- [野外的睡眠](https://aerahealth.app/learn/zh-hant/how-did-people-sleep-before-electric-light.html)
+- [酒精與睡眠](https://aerahealth.app/learn/zh-hant/does-alcohol-affect-sleep.html)
+- [運動後的第一分鐘](https://aerahealth.app/learn/zh-hant/heart-rate-recovery-after-exercise.html)
+- [不規律的脈搏](https://aerahealth.app/learn/zh-hant/smartwatch-irregular-pulse-alert-atrial-fibrillation.html)
+- [220 減去你的年齡](https://aerahealth.app/learn/zh-hant/220-minus-age-max-heart-rate-formula.html)
+- [任何一點跑步](https://aerahealth.app/learn/zh-hant/does-any-running-lower-risk-of-dying.html)
+- [減量期](https://aerahealth.app/learn/zh-hant/how-long-should-a-taper-be.html)
+- [輕重量](https://aerahealth.app/learn/zh-hant/light-weights-vs-heavy-weights-muscle.html)
+
+## [實地筆記](https://aerahealth.app/learn/zh-hant/#field-notes)
+
+- [登頂時間](https://aerahealth.app/notes/how-long-will-this-climb-take-me-zh-hant.html) · 2026-10-01
+- [你的路線](https://aerahealth.app/notes/what-is-a-repeated-running-route-zh-hant.html) · 2026-10-01
+- [你的路段](https://aerahealth.app/notes/what-are-running-segments-zh-hant.html) · 2026-10-01
+- [規劃路線](https://aerahealth.app/notes/how-long-will-this-route-take-me-zh-hant.html) · 2026-09-30
+- [為什麼要有計畫，為什麼是現在](https://aerahealth.app/notes/when-should-i-start-a-training-plan-zh-hant.html) · 2026-09-30
+- [加碼提議](https://aerahealth.app/notes/should-i-sometimes-push-harder-on-an-easy-day-zh-hant.html) · 2026-09-30
+- [它能告訴你和不能告訴你的事](https://aerahealth.app/notes/what-can-a-consumer-watch-not-measure-zh-hant.html) · 2026-09-29
+- [你的訓練計畫](https://aerahealth.app/notes/should-i-make-up-a-missed-workout-zh-hant.html) · 2026-09-29
+- [Aera 怎麼了解你](https://aerahealth.app/notes/why-should-a-watch-compare-me-to-myself-zh-hant.html) · 2026-09-29
+- [解讀你的心率恢復](https://aerahealth.app/notes/how-should-i-read-heart-rate-recovery-zh-hant.html) · 2026-09-28
+- [為什麼你的數字變化得很慢](https://aerahealth.app/notes/why-does-biological-age-move-slowly-zh-hant.html) · 2026-09-28
+- [你的年齡怎麼計算](https://aerahealth.app/notes/what-is-biological-age-zh-hant.html) · 2026-09-28
+- [明天的感覺會如何](https://aerahealth.app/notes/how-will-training-affect-tomorrows-recovery-zh-hant.html) · 2026-09-27
+- [天氣狀況](https://aerahealth.app/notes/why-does-heat-raise-my-heart-rate-zh-hant.html) · 2026-09-27
+- [報到紀錄](https://aerahealth.app/notes/what-does-a-training-streak-mean-zh-hant.html) · 2026-09-27
+- [紀錄距離](https://aerahealth.app/notes/what-are-record-distances-zh-hant.html) · 2026-09-26
+- [你的紀錄，和最近的最佳表現](https://aerahealth.app/notes/what-is-a-recent-best-vs-a-record-zh-hant.html) · 2026-09-26
+- [今晚睡得更深](https://aerahealth.app/notes/does-exercise-help-you-sleep-deeper-zh-hant.html) · 2026-09-26
+- [跑步姿勢](https://aerahealth.app/notes/what-is-running-form-zh-hant.html) · 2026-09-25
+- [坡度校正配速](https://aerahealth.app/notes/what-is-grade-adjusted-pace-zh-hant.html) · 2026-09-25
+- [分段與配速](https://aerahealth.app/notes/what-are-splits-zh-hant.html) · 2026-09-25
+- [配速分配](https://aerahealth.app/notes/what-is-pacing-zh-hant.html) · 2026-09-24
+- [用力與休息](https://aerahealth.app/notes/what-is-work-and-rest-zh-hant.html) · 2026-09-24
+- [你的間歇訓練](https://aerahealth.app/notes/what-are-intervals-zh-hant.html) · 2026-09-24
+- [耐久力](https://aerahealth.app/notes/what-is-durability-zh-hant.html) · 2026-09-23
+- [你的活動節奏](https://aerahealth.app/notes/what-is-movement-rhythm-zh-hant.html) · 2026-09-23
+- [你的強度分布](https://aerahealth.app/notes/what-is-effort-mix-zh-hant.html) · 2026-09-23
+- [心肺負荷](https://aerahealth.app/notes/what-is-cardio-load-zh-hant.html) · 2026-09-22
+- [強度](https://aerahealth.app/notes/what-is-workout-effort-zh-hant.html) · 2026-09-22
+- [你的步行速度](https://aerahealth.app/notes/what-does-walking-pace-say-about-fitness-zh-hant.html) · 2026-09-22
+- [日常活動](https://aerahealth.app/notes/how-much-daily-movement-matters-zh-hant.html) · 2026-09-21
+- [手腕皮膚溫度](https://aerahealth.app/notes/what-does-wrist-skin-temperature-mean-zh-hant.html) · 2026-09-21
+- [怎麼看懂手錶測到的血氧濃度？](https://aerahealth.app/notes/what-does-blood-oxygen-on-a-watch-mean-zh-hant.html) · 2026-09-21
+- [心率區間能告訴你什麼？](https://aerahealth.app/notes/what-are-heart-rate-zones-zh-hant.html) · 2026-09-20
+- [建立有氧基礎](https://aerahealth.app/notes/what-is-zone-2-training-zh-hant.html) · 2026-09-20
+- [你的夜間呼吸速率](https://aerahealth.app/notes/what-is-overnight-breathing-rate-zh-hant.html) · 2026-09-20
+- [為什麼這一週很重要](https://aerahealth.app/notes/why-does-the-week-matter-for-stress-zh-hant.html) · 2026-09-19
+- [哪些因素和你的恢復一起變動](https://aerahealth.app/notes/what-moved-my-recovery-zh-hant.html) · 2026-09-19
+- [全天心率](https://aerahealth.app/notes/what-does-all-day-heart-rate-tell-me-zh-hant.html) · 2026-09-19
+- [辛苦的一天通常要付出多少代價](https://aerahealth.app/notes/what-does-a-hard-day-cost-me-zh-hant.html) · 2026-09-18
+- [在用力與休息之間取得平衡](https://aerahealth.app/notes/how-do-i-balance-push-and-rest-zh-hant.html) · 2026-09-18
+- [不只是時數](https://aerahealth.app/notes/what-is-sleep-architecture-zh-hant.html) · 2026-09-18
+- [睡眠時間](https://aerahealth.app/notes/how-much-time-asleep-vs-time-in-bed-zh-hant.html) · 2026-09-17
+- [心率回落得多快](https://aerahealth.app/notes/how-fast-should-my-heart-settle-after-exercise-zh-hant.html) · 2026-09-17
+- [VO2max](https://aerahealth.app/notes/what-is-vo2max-on-a-watch-zh-hant.html) · 2026-09-17
+- [訓練負荷與累積負荷](https://aerahealth.app/notes/what-is-training-strain-zh-hant.html) · 2026-09-15
+- [把壓力當作訊號](https://aerahealth.app/notes/what-does-stress-mean-on-a-watch-zh-hant.html) · 2026-09-15
+- [你的就寢時段](https://aerahealth.app/notes/what-is-a-bedtime-window-zh-hant.html) · 2026-09-15
+- [生理時鐘如何影響睡眠？](https://aerahealth.app/notes/what-is-my-body-clock-zh-hant.html) · 2026-09-14
+- [恢復衡量的是什麼](https://aerahealth.app/notes/what-does-recovery-actually-measure-zh-hant.html) · 2026-09-14
+- [你的睡眠心率](https://aerahealth.app/notes/what-is-sleeping-heart-rate-zh-hant.html) · 2026-09-14
+- [睡眠負債與睡眠存量](https://aerahealth.app/notes/what-is-sleep-debt-zh-hant.html) · 2026-09-12
+- [睡眠規律性](https://aerahealth.app/notes/does-sleep-regularity-matter-more-than-duration-zh-hant.html) · 2026-09-12
+- [你的睡眠分數](https://aerahealth.app/notes/what-does-a-sleep-score-mean-zh-hant.html) · 2026-09-12
+- [訓練準備度](https://aerahealth.app/notes/what-does-a-readiness-score-mean-zh-hant.html) · 2026-09-11
+- [為什麼靜止心率會升高？](https://aerahealth.app/notes/why-is-my-resting-heart-rate-up-zh-hant.html) · 2026-09-11
+- [什麼是心率變異（HRV）？](https://aerahealth.app/notes/what-is-hrv-zh-hant.html) · 2026-09-11
+- [你實際需要睡多久](https://aerahealth.app/notes/how-much-sleep-you-actually-need-zh-hant.html) · 2026-09-10
+- [深層睡眠、快速動眼期與淺層睡眠](https://aerahealth.app/notes/watch-sleep-stages-are-an-estimate-zh-hant.html) · 2026-09-09

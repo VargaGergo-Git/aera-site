@@ -1,0 +1,218 @@
+{
+  "how-a-watch-measures-you": [
+    "Cómo te mide un reloj",
+    "¿Qué puede ver una luz en tu muñeca?"
+  ],
+  "how-sleep-works": [
+    "Cómo funciona el sueño",
+    "¿Qué ocurre en cada fase de la noche?"
+  ],
+  "how-much-sleep-you-need": [
+    "Cuánto sueño necesitas",
+    "¿Son ocho horas lo adecuado para ti?"
+  ],
+  "how-your-body-clock-works": [
+    "Tu reloj interno",
+    "¿Por qué te despiertas siempre a las mismas horas?"
+  ],
+  "what-resting-heart-rate-says": [
+    "Frecuencia cardiaca en reposo",
+    "¿Qué dice una frecuencia cardiaca en reposo baja?"
+  ],
+  "what-is-heart-rate-variability": [
+    "Variabilidad de la frecuencia cardiaca",
+    "¿Por qué un latido irregular puede ser buena señal?"
+  ],
+  "recovery": [
+    "Recuperación",
+    "¿Qué significa estar recuperado?"
+  ],
+  "stress": [
+    "Estrés",
+    "¿Cuándo es bueno el estrés?"
+  ],
+  "how-muscle-grows": [
+    "Cómo crece el músculo",
+    "¿Qué le hace levantar pesas al músculo, día a día?"
+  ],
+  "why-strength-matters-with-age": [
+    "Fuerza",
+    "¿Por qué importa más la fuerza con la edad?"
+  ],
+  "vo2-max": [
+    "VO₂máx",
+    "¿Por qué a los médicos les importa tu forma física?"
+  ],
+  "what-is-exercise-intensity": [
+    "Intensidad",
+    "¿Cuánto es mucho esfuerzo?"
+  ],
+  "what-is-training-load": [
+    "Carga de entrenamiento",
+    "¿Cuánto entrenamiento es demasiado?"
+  ],
+  "how-many-steps-are-enough": [
+    "Pasos",
+    "¿Cuántos pasos son suficientes?"
+  ],
+  "where-your-calories-go": [
+    "Calorías",
+    "¿Adónde van las calorías que quemas?"
+  ],
+  "breathing-rate-in-sleep": [
+    "Frecuencia respiratoria",
+    "¿Qué hace tu respiración mientras duermes?"
+  ],
+  "blood-oxygen-what-the-numbers-mean": [
+    "Oxígeno en sangre",
+    "¿Qué significan los números de tu muñeca?"
+  ],
+  "wrist-temperature-explained": [
+    "Temperatura de muñeca",
+    "¿Por qué se calienta tu piel por la noche?"
+  ],
+  "blood-pressure-two-numbers": [
+    "Presión arterial",
+    "¿Qué significan los dos números?"
+  ],
+  "biological-age": [
+    "Edad biológica",
+    "¿Puede tu cuerpo ser más joven que tú?"
+  ],
+  "how-aera-works-out-your-usual": [
+    "Lo que es normal para ti",
+    "¿Qué se considera normal para ti?"
+  ],
+  "how-sleep-score-works": [
+    "Puntuación de sueño",
+    "¿Cómo se convierte una noche en un solo número?"
+  ],
+  "how-sleep-need-and-debt-work": [
+    "Necesidad de sueño y deuda",
+    "¿Cómo sabe Aera lo que debes?"
+  ],
+  "how-aera-sets-bedtime-regularity-daylight": [
+    "Hora de acostarte, regularidad y luz natural",
+    "¿Qué muestran la hora de acostarte, la regularidad y la luz del día?"
+  ],
+  "how-aera-works-out-your-recovery-score": [
+    "Puntuación de recuperación",
+    "¿Cómo convierte Aera tu noche en Recuperación?"
+  ],
+  "how-stress-score-works": [
+    "Puntuación de estrés",
+    "¿Por qué tu puntuación de Estrés es alta hoy?"
+  ],
+  "how-energy-works": [
+    "Energía",
+    "¿Cuánta batería te queda en realidad?"
+  ],
+  "how-strain-score-works": [
+    "Puntuación de esfuerzo",
+    "¿Cuánto exigió el día de hoy a tu corazón?"
+  ],
+  "how-room-to-train-works": [
+    "Margen para entrenar",
+    "¿Cuánto puedes entrenar hoy?"
+  ],
+  "how-workout-effort-works": [
+    "Esfuerzo del entrenamiento",
+    "¿Qué tan intensa fue esa sesión?"
+  ],
+  "how-heart-rate-zones-work": [
+    "Zonas de pulso",
+    "¿De dónde salen tus zonas?"
+  ],
+  "how-cardio-load-works": [
+    "Carga cardio",
+    "¿Qué tan dura fue tu semana, en realidad?"
+  ],
+  "what-is-heart-drift-on-a-run": [
+    "Deriva cardiaca",
+    "¿Trabaja más tu corazón al final de las carreras?"
+  ],
+  "how-fitness-trends-work": [
+    "Tendencias de forma física",
+    "¿Cómo detecta Aera un cambio de forma física?"
+  ],
+  "how-blood-pressure-average-works": [
+    "Media de presión arterial",
+    "¿Cómo se calcula tu promedio de presión arterial?"
+  ],
+  "how-body-age-works": [
+    "Edad corporal",
+    "¿Cómo se convierten las señales del reloj en una sola edad?"
+  ],
+  "where-aera-gets-your-numbers": [
+    "De dónde salen tus números",
+    "¿De dónde vienen tus datos?"
+  ],
+  "what-stays-on-your-phone": [
+    "Lo que se queda en tu teléfono",
+    "¿Salen tus datos de salud del teléfono?"
+  ],
+  "six-hours-of-sleep-lab-study": [
+    "Seis horas de sueño",
+    "¿Cuestan algo las noches de seis horas?"
+  ],
+  "regular-sleep-schedule-vs-hours-of-sleep": [
+    "Sueño regular",
+    "¿Vale más dormir con regularidad que dormir mucho?"
+  ],
+  "does-sleeping-in-at-the-weekend-make-up-for-lost-sleep": [
+    "Dormir más en fin de semana",
+    "¿Compensa levantarse tarde el sueño perdido?"
+  ],
+  "does-afternoon-coffee-affect-sleep": [
+    "El café de la tarde",
+    "¿Te quita sueño el café de la tarde?"
+  ],
+  "does-evening-room-light-delay-melatonin": [
+    "Luz de lámpara",
+    "¿Retrasa la luz de la noche tu reloj biológico?"
+  ],
+  "do-bright-days-and-dark-nights-lower-risk-of-dying": [
+    "Días luminosos",
+    "¿Importan los días luminosos y las noches oscuras?"
+  ],
+  "does-camping-reset-your-body-clock": [
+    "Una semana de acampada",
+    "¿Reinicia tu reloj biológico una semana al aire libre?"
+  ],
+  "how-did-people-sleep-before-electric-light": [
+    "Sueño en estado salvaje",
+    "¿Dormían más las personas sin electricidad?"
+  ],
+  "does-alcohol-affect-sleep": [
+    "Alcohol y sueño",
+    "¿Te cuesta sueño una copa?"
+  ],
+  "heart-rate-recovery-after-exercise": [
+    "El primer minuto tras el ejercicio",
+    "¿Con qué rapidez debería calmarse tu corazón?"
+  ],
+  "smartwatch-irregular-pulse-alert-atrial-fibrillation": [
+    "Un pulso irregular",
+    "¿Debe preocuparte un aviso de pulso irregular?"
+  ],
+  "220-minus-age-max-heart-rate-formula": [
+    "220 menos tu edad",
+    "¿Es 220 menos tu edad una buena estimación?"
+  ],
+  "does-any-running-lower-risk-of-dying": [
+    "Cualquier carrera",
+    "¿Ayuda correr, sea cual sea la cantidad?"
+  ],
+  "how-long-should-a-taper-be": [
+    "El tapering",
+    "¿Cuánto y cómo reducir el entrenamiento antes de una carrera?"
+  ],
+  "light-weights-vs-heavy-weights-muscle": [
+    "Pesas ligeras",
+    "¿Las pesas ligeras generan tanto músculo?"
+  ],
+  "how-aera-predicts-your-race-times": [
+    "Predicciones de carrera",
+    "¿Qué tiempo podrías hacer en una carrera?"
+  ]
+}

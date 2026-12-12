@@ -1,0 +1,115 @@
+.journal { --column: min(86%,1090px); --quiet: color-mix(in srgb,var(--green) 8%,var(--paper)); --stone: color-mix(in srgb,var(--paper) 93%,var(--ink)) }
+.journal [hidden] { display: none !important }
+.journal :where([id]) { scroll-margin-top: 14px }
+.journal nav [aria-current]::after { transform:scaleX(1); content: ''; position: absolute; bottom: 1px; left: 3px; right: 3px; height: 2px; background: currentColor; border-radius: 2px }
+.vista { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(490px,38vw,674px); display: grid; align-items: center; padding: calc(var(--nav) + 35px) 0 clamp(104px,10.2vw,176px); background: var(--sky) }
+.panorama,.panorama img,.vista::before { position: absolute; inset: 0; width: 100%; height: 100% }
+.panorama { z-index: -3 }
+.panorama img { object-fit: cover; object-position: 64% 59% }
+.vista::before { content: ''; z-index: -2; background: radial-gradient(ellipse 52% 64% at 15% 47%,#eff8fe 0%,#e0f1fc90 53%,transparent 100%) }
+:root[data-theme=dawn] .vista::before { background: radial-gradient(ellipse 55% 56% at 20% 47%,#fff5def7,#fff5de7a 50%,transparent) }
+:root[data-theme=dark] .vista::before { background: radial-gradient(ellipse 45% 65% at 22% 55%,#072730cc,transparent) }
+:root .journal .vista .swifts { width: clamp(75px,8.5vw,142px); left: 53%; top: 29%; opacity: .8 }
+.vista-copy { z-index: 1 }
+.vista h1 { font-size: clamp(59px,5.75vw,94px); letter-spacing: -.05em; max-width: 13em; line-height: 1.01 }
+:is(:lang(ja),:lang(zh)) .vista h1 { word-break: auto-phrase; line-height: 1.16 }
+.support:lang(ja) .vista h1 { font-size: min(9.1vw,5.85rem) }
+.vista-copy>p { font-size: clamp(18px,1.43vw,23px); line-height: 1.42; letter-spacing: -.014em; margin-top: 19px; max-width: 23em; text-wrap: pretty; color: var(--ink) }
+.journal h2 { font-size: clamp(34px,3.3vw,53px); letter-spacing: -.045em; line-height: 1.075 }
+.journal h3 { font-weight: 795; font-size: clamp(21px,1.8vw,27px); letter-spacing: -.028em; line-height: 1.2 }
+.journal .foot h3 { font-size: 17px; letter-spacing: 0 }
+.journal .foot>div a { overflow-wrap: anywhere }
+.journal section,.journal article,.journal summary { min-width: 0 }
+.vista-actions,.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 25px; margin-top: 26px }
+.vista-actions .read,.row-actions .read { margin: 0 }
+.vista-actions .read { color: inherit }
+.lost .vista-actions .read { background: color-mix(in srgb,var(--paper) 91%,transparent); border-radius: 100px; padding: 0 17px; min-height: 46px }
+.action,.tag-button { border-radius: 100px; display: inline-flex; gap: 10px; align-items: center; justify-content: center; font: 745 17px/1.1 var(--round); min-height: 50px; padding: 14px 23px; color: var(--paper); background: var(--ink); text-align: center }
+.action:disabled { opacity: .54; cursor: default }
+.tag-button { min-height: 44px; font-size: 16px; padding: 11px 18px; color: var(--ink); background: var(--panel); border: 1px solid var(--rule) }
+.journal button svg { pointer-events: none }
+.journal .kicker { font: 780 16px/1.35 var(--round); color: var(--green); display: flex; gap: 9px; align-items: center; margin-bottom: 14px; letter-spacing: -.01em }
+.page-sheet { position: relative; border-radius: clamp(28px,3.5vw,64px) clamp(28px,3.5vw,64px) 0 0; margin-top: calc(-1 * clamp(28px,3.5vw,64px)); padding: clamp(48px,5.4vw,85px) 0 clamp(68px,8vw,128px); background: var(--paper) }
+.column { width: var(--column); margin-inline: auto }
+.preamble { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap }
+.preamble .read { margin: 0 }
+.preamble small { font-size: .56em; color: var(--muted); font-weight: 635; font-variant-numeric: tabular-nums }
+.find { display: flex; gap: 10px; align-items: center; min-height: 48px; padding-inline: 16px; border-radius: 18px; color: var(--muted); background: var(--stone); cursor: text }
+.find input,.field input,.field textarea,.comment input { font: inherit; background: transparent; padding: 0; border: 0; border-radius: 0; color: var(--ink); min-width: 0; width: 100%; outline: 0; letter-spacing: -.012em; min-height: 46px }
+.find input::placeholder,.field input::placeholder,.field textarea::placeholder,.comment input::placeholder { opacity: 1; color: var(--muted) }
+.find:focus-within,.comment:focus-within,.field:focus-within { box-shadow: 0 0 0 2px var(--green) }
+.toolbar { display: flex; justify-content: space-between; gap: 18px; margin: 30px 0 24px; align-items: center }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; background: var(--stone); padding: 4px; border-radius: 20px; width: fit-content }
+.tabs button,.tabs label { border-radius: 16px; display: flex; align-items: center; justify-content: center; font: 725 16px/1.1 var(--round); padding: 11px clamp(13px,1.35vw,22px); min-height: 40px; color: var(--muted); cursor: pointer; text-align: center; letter-spacing: -.01em }
+.tabs :is([aria-pressed=true],:checked+label) { color: var(--ink); background: var(--panel); box-shadow: 0 1px 5px #14332318 }
+.tabs input:focus-visible+label { outline: 3px solid var(--focus); outline-offset: 3px }
+.tabs input,.sr-copy { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; margin: 0; padding: 0; white-space: nowrap }
+.quiet { color: var(--muted); font-size: 16px; line-height: 1.5 }
+.prompts { margin-top: clamp(55px,7vw,100px); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr); gap: 20px 10%; align-items: start }
+.prompts h2 { max-width: 13em }
+.prompts p { color: var(--muted); max-width: 31em; margin-top: 16px; font-size: 18px; text-wrap: pretty }
+.ledger { border-top: 1px solid var(--rule) }
+.ledger a { display: flex; gap: 16px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 23px 0; font: 745 clamp(19px,1.6vw,24px)/1.22 var(--round); letter-spacing: -.024em }
+.ledger a>svg:last-child { margin-left: auto }
+.ledger a svg { color: var(--green) }
+.tip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 45px; gap: 8px 20px; padding: 24px 0; border-block: 1px solid var(--rule) }
+.tip .read { margin: 0 }
+.journal :is(a,button):focus-visible { outline-offset: 3px }
+.no-js { color: var(--muted); padding-block: 25px }
+html:not(.enhanced) .journal :is(.needs-js,.sky,.themes,.menu-key) { display:none }
+@media (min-width:801px) and (max-width:1180px) {
+  .journal nav { gap: 15px; font-size: 15px }
+  .journal .wrap { width: 91% }
+  .journal .actions { gap: 10px }
+  .journal .sky button { width: 34px; height: 34px }
+  .journal .brand { font-size: 27px }
+  .journal .brand img { width: 36px; height: 36px }
+  .journal .get { padding-inline: 14px; font-size: 15px }
+  .journal nav a { white-space: nowrap }
+}
+@media (max-width: 890px) {
+  .toolbar { flex-direction: column-reverse; gap: 14px; align-items: stretch }
+  .tabs { align-self: flex-start }
+}
+@media (max-width:800px) {
+  .journal { --column: min(88%,630px) }
+  .vista { text-align: center; padding: calc(var(--nav) + 28px) 0 clamp(180px,43vw,292px); min-height: auto }
+  .panorama { top: auto; height: clamp(325px,80vw,560px); mask-image: linear-gradient(transparent,black 43%) }
+  .panorama img { object-position: 74% bottom }
+  :root[data-theme=light] .vista { background: linear-gradient(#b1d5f6,#dcf0ff 47%,#ecf9ef) }
+  :root[data-theme=dawn] .vista { background: linear-gradient(#faf1de,#fcf0dc 50%,#fff4e0) }
+  :root[data-theme=dark] .vista { background: linear-gradient(#062431,#052333 80%) }
+  :root .journal .vista::before { background: linear-gradient(var(--sky) 0%,transparent 44%); opacity: .45 }
+  .vista h1 { font-size: clamp(41px,10.9vw,67px); margin: auto; max-width: 11em; text-wrap: balance }
+  .vista-copy>p { margin: 15px auto 0; max-width: 23em; font-size: clamp(16px,4.35vw,19px) }
+  :root .journal .vista .swifts { top: auto; bottom: clamp(115px,32vw,212px); left: 8%; width: 12vw }
+  .vista-actions { margin-top: 22px; justify-content: center; gap: 5px 16px }
+  .vista-actions .action { font-size: 16px; min-height: 48px; padding: 13px 20px }
+  .vista-actions .read { font-size: 15px }
+  .prompts { display: block }
+  .ledger { margin-top: 22px }
+  .prompts .read { margin-top: 8px }
+  .ledger a { padding-block: 19px }
+  .journal .foot h3 { font-size: 16px }
+  .find { font-size: 16px }
+  .tabs { width: 100%; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; border-radius: 16px }
+  .tabs button,.tabs label { font-size: clamp(13px,3.65vw,16px); padding: 10px 3px; border-radius: 13px; overflow-wrap: anywhere }
+  .toolbar { margin: 24px 0 18px }
+  .page-sheet { padding-top: 36px }
+}
+@media (hover:hover) {
+  .ledger a:hover,.tabs button:hover,.tabs label:hover { color: var(--green) }
+  .ledger a:hover svg:last-child { transform: translateX(4px) }
+  .action:not(:disabled):hover { background: var(--green) }
+  .tag-button:hover { background: var(--quiet) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .action,.tag-button,.tabs label,.tabs button,.ledger a svg { transition: background-color .24s,color .24s,transform .28s var(--ease) }
+  .action:not(:disabled):active,.tag-button:active { transform: scale(.97) }
+  .vista .swifts { animation: crossing 4s var(--ease) backwards }
+  .vista-copy>* { animation: lift-in .62s var(--ease) backwards }
+  .vista-copy>p { animation-delay: .06s }
+  .vista-copy>.vista-actions { animation-delay: .12s }
+  @keyframes crossing { from { transform: translate(-60px,16px) rotate(5deg); opacity: 0 } }
+  @keyframes lift-in { from { transform: translateY(14px); opacity: 0 } }
+}

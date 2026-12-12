@@ -1,0 +1,58 @@
+.flyover .vista { --phone: clamp(266px,34svh,352px); min-height: calc(var(--nav) + var(--phone) * 2.045 + 135px); padding: calc(var(--nav) + 32px) 0 103px }
+.flyover .vista-copy { position: relative; padding-right: 45% }
+.flyover .vista h1 { max-width: 7em }
+.flyover .vista-copy>p { max-width: 21em }
+.flyover .vista::before { background: radial-gradient(ellipse 52% 78% at 19% 46%,#f2faffef,#e6f4faaa 60%,transparent) }
+.flyover .handset { position: absolute; width: var(--phone); margin: 0; right: 12%; top: 50%; translate: 0 -50%; filter: drop-shadow(0 15px 20px #052d3140) }
+.flyover .handset .case { pointer-events: none }
+.flyover .handset .screen { background: #10191f; object-fit: cover }
+.flyover .tap-run { position: absolute; inset: 3% 6%; border-radius: 14% / 6% }
+.route-console { margin-top: 31px; max-width: 410px; padding: 18px; border-radius: 30px; text-align: center; background: color-mix(in srgb,var(--paper) 80%,transparent); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); box-shadow: inset 0 0 0 1px #fffded45,0 6px 21px #182f3c08 }
+.route-console .tabs { display: grid; width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; border-radius: 17px }
+.route-console .tabs button { font-size: 15px; padding-inline: 5px; border-radius: 14px }
+.route-player { display: flex; align-items: center; gap: 18px; margin: 18px 6px 12px }
+.route-player button { flex-shrink: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--paper) }
+.route-player svg { fill: currentColor; stroke: none }
+.route-player button:not(.playing) path+path,.route-player button.playing path:first-child { display: none }
+#seek-run { min-width: 0; height: 44px; margin: 0; flex: 1; cursor: ew-resize; appearance: none; -webkit-appearance: none; border: 0; background: linear-gradient(90deg, var(--green) var(--progress,0%),var(--rule) var(--progress,0%)) 0 50% / 100% 6px no-repeat }
+#seek-run::-webkit-slider-thumb { -webkit-appearance: none; width: 23px; height: 23px; border-radius: 50%; border: 3px solid var(--panel); background: var(--green); box-shadow: 0 1px 5px #14271e38 }
+#seek-run::-moz-range-thumb { width: 17px; height: 17px; border-radius: 50%; border: 3px solid var(--panel); background: var(--green); box-shadow: 0 1px 5px #14271e38 }
+#seconds { font: 745 17px/1.1 var(--round); font-variant-numeric: tabular-nums }
+#location { color: var(--muted); font: 645 16px/1.35 var(--round) }
+#route-error { margin-top: 8px; font-size: 15px }
+#route-error a,.route-links a { text-decoration: underline; text-underline-offset: .2em }
+.route-links { display: flex; flex-wrap: wrap; margin-top: 24px; gap: 14px; justify-content: center }
+.film-row { display: grid; grid-template-columns: .78fr 1.22fr; gap: 7%; align-items: center }
+.film-row p { margin-top: 16px; max-width: 24em; font-size: 18px; color: var(--muted); text-wrap: pretty }
+.film-row video,.next-run img { display: block; width: 100%; border-radius: clamp(20px,2.4vw,36px); height: auto }
+.film-row figcaption { margin-top: 12px; text-align: center }
+.route-faq { border-top: 1px solid var(--rule) }
+.next-run { align-items: center }
+.next-run img { object-fit: cover; aspect-ratio: 1.18 }
+@media (min-width:801px) and (max-width:1070px) {
+  .flyover .handset { right: 4%; width: min(var(--phone),34vw) }
+  .flyover .vista-copy { padding-right: 42% }
+}
+@media (max-width: 800px) {
+  .flyover .vista { --phone: clamp(194px,26svh,260px); padding: calc(var(--nav) + 22px) 0 64px; min-height: auto }
+  .flyover .vista-copy { padding: 0; width: 90% }
+  .flyover .vista h1 { max-width: 11em; font-size: clamp(38px,9vw,66px) }
+  .flyover .vista-copy>p { margin-top: 10px }
+  .flyover .panorama { height: 77%; mask-image: linear-gradient(transparent,black 35%) }
+  .flyover .handset { position: relative; margin: 0 auto; translate: 0; top: auto; right: auto; grid-row: 1 }
+  .route-desk { display: grid; justify-items: center; margin-top: 17px }
+  .route-console { display: grid; width: 100%; max-width: 376px; margin-top: 9px; padding: 11px 13px 10px; border-radius: 25px }
+  .route-console .tabs button { font-size: clamp(14px,3.8vw,16px); min-height: 37px; padding: 8px 0 }
+  .route-player { margin: 8px 6px 3px; gap: 16px }
+  .route-player button { width: 44px; height: 44px }
+  #location { font-size: 15px }
+  .film-row { display: block }
+  .film-row figure { margin-top: 27px }
+  .route-faq { margin-top: 28px }
+  .next-run picture { display: block; margin-bottom: 27px }
+  .next-run img { aspect-ratio: 1.24; object-position: center 52% }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .flyover .vista-copy>.route-desk { animation: none }
+  .route-desk>.handset { animation: lift-in .71s .06s var(--ease) backwards }
+}

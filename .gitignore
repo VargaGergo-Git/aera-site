@@ -3,3 +3,5 @@ scenes/*/test*.html
 __pycache__/
 .DS_Store
 Icon
+
+/media/web/aera-trailer.mp4

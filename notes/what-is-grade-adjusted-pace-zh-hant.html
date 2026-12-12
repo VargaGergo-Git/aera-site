@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="aera-site" content="2026-12">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<title>坡度校正配速 · Aera</title>
+<meta name="description" content="這趟多坡的跑步，換算成平地真正相當於多少配速。">
+<meta property="og:title" content="坡度校正配速">
+<meta property="og:description" content="這趟多坡的跑步，換算成平地真正相當於多少配速。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aera">
+<meta property="og:url" content="https://aerahealth.app/notes/what-is-grade-adjusted-pace-zh-hant.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/climb-zh-hant.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="多洛米蒂山脈 Seceda 一條全長 10.23 公里的路線海拔剖面圖。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-zh-hant.html">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace.html">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-hu.html">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-de.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace-zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/notes/what-is-grade-adjusted-pace.html">
+<link rel="icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://aerahealth.app/notes/what-is-grade-adjusted-pace-zh-hant.html#article","url":"https://aerahealth.app/notes/what-is-grade-adjusted-pace-zh-hant.html","mainEntityOfPage":"https://aerahealth.app/notes/what-is-grade-adjusted-pace-zh-hant.html","headline":"坡度校正配速","description":"這趟多坡的跑步，換算成平地真正相當於多少配速。","inLanguage":"zh-Hant","datePublished":"2026-09-25","dateModified":"2026-12-12","author":{"@type":"Organization","name":"Aera","url":"https://aerahealth.app/"},"publisher":{"@id":"https://aerahealth.app/#org","@type":"Organization","name":"Aera"},"isPartOf":{"@id":"https://aerahealth.app/learn/zh-hant/#field-notes","name":"實地筆記","@type":"CollectionPage"},"citation":["https://doi.org/10.1152/japplphysiol.01177.2001","https://doi.org/10.1242/jeb.195.1.211","https://doi.org/10.1007/s40279-016-0605-y","Robb D. An Improved GAP Model. Strava Engineering; 2017.","https://doi.org/10.3389/fphys.2021.697315","https://doi.org/10.1007/s12283-023-00443-3","https://doi.org/10.1186/s12938-015-0112-7"],"isBasedOn":"https://aerahealth.app/notes/what-is-grade-adjusted-pace.html","image":"https://aerahealth.app/assets/covers/climb-zh-hant.jpg"}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"4fc0403d67364f1ab92526387bdd0b81"}'></script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!--reader-->
+<link rel="preload" href="../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../assets/home/shell.css">
+<link rel="stylesheet" href="../assets/reading/paper.css">
+<script defer src="../assets/home/shell.js"></script>
+<script defer src="../assets/reading/share.js"></script>
+</head>
+<body class="reading-page" id="top">
+<a class="skip" href="#body">跳至主要內容</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/zh-hant.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="主選單"><a href="/zh-hant.html#body">認識 Aera</a><a href="/learn/zh-hant/" aria-current="page">學習</a><a href="/whats-new-zh-hant.html">最新消息</a><a href="/requests-zh-hant.html">功能建議</a><a href="/support-zh-hant.html">使用說明</a><div class="sky" role="group" aria-label="外觀"><button type="button" aria-label="清晨" title="清晨" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="白天" title="白天" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="夜晚" title="夜晚" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/notes/what-is-grade-adjusted-pace.html">English</a><a lang="hu" hreflang="hu" href="/notes/what-is-grade-adjusted-pace-hu.html">Magyar</a><a lang="de" hreflang="de" href="/notes/what-is-grade-adjusted-pace-de.html">Deutsch</a><a lang="es" hreflang="es" href="/notes/what-is-grade-adjusted-pace-es.html">Español</a><a lang="fr" hreflang="fr" href="/notes/what-is-grade-adjusted-pace-fr.html">Français</a><a lang="it" hreflang="it" href="/notes/what-is-grade-adjusted-pace-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/notes/what-is-grade-adjusted-pace-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/notes/what-is-grade-adjusted-pace-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/notes/what-is-grade-adjusted-pace-pt-pt.html">Português (Portugal)</a></div></details>
+      <a class="get" href="/get/nav/zh-hant/">取得 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="選單" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="body" class="reader field history trail">
+<div class="wrap page-head">
+  <p class="eyebrow"><a href="/learn/zh-hant/#field-notes">實地筆記</a> · 摘自 Aera 使用指南</p>
+  <h1>坡度校正配速</h1>
+  <p class="meta"><time datetime="2026-09-25">2026年9月25日</time></p>
+</div>
+<div class="wrap legal">
+<p>手錶顯示的是實際計時的配速。但爬坡一分鐘的消耗遠多於平地一分鐘，配速本身卻無法反映這一點。這項校正終於讓緩慢的爬坡得到應有的肯定。</p>
+<h2 id="s1">它顯示的內容</h2>
+<p>Aera 會利用 GPS 軌跡和高度資料，一公尺一公尺地走過你的路線。每一小段，它會看大約 60 公尺範圍內的坡度，以及在這個坡度上跑步比平地費力或省力多少，再把這一段換算成付出同樣力氣所能跑的平地距離。把所有平地等效距離加總，除以移動時間，就得到一個數字：付出同樣的力氣，在完全平坦的路上會跑出的配速。</p>
+<p>和平均配速一樣，它只計算移動中的時間。停下的時間會計入「時間」。</p>
+<blockquote><p>在多坡的跑步中，這個數字通常比實際計時的配速快。爬坡悄悄偷走了時間，而你的雙腿卻沒有因此得到應有的肯定。</p></blockquote>
+<h2 id="s2">為什麼坡度會改變計算</h2>
+<p class="field-term"><strong>坡度的能量消耗</strong></p><p>在一項經典研究中，研究人員讓跑者在跑步機上測試，傾斜角度從陡下坡一路調到像牆一樣的陡坡。這項發現正是這個分析的核心：上坡跑時，每前進一公尺消耗的能量多出許多，緩下坡則消耗較少。跑步機往上傾斜，能量消耗就急劇上升。所以在坡上維持緩慢的配速，可能和在平地跑快得多的配速一樣費力，而 Aera 換算給你的，正是這個配速。</p>
+<p>下坡是實驗室和真實道路分道揚鑣的地方。在跑步機上，陡下坡是最省力的跑法，所以陡坡上跑得很快，會被算成輕鬆慢跑。但真正的跑者從來維持不了那種速度，因為煞車、衝擊和腳下的狀況會先讓人慢下來。所以在下坡路段，Aera 採用的是根據大量真實跑步的心率擬合出的曲線。緩下坡會得到一點減免，約在百分之九時減免最多，到了百分之十八就完全沒有減免。更陡的下坡，則和平地一樣計算。</p>
+<h2 id="s3">解讀你的結果</h2>
+<div class="field-step"><b>1</b><div><p>大數字是你的等效配速，也就是換算成平地的配速。下方是實際計時的配速，以及你爬升了多少。</p></div></div>
+<div class="field-step"><b>2</b><div><p>那道小小的山脊，就是路線的地形。你在爬坡的吃力路段會亮起暖色，下坡的地方則是冷色。</p></div></div>
+<div class="field-step"><b>3</b><div><p>比較多坡和平路跑步的等效配速，才能看出你真正的狀態，而不會被一條比較好跑或比較難跑的路線騙了。</p></div></div>
+<div class="field-step"><b>4</b><div><p>在跑步圖表上，每個時間點的配速線，是用前後各一百公尺的距離來計算的，所以加速會剛好出現在你實際加速的位置。心率會稍晚才上升，因為心臟需要將近一分鐘，才能對配速的變化做出反應。這個延遲是真實的，Aera 絕不會把心率線挪過去掩蓋它。</p></div></div>
+<h2 id="s4">已知的限制</h2>
+<p>這是估計值，不是實驗室測量。它最大的弱點就是高度本身。即使有氣壓計，手錶也可能把高度估錯幾公尺，手機的 GPS 誤差更大。所以 Aera 會把爬升平滑處理，每段坡度都看大約六十公尺的地面，而不是逐點比較；坡度小於約百分之一的一律當成平地。高度的些微晃動，不會算成一座坡。</p>
+<div class="aside" role="note"><p>下坡仍是最不確定的部分。下坡曲線來自真實跑步的心率，而下坡時的心率也反映了路面狀況、疲勞和緊張。技術性的山徑可能因為任何坡度模型都看不到的原因而變慢。</p></div>
+<div class="aside" role="note"><p>它是為跑步設計的。上坡曲線來自實驗室中的一小群跑者，下坡曲線則來自路跑的大量人群，所以這是族群的平均值，不是針對個人的校準。騎車時，以及沒有坡度需要校正的平路跑步時，它不會顯示；在跑步圖表上，步行或騎車則會改為顯示實際計時的配速。</p></div>
+<div class="aside" role="note"><p>它只知道坡度，其他一概不知。風、炎熱、泥濘、階梯、碎石小徑、沒有按暫停的停留，以及雙腿原本有多累，它都看不到。把它當作換算成平地後的公平比較，而不是用力程度本身。</p></div>
+<a class="field-link" href="/learn/zh-hant/"><img src="../assets/journal/trail-study.svg" alt="" width="360" height="166" loading="lazy"><span>學習</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<section id="sources">
+<h2>資料來源</h2>
+<ol class="note-sources"><li lang="en">Minetti AE, Moia C, Roi GS, Susta D, Ferretti G. Energy cost of walking and running at extreme uphill and downhill slopes. Journal of Applied Physiology. 2002;93(3):1039-1046. <a href="https://doi.org/10.1152/japplphysiol.01177.2001">DOI 10.1152/japplphysiol.01177.2001</a></li>
+<li lang="en">Minetti AE, Ardigò LP, Saibene F. Mechanical determinants of the minimum energy cost of gradient running in humans. Journal of Experimental Biology. 1994;195:211-225. <a href="https://doi.org/10.1242/jeb.195.1.211">DOI 10.1242/jeb.195.1.211</a></li>
+<li lang="en">Vernillo G, Giandolini M, Edwards WB, et al. Biomechanics and Physiology of Uphill and Downhill Running. Sports Medicine. 2017;47(4):615-629. <a href="https://doi.org/10.1007/s40279-016-0605-y">DOI 10.1007/s40279-016-0605-y</a></li>
+<li lang="en">Robb D. An Improved GAP Model. Strava Engineering; 2017.</li>
+<li lang="en">Lemire M, Falbriard M, Aminian K, Millet GP, Meyer F. Level, uphill, and downhill running economy values are correlated except on steep slopes. Frontiers in Physiology. 2021;12:697315. <a href="https://doi.org/10.3389/fphys.2021.697315">DOI 10.3389/fphys.2021.697315</a></li>
+<li lang="en">Szot T, Sontowski M. Global navigation satellite systems&#x27; receivers in mountain running: the elevation problem. Sports Engineering. 2023;27:1. <a href="https://doi.org/10.1007/s12283-023-00443-3">DOI 10.1007/s12283-023-00443-3</a></li>
+<li lang="en">Hunt KJ, Fankhauser SE, Saengsuwan J. Identification of heart rate dynamics during moderate-to-vigorous treadmill exercise. BioMedical Engineering OnLine. 2015;14:117. <a href="https://doi.org/10.1186/s12938-015-0112-7">DOI 10.1186/s12938-015-0112-7</a></li></ol>
+</section>
+<p class="field-back"><a href="/learn/zh-hant/#field-notes">實地筆記</a></p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/zh-hant.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>App</h3><a href="/zh-hant.html#body">認識 Aera</a><a href="/flyover-zh-hant.html">Flyover</a><a href="/film/zh-hant/">一分鐘認識 Aera</a><a href="/plan/zh-hant/">規劃路線</a><a id="new" href="/whats-new-zh-hant.html">最新消息</a></div>
+      <div><h3>更多</h3><a href="/learn/zh-hant/">學習</a><a href="/guides/zh-hant/">指南</a><a href="/press/zh-hant/">媒體專區</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>使用說明</h3><a href="/support-zh-hant.html">使用說明</a><a href="/requests-zh-hant.html">功能建議</a><a href="/privacy-zh-hant.html">隱私權</a><a href="/terms-zh-hant.html">使用條款</a></div>
+      <div><h3>語言</h3><details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/notes/what-is-grade-adjusted-pace.html">English</a><a lang="hu" hreflang="hu" href="/notes/what-is-grade-adjusted-pace-hu.html">Magyar</a><a lang="de" hreflang="de" href="/notes/what-is-grade-adjusted-pace-de.html">Deutsch</a><a lang="es" hreflang="es" href="/notes/what-is-grade-adjusted-pace-es.html">Español</a><a lang="fr" hreflang="fr" href="/notes/what-is-grade-adjusted-pace-fr.html">Français</a><a lang="it" hreflang="it" href="/notes/what-is-grade-adjusted-pace-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/notes/what-is-grade-adjusted-pace-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/notes/what-is-grade-adjusted-pace-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/notes/what-is-grade-adjusted-pace-pt-pt.html">Português (Portugal)</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple Health 和 Apple Watch 是 Apple Inc. 的商標。</p>
+      <div class="themes" role="group" aria-label="外觀"><button data-look="auto" type="button">自動</button><button data-look="dawn" type="button">清晨</button><button data-look="light" type="button">淺色</button><button data-look="dark" type="button">深色</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-nav-zh-hant&amp;mt=8" data-hero="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-hero-zh-hant&amp;mt=8" data-closing="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-closing-zh-hant&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="關閉"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">在 iPhone 上取得 Aera</h2>
+  <p id="scan-help">用 iPhone 相機掃描 QR 碼，就能在 App Store 開啟 Aera 的頁面。</p>
+  <img class="qr" src="../assets/qr-zh-hant.svg" width="222" height="222" alt="在 App Store 下載">
+  <a class="get" href="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-hero-zh-hant&amp;mt=8">開啟 App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">免費開始使用，不需要帳號。</p>
+</dialog>
+<template id="share-link">
+  <span class="share-link">
+    <button type="button" data-share="分享連結" data-copy="複製連結"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m10 13.9 4-4M7.5 10l-3.3 3.3a4.6 4.6 0 1 0 6.5 6.5l3.3-3.3M10 7.5l3.3-3.3a4.6 4.6 0 0 1 6.5 6.5L16.5 14"/></svg></button>
+    <span role="status" data-copied="已複製"></span>
+    <input type="text" aria-label="複製連結" readonly hidden>
+  </span>
+</template>
+<!--/reader-->
+
+</body>
+</html>

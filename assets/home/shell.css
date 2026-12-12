@@ -1,0 +1,245 @@
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 1000;
+  font-display: swap;
+  src: url(nunito-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 1000;
+  font-display: swap;
+  src: url(nunito.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --paper: #f6f4ef;
+  --ink: #173c30;
+  --green: #205e46;
+  --muted: #43544a;
+  --round: ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --sky: #c3def2;
+  --panel: #fff;
+  --rule: #163f322b;
+  --focus: #a74b29;
+  --nav: clamp(80px,7vw,100px);
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body {
+  font: 400 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+a,button { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent }
+button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer }
+svg { flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+img,svg { display: block }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px }
+.wrap { width: min(86%,1250px); margin-inline: auto }
+.mast { position: fixed; z-index: 4; width: 100%; top: 0 }
+.mast .bar,.brand,#menu,.actions,.get { display: flex; align-items: center }
+.mast .bar { justify-content: space-between; height: var(--nav) }
+.brand { font: 850 33px/1 var(--round); gap: 10px; letter-spacing: -.046em }
+.brand img { border-radius: 24%; box-shadow: 0 1px 3px #4e39171c }
+#menu { gap: clamp(19px,2.4vw,36px); font-weight: 650; font-family: var(--round); font-size: 17px }
+#menu a { padding-block: 10px; position: relative }
+.actions { gap: 19px }
+.sky button,.menu-key { display: grid; width: 44px; height: 44px; place-content: center; border-radius: 100% }
+.sky { display: flex; padding: 3px; border-radius: 100px; background: color-mix(in srgb,var(--panel) 30%,transparent); border: 1px solid #fff3 }
+.sky button { width: 40px; height: 40px }
+.sky [aria-pressed=true] { background: var(--panel); box-shadow: 0 2px 6px #1134211a }
+.get { border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; padding: 11px 20px 11px 22px; gap: 9px; font-size: 16px }
+.get svg { stroke-width: 2 }
+.menu-key { display: none }
+:root[data-theme="dawn"] { --sky: #fbf2e3; --green: #317b5a }
+h1,h2,h3 { font-family: var(--round); text-wrap: balance }
+.fine { font-size: 15px; color: var(--muted); margin-top: 14px; letter-spacing: -.01em }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1c1c1e;
+  --panel: #2c2c2e;
+  --ink: #f7f5eb;
+  --green: #9fdbbc;
+  --muted: #ccdad7;
+  --rule: #c5e1db40;
+  --focus: #ffbf89;
+  --sky: #062431;
+}
+:root[data-theme="dark"] .sky { border-color: #ffffff19; background: #04131763 }
+:root[data-theme="dark"] .sky [aria-pressed=true] { background: #355255 }
+html { scroll-padding-top: 85px }
+.skip { position: fixed; z-index: 9; left: 12px; top: 10px; padding: 9px 18px; border-radius: 12px; background: var(--panel); transform: translateY(-160%) }
+.skip:focus { transform: none }
+dialog { background: transparent; padding: 0; border: 0; overflow: visible; text-align: center; color: white }
+dialog::backdrop { background: #051310ee; backdrop-filter: blur(16px) }
+dialog .get { white-space: nowrap; border-radius: 40px; padding: 10px 19px; background: #e2f5e7; color: #193d30; font: 730 16px/1.26 var(--round); text-decoration: none }
+dialog button { position: absolute; right: 0; top: -53px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff2 }
+dialog a { text-decoration: underline }
+html:has(dialog[open]) { overflow: hidden }
+.mast.scrolled,.mast.open { backdrop-filter: blur(22px) saturate(130%); background: color-mix(in srgb,var(--paper) 88%,transparent); box-shadow: 0 1px var(--rule) }
+.mast.scrolled .bar { height: 70px }
+@media (max-width: 1160px) {
+  #menu { display: none }
+  .menu-key { display: grid; gap: 6px }
+  .menu-key span { width: 20px; height: 2px; background: currentColor; border-radius: 5px }
+  .mast.open #menu { display: grid; overflow: auto; max-height: calc(100dvh - var(--nav)); position: absolute; left: 0; top: 100%; gap: 0; width: 100%; padding: 6px 6% 20px; background: var(--paper); box-shadow: 0 20px 30px #13282418; border-radius: 0 0 22px 22px }
+  .mast.open #menu a { border-top: 1px solid var(--rule); padding: 15px 0 }
+  .mast.open .menu-key span:first-child { transform: translateY(4px) rotate(45deg) }
+  .mast.open .menu-key span:last-child { transform: translateY(-4px) rotate(-45deg) }
+  #menu .sky { margin-top: 12px; width: fit-content }
+}
+@media (max-width: 1050px) {
+  .wrap { width: 89% }
+}
+@media (max-width: 800px) {
+  .brand { font-size: 27px; gap: 7px }
+  .brand img { width: 36px; height: 36px }
+  .get { padding: 8px 15px; font-size: 15px }
+  .sky button { width: 34px; height: 35px }
+  .sky button svg { width: 18px; height: 18px }
+  .actions { margin-right: -10px }
+  .fine { margin-top: 10px; font-size: 14px }
+}
+@media (min-width: 801px) and (max-width: 1090px) {
+  .brand { font-size: 29px }
+  .actions { gap: 11px }
+  .sky button { width: 35px; height: 35px }
+}
+@media (max-width: 448px) {
+  .mast .get svg { display: none }
+  .mast .get { padding-inline: 13px }
+  .sky { padding: 2px }
+  .sky button { width: 31px; height: 31px }
+}
+@media (max-width: 480px) {
+  dialog .get { font-size: 14px; padding: 10px 13px }
+}
+@media (max-width: 390px) {
+  .brand { font-size: 24px; gap: 6px }
+  .brand img { width: 32px; height: 32px }
+  .mast .get { font-size: 14px; padding: 8px 11px }
+}
+@media (max-width: 380px) {
+  :lang(hu) .mast .get,:lang(de) .mast .get { padding-inline: 8px; font-size: 13px }
+  :lang(hu) .sky button,:lang(de) .sky button { width: 27px; height: 29px }
+}
+@media (max-width: 360px) {
+  .get { padding-inline: 12px }
+}
+@media (max-width: 355px) {
+  .mast .brand { font-size: 23px; gap: 5px }
+  .mast .brand img { width: 29px; height: 29px }
+  .sky button { width: 28px; height: 29px }
+  .sky button svg { width: 16px; height: 16px }
+}
+.themes { display: flex; width: fit-content; padding: 4px; border-radius: 100px; background: color-mix(in srgb,var(--ink) 7%,transparent) }
+.themes button { font: 700 15px/1.2 var(--round); min-height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 99px; position: relative; color: var(--muted); padding: 7px 20px; cursor: pointer }
+.themes [aria-pressed="true"] { color: var(--ink); background: var(--panel); box-shadow: 0 2px 5px #112c2117 }
+#install {
+  width:min(418px,92vw); max-height:94dvh; padding:0 clamp(20px,4.4vw,36px) 25px; overflow:auto;
+  color:var(--ink); background:var(--paper); border-radius:36px; box-shadow:0 12px 64px #010f0b52;
+  --scenery:url(day.webp);
+}
+[data-theme=dark] #install { --scenery:url(night.webp) }
+[data-theme=dawn] #install { --scenery:url(morning.webp) }
+#install button { top:13px; right:13px; z-index:1; background:var(--panel) }
+.install-top { margin-inline:calc(-1 * clamp(20px,4.4vw,36px)); height:clamp(87px,14svh,129px); background:var(--scenery) center 50% / cover; display:grid; place-items:end center }
+.install-top img { border-radius:24%; width:clamp(55px,9svh,79px); height:auto; transform:translateY(25%); box-shadow:0 4px 13px #12272226 }
+#install h2 { font-size:clamp(26px,4.1svh,34px); font-weight:805; margin:34px auto 10px; line-height:1.04; letter-spacing:-.04em }
+#scan-help { font-size:17px; color:var(--muted); line-height:1.38; text-wrap:balance }
+#install .qr { background:#fff; margin:18px auto; width:clamp(164px,28svh,228px); height:auto; padding:11px; border-radius:24px; box-shadow:0 4px 18px #1227220e }
+#install .get { display:inline-flex; background:var(--ink); color:var(--paper); min-height:46px; white-space:normal }
+#install .fine { margin-top:11px }
+footer { background: var(--panel); font-size: 15px }
+.foot,.base { display: flex; justify-content: space-between; gap: 24px; padding-block: 26px; align-items: center }
+.foot { padding-block: 68px; align-items: start }
+.foot h3 { font: 770 17px/1.35 var(--round); margin-bottom: 13px }
+.foot div a { display: block; width: fit-content; color: var(--muted); padding-block: 5px }
+.base { border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px }
+.themes button { font-size: 14px; min-height: 36px; padding-inline: 16px }
+@media (max-width: 800px) {
+  .foot { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding-block: 43px 37px; gap: 27px 20px }
+  .foot .brand { grid-column: 1 / -1 }
+  .base { flex-direction: column-reverse; text-align: center; gap: 20px }
+}
+@media (max-width: 369px) {
+  .foot { font-size: 14px }
+}
+@media (max-width: 430px) {
+  .themes { max-width: 100%; justify-content: center; flex-wrap: wrap; border-radius: 22px }
+  .themes button { font-size: 13px; padding: 7px clamp(8px,2.4vw,14px) }
+}
+.language { position:relative; border:none; margin:0 }
+.language summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; padding:0; min-height:44px; min-width:44px; font:720 15px/1.1 var(--round); letter-spacing:0 }
+.language summary::after,.language summary::-webkit-details-marker { display:none }
+.language[open] summary { color:var(--green) }
+.language>div {
+  display:grid; border-radius:21px; padding:8px; position:absolute; top:calc(100% + 6px); right:-12px;
+  max-height:calc(100dvh - var(--nav) - 24px); overflow:auto;
+  width:max-content; z-index:2; color:var(--ink); background:var(--panel);
+  border:1px solid var(--rule); box-shadow:0 12px 48px -12px #112c2540
+}
+.language a,.foot .language a { display:flex; width:100%; align-items:center; min-height:42px; border-radius:14px; padding:8px 18px; color:inherit; font:650 16px/1.25 var(--round) }
+.language a:hover,.language a:focus-visible { background:var(--paper) }
+.foot .language summary { color:var(--muted); justify-content:flex-start; font:inherit; gap:8px }
+.foot .language>div { top:auto; bottom:100%; right:0 }
+.foot .language { width:fit-content; max-width:100% }
+.foot .language summary svg { flex:none }
+@media (min-width:1161px) {
+  #menu { gap:clamp(16px,1.66vw,28px); font-size:clamp(15px,1.15vw,17px) }
+  .mast .actions { gap:14px }
+}
+@media (max-width:1160px) {
+  .mast .brand { margin-right:auto }
+  .mast .actions { gap:12px }
+  .mast .sky { border-color:var(--rule) }
+}
+@media (max-width:800px) {
+  :root { --nav:68px }
+  .mast .actions { gap:8px }
+  .mast .language summary span { display:none }
+  .mast.scrolled .bar { height:62px }
+  .mast .language>div { position:fixed; top:var(--nav); right:5.5%; left:auto }
+  .foot>div:last-child { position:relative }
+  .foot .language { position:static }
+  .foot .language>div { right:0; max-width:90vw }
+  .foot .language summary { font-size:15px }
+}
+@media (max-width:385px) {
+  .mast .actions { gap:4px }
+}
+@media (hover: hover) {
+  .get:hover { background: var(--green) }
+  dialog .get:hover { background: #cbf8de }
+  .get:hover svg { transform: translateY(2px) }
+  .sky button:hover { background: var(--panel) }
+  #menu a::after { content: ''; background: currentColor; height: 1.5px; inset: auto 0 6px; position: absolute; transform: scaleX(0); transform-origin: left }
+  #menu a:hover::after { transform: scaleX(1) }
+  .foot div a:hover { text-decoration: underline; text-underline-offset: .22em }
+  .themes button:hover { color: var(--ink) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .mast,.bar,.sky button,.get,.get svg,.menu-key span,#menu a::after { transition: height .32s var(--ease),background .28s,transform .28s var(--ease) }
+  ::view-transition-old(root) { animation: none }
+  ::view-transition-new(root) { animation: light .58s cubic-bezier(.45,0,.2,1) both }
+  dialog[open],.mast.open #menu { animation: settle .36s var(--ease) }
+  .themes button { transition: background .28s,box-shadow .28s }
+}
+@keyframes settle { from { opacity: 0; transform: translateY(13px) } }
+@keyframes light { from { clip-path: circle(0 at var(--x) var(--y)) } to { clip-path: circle(145vmax at var(--x) var(--y)) } }
+.language summary:hover { color:var(--green) }
+.language summary:focus-visible { outline-offset:1px }
+.mast .get { white-space:nowrap }
+.mast button,.foot button,.themes button { touch-action:manipulation }
+.foot div a { max-width:100%; overflow-wrap:anywhere }
+.foot>div { min-width:0 }
+.foot .language a { max-width:none }
+.foot .language>div { width:max-content }
+.base .themes { flex-shrink:0; max-width:100%; flex-wrap:wrap; justify-content:center }
+html:not(.enhanced) :is(.menu-key, .sky, .themes) { display:none }

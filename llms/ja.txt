@@ -1,0 +1,432 @@
+# Aera · 日本語
+
+どちらの夜も睡眠時間は7時間46分。それでも、朝の回復スコアが違うのはなぜでしょう。Aeraなら、心拍数から呼吸まで、睡眠中のどの数値が変わったのか、過去の自分と比べてどうだったのかがわかります。
+
+AeraはiPhoneやウォッチ、スマートリングが「ヘルスケア」に記録したデータを読み込みます。比較に十分な記録がたまった項目も、まだ普段の傾向を学んでいる項目もわかります。数値をタップすると、計算に使ったデータや推定の限界を確認できます。
+
+山道ではAeraでルートを計画。帰宅したら、ランやウォーキング、サイクリングをFlyoverで3D再生できます。上り坂をたどりながら、途中でペースや心拍数がどう変わったかを振り返れます。
+
+AeraはハンガリーでGergő Vargaが個人で開発しています。無料で始められ、ご希望の方はPremiumも利用できます。健康データはiPhoneの中に。アカウントは不要です。
+
+[Aera](https://aerahealth.app/ja.html) · [App Storeを開く](https://apps.apple.com/app/id6762456252)
+
+## [プレス](https://aerahealth.app/press/ja/#facts)
+
+- **アプリ名** · Aera。米国のApp Storeでの掲載名は「Aera: Biological Age & HRV」です。
+- **開発者** · ハンガリーの個人iOS開発者、Gergő Varga。
+- **対応環境** · iOS 26以降を搭載したiPhone。watchOS 26以降に対応したApple Watch用アプリも利用できます。
+- **対応デバイス** · iPhoneの歩数と距離だけで始められます。対応するウォッチやスマートリングがあれば、「ヘルスケア」を通じて睡眠や心拍の記録も共有できます。表示される項目は、利用できるデータによって変わります。
+- **配信状況** · Aera 1.0は2026年4月21日にリリースされました。この履歴での最新版は4.2で、リリース日は2026年11月27日です。
+- **料金** · 無料で始められます。Premiumの利用は任意です。お住まいの地域の価格はApp Storeでご確認ください。
+- **利用できる機能** · 直近30日分のスコアと現在の体の年齢の推定値を確認でき、ルートは5本まで保存できます。初めてAeraをインストールした方は、ルートの記録がある最新のワークアウトをFlyoverで無料再生できます。これまで直近7日分のFlyoverを無料で利用できた方は、引き続き同じ条件で利用できます。Premiumでは、すべての履歴とFlyoverを見られます。
+- **プライバシー** · 健康データはiPhoneの中に。アカウントは不要です。Aeraでは、利用状況の分析データの共有とクラッシュレポートの送信を個別に設定できます。
+- **カテゴリ** · ヘルスケア／フィットネス。Aeraは日々の健康管理のためのアプリです。体の年齢と睡眠ステージは推定値です。病気の診断や治療はできません。
+
+[プライバシー](https://aerahealth.app/privacy-ja.html) · [利用規約](https://aerahealth.app/terms-ja.html) · [機能のリクエスト](https://aerahealth.app/requests-ja.html) · hello@aerahealth.app
+
+## [Aeraの機能](https://aerahealth.app/ja.html#faq)
+
+### [Aeraとは？](https://aerahealth.app/ja.html#what-is-aera)
+
+AeraはiPhone用のヘルスケア＆フィットネスアプリです。今日の睡眠、心拍、活動量を「ヘルスケア」アプリの過去の記録と比べます。数値をタップして計算の根拠を確認したり、GPSルートのあるワークアウトを3Dで再生したりできます。iOS 26以降が必要です。
+
+### [Apple Watchは必要ですか？](https://aerahealth.app/ja.html#apple-watch)
+
+いいえ。AeraはiPhoneの「ヘルスケア」アプリからデータを読み込みます。まずは歩数やワークアウトの記録だけで始められます。対応するウォッチやスマートリング、アプリで睡眠や心拍も記録できます。こうしたデータが必要な項目は、記録がそろうと表示されます。
+
+### [無料で使える機能は？](https://aerahealth.app/ja.html#free)
+
+直近30日分のスコアと現在の体の年齢を無料で確認でき、ルートは5本まで保存できます。初めてAeraをインストールした方は、ルートの記録がある最新のワークアウトをFlyoverで無料再生できます。これまで直近7日分のFlyoverを無料で利用できた方は、引き続き同じ条件で利用できます。Premiumでは、すべての履歴、過去のFlyover、体の年齢の推移を確認できます。
+
+### [回復スコアは何をもとにしていますか？](https://aerahealth.app/ja.html#recovery-score)
+
+Aeraは睡眠中の心拍変動（HRV）や安静時心拍数などを過去の記録と比べます。睡眠スコアはその夜の眠りを評価するので、回復スコアとは違う値になることがあります。
+
+### [体の年齢はどうやって推定しますか？](https://aerahealth.app/ja.html#body-age)
+
+心肺機能、活動量、安静時心拍数、睡眠などを公表されている集団の統計データと比べます。各項目が推定値にどれだけ影響したかもわかります。体の年齢は日々の健康状態を知るための目安です。医学的な評価ではありません。
+
+### [データはどう扱われますか？](https://aerahealth.app/ja.html#health-data)
+
+スコアはiPhoneの中で計算されます。「ヘルスケア」アプリからAeraが読み込む項目も、書き出したり共有したりする内容も、自分で選べます。アカウントを作らずに使えます。
+
+## [ヘルプ](https://aerahealth.app/support-ja.html)
+
+### [「ヘルスケア」と連携するには？](https://aerahealth.app/support-ja.html#connect)
+
+Aeraで「設定」›「Apple Health」›「Apple Healthに接続」を開き、共有する項目を選びます。あとから変更するには、iPhoneの「ヘルスケア」でプロフィール写真をタップし、「プライバシー」の「アプリ」から「Aera」を選びます。
+
+### [睡眠やワークアウトの記録が抜けているのはなぜですか？](https://aerahealth.app/support-ja.html#missing)
+
+まず「ヘルスケア」に記録があるか確認します。なければ、記録に使ったアプリを開いて同期します。記録があれば、Aeraに「睡眠」や「ワークアウト」の読み出しが許可されているか確認します。Aeraをもう一度開き、画面を下に引いて更新してください。
+
+### [Apple Watchは必要ですか？](https://aerahealth.app/support-ja.html#watch)
+
+いいえ。歩数と距離はiPhoneで記録できます。「ヘルスケア」にデータを書き込めるウォッチやスマートリングがあれば、睡眠や心拍も記録できます。Aeraに表示される項目は、デバイスが共有するデータによって変わります。
+
+### [「まだ学習中」と表示されるのはなぜですか？](https://aerahealth.app/support-ja.html#learning)
+
+Aeraは過去の記録から普段の傾向をつかみます。日中や夜間の記録が十分にたまった項目から、普段と比べられるようになります。「ヘルスケア」にすでに記録があれば、すぐに比較できる項目もあります。
+
+### [同じだけ眠っても、回復スコアが違うのはなぜですか？](https://aerahealth.app/support-ja.html#recovery)
+
+睡眠時間が同じでも、眠っている間の心拍数、心拍変動（HRV）、呼吸、手首皮膚温は夜ごとに変わることがあります。「回復」を開くと、どの数値が普段の範囲から外れたかを確認できます。
+
+### [体の年齢は医学的な評価ですか？](https://aerahealth.app/support-ja.html#medical)
+
+いいえ。体の年齢は、Aeraが読み込める測定値をもとにした推定値です。Aeraは日々の健康管理のためのアプリで、病気の診断や治療はできません。健康に不安がある場合は、医師などの医療専門家にご相談ください。
+
+### [無料で使える機能は？](https://aerahealth.app/support-ja.html#free)
+
+直近30日分のスコアと現在の体の年齢の推定値を確認でき、ルートは5本まで保存できます。初めてAeraをインストールした方は、ルートの記録がある最新のワークアウトをFlyoverで無料再生できます。これまで直近7日分のFlyoverを無料で利用できた方は、引き続き同じ条件で利用できます。Premiumでは、すべての履歴とFlyoverを見られます。
+
+### [購入を復元するには？](https://aerahealth.app/support-ja.html#restore)
+
+購入時と同じApple Accountでサインインしているか確認します。Aeraで「設定」›「Premium」›「購入を復元」を開きます。
+
+### [サブスクリプションを解約するには？](https://aerahealth.app/support-ja.html#cancel)
+
+iPhoneの「設定」で自分の名前をタップし、「サブスクリプション」›「Aera」›「サブスクリプションをキャンセルする」を選びます。有効期限が表示され、キャンセルボタンがなければ解約済みです。アプリを削除してもサブスクリプションは解約されません。
+
+### [返金を受けられますか？](https://aerahealth.app/support-ja.html#refund)
+
+App Storeでの購入に関する返金はAppleが受け付けています。reportaproblem.apple.comにサインインし、「返金をリクエストする」を選んでから、Aeraの購入項目を選びます。返金の可否はAppleが判断します。
+
+### [アカウントは必要ですか？健康に関する数値は誰が見られますか？](https://aerahealth.app/support-ja.html#privacy)
+
+Aeraのアカウントは不要です。健康データはiPhoneの中に残ります。「設定」›「プライバシー」で「分析データを共有」と「クラッシュレポートを送信」を個別に設定できます。書き出したデータを共有するときは、自分で共有相手を選べます。
+
+### [データを書き出すには？](https://aerahealth.app/support-ja.html#export)
+
+Aeraで「設定」›「データを書き出す」を開きます。期間を指定し、PDFレポート、スプレッドシート、JSONファイルのいずれかを選びます。iPhoneでファイルが作成され、保存や共有ができます。
+
+### [「すべてのデータを削除」で何が消えますか？](https://aerahealth.app/support-ja.html#delete)
+
+Aeraで「設定」›「プライバシー」›「すべてのデータを削除」を実行すると、設定、ルート、写真、書き出したファイルなど、AeraがiPhone、ウォッチ、ウィジェットに保存したデータが削除されます。この操作は取り消せません。「ヘルスケア」の記録は残ります。クラッシュや利用状況の記録の削除を別途依頼できるように、照会用のコードがiPhoneに残ります。
+
+### [クラッシュや利用状況の記録の削除を依頼するには？](https://aerahealth.app/support-ja.html#erasure)
+
+Aeraで「設定」›「プライバシー」›「プライバシー記録」›「データの削除を依頼」を開きます。照会用のコードが入ったメールをAeraが作成します。内容を確認して送信すると、削除を依頼できます。健康に関する数値を記載する必要はありません。
+
+## [Aeraルートプランナー](https://aerahealth.app/plan/ja/)
+
+地図上で実際の道路や山道に沿ってルートを作成。QRコードでiPhoneに送るか、GPXファイルでダウンロードできます。無料で登録も不要です。
+
+[プライバシー](https://aerahealth.app/privacy-ja.html#planner)
+
+## [Flyover](https://aerahealth.app/flyover-ja.html#your-route)
+
+### どのワークアウトを再生できますか？
+
+GPSルートが記録されたウォーキング、ラン、ハイキング、サイクリングを開き、「Flyover」をタップします。デバイスに保存されたルートに沿って線が伸びます。ルートのない屋内ワークアウトは地図上で再生できません。
+
+### 別のウォッチで記録したランも再生できますか？
+
+ワークアウトにルートが含まれているか確認してください。アプリによっては、GPSの軌跡を含めずにワークアウトを「ヘルスケア」に送ります。その場合は、ルートが入った元のアクティビティファイルをAeraに読み込んでください。
+
+### Flyoverはどこまで無料ですか？
+
+初めてAeraをインストールした方は、ルートの記録がある最新のワークアウトを無料で再生できます。これまで直近7日分を無料で利用できた方は、引き続き同じ条件で利用できます。一度無料で再生したワークアウトは、そのiPhoneで引き続き無料で再生できます。Premiumではすべての履歴を見られ、出発前に計画したルートを上空から確認できます。
+
+### 動画で共有できますか？
+
+はい。ワークアウトを開き、「共有」から「Flyover動画」を選びます。無料で再生できるワークアウトは、Aeraのエンドカード付きの動画も共有できます。Premiumでは、動画の最後にワークアウトの合計値が表示されます。送信前にルートと共有する情報をご確認ください。
+
+## [1分でわかるAera](https://aerahealth.app/film/ja/)
+
+サンプルデータを使用しています。
+
+### [同じ睡眠時間でも、回復には差が。](https://aerahealth.app/film/ja/#mornings)
+
+睡眠時間はどちらも7時間46分。回復スコアは土曜日が89、月曜日が81でした。Aeraは眠っている間の心拍や呼吸も考慮します。
+
+### [71 msは普段どおり？](https://aerahealth.app/film/ja/#range)
+
+この人にとっては普段の範囲内です。これまでの睡眠中の記録から求めた範囲は58〜71 msで、71 msはちょうどその上限です。
+
+### [いつもの水曜より歩数が多め。](https://aerahealth.app/film/ja/#steps)
+
+ここまでの歩数は4,622歩。Aeraは、これまでの水曜日に同じ時刻までに歩いた歩数と比べます。
+
+### [セチェーダを目指して](https://aerahealth.app/film/ja/#climb)
+
+ドロミーティを巡る全長10.23 kmの周回コース。どこで上り、どこで下ったのかをたどれます。
+
+### [空からたどる登山道](https://aerahealth.app/film/ja/#flyover)
+
+記録したルートをFlyoverでたどると、写真を撮るために立ち止まった場所もわかります。
+
+### [自己ベストを1分39秒更新](https://aerahealth.app/film/ja/#record)
+
+5 kmを23分40秒で走りました。Aeraが過去のランと比べたところ、自己ベストを1分39秒更新していました。
+
+### [その差は4分](https://aerahealth.app/film/ja/#night)
+
+月曜日に必要な睡眠時間を、Aeraは7時間50分と推定しました。腕時計が記録した睡眠時間は7時間46分です。
+
+### [ハートの花びら](https://aerahealth.app/film/ja/#heart)
+
+この例では、安静時心拍数を考慮すると、体の年齢が4か月若く見積もられます。花を開くと、ほかに何が影響しているかもわかります。
+
+### [Aeraでわかる、いつもの自分。数値の根拠も、ひとつずつ。](https://aerahealth.app/film/ja/#aera)
+
+健康データはiPhoneの中に。アカウントは不要です。
+
+## [新着情報](https://aerahealth.app/whats-new-ja.html)
+
+[Atom](https://aerahealth.app/updates/ja.xml) · [JSON](https://aerahealth.app/updates/ja.json)
+
+### [Aera 4.2 · 睡眠スコアの横にひとこと](https://aerahealth.app/whats-new-ja.html#v4-2)
+
+2026-11-27
+
+- 以前は睡眠スコアが95なら「非常に良好」と表示していました。今は、必要な睡眠が取れたかどうかがわかります。
+- 「十分な睡眠」と「短めの夜」の違いは？「睡眠」を開くと、実際に眠った時間と必要な睡眠時間を比べられます。必要な時間を満たした場合や、不足が30分以内の場合は「十分な睡眠」、不足が30分を超えた場合は「短めの夜」と表示されます。
+- ロック画面で睡眠負債を確認。睡眠が短い夜が続くと、一晩しっかり眠っても睡眠負債が残ることがあります。ロック画面やホーム画面に「睡眠負債」のウィジェットを追加すると、あとどれだけ睡眠が足りないかがわかります。
+- 昼と夜。「活動量」と「バイタル」には、それぞれ違う空が広がります。どちらかの画面をタップすると、昼から夜に切り替わります。
+- 回復と月経周期。「回復」の一番下で「月経周期」をオンにすると、周期の前半なら前半、後半なら後半の夜と、睡眠中の測定値を比べられます。
+- 「ホーム」「睡眠」「回復」では、その日の状態をお伝えします。何時に寝るかなどは、自分で決められます。
+- 「ホーム」でカードやピン留めした数値を長押しして、好きな場所にドラッグできます。
+- iPhoneだけを使っている場合、ウォッチやスマートリングがあればどの項目を追加で測れるかがわかります。
+- レースのリンクを開くと、主催者が描いたとおりのコースが表示されます。
+- Apple Watchでアプリが終了する不具合を1件、Aeraが突然終了したり動かなくなったりする不具合を3件修正しました。
+
+### [Aera 4.1 · オフラインマップとApple Watchでのルート案内](https://aerahealth.app/whats-new-ja.html#v4-1)
+
+2026-11-25
+
+- 出発前に都市、地域、国を選んで地図をダウンロード。電波が届かない場所でも地図を見られます。
+- ルートを描く。地図に指で大まかな線を描くと、Aeraが小道や道路に沿ってルートを作り、距離と獲得標高を表示します。時間や距離を指定して周回コースを探すこともできます。
+- 手元でルートを確認。iPhoneから送ったルートをApple Watchで開くと、次の曲がり角がわかります。ペースや心拍数の範囲を設定すると、範囲を外れると、Apple Watchが振動して知らせます。
+- 「ホーム」に数値を4つまでピン留めし、使わないセクションを非表示にできます。
+- これまでのランをもとに、5 km、10 km、ハーフマラソン、フルマラソンの予想タイムを確認できます。
+- Hevyから直接、またはStrongから書き出したファイルを使って、筋トレの記録を取り込めます。
+
+### [Aera 4.0.1 · 起動直後に動かなくなる不具合を修正](https://aerahealth.app/whats-new-ja.html#v4-0-1)
+
+2026-11-12
+
+- 4.0へのアップデート後、Aeraを開いて数秒で画面が固まることがありました。この不具合と、まれにルートの計画中に画面が固まる不具合を修正しました。ご不便をおかけして申し訳ありません。
+
+### [Aera 4.0 · 3D再生とワークアウトの強度](https://aerahealth.app/whats-new-ja.html#v4-0)
+
+2026-11-09
+
+- ランの記録を開いて「Flyover」をタップ。カメラがルートをたどるのに合わせて、距離、ペース、心拍数、時間が変わっていきます。
+- ランを動画に。カメラの角度や地図のスタイルを変えて、20秒の縦向き動画を共有できます。このバージョンでは、Aeraのエンドカードが付く動画なら、直近7日間のどの屋外ワークアウトでもFlyoverを無料で共有できました。
+- どれくらいきつかった？ワークアウトで感じたきつさを1〜10で記録できます。許可すると、Aeraが「ヘルスケア」に保存します。「ベスト記録」では、今回のランがこれまでの自分の記録の中で何位かもわかります。
+- GPSの軌跡を含むFIT、GPX、TCXファイルを取り込んで、ワークアウトを再生できます。
+- 体調を崩した日や家を離れていた期間を記録すると、Aeraがスコアの計算に反映します。
+- Siriでワークアウトの開始、一時停止、終了ができます。
+
+### [Aera 3.3 · 街なかの周回コースと血圧](https://aerahealth.app/whats-new-ja.html#v3-3)
+
+2026-10-11
+
+- にぎやかな街の中心部から周回コースを作ったり、場所を検索したり、水飲み場を表示したりできます。ルートを描いている途中で地図を離れても、そこまでの内容が残ります。
+- 「今日」に回復、ストレス、負荷の3つのリングを追加しました。長押しすると、それぞれのスコアが表示されます。
+- 「ヘルスケア」にある血圧の記録を時間帯別に表示し、朝と夜の平均も確認できます。
+
+### [Aera 3.2 · 地図上でルートを編集](https://aerahealth.app/whats-new-ja.html#v3-2)
+
+2026-09-29
+
+- 川の反対側にルートを引いてしまったら、その区間を対岸までドラッグ。指の下の道は拡大して表示され、変更はひとつずつ取り消せます。
+- Flyoverの動画を共有できるようになりました。急な上りでも計測時間が進むようにし、ウォッチの記録が丸一日ない日は回復を空欄にしました。
+
+### [Aera 3.1.1 · Apple Watchで記録したウォーキングの不具合を修正](https://aerahealth.app/whats-new-ja.html#v3-1-1)
+
+2026-09-26
+
+- iPhoneで開始してApple Watchで記録したウォーキングの時間と距離が正しく保存されるようになりました。iPhoneでワークアウトを終了すると、ウォッチでも終了します。
+- 種目ごとのルート設定に沿って周回コースを提案します。測定値に抜けや重複があっても「フィットネス」と「回復」を開けるようになりました。
+
+### [Aera 3.1 · 周回コースの提案と音声案内](https://aerahealth.app/whats-new-ja.html#v3-1)
+
+2026-09-26
+
+- 距離を選ぶと、Aeraが現在地からの周回コースを最大3つ提案します。画面をロックしていても、音声で道順を案内します。
+- メッセージや「ファイル」からGPXファイルを開けます。iPhoneを家に置いたまま、Apple Watchでルートを記録することもできます。
+
+### [Aera 3.0 · 「マップ」タブとルート上の写真](https://aerahealth.app/whats-new-ja.html#v3-0)
+
+2026-09-20
+
+- 4つ目のタブに、これまで歩いた道、走った道、自転車で通った道を1枚の地図にまとめました。ワークアウトを開くと、写真が撮影場所にピン留めされています。
+- SiriやSpotlightで、ワークアウトや特定の夜の睡眠記録を探せます。新しいウィジェットで、歩数、睡眠ステージ、睡眠中のバイタルを確認できます。
+
+### [Aera 2.3 · 体の年齢と月ごとの振り返り](https://aerahealth.app/whats-new-ja.html#v2-3)
+
+2026-08-08
+
+- 「体の年齢」では、各項目が推定年齢をどれだけ上げ下げしたかがわかります。月ごとの振り返りでは、睡眠や歩数を確認し、印象に残るワークアウトを再生できます。
+- 「フィールドガイド」で、各数値の計算方法や裏付けとなる研究、推定値の限界を確認できるようになりました。
+
+### [Aera 1.3.5 · ProMotionディスプレイでよりなめらかにスクロール](https://aerahealth.app/whats-new-ja.html#v1-3-5)
+
+2026-04-29
+
+- ProMotionディスプレイで「負荷」「ストレス」「睡眠」のスクロールがなめらかになりました。起動も速くなり、初期設定や初回の同期で画面が切り替わるまでの時間も短くなりました。
+
+### [Aera 1.3 · ワークアウトをPDFで書き出す](https://aerahealth.app/whats-new-ja.html#v1-3)
+
+2026-04-28
+
+- すべてのワークアウトを1つのPDFに保存できます。就寝リマインダーをタップすると、「睡眠」が直接開くようになりました。
+
+### [Aera 1.2 · 就寝リマインダー](https://aerahealth.app/whats-new-ja.html#v1-2)
+
+2026-04-26
+
+- 起きたい時刻を選ぶと、希望に応じて前夜に就寝リマインダーを受け取れます。距離別の記録に履歴を追加し、PDFで共有できるようにしました。
+
+### [Aera 1.0 · 最初のリリース](https://aerahealth.app/whats-new-ja.html#v1-0)
+
+2026-04-21
+
+- iPhone用Aeraが登場。「ヘルスケア」のデータをもとに、睡眠、コンディション、ワークアウトの詳細を確認できるようになりました。
+
+## [使い方ガイド](https://aerahealth.app/guides/ja/)
+
+- [HRVの基準値を計算](https://aerahealth.app/tools/hrv-baseline-ja.html)
+- [どれくらいの距離を走れる？](https://aerahealth.app/tools/how-far-ja.html)
+- [自分に必要な睡眠は何時間？](https://aerahealth.app/guides/how-much-sleep-do-i-need-ja.html)
+- [睡眠スコアは何点ならいい？](https://aerahealth.app/guides/what-is-a-good-sleep-score-ja.html)
+- [よく眠れなかった翌日も走っていい？](https://aerahealth.app/guides/should-i-run-after-bad-sleep-ja.html)
+- [お酒を飲んだ夜、睡眠はどう変わる？](https://aerahealth.app/guides/alcohol-sleep-heart-rate-apple-watch-ja.html)
+- [Apple Watchの心拍変動（HRV）はどれくらいが正常？](https://aerahealth.app/guides/apple-watch-hrv-normal-range-ja.html)
+- [安静時心拍数が変わったのはなぜ？](https://aerahealth.app/guides/apple-watch-resting-heart-rate-ja.html)
+- [ウォッチで「体の年齢」について何がわかる？](https://aerahealth.app/guides/biological-age-apple-watch-ja.html)
+- [Apple Watchから高血圧の可能性を知らせる通知が届いたら？](https://aerahealth.app/guides/apple-watch-hypertension-notification-ja.html)
+- [医師に見せる血圧の記録はどうつける？](https://aerahealth.app/guides/blood-pressure-log-for-your-doctor-ja.html)
+- [ランニングのルートはどう決める？](https://aerahealth.app/guides/plan-a-running-route-ja.html)
+- [ランニングのゾーン2はどう調べる？](https://aerahealth.app/guides/zone-2-heart-rate-running-ja.html)
+- [Apple WatchはどうやってVO₂maxを推定する？](https://aerahealth.app/guides/apple-watch-vo2-max-ja.html)
+- [Garminで記録したランを3Dで再生するには？](https://aerahealth.app/guides/replay-a-garmin-run-in-3d-ja.html)
+- [Aeraでランを再生するには？](https://aerahealth.app/guides/flyover-ja.html)
+- [AeraはGarmin、Oura、WHOOPとどう連携する？](https://aerahealth.app/guides/aera-with-garmin-oura-whoop-ja.html)
+- [Garminの数値がiPhoneでは違って見えるのはなぜ？](https://aerahealth.app/guides/garmin-data-on-iphone-explained-ja.html)
+- [サブスクリプションなしでApple Watchは何を記録できる？](https://aerahealth.app/guides/apple-watch-sleep-and-training-without-a-subscription-ja.html)
+- [Bevel、Athlytic、Aera、どれを選ぶ？](https://aerahealth.app/guides/bevel-athlytic-or-aera-ja.html)
+- [Appleの「Health Age」とAeraの「体の年齢」](https://aerahealth.app/guides/apple-health-age-vs-aera-ja.html)
+- [体の年齢を推定できるiPhoneアプリは？](https://aerahealth.app/guides/biological-age-apps-iphone-ja.html)
+- [ランを3Dで再生できるiPhoneアプリは？](https://aerahealth.app/guides/run-replay-apps-3d-iphone-ja.html)
+
+## [学ぶ](https://aerahealth.app/learn/ja/)
+
+- [ウォッチは何をどう測っているか](https://aerahealth.app/learn/ja/how-a-watch-measures-you.html)
+- [睡眠のしくみ](https://aerahealth.app/learn/ja/how-sleep-works.html)
+- [必要な睡眠時間](https://aerahealth.app/learn/ja/how-much-sleep-you-need.html)
+- [体内時計](https://aerahealth.app/learn/ja/how-your-body-clock-works.html)
+- [安静時心拍数](https://aerahealth.app/learn/ja/what-resting-heart-rate-says.html)
+- [心拍変動](https://aerahealth.app/learn/ja/what-is-heart-rate-variability.html)
+- [回復](https://aerahealth.app/learn/ja/recovery.html)
+- [ストレス](https://aerahealth.app/learn/ja/stress.html)
+- [筋肉はどう成長するか](https://aerahealth.app/learn/ja/how-muscle-grows.html)
+- [筋力](https://aerahealth.app/learn/ja/why-strength-matters-with-age.html)
+- [VO₂max](https://aerahealth.app/learn/ja/vo2-max.html)
+- [強度](https://aerahealth.app/learn/ja/what-is-exercise-intensity.html)
+- [トレーニング負荷](https://aerahealth.app/learn/ja/what-is-training-load.html)
+- [歩数](https://aerahealth.app/learn/ja/how-many-steps-are-enough.html)
+- [カロリー](https://aerahealth.app/learn/ja/where-your-calories-go.html)
+- [呼吸数](https://aerahealth.app/learn/ja/breathing-rate-in-sleep.html)
+- [血中酸素](https://aerahealth.app/learn/ja/blood-oxygen-what-the-numbers-mean.html)
+- [手首皮膚温](https://aerahealth.app/learn/ja/wrist-temperature-explained.html)
+- [血圧](https://aerahealth.app/learn/ja/blood-pressure-two-numbers.html)
+- [生物学的年齢](https://aerahealth.app/learn/ja/biological-age.html)
+- [普段の値](https://aerahealth.app/learn/ja/how-aera-works-out-your-usual.html)
+- [睡眠スコア](https://aerahealth.app/learn/ja/how-sleep-score-works.html)
+- [睡眠の必要量と負債](https://aerahealth.app/learn/ja/how-sleep-need-and-debt-work.html)
+- [就寝時刻、規則性、日光](https://aerahealth.app/learn/ja/how-aera-sets-bedtime-regularity-daylight.html)
+- [回復スコア](https://aerahealth.app/learn/ja/how-aera-works-out-your-recovery-score.html)
+- [ストレススコア](https://aerahealth.app/learn/ja/how-stress-score-works.html)
+- [エネルギー](https://aerahealth.app/learn/ja/how-energy-works.html)
+- [負荷スコア](https://aerahealth.app/learn/ja/how-strain-score-works.html)
+- [トレーニングの目安](https://aerahealth.app/learn/ja/how-room-to-train-works.html)
+- [ワークアウトの強度](https://aerahealth.app/learn/ja/how-workout-effort-works.html)
+- [心拍ゾーン](https://aerahealth.app/learn/ja/how-heart-rate-zones-work.html)
+- [心肺負荷](https://aerahealth.app/learn/ja/how-cardio-load-works.html)
+- [心拍ドリフト](https://aerahealth.app/learn/ja/what-is-heart-drift-on-a-run.html)
+- [レースタイム予測](https://aerahealth.app/learn/ja/how-aera-predicts-your-race-times.html)
+- [フィットネスの傾向](https://aerahealth.app/learn/ja/how-fitness-trends-work.html)
+- [血圧の平均](https://aerahealth.app/learn/ja/how-blood-pressure-average-works.html)
+- [体の年齢](https://aerahealth.app/learn/ja/how-body-age-works.html)
+- [数値の出どころ](https://aerahealth.app/learn/ja/where-aera-gets-your-numbers.html)
+- [iPhoneに残る情報](https://aerahealth.app/learn/ja/what-stays-on-your-phone.html)
+- [6時間睡眠](https://aerahealth.app/learn/ja/six-hours-of-sleep-lab-study.html)
+- [規則的な睡眠](https://aerahealth.app/learn/ja/regular-sleep-schedule-vs-hours-of-sleep.html)
+- [週末の寝だめ](https://aerahealth.app/learn/ja/does-sleeping-in-at-the-weekend-make-up-for-lost-sleep.html)
+- [午後のコーヒー](https://aerahealth.app/learn/ja/does-afternoon-coffee-affect-sleep.html)
+- [ランプの明かり](https://aerahealth.app/learn/ja/does-evening-room-light-delay-melatonin.html)
+- [明るい昼](https://aerahealth.app/learn/ja/do-bright-days-and-dark-nights-lower-risk-of-dying.html)
+- [1週間のキャンプ](https://aerahealth.app/learn/ja/does-camping-reset-your-body-clock.html)
+- [自然のなかの睡眠](https://aerahealth.app/learn/ja/how-did-people-sleep-before-electric-light.html)
+- [アルコールと睡眠](https://aerahealth.app/learn/ja/does-alcohol-affect-sleep.html)
+- [運動後の最初の1分](https://aerahealth.app/learn/ja/heart-rate-recovery-after-exercise.html)
+- [不規則な脈](https://aerahealth.app/learn/ja/smartwatch-irregular-pulse-alert-atrial-fibrillation.html)
+- [220マイナス年齢](https://aerahealth.app/learn/ja/220-minus-age-max-heart-rate-formula.html)
+- [少しでも走ること](https://aerahealth.app/learn/ja/does-any-running-lower-risk-of-dying.html)
+- [テーパー](https://aerahealth.app/learn/ja/how-long-should-a-taper-be.html)
+- [軽い重量](https://aerahealth.app/learn/ja/light-weights-vs-heavy-weights-muscle.html)
+
+## [フィールドノート](https://aerahealth.app/learn/ja/#field-notes)
+
+- [頂上までの時間](https://aerahealth.app/notes/how-long-will-this-climb-take-me-ja.html) · 2026-10-01
+- [ルート](https://aerahealth.app/notes/what-is-a-repeated-running-route-ja.html) · 2026-10-01
+- [セグメント](https://aerahealth.app/notes/what-are-running-segments-ja.html) · 2026-10-01
+- [任意のステップアップ](https://aerahealth.app/notes/should-i-sometimes-push-harder-on-an-easy-day-ja.html) · 2026-09-30
+- [ルートの計画](https://aerahealth.app/notes/how-long-will-this-route-take-me-ja.html) · 2026-09-30
+- [なぜプランを、なぜ今](https://aerahealth.app/notes/when-should-i-start-a-training-plan-ja.html) · 2026-09-30
+- [トレーニングプラン](https://aerahealth.app/notes/should-i-make-up-a-missed-workout-ja.html) · 2026-09-29
+- [この推定でわかること、わからないこと](https://aerahealth.app/notes/what-can-a-consumer-watch-not-measure-ja.html) · 2026-09-29
+- [Aeraが普段を学ぶしくみ](https://aerahealth.app/notes/why-should-a-watch-compare-me-to-myself-ja.html) · 2026-09-29
+- [数値がゆっくり動く理由](https://aerahealth.app/notes/why-does-biological-age-move-slowly-ja.html) · 2026-09-28
+- [心拍数回復の読み方](https://aerahealth.app/notes/how-should-i-read-heart-rate-recovery-ja.html) · 2026-09-28
+- [年齢の推定方法](https://aerahealth.app/notes/what-is-biological-age-ja.html) · 2026-09-28
+- [継続](https://aerahealth.app/notes/what-does-a-training-streak-mean-ja.html) · 2026-09-27
+- [気象条件](https://aerahealth.app/notes/why-does-heat-raise-my-heart-rate-ja.html) · 2026-09-27
+- [明日の体調](https://aerahealth.app/notes/how-will-training-affect-tomorrows-recovery-ja.html) · 2026-09-27
+- [記録の対象となる距離](https://aerahealth.app/notes/what-are-record-distances-ja.html) · 2026-09-26
+- [自己記録と最近のベスト](https://aerahealth.app/notes/what-is-a-recent-best-vs-a-record-ja.html) · 2026-09-26
+- [今夜はより深い睡眠に](https://aerahealth.app/notes/does-exercise-help-you-sleep-deeper-ja.html) · 2026-09-26
+- [勾配調整ペース](https://aerahealth.app/notes/what-is-grade-adjusted-pace-ja.html) · 2026-09-25
+- [ランニングフォーム](https://aerahealth.app/notes/what-is-running-form-ja.html) · 2026-09-25
+- [スプリットとペース配分](https://aerahealth.app/notes/what-are-splits-ja.html) · 2026-09-25
+- [運動と休息](https://aerahealth.app/notes/what-is-work-and-rest-ja.html) · 2026-09-24
+- [ペース配分](https://aerahealth.app/notes/what-is-pacing-ja.html) · 2026-09-24
+- [インターバル](https://aerahealth.app/notes/what-are-intervals-ja.html) · 2026-09-24
+- [持久力](https://aerahealth.app/notes/what-is-durability-ja.html) · 2026-09-23
+- [強度の内訳](https://aerahealth.app/notes/what-is-effort-mix-ja.html) · 2026-09-23
+- [動きのリズム](https://aerahealth.app/notes/what-is-movement-rhythm-ja.html) · 2026-09-23
+- [歩くペース](https://aerahealth.app/notes/what-does-walking-pace-say-about-fitness-ja.html) · 2026-09-22
+- [心肺負荷](https://aerahealth.app/notes/what-is-cardio-load-ja.html) · 2026-09-22
+- [強度](https://aerahealth.app/notes/what-is-workout-effort-ja.html) · 2026-09-22
+- [腕時計で測った血中酸素濃度はどう読めばいい？](https://aerahealth.app/notes/what-does-blood-oxygen-on-a-watch-mean-ja.html) · 2026-09-21
+- [日々の活動量](https://aerahealth.app/notes/how-much-daily-movement-matters-ja.html) · 2026-09-21
+- [手首の皮膚温の変化から何がわかる？](https://aerahealth.app/notes/what-does-wrist-skin-temperature-mean-ja.html) · 2026-09-21
+- [睡眠中の呼吸数](https://aerahealth.app/notes/what-is-overnight-breathing-rate-ja.html) · 2026-09-20
+- [有酸素運動の土台をつくる](https://aerahealth.app/notes/what-is-zone-2-training-ja.html) · 2026-09-20
+- [心拍ゾーンから何がわかる？](https://aerahealth.app/notes/what-are-heart-rate-zones-ja.html) · 2026-09-20
+- [回復と一緒に動いたもの](https://aerahealth.app/notes/what-moved-my-recovery-ja.html) · 2026-09-19
+- [1週間が大切な理由](https://aerahealth.app/notes/why-does-the-week-matter-for-stress-ja.html) · 2026-09-19
+- [1日の心拍数](https://aerahealth.app/notes/what-does-all-day-heart-rate-tell-me-ja.html) · 2026-09-19
+- [追い込みと休息のバランス](https://aerahealth.app/notes/how-do-i-balance-push-and-rest-ja.html) · 2026-09-18
+- [睡眠は時間だけではない](https://aerahealth.app/notes/what-is-sleep-architecture-ja.html) · 2026-09-18
+- [きつい1日の普段の負担](https://aerahealth.app/notes/what-does-a-hard-day-cost-me-ja.html) · 2026-09-18
+- [睡眠時間](https://aerahealth.app/notes/how-much-time-asleep-vs-time-in-bed-ja.html) · 2026-09-17
+- [心拍が落ち着く速さ](https://aerahealth.app/notes/how-fast-should-my-heart-settle-after-exercise-ja.html) · 2026-09-17
+- [VO2max](https://aerahealth.app/notes/what-is-vo2max-on-a-watch-ja.html) · 2026-09-17
+- [指標としてのストレス](https://aerahealth.app/notes/what-does-stress-mean-on-a-watch-ja.html) · 2026-09-15
+- [就寝時間帯](https://aerahealth.app/notes/what-is-a-bedtime-window-ja.html) · 2026-09-15
+- [1日の負荷とトレーニング負荷](https://aerahealth.app/notes/what-is-training-strain-ja.html) · 2026-09-15
+- [睡眠時心拍数](https://aerahealth.app/notes/what-is-sleeping-heart-rate-ja.html) · 2026-09-14
+- [回復が測るもの](https://aerahealth.app/notes/what-does-recovery-actually-measure-ja.html) · 2026-09-14
+- [体内時計と眠りはどう関係する？](https://aerahealth.app/notes/what-is-my-body-clock-ja.html) · 2026-09-14
+- [睡眠負債と睡眠の蓄え](https://aerahealth.app/notes/what-is-sleep-debt-ja.html) · 2026-09-12
+- [睡眠スコアは何を表している？](https://aerahealth.app/notes/what-does-a-sleep-score-mean-ja.html) · 2026-09-12
+- [睡眠の規則性](https://aerahealth.app/notes/does-sleep-regularity-matter-more-than-duration-ja.html) · 2026-09-12
+- [心拍変動（HRV）とは？](https://aerahealth.app/notes/what-is-hrv-ja.html) · 2026-09-11
+- [安静時心拍数が上がるのはなぜ？](https://aerahealth.app/notes/why-is-my-resting-heart-rate-up-ja.html) · 2026-09-11
+- [コンディション](https://aerahealth.app/notes/what-does-a-readiness-score-mean-ja.html) · 2026-09-11
+- [本当に必要な睡眠量](https://aerahealth.app/notes/how-much-sleep-you-actually-need-ja.html) · 2026-09-10
+- [深い睡眠、レム睡眠、浅い睡眠](https://aerahealth.app/notes/watch-sleep-stages-are-an-estimate-ja.html) · 2026-09-09

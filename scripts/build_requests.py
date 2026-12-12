@@ -1,59 +1,86 @@
-"""Build the feature request board in EN, HU and DE from support.html's head and footer.
+"""Build the public boards for the existing /api/requests worker."""
+import re
+from journal.languages import pick
+from journal.layout import FILES, HOME, MENU, ROOT, data, draw, icon, link
 
-Run add_chrome.py afterwards (it adds the shared header and footer). The board talks to the
-aera-requests Cloudflare Worker (worker/requests-worker.js); one shared board for all languages.
-"""
-import pathlib, re, json
-root = pathlib.Path(__file__).resolve().parent.parent
-MARK = re.compile(r"<!--lsw-->.*?<!--/lsw-->\n?", re.S)
-PAGES = {"en": "requests.html", "hu": "otletek.html", "de": "wuensche.html"}
-T = {
- "en": dict(title="Feature requests", desc="Ask for a feature in Aera, add details to other requests and +1 the ones you want. No account needed.",
-   intro="Write what you would like Aera to do and send it. No account, no sign up. Every request is read by the person who builds Aera.",
-   ph="What should Aera do next?", send="Send request", det="Anything else? Optional", mail="Email to hear when it ships. Optional",
-   list="Requests", trending="Trending", top="Top", new="New", shipped="Shipped", search="Search", sort="Sort",
-   bug='For a bug, write to <a href="support.html">Support</a> so we can reply to you.', loading="Loading requests",
-   review="Under review", planned="Planned", progress="In progress", done="Done",
-   one="detail", many="details", add="Add a detail", empty="No requests yet. Be the first.", nomatch="Nothing matches yet. Add it above.",
-   noship="Nothing shipped from requests yet.", similar="Already asked? Add your vote instead.", vote="Vote", voted="Voted",
-   thanksVote="Your vote is in. Thank you.", thanksSent="Sent. It is on the board with your vote.", thanksAdd="Added. Thank you.",
-   fail="That did not go through. Try again in a minute.", votes="votes", home="index.html", nav=("Notes","Privacy","Support","Terms"), footHome="Home"),
- "hu": dict(title="Ötletek és kérések", desc="Kérj új funkciót az Aerában, egészítsd ki mások kéréseit, és szavazz arra, amit szeretnél. Fiók nélkül.",
-   intro="Írd le, mit tudjon még az Aera, és küldd el. Nem kell fiók, nem kell regisztrálni. Minden kérést az olvas el, aki az Aerát készíti.",
-   ph="Mit tudjon még az Aera?", send="Kérés küldése", det="Van még valami? Nem kötelező", mail="E-mail, ha szólnánk, amikor elkészül. Nem kötelező",
-   list="Kérések", trending="Felkapott", top="Legtöbb", new="Új", shipped="Elkészült", search="Keresés", sort="Sorrend",
-   bug='Hibát a <a href="support.html">Támogatásnak</a> írj, hogy válaszolni tudjunk.', loading="Kérések betöltése",
-   review="Átnézzük", planned="Tervben", progress="Készül", done="Elkészült",
-   one="kiegészítés", many="kiegészítés", add="Kiegészítem", empty="Még nincs kérés. Legyél te az első.", nomatch="Még nincs ilyen. Írd be fent.",
-   noship="Kérésből még nem készült el semmi.", similar="Már kérte valaki? Szavazz inkább arra.", vote="Szavazok", voted="Szavaztál",
-   thanksVote="Megkaptuk a szavazatod. Köszönjük.", thanksSent="Elküldve. Kint van a listán a szavazatoddal.", thanksAdd="Hozzáadva. Köszönjük.",
-   fail="Ez most nem ment át. Próbáld újra egy perc múlva.", votes="szavazat", home="hu.html", nav=("Jegyzetek","Adatvédelem","Támogatás","Feltételek"), footHome="Kezdőlap"),
- "de": dict(title="Funktionswünsche", desc="Wünsch dir eine Funktion in Aera, ergänze andere Wünsche und gib +1 für die, die du willst. Ohne Konto.",
-   intro="Schreib, was Aera können soll, und schick es ab. Kein Konto, keine Anmeldung. Jeden Wunsch liest die Person, die Aera baut.",
-   ph="Was soll Aera als Nächstes können?", send="Wunsch senden", det="Noch etwas? Optional", mail="E-Mail, wenn du hören willst, wann es kommt. Optional",
-   list="Wünsche", trending="Beliebt", top="Top", new="Neu", shipped="Umgesetzt", search="Suchen", sort="Sortierung",
-   bug='Einen Fehler schreib bitte an den <a href="support.html">Support</a>, damit wir antworten können.', loading="Wünsche werden geladen",
-   review="Wird geprüft", planned="Geplant", progress="In Arbeit", done="Umgesetzt",
-   one="Ergänzung", many="Ergänzungen", add="Ergänzen", empty="Noch keine Wünsche. Fang du an.", nomatch="Noch nichts dazu. Trag es oben ein.",
-   noship="Aus Wünschen ist noch nichts umgesetzt.", similar="Schon gewünscht? Stimm lieber dafür.", vote="Dafür", voted="Gestimmt",
-   thanksVote="Deine Stimme ist da. Danke.", thanksSent="Gesendet. Er steht mit deiner Stimme auf der Liste.", thanksAdd="Hinzugefügt. Danke.",
-   fail="Das hat nicht geklappt. Versuch es in einer Minute noch einmal.", votes="Stimmen", home="de.html", nav=("Notizen","Datenschutz","Support","AGB"), footHome="Startseite"),
+WORDS = {
+    'title': ('Feature requests', 'Ötletek az Aerához', 'Wünsche für Aera'),
+    'intro': ('What would make Aera better for you? Suggest a feature or vote for one. I read every request.', 'Mitől lenne neked jobb az Aera? Írd meg az ötleted, vagy szavazz másokéra. Mindegyiket elolvasom.', 'Was fehlt dir in Aera? Schlag eine Funktion vor oder stimme für eine Idee. Ich lese jeden Wunsch.'),
+    'newTitle': ('Suggest a feature', 'Ötletet küldök', 'Idee einreichen'),
+    'desc': ('Request a feature for Aera, vote on ideas and follow what ships. No account needed.', 'Küldj ötletet az Aerához, szavazz, és nézd meg, mi készült el. Fiók nélkül.', 'Schlag eine Funktion für Aera vor, stimme ab und sieh nach, was umgesetzt wurde. Ohne Konto.'),
+    'send': ('Post request', 'Közzététel', 'Veröffentlichen'),
+    'share': ('Post detail', 'Kiegészítés közzététele', 'Ergänzung veröffentlichen'),
+    'public': ('Posts and replies are public. Leave out personal and health details.', 'Az ötletek és a hozzászólások nyilvánosak. Személyes vagy egészségügyi adatot ne írj ide.', 'Beiträge und Antworten sind öffentlich. Lass persönliche Angaben und Gesundheitsdaten weg.'),
+    'ph': ('What would you like to do?', 'Mit szeretnél csinálni?', 'Was möchtest du tun?'),
+    'example': ('Give your idea a short title', 'Rövid cím az ötletedhez', 'Ein kurzer Titel für deine Idee'),
+    'det': ('How would you use it? (optional)', 'Mire használnád? (nem kötelező)', 'Wie würdest du es nutzen? (optional)'),
+    'why': ('Tell me about a moment you needed it.', 'Mikor lett volna rá szükséged?', 'Wann hättest du das gebraucht?'),
+    'mail': ('Email for updates (private, optional)', 'E-mail az értesítéshez (privát, nem kötelező)', 'E-Mail für Neuigkeiten (privat, optional)'),
+    'notify': ('Only to let you know when it ships', 'Csak akkor írok, ha elkészült', 'Nur für die Nachricht, wenn es so weit ist'),
+    'list': ('Community ideas', 'Közös ötletek', 'Ideen aus der Community'),
+    'trending': ('Trending', 'Népszerű', 'Beliebt'),
+    'top': ('Top', 'Legjobb', 'Top'),
+    'new': ('New', 'Újak', 'Neu'),
+    'shipped': ('Shipped', 'Kész', 'Fertig'),
+    'search': ('Search ideas', 'Ötlet keresése', 'Ideen suchen'),
+    'sort': ('Sort ideas', 'Ötletek sorrendje', 'Ideen sortieren'),
+    'bug': ('Something not working?', 'Valami nem működik?', 'Etwas funktioniert nicht?'),
+    'loading': ('Loading ideas…', 'Ötletek betöltése…', 'Ideen werden geladen…'),
+    'open': ('Open', 'Nyitott', 'Offen'),
+    'review': ('In review', 'Átnézés alatt', 'In Prüfung'),
+    'planned': ('Planned', 'Tervben', 'Geplant'),
+    'progress': ('In progress', 'Készül', 'In Arbeit'),
+    'done': ('Shipped', 'Elkészült', 'Umgesetzt'),
+    'one': ('reply', 'hozzászólás', 'Antwort'),
+    'many': ('replies', 'hozzászólás', 'Antworten'),
+    'add': ('Add a detail', 'Kiegészítem', 'Ergänzen'),
+    'empty': ('Yours could be first.', 'A tiéd lehet az első.', 'Deine Idee könnte die erste sein.'),
+    'prompt': ('Think of the last time you opened Aera and wished you could do one more thing.', 'Mi hiányzott, amikor legutóbb megnyitottad az Aerát?', 'Was hat dir beim letzten Mal in Aera gefehlt?'),
+    'nomatch': ('No matching ideas.', 'Nincs ilyen ötlet.', 'Keine passenden Ideen.'),
+    'clear': ('Clear search', 'Keresés törlése', 'Suche löschen'),
+    'noship': ('No completed requests yet.', 'Még egyetlen ötlet sem valósult meg.', 'Noch keine umgesetzten Wünsche.'),
+    'all': ('See all ideas', 'Összes ötlet', 'Alle Ideen'),
+    'similar': ('Is this what you meant?', 'Erre gondoltál?', 'Meinst du diese Idee?'),
+    'vote': ('Vote', 'Szavazás', 'Abstimmen'),
+    'voted': ('Remove vote', 'Szavazat visszavonása', 'Stimme zurückziehen'),
+    'votes': ('votes', 'szavazat', 'Stimmen'),
+    'thanksSent': ('Posted with your vote. Thank you.', 'Megjelent a szavazatoddal együtt. Köszönöm.', 'Mit deiner Stimme veröffentlicht. Danke.'),
+    'thanksAdd': ('Your reply was posted.', 'A hozzászólásod megjelent.', 'Deine Antwort ist veröffentlicht.'),
+    'fail': ('That didn’t go through. Please try again.', 'Nem sikerült elküldeni. Próbáld újra.', 'Das hat nicht geklappt. Versuch es erneut.'),
+    'offline': ('Couldn’t load the board.', 'Az ötletek nem töltődtek be.', 'Die Ideen konnten nicht geladen werden.'),
+    'retry': ('Try again', 'Újra', 'Erneut versuchen'),
+    'limited': ('Daily limit reached. Try again tomorrow.', 'Elérted a napi korlátot. Próbáld újra holnap.', 'Tageslimit erreicht. Versuch es morgen erneut.'),
+    'short': ('Use at least four characters.', 'Legalább négy karaktert írj.', 'Bitte mindestens vier Zeichen eingeben.'),
+    'close': ('Close', 'Bezárás', 'Schließen'),
+    'already': ('Already in Aera', 'Már az Aerában', 'Schon in Aera'),
+    'discover': ('Three things you can try today, from a night’s sleep to a run worth reliving.', 'Három dolog, amit már ma kipróbálhatsz, az alvástól egy emlékezetes futásig.', 'Drei Dinge zum Ausprobieren, von der letzten Nacht bis zu einem Lauf, den du noch mal erleben möchtest.'),
+    'sleep': ('Find your sleep need', 'Mennyi alvás kell neked?', 'Dein persönlicher Schlafbedarf'),
+    'replay': ('Replay a route in 3D', 'Útvonal visszajátszása 3D-ben', 'Eine Strecke in 3D abspielen'),
+    'age': ('See what shapes your body age', 'Mitől függ a tested kora?', 'Was dein Körperalter beeinflusst'),
+    'enable': ('Turn on JavaScript to vote here, or email your idea.', 'Szavazáshoz engedélyezd a JavaScriptet, vagy küldd el e-mailben az ötleted.', 'Aktiviere JavaScript zum Abstimmen oder schick deine Idee per E-Mail.'),
 }
-# support.html's <head>, then empty markers that add_chrome.py fills with the shared header and footer.
-src = (root / "scripts/old_support_template.html").read_text()  # the old-design support page; support.html is the new site since 2026-11-20
-head0 = src[: src.index("<!--chrome:header-->")] + "<!--chrome:header--><!--/chrome:header-->\n"
-foot0 = "<!--chrome:footer--><!--/chrome:footer-->\n</body>\n</html>\n"
-body0 = (root / "scripts/requests_body.html").read_text()
-alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://aerahealth.app/{p}">\n' for l, p in PAGES.items())
-for lang, page in PAGES.items():
-    t = T[lang]
-    h = head0.replace('<html lang="en">', f'<html lang="{lang}">')
-    h = h.replace("<title>Support · Aera</title>", f"<title>{t['title']} · Aera</title>")
-    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{t["desc"]}">', h)
-    h = h.replace('href="https://aerahealth.app/support.html">', f'href="https://aerahealth.app/{page}">\n' + alts.rstrip("\n") + ">"[:0])
-    f = foot0
-    b = body0
-    for k in re.findall(r"\{\{(\w+)\}\}", body0):
-        b = b.replace("{{%s}}" % k, t[k])
-    b = b.replace("/*FR_T*/", "var T=" + json.dumps({k: v for k, v in t.items() if isinstance(v, str)}, ensure_ascii=False) + ";")
-    (root / page).write_text(h + b + f)
+
+
+VOTE = {'en':'vote','de':'Stimme','hu':'szavazat','es':'voto','fr':'voix','it':'voto',
+        'ja':'票','pt-BR':'voto','pt-PT':'voto','zh-Hant':'票'}
+
+
+def render(lang):
+    t = {k:pick(v,lang) for k,v in WORDS.items()}
+    t['singleVote'] = VOTE[lang]
+    keys = ('open review planned progress done one many add empty prompt nomatch clear noship all similar vote voted votes singleVote thanksSent thanksAdd fail offline retry limited short newTitle loading').split()
+    val = dict(t, copy=data({k:t[k] for k in keys}), sprout=icon('sprout',36), sendIcon=icon('plane',20),
+               up=icon('up'), searchIcon=icon('search'), book=icon('book'), bubble=icon('bubbles',17),
+               closeIcon=icon('close'), logLink=link(FILES['log'][lang],MENU[lang][2]),
+               help=link(FILES['support'][lang],MENU[lang][4]),
+               topics=''.join(f'<a href="{HOME[lang]}#{k}">{icon(mark)}{t[k]}{icon("arrow")}</a>' for k,mark in [('sleep','clock'),('replay','mountains'),('age','leaf')]),
+               filters=''.join(f'<input type="radio" name="frSort" id="s{i}" value="{f}"{" checked" if i==1 else ""}><label for="s{i}">{t[f]}</label>' for i,f in enumerate(('trending','top','new','shipped'),1)))
+    template=(ROOT/'scripts/requests_body.html').read_text()
+    content=re.sub(r'{{(\w+)}}',lambda m:val[m[1]],template)
+    action=f'<div class="vista-actions needs-js"><button type="button" class="action" id="suggest" aria-haspopup="dialog" aria-controls="compose">{icon("note",20)}{t["newTitle"]}</button></div>'
+    draw('board',lang,t['title']+' · Aera',t['desc'],t['title'],t['intro'],content,extra=action,script='board',head='<link rel="stylesheet" href="assets/journal/board.css">')
+
+
+if __name__ == '__main__':
+    for lang in HOME:
+        render(lang)

@@ -10,28 +10,16 @@ const phone = touch && (() => {
     return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'route.gpx', { type: 'application/gpx+xml' })] });
   } catch { return false; }
 })();
-const tap = touch ? 'Tap' : 'Click';
-const MESSAGES = {
-  start: `${tap} the map to place your start.`,
-  next: `${tap} where you want to go next.`,
-  ready: `Drag a point to move it, or ${tap.toLowerCase()} to add more.`,
-  zoom: 'Zoom in closer to place a point.',
-  finding: 'Finding a path',
-  far: 'These points are too far apart. Add one in between.',
-  snap: 'No road or trail near this point.',
-  nopath: 'No path between these points. Try nearer a road or trail.',
-  sport: 'No path for that activity between these points.',
-  offline: 'The map didn’t load. Check your connection and try again.',
-  full: 'That’s the most points a route can have.',
-  long: 'Aera takes routes up to 200 km. Remove a point to send it.',
-  fromLink: 'Your route from the computer. Open it in Aera to keep it.',
-};
-const SPORT_NAME = { run: 'Run', walk: 'Walk', hike: 'Hike', ride: 'Ride' };
+const MESSAGES = JSON.parse($('planner-copy').textContent);
+const language = document.documentElement.lang;
+if (touch) {
+  for (const key of ['start', 'next', 'ready']) MESSAGES[key] = MESSAGES[key + 'Touch'];
+}
 let zone = '';
 try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* no zone */ }
 // Miles only for a US English browser in an American time zone; everyone else gets kilometres.
-const miles = (navigator.language || '').toLowerCase() === 'en-us' && zone.startsWith('America/');
-const number = new Intl.NumberFormat(navigator.language || 'en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const miles = language === 'en' && (navigator.language || '').toLowerCase() === 'en-us' && zone.startsWith('America/');
+const number = new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const distance = m => number.format(m / (miles ? 1609.344 : 1000)) + (miles ? ' mi' : ' km');
 
 // Where the map opens: the city of the browser's time zone, read on this device only.
@@ -82,9 +70,12 @@ const enqueue = task => { queue = queue.then(task).catch(e => { console.error(e)
 const start = link ? { center: link.points[0], zoom: 13 }
   : TIME_ZONE_CITIES[zone] ? { center: TIME_ZONE_CITIES[zone], zoom: 12 } : { center: [10, 50], zoom: 3.6 };
 
+const mapStyle = () => new URL(document.documentElement.dataset.theme === 'dark' ? 'aera-map-dark.json' : 'aera-map-light.json', import.meta.url).href;
+let style = mapStyle();
 const map = new maplibregl.Map({
   container: 'map',
-  style: 'https://tiles.openfreemap.org/styles/liberty',
+  locale: MESSAGES.map,
+  style,
   center: start.center,
   zoom: start.zoom,
   attributionControl: { compact: true },
@@ -96,13 +87,22 @@ map.touchZoomRotate.disableRotation();
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.addControl(new maplibregl.GeolocateControl({ fitBoundsOptions: { maxZoom: 14 } }), 'top-right');
 
-map.on('load', () => {
+map.on('style.load', () => {
+  const colors = getComputedStyle($('map'));
   map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   const layout = { 'line-join': 'round', 'line-cap': 'round' };
-  map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout, paint: { 'line-color': '#ffffff', 'line-width': 9 } });
-  map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout, paint: { 'line-color': '#0f7a57', 'line-width': 5 } });
+  map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout, paint: { 'line-color': colors.getPropertyValue('--casing').trim(), 'line-width': 7 } });
+  map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout, paint: { 'line-color': colors.getPropertyValue('--route').trim(), 'line-width': 5 } });
   drawRoute();
 });
+
+new MutationObserver(() => {
+  if (style === mapStyle()) return;
+  style = mapStyle();
+  map.setStyle(style, { diff: false });
+}).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+
+document.querySelector('.skip').addEventListener('click', () => document.querySelector('.sports input:checked').focus());
 
 map.on('click', e => {
   if (e.originalEvent.target.closest && e.originalEvent.target.closest('.pin')) return;
@@ -147,7 +147,7 @@ function say(key, error = false) {
 }
 
 const metres = () => legs.reduce((sum, l) => sum + l.metres, 0);
-const routeName = () => $('name').value.trim() || `${SPORT_NAME[sport]} ${distance(metres())}`;
+const routeName = () => $('name').value.trim() || `${$('s-' + sport).labels[0].textContent.trim()} ${distance(metres())}`;
 
 function linkHash() {
   return encodeLink({ sport, points, name: $('name').value.trim(), version });
@@ -167,7 +167,9 @@ function update(key, error = false) {
   $('undo').disabled = $('clear').disabled = !points.length;
   if (!key) key = tooLong ? 'long' : ['start', 'next'][points.length] || 'ready';
   say(key, error || tooLong);
-  history.replaceState(null, '', location.pathname + location.search + (points.length ? '#' + linkHash() : ''));
+  const hash = points.length ? '#' + linkHash() : '';
+  history.replaceState(null, '', location.pathname + location.search + hash);
+  for (const link of document.querySelectorAll('.language a')) link.hash = hash;
 }
 
 function fail(e) {
@@ -278,7 +280,7 @@ function showCode() {
   $('qr').showModal();
 }
 
-if (phone) $('send').textContent = 'Open in Aera';
+if (phone) $('send').querySelector('span').textContent = MESSAGES.open;
 $('send').addEventListener('click', () => (phone ? share() : showCode()));
 $('download').addEventListener('click', download);
 

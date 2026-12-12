@@ -1,0 +1,78 @@
+.learn .panorama img { object-position: 70% 59% }
+:is(.learn,.guides) :is(.vista-actions .read,.vista-actions .action) { font-size: 17px }
+:is(.learn,.guides) .vista-copy>p { max-width: 22em }
+#discover .preamble, #browse .preamble { align-items: center }
+#shuffle { background: var(--quiet); color: var(--green); border: 0 }
+.picks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2.4vw,36px); margin-top: 29px }
+.pick { display: block }
+.pick img { width: 100%; height: auto; border-radius: 22px; background: var(--quiet) }
+.pick span { display: block; padding: 18px 4px 0 }
+.pick b { font: 775 clamp(21px,1.8vw,27px)/1.2 var(--round); letter-spacing: -.032em; text-wrap: pretty; overflow-wrap: anywhere }
+.pick small { display: block; font-size: 15px; color: var(--muted); margin-top: 9px }
+.pick small:empty { display: none }
+#browse { margin-top: clamp(58px,6.6vw,104px) }
+#browse .find { width: min(45%,400px) }
+#total { padding-left: 4px }
+.jump-to,.language-shelf>div { display: flex; flex-wrap: wrap; margin-top: 26px; gap: 7px }
+.jump-to a,.language-shelf a { display: inline-flex; align-items: center; padding: 10px 18px; min-height: 44px; color: var(--green); background: var(--quiet); font: 720 16px/1.2 var(--round); border-radius: 100px }
+#no-results { padding-block: 35px }
+.books { margin-top: clamp(42px,5vw,71px); border-top: 1px solid var(--rule); padding-top: 26px; display: grid; grid-template-columns: minmax(0,.64fr) minmax(0,1.6fr); gap: 6%; align-items: start }
+.books h3 { position: sticky; top: 114px; font-size: clamp(26px,2.55vw,42px); letter-spacing: -.04em; max-width: 10em; text-wrap: balance; overflow-wrap: anywhere }
+.subject+.subject { margin-top: 36px }
+.subject h4 { font: 780 clamp(18px,1.54vw,23px)/1.3 var(--round); color: var(--green); letter-spacing: -.02em; margin: 0 0 6px }
+.entry { display: flex; gap: clamp(14px,1.7vw,26px); align-items: center; font-size: 17px; padding: 22px 0; border-bottom: 1px solid var(--rule) }
+.entry>span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.entry>span>span { display: block; margin-top: 5px; text-wrap: pretty; color: var(--muted); line-height: 1.4 }
+.entry strong { font: 735 clamp(20px,1.6vw,25px)/1.2 var(--round); letter-spacing: -.026em; text-wrap: pretty }
+.entry small { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums }
+.entry svg { color: var(--green) }
+.guides .entry:first-child { padding-top: 4px }
+.subject:last-child .entry:last-child { border: 0; padding-bottom: 0 }
+#field-notes { margin-top: clamp(44px,6vw,82px); border-block: 1px solid var(--rule) }
+#field-notes summary { padding-block: 24px; font-size: clamp(24px,2.4vw,36px) }
+#field-notes small,#field-notes time { font: 550 15px/1.35 system-ui; letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums }
+#field-notes>div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,390px),1fr)); gap: 0 clamp(34px,4vw,64px) }
+#field-notes>div a { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding-block: 18px; border-top: 1px solid var(--rule); font: 700 19px/1.2 var(--round) }
+#field-notes>div a:hover { color: var(--green) }
+#field-notes>div span { min-width: 0; overflow-wrap: anywhere }
+#field-notes time { white-space: nowrap; font-size: 13px }
+#field-notes .read { margin: 0 0 20px }
+.language-shelf { margin-top: clamp(50px,5.6vw,82px) }
+#tools .read { margin: 0 }
+.language-shelf [aria-current=page] { color: var(--paper); background: var(--ink) }
+@media (max-width: 900px) {
+  #browse .find { width: 100%; margin-top: 10px }
+  .books { display: block }
+  .books h3 { position: static; max-width: unset; margin-bottom: 24px; font-size: 29px }
+}
+@media (max-width: 800px) {
+  .learn .panorama img { object-position: 81% bottom }
+  :is(.learn,.guides) .vista-actions .read { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 14px; background: color-mix(in srgb,var(--paper) 77%,transparent); border-radius: 40px }
+  :is(.learn,.guides) .vista-actions { gap: 8px }
+  :is(.learn,.guides) :is(.vista-actions .read,.vista-actions .action) { font-size: 15px; min-height: 46px; gap: 6px }
+  :is(.learn,.guides) .vista-actions .action { padding-inline: 14px }
+  .picks { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 23px }
+  .pick { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.85fr); gap: 17px; align-items: center }
+  .pick img { height: 100%; min-height: 92px; object-fit: cover; border-radius: 15px }
+  .pick span { padding: 5px 0 }
+  .pick b { font-size: 19px }
+  .pick small { margin-top: 6px; font-size: 14px }
+  .entry { display: grid; grid-template-columns: 1fr auto; gap: 9px 14px; padding: 19px 0; font-size: 16px }
+  .entry svg { grid-column: 2; grid-row: 1/-1 }
+  .entry small { grid-column: 1 }
+  .entry>span { grid-column: 1 }
+  .jump-to a,.language-shelf a { font-size: 15px; padding: 9px 14px }
+  .jump-to { margin-top: 17px }
+  #shuffle { font-size: 15px; gap: 6px; padding: 9px 13px }
+  #discover h2 { font-size: clamp(26px,7vw,35px) }
+  #discover .preamble { gap: 9px }
+}
+@media (hover:hover) {
+  .pick:hover,.entry:hover { color: var(--green) }
+  .entry:hover svg { transform: translateX(4px) }
+  .pick:hover img { transform: translateY(-5px) }
+  :is(.jump-to,.language-shelf) a:hover,#shuffle:hover { background: var(--ink); color: var(--paper) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .entry svg,.pick img { transition: transform .41s var(--ease) }
+}

@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xml:lang="zh-Hant" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://aerahealth.app/whats-new-zh-hant.html</id>
+  <title>最新消息 · Aera</title>
+  <updated>2026-11-27T17:14:25Z</updated>
+  <author>
+    <name>Aera</name>
+  </author>
+  <link rel="self" type="application/atom+xml" href="https://aerahealth.app/updates/zh-hant.xml" />
+  <link rel="alternate" href="https://aerahealth.app/whats-new-zh-hant.html" />
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v4-2</id>
+    <title>Aera 4.2 · 睡眠分數旁多了一句話</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v4-2" />
+    <updated>2026-11-27T17:14:25Z</updated>
+    <published>2026-11-27T17:14:25Z</published>
+    <summary>以前，睡眠分數 95 分會顯示「極佳」。現在，你可以直接看出自己有沒有睡夠。
+
+「整晚足夠」還是「稍短的一晚」？打開「睡眠」，就能比較實際睡眠時間和睡眠需求。睡足了，或差距在 30 分鐘以內，會顯示「整晚足夠」。如果少睡超過 30 分鐘，則會顯示「稍短的一晚」。
+
+在鎖定畫面查看睡眠負債。連續幾晚沒睡夠，之後就算睡足一晚，也可能還欠些睡眠。把「睡眠負債」小工具加到鎖定畫面或主畫面，就能看到還差多少。
+
+白天與夜晚。「活動」和「生命徵象」各有一片天空。點一下其中一個畫面，看看天空從白天變成夜晚。
+
+恢復與生理週期。在「恢復」頁面最下方開啟「你的週期」。Aera 會依照你目前在生理週期的前半段或後半段，將夜間數值與過去同一階段的紀錄相比。
+
+「首頁」、「睡眠」和「恢復」會告訴你今天的狀態。幾點上床之類的決定，留給你自己。
+
+在「首頁」按住卡片或釘選的數字，就能拖到想放的位置。
+
+如果你只用 iPhone，Aera 會說明哪些缺少的數值可以透過手錶或智慧戒指取得。
+
+現在點開賽事連結，就能看到主辦單位畫的原始路線。
+
+修正了 Apple Watch 上的 1 個當機問題，以及另外 3 個可能讓 Aera 意外關閉或卡住的問題。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v4-1</id>
+    <title>Aera 4.1 · 離線地圖與 Apple Watch 路線</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v4-1" />
+    <updated>2026-11-25T07:39:46Z</updated>
+    <published>2026-11-25T07:39:46Z</published>
+    <summary>出發前，先下載城市、地區或國家的地圖。就算收不到訊號，還是能查看地圖。
+
+畫出路線。用手指在地圖上畫出大致走向，Aera 就會沿著步道和街道規劃路線，顯示距離和爬升。也可以指定時間或距離，請 Aera 規劃一條環線。
+
+抬起手腕看路線。在 Apple Watch 上打開從 iPhone 傳來的路線，就能看到下一個轉彎。設定配速或心率範圍後，一旦超出範圍，手錶就會輕點手腕提醒你。
+
+在「首頁」最多可釘選 4 個數字，也能隱藏用不到的區塊。
+
+根據你自己的跑步紀錄，估算 5 公里、10 公里、半馬或全馬的完賽時間。
+
+可以從 Hevy 匯入重量訓練紀錄，也能使用 Strong 匯出的檔案。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v4-0-1</id>
+    <title>Aera 4.0.1 · 修正開啟時畫面卡住的問題</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v4-0-1" />
+    <updated>2026-11-12T00:13:34Z</updated>
+    <published>2026-11-12T00:13:34Z</published>
+    <summary>更新到 4.0 後，Aera 有時會在開啟幾秒後卡住。我已經修正這個問題，也處理了規劃路線時偶爾卡住的情況。如果你遇到了這些問題，很抱歉造成困擾。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v4-0</id>
+    <title>Aera 4.0 · 3D 重播與訓練強度</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v4-0" />
+    <updated>2026-11-09T22:37:07Z</updated>
+    <published>2026-11-09T22:37:07Z</published>
+    <summary>打開一筆跑步紀錄，點一下 Flyover。鏡頭沿著路線前進時，就能一起看到距離、配速、心率和時間的變化。
+
+把這趟跑步變成影片。切換鏡頭角度或地圖樣式，再分享一段 20 秒的直式影片。在這個版本中，只要保留 Aera 片尾，就能免費分享最近 7 天內任何一次戶外訓練的 Flyover。
+
+這次有多吃力？用 1 到 10 分記下這次訓練的體感強度。經你允許，Aera 會把分數存進「健康」App。「最佳表現」也會告訴你這趟跑步在自己的紀錄中排第幾。
+
+匯入含有 GPS 軌跡的 FIT、GPX 或 TCX 檔案，就能重播訓練紀錄。
+
+標記生病或出門在外的日子，Aera 計算分數時就會把這些情況考慮進去。
+
+用 Siri 開始、暫停或結束訓練。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v3-3</id>
+    <title>Aera 3.3 · 市區環線與血壓</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v3-3" />
+    <updated>2026-10-11T23:39:44Z</updated>
+    <published>2026-10-11T23:39:44Z</published>
+    <summary>可以從熱鬧的市中心規劃環線、搜尋地點，或顯示飲水機的位置。路線畫到一半離開，地圖也會保留已經畫好的部分。
+
+「今天」新增了恢復、壓力和負荷 3 個圓環。按住圓環就能看到各項分數。
+
+可以分時段查看「健康」App 的血壓紀錄，也能看到早晚的平均值。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v3-2</id>
+    <title>Aera 3.2 · 在地圖上編輯路線</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v3-2" />
+    <updated>2026-09-29T21:38:46Z</updated>
+    <published>2026-09-29T21:38:46Z</published>
+    <summary>路線畫錯邊了嗎？把那一段拖到河的對岸就好。放大鏡會顯示手指下方的路，每一步修改都能復原。
+
+Flyover 新增了影片分享功能。現在爬陡坡時會繼續計時。如果手錶少記了一天，「恢復」就會留白。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v3-1-1</id>
+    <title>Aera 3.1.1 · 修正 Apple Watch 步行紀錄的問題</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v3-1-1" />
+    <updated>2026-09-26T23:07:53Z</updated>
+    <published>2026-09-26T23:07:53Z</published>
+    <summary>在 iPhone 開始、用 Apple Watch 記錄的步行，現在會保留時間和距離。在 iPhone 結束訓練時，手錶上的訓練也會一起結束。
+
+Aera 會依照各項運動的路線偏好來建議環線。即使有數值遺漏或重複，也能打開「體能」和「恢復」。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v3-1</id>
+    <title>Aera 3.1 · 環線建議與語音導航</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v3-1" />
+    <updated>2026-09-26T07:37:35Z</updated>
+    <published>2026-09-26T07:37:35Z</published>
+    <summary>選好距離，Aera 會從你所在的位置規劃最多 3 條環線。即使鎖定螢幕，也能聽到語音導航。
+
+可以從「訊息」或「檔案」打開 GPX 檔案。就算把 iPhone 留在家裡，也能用 Apple Watch 記錄路線。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v3-0</id>
+    <title>Aera 3.0 · 「地圖」標籤頁與沿途照片</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v3-0" />
+    <updated>2026-09-20T10:32:28Z</updated>
+    <published>2026-09-20T10:32:28Z</published>
+    <summary>Aera 的第 4 個標籤頁把過去步行、跑步和騎車的路線放在同一張地圖上。打開一筆紀錄，就能看到照片標在當時拍攝的地點。
+
+用 Siri 和 Spotlight 就能找出某一次訓練或某一晚的睡眠紀錄。新的小工具可以顯示步數、睡眠階段和夜間生命徵象。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v2-3</id>
+    <title>Aera 2.3 · 身體年齡與每月回顧</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v2-3" />
+    <updated>2026-08-08T08:59:58Z</updated>
+    <published>2026-08-08T08:59:58Z</published>
+    <summary>「身體年齡」會估算你的身體相當於幾歲，並顯示各項因素讓估計值增加或減少多少。每月回顧會整理睡眠和步數，並重播一次特別出色的訓練。
+
+「指南」介紹各項數字的計算方式、背後的研究，以及每種估計方法的限制。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v1-3-5</id>
+    <title>Aera 1.3.5 · 在 ProMotion 顯示器上捲動更流暢</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v1-3-5" />
+    <updated>2026-04-29T16:11:37Z</updated>
+    <published>2026-04-29T16:11:37Z</published>
+    <summary>使用 ProMotion 顯示器時，「負荷」、「壓力」和「睡眠」頁面捲動起來更流暢。Aera 開啟更快，初始設定和第一次同步時的畫面切換也更快。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v1-3</id>
+    <title>Aera 1.3 · 將訓練紀錄匯出成 PDF</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v1-3" />
+    <updated>2026-04-28T08:51:41Z</updated>
+    <published>2026-04-28T08:51:41Z</published>
+    <summary>可以把所有訓練紀錄存成一份 PDF。現在點一下就寢提醒，就能直接打開「睡眠」。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v1-2</id>
+    <title>Aera 1.2 · 就寢提醒</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v1-2" />
+    <updated>2026-04-26T03:34:55Z</updated>
+    <published>2026-04-26T03:34:55Z</published>
+    <summary>選好起床時間，還能設定在前一晚收到就寢提醒。各距離的最佳成績現在可以回顧歷次紀錄，也能用 PDF 分享。</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-zh-hant.html#v1-0</id>
+    <title>Aera 1.0 · 第一版</title>
+    <link href="https://aerahealth.app/whats-new-zh-hant.html#v1-0" />
+    <updated>2026-04-21T20:11:18Z</updated>
+    <published>2026-04-21T20:11:18Z</published>
+    <summary>Aera 在 iPhone 上推出了。透過「健康」App 的資料，就能查看睡眠、準備度和訓練詳情。</summary>
+  </entry>
+</feed>

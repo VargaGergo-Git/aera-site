@@ -1,0 +1,72 @@
+.press .vista h1 { max-width: 8em }
+.press .vista-copy { position: relative }
+.press .vista-copy>p { max-width: 22em }
+.press .floating-icon { position: absolute; width: clamp(212px,20vw,302px); right: 12%; top: 50%; translate: 0 -52%; rotate: 9deg; filter: drop-shadow(0 26px 28px #17372d3d) }
+.floating-icon img { width: 100%; height: auto; border-radius: 22.5% }
+.press .tabs { gap: 2px }
+.press .quiet { margin-top: 15px }
+.stills { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(30px,4vw,55px) 5%; margin-top: 36px }
+.paper-phone { width: 84%; margin: auto; aspect-ratio: 1206/2622; position: relative; border-radius: 14.5%/6.7%; overflow: hidden; box-shadow: 0 0 0 1px var(--rule),0 12px 32px #1a2e2112 }
+.paper-phone img { position: absolute; width: 100%; height: 100%; inset: 0 }
+.paper-phone img:last-child { visibility: hidden }
+[data-preview-mode=dark] .paper-phone img:first-child { visibility: hidden }
+[data-preview-mode=dark] .paper-phone img:last-child { visibility: visible }
+.stills figure { display: grid; grid-template-rows: auto 1fr }
+.stills figcaption { display: flex; flex-direction: column; margin-top: 20px; font: 775 clamp(18px,1.58vw,24px)/1.2 var(--round); letter-spacing: -.025em; text-align: center; overflow-wrap: anywhere }
+.stills figcaption div { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: auto }
+.stills figcaption a { display: inline-flex; gap: 6px; align-items: center; font: 710 16px/1.35 var(--round); min-height: 45px; color: var(--green) }
+.press-files { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin-top: clamp(28px,5vw,71px); border-block: 1px solid var(--rule) }
+.press-files a { display: flex; align-items: center; gap: 20px; padding: 28px 0; font: 775 clamp(20px,1.6vw,25px)/1.2 var(--round); letter-spacing: -.035em }
+.press-files svg { margin-left: auto }
+.press-files img { border-radius: 22% }
+.press-files small { display: block; font-size: 15px; letter-spacing: 0; font-weight: 610; color: var(--muted); margin-top: 6px }
+.press-columns { margin-top: clamp(60px,8vw,116px); display: grid; align-items: start; grid-template-columns: minmax(0,.74fr) minmax(0,1.35fr); gap: 7% }
+.press-columns>div:first-child { position: sticky; top: 110px }
+.blurb { padding-bottom: 30px; border-bottom: 1px solid var(--rule) }
+.blurb+.blurb { padding-top: 25px }
+.blurb p,.press-columns dd { color: var(--muted); font-size: clamp(17px,1.27vw,20px); line-height: 1.53; text-wrap: pretty; margin: 0 }
+.blurb p { margin-top: 12px }
+.press-columns dl { margin: 0 }
+.press-columns dl div { display: grid; grid-template-columns: 22% 1fr; gap: 5%; border-bottom: 1px solid var(--rule); padding: 18px 0 }
+.press-columns dl div:first-child { padding-top: 6px }
+.press-columns dt { font: 760 clamp(17px,1.27vw,20px)/1.5 var(--round); letter-spacing: -.02em }
+.press-columns .tag-button { min-width: 104px }
+.press .ledger a { overflow-wrap: anywhere }
+@media (max-width: 900px) {
+  .stills { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 27px 7% }
+  .paper-phone { width: 95% }
+  .press-columns { display: block }
+  .press-columns>div:first-child { position: static; margin-bottom: 20px }
+  .press-columns .read { margin-top: 4px }
+}
+@media (max-width: 800px) {
+  .press .vista { padding-bottom: clamp(217px,50vw,312px) }
+  .press .vista h1 { max-width: 9em }
+  .press .floating-icon { width: clamp(122px,30vw,186px); right: 50%; top: calc(100% + 17px); translate: 50% 0 }
+  .press .tabs { width: auto; grid-template-columns: repeat(2,1fr) }
+  .press .tabs button { padding: 6px 12px; min-height: 36px; font-size: 15px }
+  .press .preamble { align-items: center }
+  .press-files a { font-size: 19px; gap: 13px; padding: 19px 0 }
+  .press-files img { width: 65px; height: auto }
+  .press-files a+a img { width: 55px; margin-inline: 5px }
+  .press .quiet { font-size: 15px }
+  .press .vista-actions { gap: 5px 12px }
+}
+@media (max-width: 665px) {
+  .press-files { display: block }
+  .press-files a+a { border-top: 1px solid var(--rule) }
+  .press-columns dl div { display: block }
+  .press-columns dt { margin-bottom: 5px }
+  .stills figcaption { margin-top: 14px; font-size: 17px }
+  .stills figcaption div { gap: 10px }
+  .stills figcaption a { font-size: 15px; gap: 3px }
+  .stills figcaption svg { width: 14px }
+}
+@media (hover:hover) {
+  .press-files a:hover,.stills figcaption a:hover { color: var(--green); text-decoration: underline; text-underline-offset: .3em }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .press .floating-icon { animation: icon-float 1s var(--ease) backwards; transition: rotate .55s var(--ease), scale .55s var(--ease) }
+  .press .floating-icon:hover { rotate: 0deg; scale: 1.04 }
+  @keyframes icon-float { from { transform: translateY(28px) rotate(12deg) scale(.8); opacity: 0 } }
+}

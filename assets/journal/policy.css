@@ -1,0 +1,52 @@
+:is(.privacy,.terms) .vista { min-height: clamp(350px,29vw,480px) }
+:is(.privacy,.terms) .vista h1 { font-size: clamp(45px,5.3vw,82px); max-width: 13em; overflow-wrap: anywhere }
+:is(.privacy,.terms) .vista-copy>p { font-size: 18px; font-weight: 535; margin-top: 15px }
+:is(.privacy,.terms) .vista-actions { margin-top: 6px }
+.policy { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0,2fr); gap: clamp(42px,8vw,133px) }
+.policy aside { position: sticky; top: 100px; align-self: start; max-height: calc(100svh - 125px); overflow: auto; scrollbar-width: thin }
+#sections { border: 0 }
+#sections summary { padding: 8px 0 15px; font-size: 21px }
+#sections summary::after { width: 15px; height: 15px }
+#sections ol { list-style: none; padding: 12px 0 0; margin: 0 }
+#sections a { display: block; color: var(--muted); line-height: 1.26; padding: 8px 0 8px 13px; font-size: 16px; border-left: 2px solid var(--rule) }
+#sections a[aria-current],#sections a:hover { color: var(--green); border-color: currentColor }
+#sections a[aria-current] { font-weight: 670 }
+#sections a:focus-visible { outline-offset: -3px }
+.policy-text { font-size: clamp(17px,1.42vw,20px); line-height: 1.6; overflow-wrap: anywhere }
+.policy-text .pull { font: 800 clamp(32px,3vw,49px)/1.07 var(--round); letter-spacing: -.042em; text-wrap: balance }
+.policy-text .lead { max-width: none; font-size: 1.12em; color: var(--muted); margin-top: 18px; line-height: 1.48 }
+.policy-text h2 { margin: 1.65em 0 .45em; font-size: clamp(27px,2.4vw,36px); letter-spacing: -.033em; text-wrap: balance }
+.policy-text h3 { margin: 1.1em 0 .55em }
+.policy-text p+p { margin-top: 1em }
+.policy-text a { color: var(--green); text-decoration: underline; text-underline-offset: .21em }
+.policy-text ul { padding-left: 1.15em }
+.policy-text li { margin-block: .6em }
+.policy-text li::marker { color: var(--green) }
+.policy-text .basis { font-size: .88em; color: var(--muted); padding-left: 16px; border-left: 2px solid var(--rule) }
+.policy-text .summary { border-block: 1px solid var(--rule); padding: 27px 0; margin-top: 38px }
+.policy-text .summary h2 { font-size: 24px; margin: 0 }
+.summary ul { list-style: none; display: grid; gap: 23px 34px; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; margin: 22px 0 0 }
+.summary li { font-size: 16px; margin: 0; line-height: 1.43 }
+.summary li a { text-decoration: none }
+.summary li a::after { content: " ↓"; font-weight: 690 }
+.summary li a:hover { text-decoration: underline }
+.summary span { color: var(--muted); display: block; margin-top: 4px }
+@media (max-width: 900px) {
+  .policy { grid-template-columns: 1fr; gap: 30px }
+  .policy aside { position: static; max-height: none; overflow: visible }
+  #sections summary { padding-top: 0 }
+  #sections a { min-height: 44px; padding-block: 11px }
+  #sections ol { padding-bottom: 20px }
+}
+@media (max-width: 660px) {
+  :is(.privacy,.terms) .vista { min-height: 360px }
+  :is(.privacy,.terms) .vista h1 { font-size: clamp(33px,10.2vw,52px); hyphens: auto; max-width: 100% }
+  .summary ul { grid-template-columns: 1fr; gap: 18px }
+  .policy-text .lead { font-size: 19px }
+}
+@media print {
+  .mast,.policy aside,footer,.vista-actions,.panorama,.swifts { display: none }
+  .policy { display: block }
+  :is(.privacy,.terms) .vista { min-height: auto; padding: 0 }
+  .page-sheet { margin: 0 }
+}

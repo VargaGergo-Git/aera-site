@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="aera-site" content="2026-12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<title>HRV 基準值計算機 | 用 Apple Watch 紀錄找出平常的 HRV 範圍</title>
+<meta name="description" content="用 Apple Watch 的測量紀錄，算出自己平常的 HRV 範圍。可以載入「健康」App 匯出的檔案，或自行輸入數值。計算都在瀏覽器裡完成，不會上傳任何資料。">
+<meta property="og:title" content="HRV 基準值計算機">
+<meta property="og:description" content="用「健康」App 匯出的檔案或自行輸入的數值，算出平常的 HRV 範圍。計算都在瀏覽器裡完成，每個步驟都看得到。免費使用，不必註冊。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aera">
+<meta property="og:url" content="https://aerahealth.app/tools/hrv-baseline-zh-hant.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/range-zh-hant.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="心率變異度圖表顯示，71 毫秒正好是這個人平常範圍（58 至 71 毫秒）的上限。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aerahealth.app/tools/hrv-baseline-zh-hant.html">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/tools/hrv-kalkulator.html">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/tools/hrv-normalwert-rechner.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/tools/hrv-baseline-es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/tools/hrv-baseline-fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/tools/hrv-baseline-it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/tools/hrv-baseline-ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/tools/hrv-baseline-pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/tools/hrv-baseline-pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/tools/hrv-baseline-zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/tools/hrv-baseline.html">
+<link rel="icon" href="../assets/icon-180.png">
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/reading/hrv.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","image":"https://aerahealth.app/assets/covers/range-zh-hant.jpg","name":"HRV 基準值計算機","url":"https://aerahealth.app/tools/hrv-baseline-zh-hant.html","inLanguage":"zh-Hant","applicationCategory":"HealthApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"用 Apple Watch 的測量紀錄，算出自己平常的 HRV 範圍。可以載入「健康」App 匯出的檔案，或自行輸入數值。計算都在瀏覽器裡完成，不會上傳任何資料。","author":{"@type":"Person","name":"Gergő Varga"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"以我的年齡來說，HRV 多少算正常？","acceptedAnswer":{"@type":"Answer","text":"光憑年齡無法判斷 HRV 的正常值。即使年齡相同，兩人的測量結果也可能相差很大。建議用同一部裝置和同一種方法測量幾天，再比較自己的變化。"}},{"@type":"Question","name":"怎麼找出自己的 HRV 基準值？","acceptedAnswer":{"@type":"Answer","text":"計算機會查看最近一次測量日期之前的 14 天，當中至少要有 7 天的資料。先將每天的 SDNN 測量值排序，取中間的數值。這些每日數值的中位數就是你的基準值。"}},{"@type":"Question","name":"「健康」App 的資料會上傳嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。計算機只會在瀏覽器裡讀取你匯出的檔案，檔案和測量資料都會留在你的裝置上。"}}]}</script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!--reader-->
+<link rel="preload" href="../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../assets/home/shell.css">
+<link rel="stylesheet" href="../assets/reading/paper.css">
+<script defer src="../assets/home/shell.js"></script>
+<script defer src="../assets/reading/share.js"></script>
+</head>
+<body class="reading-page" id="top">
+<a class="skip" href="#body">跳至主要內容</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/zh-hant.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="主選單"><a href="/zh-hant.html#body">認識 Aera</a><a href="/learn/zh-hant/" aria-current="page">學習</a><a href="/whats-new-zh-hant.html">最新消息</a><a href="/requests-zh-hant.html">功能建議</a><a href="/support-zh-hant.html">使用說明</a><div class="sky" role="group" aria-label="外觀"><button type="button" aria-label="清晨" title="清晨" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="白天" title="白天" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="夜晚" title="夜晚" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/tools/hrv-baseline.html">English</a><a lang="hu" hreflang="hu" href="/tools/hrv-kalkulator.html">Magyar</a><a lang="de" hreflang="de" href="/tools/hrv-normalwert-rechner.html">Deutsch</a><a lang="es" hreflang="es" href="/tools/hrv-baseline-es.html">Español</a><a lang="fr" hreflang="fr" href="/tools/hrv-baseline-fr.html">Français</a><a lang="it" hreflang="it" href="/tools/hrv-baseline-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/tools/hrv-baseline-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/tools/hrv-baseline-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/tools/hrv-baseline-pt-pt.html">Português (Portugal)</a></div></details>
+      <a class="get" href="/get/nav/zh-hant/">取得 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="選單" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="body" class="reader">
+<div class="wrap page-head">
+  <p class="eyebrow">免費工具</p>
+  <h1>HRV 基準值計算機</h1>
+  <p class="lede">用 Apple Watch 的測量紀錄，找出自己平常的 HRV 範圍。計算都在這個瀏覽器裡完成，不會上傳任何資料。</p>
+</div>
+<div class="wrap legal hrv">
+
+<div class="tool" id="tool">
+  <div class="seg" role="radiogroup" aria-label="數值來源">
+    <input type="radio" name="mode" id="mode-file" value="file" checked><label for="mode-file">「健康」App 匯出檔</label>
+    <input type="radio" name="mode" id="mode-type" value="type"><label for="mode-type">自行輸入</label>
+  </div>
+
+  <div class="pane" id="pane-file">
+    <label class="file" id="drop">
+      <input id="file" type="file" accept=".zip,.xml,application/zip,text/xml,application/xml">
+      <b>選擇 export.zip</b>
+      <span>也可以選擇裡面的 export.xml。檔案只在你的裝置上讀取。</span>
+    </label>
+    <div class="field src" id="src-box" hidden>
+      <label for="src">紀錄來源</label>
+      <select id="src"></select>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+
+  <div class="pane" id="pane-type" hidden>
+    <div class="field">
+      <label for="typed">從最早的一天開始，依序輸入每天的 HRV，單位為毫秒。數值前面也可以加上日期。</label>
+      <textarea id="typed" spellcheck="false" autocomplete="off" placeholder="2026-11-20  52&#10;2026-11-21  47&#10;2026-11-22  55"></textarea>
+    </div>
+    <div class="acts">
+      <button class="btn btn-primary" type="button" id="go">算出我的平常範圍</button>
+    </div>
+    <p class="status" id="type-status" aria-live="polite"></p>
+  </div>
+
+  <button class="linkish" type="button" id="example" data-sample="範例 HRV 範圍" aria-controls="result">用範例資料試算</button>
+  <div class="result" id="result" tabindex="-1" aria-live="polite" hidden>
+    <p class="result-head" id="r-head">你平常的 HRV</p>
+    <p class="big" id="r-range"></p>
+    <p id="r-sub"></p>
+    <p class="verdict" id="r-verdict"></p>
+    <p id="r-week"></p>
+    <svg class="chart" id="r-chart" viewBox="0 0 640 210" role="img" aria-labelledby="r-chart-t"><title id="r-chart-t">每天的 HRV 與平常範圍的比較</title></svg>
+    <p class="key" id="r-key"></p>
+    <ol class="ledger" id="r-ledger"></ol>
+  </div>
+
+  <details class="help">
+    <summary>如何從「健康」App 匯出資料</summary>
+    <ol>
+      <li>在 iPhone 上打開「健康」App，點一下右上角的個人照片。</li>
+      <li>點一下「輸出所有健康資料」，再點「輸出」。這可能需要幾分鐘。</li>
+      <li>將檔案（export.zip）儲存到「檔案」App，或用 AirDrop 傳到電腦，再回到上方選取檔案。</li>
+    </ol>
+    <p class="tool-note">這個檔案包含「健康」App 的所有資料。本頁只在瀏覽器裡讀取其中的心率變異紀錄，關閉頁面後不會保留任何資料。較大的檔案可能需要一分鐘才能讀完。如果想自行輸入數值，請打開「健康」App，依序點選「瀏覽」›「心臟」›「心率變異度」›「顯示所有資料」。</p>
+  </details>
+</div>
+
+<div class="range-questions">
+<details><summary>以我的年齡來說，HRV 多少算正常？</summary><p>光憑年齡無法判斷 HRV 的正常值。即使年齡相同，兩人的測量結果也可能相差很大。建議用同一部裝置和同一種方法測量幾天，再比較自己的變化。</p></details>
+<details><summary>怎麼找出自己的 HRV 基準值？</summary><p>計算機會查看最近一次測量日期之前的 14 天，當中至少要有 7 天的資料。先將每天的 SDNN 測量值排序，取中間的數值。這些每日數值的中位數就是你的基準值。</p></details>
+<details><summary>「健康」App 的資料會上傳嗎？</summary><p>不會。計算機只會在瀏覽器裡讀取你匯出的檔案，檔案和測量資料都會留在你的裝置上。</p></details>
+</div>
+
+<h2>平常範圍怎麼算？</h2>
+<p>這個計算機會將每天的 SDNN 數值套入 Aera 的公式，算出你的平常範圍。Aera 有時會保留早上的數值，也會依裝置分開處理測量結果，因此兩者算出的範圍可能不同。</p>
+<p><strong>每天取一個數值。</strong> Apple Watch 每天會短暫測量幾次 HRV，大多在你靜止或睡著時測量。把當天的測量值依大小排序，取中間的數字（中位數）代表這一天，才不容易受單次異常數值影響。</p>
+<p><strong>平常值取前 14 天的中位數。</strong> 計算只用要比較的那一天之前的紀錄，不會把當天算進去，而且至少要有 7 天的紀錄。偶爾會有一天的 HRV 特別高，中位數比平均值更不容易受這類極端值影響（Leys 等人，2013 年）。</p>
+<p><strong>平常範圍反映每天自然波動的幅度。</strong> 先算出每天的數值和中位數相差多少，再取這些差距的中位數（絕對中位差），乘以 1.4826，就能得到和標準差相近的波動幅度。波動幅度的下限是平常值的十分之一或 2 毫秒，取兩者中較大的值。這樣即使過去兩週非常平穩，也不會把每次小變動都當成異常。</p>
+<p><strong>怎麼看結果？</strong> 與中位數的差距在 1 倍波動幅度以內，顯示「和平常一樣」。超過 1 倍至 2 倍，顯示「低於平常」或「高於平常」。超過 2 倍則顯示「明顯偏低」或「明顯偏高」。</p>
+<p>只有一天偏低，通常只是自然波動。Plews 等人（2013 年）建議，觀察約一週的 HRV，和自己的基準值相比。連續一週低於平常，尤其是靜止心率也逐漸上升時，比單看某個早晨的數值更有參考價值。</p>
+
+<h2>為什麼不直接對照年齡表？</h2>
+<p>大型研究顯示，平均來說 HRV 確實會隨年齡下降（Natarajan 等人，2020 年）。但同一年齡層之間的差異也很大。Brozat 等人在 2025 年的回顧研究發現，目前仍沒有普遍公認的 HRV 參考值。Apple Watch 以短時間的測量紀錄計算 SDNN，許多智慧戒指和心率帶則採用另一種算法 RMSSD，兩者的數值也不能直接互換。延伸閱讀 <a href="../guides/apple-watch-hrv-normal-range-zh-hant.html">Apple Watch 測到的 HRV 多少算正常？</a></p>
+<p>手錶測到的絕對數值也有誤差。和胸帶式心率計相比，Apple Watch 的 HRV 平均相差約 29%（O’Grady 等人，2024 年）。比起重現實驗室的測量值，手錶更擅長追蹤你自己的數值起伏。這也是和過去的自己比較的另一個理由。</p>
+<p>本頁僅提供一般資訊，不能當作醫療建議。如果 HRV 偏低，同時出現胸痛、昏厥、心跳過快或不規則，或異常的呼吸急促，無論數值是多少，都請就醫。</p>
+
+<div class="shot-app">
+  <div class="frame"><picture class="app-detail app-range"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/screens/zh-hant/vitals-night.webp"><img src="../assets/screens/zh-hant/vitals.webp" width="828" height="1800" alt="心率變異度圖表顯示，71 毫秒正好是這個人平常範圍（58 至 71 毫秒）的上限。" loading="lazy" decoding="async"></picture></div>
+  <div>
+    <p><strong>在 Aera 查看昨晚的數值</strong></p>
+    <p>在「生命徵象」中點一下「HRV」，就能看到昨晚的數值落在平常範圍的哪個位置。這個例子中，71 毫秒正好是 58 至 71 毫秒這個範圍的上限。 <a href="/learn/zh-hant/how-aera-works-out-your-usual.html">Aera 如何算出你的平常範圍</a></p>
+  </div>
+</div>
+<p><a class="btn btn-primary" href="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=tool-hrv-zh-hant&amp;mt=8">在 App Store 取得 Aera</a></p>
+
+  <h2>資料來源</h2>
+  <ol class="note-sources">
+    <li>Nunan D, Sandercock GRH, Brodie DA. A quantitative systematic review of normal values for short-term heart rate variability in healthy adults. Pacing and Clinical Electrophysiology. 2010;33(11):1407-1417. <a href="https://doi.org/10.1111/j.1540-8159.2010.02841.x">DOI 10.1111/j.1540-8159.2010.02841.x</a></li>
+    <li>Leys C, Ley C, Klein O, Bernard P, Licata L. Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. Journal of Experimental Social Psychology. 2013;49(4):764-766. <a href="https://doi.org/10.1016/j.jesp.2013.03.013">DOI 10.1016/j.jesp.2013.03.013</a></li>
+    <li>Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. Sports Medicine. 2013;43(9):773-781. <a href="https://doi.org/10.1007/s40279-013-0071-8">DOI 10.1007/s40279-013-0071-8</a></li>
+    <li>Natarajan A, Pantelopoulos A, Emir-Farinas H, Natarajan P. Heart rate variability with photoplethysmography in 8 million individuals: a cross-sectional study. The Lancet Digital Health. 2020;2(12):e650-e657. <a href="https://doi.org/10.1016/s2589-7500(20)30246-6">DOI 10.1016/s2589-7500(20)30246-6</a></li>
+    <li>Brozat M, Böckelmann I, Sammito S. Systematic review on HRV reference values. Journal of Cardiovascular Development and Disease. 2025;12(6):214. <a href="https://doi.org/10.3390/jcdd12060214">DOI 10.3390/jcdd12060214</a></li>
+    <li>Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. Frontiers in Public Health. 2017;5:258. <a href="https://doi.org/10.3389/fpubh.2017.00258">DOI 10.3389/fpubh.2017.00258</a></li>
+    <li>O'Grady B, Lambe R, Baldwin M, Acheson T, Doherty C. The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate. Sensors. 2024;24(19):6220. <a href="https://doi.org/10.3390/s24196220">DOI 10.3390/s24196220</a></li>
+  </ol>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/zh-hant.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>App</h3><a href="/zh-hant.html#body">認識 Aera</a><a href="/flyover-zh-hant.html">Flyover</a><a href="/film/zh-hant/">一分鐘認識 Aera</a><a href="/plan/zh-hant/">規劃路線</a><a id="new" href="/whats-new-zh-hant.html">最新消息</a></div>
+      <div><h3>更多</h3><a href="/learn/zh-hant/">學習</a><a href="/guides/zh-hant/">指南</a><a href="/press/zh-hant/">媒體專區</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>使用說明</h3><a href="/support-zh-hant.html">使用說明</a><a href="/requests-zh-hant.html">功能建議</a><a href="/privacy-zh-hant.html">隱私權</a><a href="/terms-zh-hant.html">使用條款</a></div>
+      <div><h3>語言</h3><details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/tools/hrv-baseline.html">English</a><a lang="hu" hreflang="hu" href="/tools/hrv-kalkulator.html">Magyar</a><a lang="de" hreflang="de" href="/tools/hrv-normalwert-rechner.html">Deutsch</a><a lang="es" hreflang="es" href="/tools/hrv-baseline-es.html">Español</a><a lang="fr" hreflang="fr" href="/tools/hrv-baseline-fr.html">Français</a><a lang="it" hreflang="it" href="/tools/hrv-baseline-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/tools/hrv-baseline-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/tools/hrv-baseline-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/tools/hrv-baseline-pt-pt.html">Português (Portugal)</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple Health 和 Apple Watch 是 Apple Inc. 的商標。</p>
+      <div class="themes" role="group" aria-label="外觀"><button data-look="auto" type="button">自動</button><button data-look="dawn" type="button">清晨</button><button data-look="light" type="button">淺色</button><button data-look="dark" type="button">深色</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-nav-zh-hant&amp;mt=8" data-hero="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-hero-zh-hant&amp;mt=8" data-closing="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-closing-zh-hant&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="關閉"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">在 iPhone 上取得 Aera</h2>
+  <p id="scan-help">用 iPhone 相機掃描 QR 碼，就能在 App Store 開啟 Aera 的頁面。</p>
+  <img class="qr" src="../assets/qr-zh-hant.svg" width="222" height="222" alt="在 App Store 下載">
+  <a class="get" href="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-hero-zh-hant&amp;mt=8">開啟 App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">免費開始使用，不需要帳號。</p>
+</dialog>
+<template id="share-link">
+  <span class="share-link">
+    <button type="button" data-share="分享連結" data-copy="複製連結"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m10 13.9 4-4M7.5 10l-3.3 3.3a4.6 4.6 0 1 0 6.5 6.5l3.3-3.3M10 7.5l3.3-3.3a4.6 4.6 0 0 1 6.5 6.5L16.5 14"/></svg></button>
+    <span role="status" data-copied="已複製"></span>
+    <input type="text" aria-label="複製連結" readonly hidden>
+  </span>
+</template>
+<!--/reader-->
+<script type="application/json" id="hrv-strings">{"locale":"zh-TW","head":"你平常的 HRV","range":"{lo} 到 {hi} 毫秒","sub":"從 {from} 到 {to} 共有 {n} 天有紀錄，中位數是 {mid} 毫秒。","verdict":{"steady":"最近一次紀錄（{day}）為 \u003cb>{v} 毫秒，和平常一樣。\u003c/b>數值在你的平常範圍內。","belowUsual":"最近一次紀錄（{day}）為 \u003cb>{v} 毫秒，低於平常。\u003c/b>數值低於平常範圍，只有一天偏低通常只是自然波動。","notablyLow":"最近一次紀錄（{day}）為 \u003cb>{v} 毫秒，明顯偏低。\u003c/b>數值遠低於平常範圍。如果持續一週，就值得留意。","aboveUsual":"最近一次紀錄（{day}）為 \u003cb>{v} 毫秒，高於平常。\u003c/b>數值高於你的平常範圍。","notablyHigh":"最近一次紀錄（{day}）為 \u003cb>{v} 毫秒，明顯偏高。\u003c/b>數值遠高於你的平常範圍。"},"week":"最近 7 天裡，記錄到 HRV 的 {n} 天中，有 {k} 天低於你的平常範圍。","learning":"正在了解你的平常範圍（已累積 {n} 天，共需 7 天）","learningSub":"過去 14 天裡至少要有 7 天的紀錄，Aera 才能判斷你的平常範圍。請多輸入幾天，或載入涵蓋較長期間的匯出檔案。","key":"每個圓點代表一天，色帶是你目前的平常範圍，虛線是中位數。","l1":"\u003cb>每天的 HRV\u003c/b> 是當天所有測量值的中位數。{d} 天內共量了 {r} 次。","l2":"\u003cb>你的平常值\u003c/b>是從 {from} 到 {to} 有紀錄的 {n} 天的中位數，也就是 \u003cb>{mid} 毫秒\u003c/b>。","l3":"\u003cb>波動幅度\u003c/b>是根據每天的數值與中位數相差多少來計算。差距的中位數為 {mad} 毫秒，乘以 1.4826 後為 {s1} 毫秒。下限取平常值的 10% 與 2 毫秒之中較大的值，這次是 {floor} 毫秒。實際採用的幅度為 \u003cb>{s} 毫秒\u003c/b>。","l4":"\u003cb>平常範圍\u003c/b>為 {mid} ± {s} = \u003cb>{lo} 到 {hi} 毫秒\u003c/b>。","l5":"\u003cb>{day}\u003c/b> 的 HRV 是 {v} 毫秒，{dir}中位數，差距為波動幅度的 {z} 倍。差距在 1 倍以內顯示「和平常一樣」，超過 1 倍至 2 倍顯示「低於平常」或「高於平常」，超過 2 倍則顯示「明顯偏低」或「明顯偏高」。","under":"低於","over":"高於","dayN":"第 {n} 天","reading":"正在讀取檔案… {mb} MB","readingZip":"正在解壓縮並讀取… {mb} MB","found":"找到 {d} 天內共 {r} 筆 HRV 紀錄。","none":"檔案中沒有心率變異紀錄。Apple Watch 會自動將心率變異存入「健康」App。沒有搭配手錶使用的 iPhone，匯出的檔案裡就沒有這些紀錄。","noXml":"這個壓縮檔裡沒有 export.xml。請選擇「健康」App 匯出的 export.zip，或其中的 export.xml。","noZip":"這個瀏覽器無法解壓縮。請先將檔案解壓縮，再選擇裡面的 export.xml。","bad":"無法讀取檔案。請選擇「健康」App 匯出的 export.zip，或其中的 export.xml。","typedBad":"請輸入至少兩個數值，每天一個，單位為毫秒。","typedFound":"已讀取 {d} 天的紀錄。","sources":"{name}（{n} 筆紀錄）","example":"2026-11-12 49\n2026-11-13 53\n2026-11-14 46\n2026-11-15 51\n2026-11-16 58\n2026-11-17 44\n2026-11-18 50\n2026-11-19 55\n2026-11-20 48\n2026-11-21 52\n2026-11-22 41\n2026-11-23 47\n2026-11-24 54\n2026-11-25 50\n2026-11-26 45\n2026-11-27 39"}</script>
+<script src="../assets/reading/hrv.js"></script>
+</body>
+</html>

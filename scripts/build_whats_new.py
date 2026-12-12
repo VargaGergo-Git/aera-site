@@ -1,127 +1,181 @@
 #!/usr/bin/env python3
-"""What's new in Aera, per release, in EN/HU/DE (one page per language, never mixed).
+"""Build each release history and its Atom and JSON feeds."""
+from datetime import datetime
+import html
+import json
+from xml.etree import ElementTree as ET
+from journal.layout import BASE, FILES, HOME, LANG, MENU, ROOT, draw, icon, link
+from journal.languages import LANGUAGES, pick, translate
+from journal.releases import RELEASES
+from journal.release_art import dawn, sleep, views, route, replay, play_button
 
-    python3 scripts/build_whats_new.py && python3 scripts/add_chrome.py && python3 scripts/add_campaign.py
-
-Text follows the App Store What's New for each release (Marketing/store/<v>/text in the app
-repo). Leave out anything that is off in the build (4.0: races and Events on the map).
-The <head> is copied from support.html; the header and footer are the shared ones,
-filled in by add_chrome.py.
-"""
-import html, pathlib, re
-
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = {"en": "whats-new.html", "hu": "ujdonsagok.html", "de": "neuigkeiten.html"}
-
-UI = {
-    "en": {"title": "What's new in Aera", "h1": "What's new",
-           "lead": "Every number explained. No guessing.",
-           "desc": "Every Aera release and what it brought, newest first."},
-    "hu": {"title": "Újdonságok az Aerában", "h1": "Újdonságok",
-           "lead": "Minden számhoz jár magyarázat. Semmi találgatás.",
-           "desc": "Az Aera minden kiadása, és amit hozott, a legújabb elöl."},
-    "de": {"title": "Neu in Aera", "h1": "Neu in Aera",
-           "lead": "Jede Zahl erklärt. Kein Rätselraten.",
-           "desc": "Jede Aera-Version und was sie gebracht hat, die neueste zuerst."},
+TEXT = {
+    'intro': ('From your first sleep score to maps that work offline. Every update since April 2026.',
+              'Az első alváspontszámtól az offline térképekig. Minden frissítés 2026 áprilisa óta.',
+              'Vom ersten Schlafwert bis zur Offlinekarte. Alle Updates seit April 2026.'),
+    'feed': ('Follow via Atom', 'Atom-hírcsatorna', 'Atom-Feed'),
+    'earlier': ('All versions', 'Verziók', 'Versionen'),
+    'filter': ('Search updates', 'Keresés a frissítésekben', 'Updates durchsuchen'),
+    'reset': ('Clear search', 'Keresés törlése', 'Suche löschen'),
+    'empty': ('No update matches that search.', 'Nincs ilyen frissítés.', 'Keine passenden Updates.'),
+    'permalink': ('Link to Aera', 'Közvetlen link · Aera', 'Link zu Aera'),
+    'next': ('What would you like to see next?', 'Te minek örülnél legközelebb?', 'Was wünschst du dir als Nächstes?'),
+    'more': ('Also in this update', 'További változások', 'Außerdem in diesem Update'),
+    'plan': ('Plan a route', 'Útvonaltervezés', 'Route planen'),
+    'results': ('Matching updates', 'Találatok', 'Gefundene Updates'),
+    'sleepLink': ('How sleep need works', 'Az alvásigényről', 'So entsteht dein Schlafbedarf'),
+    'age': ('Explore body age', 'Fedezd fel a testkort', 'Körperalter entdecken'),
+    'machine': ('Updates as JSON', 'Frissítések JSON-ban', 'Updates als JSON'),
+}
+MONTHS = {
+    'en': 'January February March April May June July August September October November December',
+    'hu': 'január február március április május június július augusztus szeptember október november december',
+    'de': 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember',
 }
 
-# (version, date per language, intro, [(heading, text)], [also new])
-# Each language is written for its own readers. Feature names are the app's own.
-RELEASES = {
-"en": [("4.0", "November 2026",
-  "The biggest update Aera has had, and most of it is for runners: your run again in 3D, every effort against your own, and the watch you already wear.",
-  [("Your run, again, in 3D", "The replay is rebuilt as a film: four live figures, camera views and map styles. Every run of the past week replays free, and with Premium you can share it as a vertical video."),
-   ("How hard it felt", "Tap 1 to 10 on any workout, saved to Apple Health with your OK. Best efforts say where a run sits, like 2nd fastest of 41."),
-   ("Trends", "Cardio fitness, resting heart rate, effort, endurance and more, each saying what changed and whether the change is real."),
-   ("Any watch, or none", "Garmin, Polar, COROS and every watch that writes to Apple Health now get full pages, and each page says plainly what it can read and what would add more. Link Polar directly for its nights and workouts. Import Garmin exports and FIT, GPX or TCX files with their GPS tracks, ready to replay."),
-   ("How's today?", "Tell Aera how the day feels, and mark time off when you are ill or away. Your scores and notes take it into account."),
-   ("Premium, rebuilt", "Your scores every day, with their last 30 days, stay free, and so do the replays of the past week. Premium keeps your whole history, every replay and the longer reports, and the yearly plan starts with a free week.")],
-  ["On your watch: pick the pages for each sport and follow turns.",
-   "The Map opens on satellite. Turn and tilt it, and on a segment your best pass races your last.",
-   "Your sleep score over weeks and months, and last night as a card to share.",
-   "Blood pressure reports as a PDF, a spreadsheet or a QR code.",
-   "At most three notes a day: your morning, How's today? and blood pressure.",
-   "Siri starts, pauses and ends a workout. Plan a route from Control Center.",
-   "A bigger Field Guide: 16 reads rebuilt and 10 new, each with its sources.",
-   "A third look, Colour."])],
-"hu": [("4.0", "2026. november",
-  "Az Aera eddigi legnagyobb frissítése, és a java a futóknak szól: 3D-ben nézheted vissza a futásaidat, minden eredményedet a saját korábbi eredményeidhez mérheted, és azzal az órával is működik, amit most hordasz.",
-  [("Megújult a visszajátszás", "A futásod most úgy pereg le, mint egy film: négy élő adat, többféle kameraállás és térképstílus. Az elmúlt hét futásait ingyen nézheted vissza, Premiummal pedig álló videóként meg is oszthatod."),
-   ("Mennyire volt nehéz", "Bármelyik edzést értékelheted 1-től 10-ig, és ha engeded, az Apple Health-be is bekerül. A legjobb részidőknél azt is látod, hol áll egy futás, például 41-ből a második leggyorsabb."),
-   ("Trendek", "VO2 max, nyugalmi pulzus, erőkifejtés, állóképesség és még több. Mindegyiknél megmondja, mi változott, és hogy valódi-e a változás."),
-   ("Bármilyen óra jó, de óra nélkül is megy", "A Garmin, a Polar, a COROS és minden óra, amelyik az Apple Health-be ír, saját oldalt kapott. Mindegyik oldal világosan megmondja, mit tud kiolvasni, és mitől lenne teljesebb a kép. A Polart közvetlenül is összekapcsolhatod, így az éjszakáid és az edzéseid is megérkeznek. A Garmin-exportokat és a FIT-, GPX- vagy TCX-fájlokat a GPS-nyomvonalukkal együtt importálhatod, és már nézheted is vissza őket."),
-   ("Milyen a napod?", "Megmondhatod az Aerának, hogy érzed magad, és jelezheted, ha beteg vagy, vagy elutaztál. A pontszámaid és az értesítéseid ezt is figyelembe veszik."),
-   ("Az új Premium", "A napi pontszámaid az elmúlt 30 nappal együtt ingyenesek maradnak, ahogy az elmúlt hét visszajátszásai is. Premiummal megmarad a teljes előzményed, minden visszajátszás és a hosszabb jelentések is, az éves előfizetés pedig egy ingyenes héttel indul.")],
-  ["Az órádon: sportáganként te választod ki az oldalakat, és a kanyarokat is mutatja.",
-   "A Térkép műholdképpel nyílik. Forgathatod és dönthetsz rajta, egy szakaszon pedig a legjobb futásod versenyez a legutóbbival.",
-   "Az alváspontszámod hetekre és hónapokra visszamenőleg, a múlt éjszakád pedig megosztható kártyán.",
-   "Vérnyomásjelentés PDF-ben, táblázatban vagy QR-kóddal.",
-   "Naponta legfeljebb három értesítés: a reggeled, a Milyen a napod? és a vérnyomás.",
-   "A Sirivel elindíthatod, szüneteltetheted és befejezheted az edzést. Útvonalat a Vezérlőközpontból is tervezhetsz.",
-   "Bővebb Field Guide: 16 cikk újraírva, 10 új, mindegyik forrásokkal.",
-   "Egy harmadik megjelenés: Szín."])],
-"de": [("4.0", "November 2026",
-  "Das größte Update, das Aera je bekommen hat, und das meiste ist für alle, die laufen: dein Lauf noch einmal in 3D, jede Leistung im Vergleich mit deinen eigenen, und das alles mit der Uhr, die du schon trägst.",
-  [("Die 3D-Wiedergabe, neu gebaut", "Dein Lauf läuft jetzt ab wie ein Film: vier Live-Werte, mehrere Kameraperspektiven und Kartenstile. Alle Läufe der letzten Woche spielst du kostenlos ab, und mit Premium teilst du sie als Hochkantvideo."),
-   ("Wie anstrengend war es?", "Bewerte jedes Training von 1 bis 10. Wenn du magst, landet der Wert auch in Apple Health. Bei Bestzeiten siehst du, wo ein Lauf steht, zum Beispiel als zweitschnellster von 41."),
-   ("Verläufe", "Cardiofitness, Ruhepuls, Aufwand, Ausdauer und mehr. Jeder Verlauf sagt dir, was sich verändert hat und ob die Veränderung echt ist."),
-   ("Jede Uhr, oder gar keine", "Garmin, Polar, COROS und jede Uhr, die in Apple Health schreibt, haben jetzt eigene Seiten. Jede sagt klar, was sie auslesen kann und womit das Bild vollständiger würde. Polar verbindest du direkt, dann kommen auch deine Nächte und Trainings an. Garmin-Exporte sowie FIT-, GPX- und TCX-Dateien importierst du mitsamt GPS-Spur und kannst sie gleich abspielen."),
-   ("Wie war heute?", "Sag Aera, wie sich dein Tag anfühlt, und trag eine Auszeit ein, wenn du krank oder verreist bist. Deine Werte und Mitteilungen berücksichtigen das."),
-   ("Premium, neu gebaut", "Deine täglichen Werte samt der letzten 30 Tage bleiben kostenlos, genauso wie die Wiedergaben der letzten Woche. Mit Premium behältst du deinen ganzen Verlauf, jede Wiedergabe und die längeren Berichte. Das Jahresabo beginnt mit einer kostenlosen Woche.")],
-  ["Auf der Uhr: Wähle für jede Sportart deine Seiten und lass dir das Abbiegen anzeigen.",
-   "Die Karte öffnet sich als Satellitenbild. Du kannst sie drehen und neigen, und auf einem Segment tritt dein bester Lauf gegen deinen letzten an.",
-   "Dein Schlafwert über Wochen und Monate, und die letzte Nacht als Karte zum Teilen.",
-   "Blutdruckberichte als PDF, als Tabelle oder per QR-Code.",
-   "Höchstens drei Mitteilungen am Tag: dein Morgen, Wie war heute? und Blutdruck.",
-   "Siri startet, pausiert und beendet dein Training. Eine Route planst du auch direkt aus dem Kontrollzentrum.",
-   "Ein größerer Field Guide: 16 Artikel überarbeitet und 10 neue, alle mit Quellen.",
-   "Ein dritter Look: Farbe."])],
-}
-ALSO = {"en": "Also new", "hu": "Még új", "de": "Außerdem neu"}
 
-CSS = """<style>
-.wn{padding-bottom:72px}
-.wn .lead{margin:0 0 36px}
-.wn article{border-top:1px solid var(--rule);padding-top:28px;margin-top:8px}
-.wn .ver{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 0 10px}
-.wn .ver h2{margin:0;font-size:clamp(30px,5vw,44px);letter-spacing:-.04em}
-.wn .ver span{color:var(--ink-3);font-size:15px}
-.wn h3{margin:26px 0 4px}
-.wn p,.wn li{font-size:17px;line-height:1.55;color:var(--ink-2)}
-.wn article>p:first-of-type{color:var(--ink);font-size:19px;line-height:1.45;font-weight:500;letter-spacing:-.015em}
-.wn ul{padding-left:20px}
-</style>"""
+def date_label(stamp, lang):
+    date = datetime.fromisoformat(stamp[:10])
+    months = MONTHS[lang] if lang in LANG else translate(MONTHS['en'],lang)
+    m = months.split()[date.month-1]
+    d, y = date.day, date.year
+    if lang in ('es','pt-BR','pt-PT'):
+        return f'{d} de {m} de {y}'
+    if lang == 'ja':
+        return f'{y}年{m}{d}日'
+    if lang == 'zh-Hant':
+        return f'{y} 年 {date.month} 月 {d} 日'
+    if lang == 'fr' and d == 1:
+        return f'1er {m} {y}'
+    return {'en': f'{m} {d}, {y}', 'hu': f'{y}. {m} {d}.',
+            'de': f'{d}. {m} {y}'}.get(lang, f'{d} {m} {y}')
 
 
-def page(lang):
-    src = (ROOT / "scripts/old_support_template.html").read_text()  # the old-design support page; support.html is the new site since 2026-11-20
-    head = src[:src.index("</head>")]
-    u = UI[lang]
-    head = head.replace('<html lang="en">', f'<html lang="{lang}">')
-    head = re.sub(r"<!--chrome:head-->.*?<!--/chrome:head-->\n?", "", head, flags=re.S)
-    head = re.sub(r"<style>.*?</style>\n?", "", head, flags=re.S)
-    head = re.sub(r"<title>.*?</title>", f"<title>{html.escape(u['title'])} · Aera</title>", head)
-    head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{html.escape(u["desc"])}">', head)
-    head = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", head)
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://aerahealth.app/{f}">\n' for l, f in FILES.items())
-    head = re.sub(r'<link rel="canonical" href="[^"]*">',
-                  f'<link rel="canonical" href="https://aerahealth.app/{FILES[lang]}">\n' + alts.rstrip("\n"), head)
-    head += CSS + "\n</head>\n<body>\n<!--chrome:header--><!--/chrome:header-->\n"
-    body = [f'<div class="wrap page-head">\n  <h1>{u["h1"]}</h1>\n</div>',
-            f'<main class="wrap wn">\n<p class="lede lead">{u["lead"]}</p>']
-    for v, date, intro, parts, also in RELEASES[lang]:
-        body.append(f'<article id="v{v.replace(".", "-")}">\n<div class="ver"><h2>Aera {v}</h2><span>{date}</span></div>\n<p>{intro}</p>')
-        for h, t in parts:
-            body.append(f"<h3>{h}</h3>\n<p>{t}</p>")
-        body.append(f"<h3>{ALSO[lang]}</h3>\n<ul>" + "".join(f"<li>{a}</li>" for a in also) + "</ul>\n</article>")
-    body.append("</main>\n")
-    return head + "\n".join(body) + "<!--chrome:footer--><!--/chrome:footer-->\n</body>\n</html>\n"
+def feeds(lang, title, rows):
+    dest = ROOT / 'updates'
+    dest.mkdir(exist_ok=True)
+    (dest / f'{lang.lower()}.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2)+'\n')
+    feed = ET.Element('feed', xmlns='http://www.w3.org/2005/Atom', attrib={'xml:lang':lang})
+    base = BASE + FILES['log'][lang]
+    ET.SubElement(feed, 'id').text = base
+    ET.SubElement(feed, 'title').text = title
+    ET.SubElement(feed, 'updated').text = rows[0]['published']
+    ET.SubElement(ET.SubElement(feed, 'author'), 'name').text = 'Aera'
+    ET.SubElement(feed, 'link', rel='self', type='application/atom+xml', href=f'{BASE}/updates/{lang.lower()}.xml')
+    ET.SubElement(feed, 'link', rel='alternate', href=base)
+    for row in rows:
+        entry = ET.SubElement(feed, 'entry')
+        ET.SubElement(entry, 'id').text = row['url']
+        ET.SubElement(entry, 'title').text = f"Aera {row['version']} · {row['title']}"
+        ET.SubElement(entry, 'link', href=row['url'])
+        for key in ('updated','published'):
+            ET.SubElement(entry, key).text = row['published']
+        ET.SubElement(entry, 'summary').text = '\n\n'.join(row['changes'])
+    ET.indent(feed)
+    ET.ElementTree(feed).write(dest/f'{lang.lower()}.xml', encoding='utf-8', xml_declaration=True)
 
 
-for lang, f in FILES.items():
-    # Since 2026-11-20 the English What's new is the new site, hand-built; this builder makes the old design.
-    if (ROOT / f).exists() and 'name="aera-site"' in (ROOT / f).read_text():
-        print(f, "kept: it is the new site page, not built here")
-        continue
-    (ROOT / f).write_text(page(lang))
-    print(f)
+def notes(version, entries, lang, t):
+    parts, others = [], []
+    for entry in entries:
+        if isinstance(entry, tuple):
+            heading, change = entry
+            extra = ''
+            if version == '4.2' and len(parts) == 0:
+                extra = link(FILES['learn'][lang]+'how-sleep-need-and-debt-work.html',t['sleepLink'])
+            elif version == '4.2' and len(parts) == 2:
+                extra = views(lang)
+            parts.append(f'<section><h3>{html.escape(heading)}</h3><p>{html.escape(change)}</p>{extra}</section>')
+        else:
+            others.append(f'<li>{html.escape(entry)}</li>')
+    if others:
+        label = f'<h3>{t["more"]}</h3>' if parts else ''
+        parts.append(f'<div>{label}<ul>{"".join(others)}</ul></div>')
+    if version=='2.3':
+        parts.append(link(HOME[lang]+'#age',t['age']))
+    return '\n'.join(parts)
+
+
+def story(row, entries, lang, t):
+    key = row['url'].split('#')[1]
+    version, headline, stamp = row['version'], html.escape(row['title']), row['published']
+    date = f'<time datetime="{stamp[:10]}">{date_label(stamp,lang)}</time>'
+    byline = f'<a class="permalink" href="#{key}" aria-label="{date_label(stamp,lang)} · {t["permalink"]} {version}">{date}{icon("link",16)}</a>'
+    lead = f'<p>{html.escape(row["changes"][0])}</p>'
+    text = notes(version,entries,lang,t)
+    if version == '4.2':
+        section, sky, art, action = 'night', dawn(), sleep(lang), ''
+    elif version == '4.1':
+        section, sky, art, action = 'trail', '', route(lang), link(FILES['plan'][lang],t['plan'])
+    elif version == '4.0':
+        section, sky, art, action = 'fly', '', replay(lang), play_button(lang)
+    else:
+        return f'''<article class="release brief column" id="{key}" aria-labelledby="n-{key}">
+  <header><a class="permalink" href="#{key}" aria-label="{t['permalink']} {version}">Aera {version} {icon('link',16)}</a>{date}</header>
+  <div class="prose"><h2 id="n-{key}">{headline}</h2>{lead}{text}</div>
+</article>'''
+    return f'''<article class="release feature {section}" id="{key}" aria-labelledby="n-{key}">
+  <div class="artwork">{sky}
+    <div class="column spread">
+      <header>{byline}
+        <h2 id="n-{key}">Aera <em>{version}</em><span>{headline}</span></h2>
+        {lead}{action}
+      </header>
+      {art}
+    </div>
+  </div>
+  <div class="column prose">{text}</div>
+</article>'''
+
+
+def sentence(item, lang):
+    if isinstance(item, str):
+        return item
+    heading, body = item
+    if lang in ('ja','zh-Hant'):
+        return heading + ('' if heading.endswith(('？','！','。')) else '。') + body
+    return heading + (' ' if heading.endswith(('?', '.', '!')) else '. ') + body
+
+
+def build(lang):
+    t = {k:pick(v,lang) for k,v in TEXT.items()}
+    urls = FILES['log']
+    title = MENU[lang][2] + (' · Versionsverlauf' if lang == 'de' else ' · Aera')
+    rows, stories = [], []
+    for version, stamp, _, *copy in RELEASES:
+        headline, lead, *entries = pick(copy,lang)
+        key = 'v'+version.replace('.','-')
+        href = BASE + urls[lang] + '#' + key
+        row = dict(version=version, published=stamp, title=headline, changes=[lead]+[sentence(item,lang) for item in entries], url=href)
+        rows.append(row)
+        stories.append(story(row,entries,lang,t))
+    feeds(lang,title,rows)
+    schema = {'@type':'CollectionPage', 'dateModified':rows[0]['published'],
+              'mainEntity':{'@type':'ItemList','numberOfItems':len(rows),'itemListOrder':'https://schema.org/ItemListOrderDescending',
+                            'itemListElement':[{'@type':'ListItem','position':j,'name':f"Aera {r['version']} · {r['title']}",'url':r['url']} for j,r in enumerate(rows,1)]}}
+    jumps = ''.join(f'<a href="#{r["url"].split("#")[1]}"><b>{r["version"]}</b>{html.escape(r["title"])}</a>' for r in rows)
+    content=f'''<div class="column" id="releases">
+  <div class="release-tools">
+    <h1>{MENU[lang][2]}</h1>
+    <label class="find needs-js">{icon('search')}<input type="search" aria-label="{t['filter']}" placeholder="{t['filter']}" aria-controls="releases-list"></label>
+    <details class="archive"><summary>{t['earlier']}{icon('up',17)}</summary>
+      <nav class="release-jump" aria-label="{t['earlier']}">{jumps}</nav>
+    </details>
+  </div>
+  <span class="sr-copy" role="status" id="found" data-label="{t['results']}"></span>
+  <div class="tip" id="empty" hidden><span>{t['empty']}</span><button class="read" type="button">{t['reset']}</button></div>
+</div>
+<div id="releases-list">
+{''.join(stories)}
+</div>
+<div class="column signature">
+  <a class="read" href="{FILES['board'][lang]}">{t['next']}{icon('arrow',18)}</a>
+  <div><a href="updates/{lang.lower()}.xml">{icon('rss',17)}{t['feed']}</a><a href="updates/{lang.lower()}.json">{t['machine']}</a></div>
+</div>'''
+    head = f'<link rel="alternate" type="application/json" title="Aera · {t["machine"]}" href="{BASE}/updates/{lang.lower()}.json">\n<link rel="stylesheet" href="assets/journal/news.css">'
+    draw('log',lang,title,f'Aera {rows[0]["version"]}. '+t['intro'],None,'',content,schema=schema,head=head,script='news')
+
+
+if __name__ == '__main__':
+    for lang in LANGUAGES:
+        build(lang)

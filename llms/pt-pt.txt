@@ -1,0 +1,432 @@
+# Aera · Português (Portugal)
+
+Duas noites, ambas com sete horas e 46 minutos de sono. Porque é que podes acordar com pontuações de Recuperação diferentes? A Aera mostra o que mudou de uma noite para a outra, da frequência cardíaca à respiração, e compara essas medições com o teu histórico.
+
+A Aera lê os dados que o teu iPhone, relógio ou anel regista na app Saúde. Indica quando já tem histórico suficiente para fazer uma comparação e quando ainda está a aprender. Toca num número para veres o que entrou no cálculo e quais são os limites da estimativa.
+
+No trilho, a Aera ajuda-te a planear um percurso. De regresso a casa, revê a tua corrida, caminhada ou volta de bicicleta em 3D com o Flyover. Acompanha a subida e vê como o teu ritmo e a tua frequência cardíaca variaram ao longo do percurso.
+
+Gergő Varga desenvolve a Aera de forma independente na Hungria. Começa grátis. O Premium é opcional. Os teus dados de saúde ficam no teu iPhone. Sem conta.
+
+[Aera](https://aerahealth.app/pt-pt.html) · [Abrir a App Store](https://apps.apple.com/app/id6762456252)
+
+## [Imprensa](https://aerahealth.app/press/pt-pt/#facts)
+
+- **Nome** · Aera. Na App Store dos EUA, aparece como «Aera: Biological Age & HRV».
+- **Programador** · Gergő Varga, programador independente de apps para iOS na Hungria.
+- **Plataformas** · iPhone com iOS 26 ou posterior. App opcional para Apple Watch com watchOS 26 ou posterior.
+- **Dispositivos** · Começa pelos passos e pela distância no iPhone. Um relógio ou anel compatível pode partilhar medições do sono e do coração através da app Saúde. Cada medição depende dos dados disponíveis.
+- **Disponibilidade** · A Aera 1.0 foi lançada a 21 de abril de 2026. A versão mais recente deste histórico é a 4.2, lançada a 27 de novembro de 2026.
+- **Preço** · Começa grátis. O Premium é opcional. Consulta os preços locais na App Store.
+- **O que está incluído** · Podes consultar as pontuações dos últimos 30 dias e a estimativa atual da idade do teu corpo, além de guardar até cinco percursos. Se instalares agora a Aera pela primeira vez, o Flyover permite-te rever gratuitamente o treino mais recente com percurso. Se já tinhas acesso gratuito aos Flyovers dos últimos sete dias, manténs esse acesso. Com o Premium, tens acesso a todo o histórico e a todos os Flyovers.
+- **Privacidade** · Os teus dados de saúde ficam no teu iPhone. Sem conta. A Aera tem controlos separados para as estatísticas de utilização e os relatórios de falhas.
+- **Categoria** · Saúde e fitness. A Aera é uma app de bem-estar. A idade do corpo e as fases do sono são estimativas. A Aera não diagnostica nem trata doenças.
+
+[Privacidade](https://aerahealth.app/privacy-pt-pt.html) · [Termos](https://aerahealth.app/terms-pt-pt.html) · [Sugerir melhorias](https://aerahealth.app/requests-pt-pt.html) · hello@aerahealth.app
+
+## [Conhece a Aera](https://aerahealth.app/pt-pt.html#faq)
+
+### [O que é a Aera?](https://aerahealth.app/pt-pt.html#what-is-aera)
+
+A Aera é uma app de saúde e atividade física para iPhone. Compara o sono, os dados do coração e a atividade de hoje com o teu histórico na app Saúde. Toca num número para veres como foi calculado ou revê em 3D um treino com percurso GPS. Requer o iOS 26 ou posterior.
+
+### [Preciso de um Apple Watch?](https://aerahealth.app/pt-pt.html#apple-watch)
+
+Não. A Aera consulta os dados da app Saúde no iPhone. Podes começar pelos passos e pelos treinos. Os dados do sono e do coração podem vir de um relógio, de um anel ou de uma app compatível. A Aera só mostra os indicadores que dependem desses dados quando os recebe.
+
+### [O que é grátis?](https://aerahealth.app/pt-pt.html#free)
+
+Podes consultar as pontuações diárias dos últimos 30 dias e a idade atual do teu corpo. Podes também guardar até cinco percursos. Se instalares agora a Aera pela primeira vez, tens o Flyover do treino mais recente com percurso. Se já tinhas acesso gratuito aos Flyovers dos últimos sete dias, manténs esse acesso. Com o Premium, tens acesso a todo o histórico, aos Flyovers mais antigos e à evolução da idade do teu corpo.
+
+### [Como se calcula a Recuperação?](https://aerahealth.app/pt-pt.html#recovery-score)
+
+A Aera compara os dados do coração durante a noite, como a VFC e a frequência cardíaca em repouso, com o teu histórico. A pontuação do sono indica como dormiste. Por isso, as duas pontuações podem ser diferentes.
+
+### [Como se estima a idade do corpo?](https://aerahealth.app/pt-pt.html#body-age)
+
+A Aera compara a tua forma física, a atividade, a frequência cardíaca em repouso e o sono com dados publicados sobre a população. Podes ver quanto pesa cada fator no cálculo. A idade do corpo é uma estimativa de bem-estar para o dia a dia. Não é uma avaliação médica.
+
+### [Para onde vão os meus dados?](https://aerahealth.app/pt-pt.html#health-data)
+
+A Aera calcula as tuas pontuações no iPhone. Escolhes os dados a que a Aera pode aceder na app Saúde e o que queres exportar ou partilhar. Podes usar a Aera sem criar conta.
+
+## [Ajuda](https://aerahealth.app/support-pt-pt.html)
+
+### [Como ligo a Aera à app Saúde?](https://aerahealth.app/support-pt-pt.html#connect)
+
+Na Aera, abre Definições › Apple Health › Ligar o Apple Health. Escolhe as categorias que queres partilhar. Para alterares a seleção mais tarde, abre a app Saúde no iPhone e toca na tua fotografia. Em Privacidade, toca em Apps e escolhe a Aera.
+
+### [Porque é que falta uma noite ou um treino?](https://aerahealth.app/support-pt-pt.html#missing)
+
+Começa por procurar o registo na app Saúde. Se também não estiver lá, abre a app que o registou e deixa-a sincronizar. Se já estiver na app Saúde, confirma se a Aera tem acesso a Sono ou Treinos. Volta a abrir a Aera e puxa o ecrã para baixo para atualizar.
+
+### [Preciso de um Apple Watch?](https://aerahealth.app/support-pt-pt.html#watch)
+
+Não. O iPhone pode registar os passos e a distância. Um relógio ou anel que envie dados para a app Saúde pode acrescentar medições do sono e do coração. O que vês na Aera depende dos dados que o teu dispositivo partilha.
+
+### [Porque é que a Aera diz «Ainda a aprender»?](https://aerahealth.app/support-pt-pt.html#learning)
+
+A Aera procura padrões no teu histórico. Para comparar cada medição, precisa de um número suficiente de dias ou noites. Se a app Saúde já tiver esse histórico, podes ver algumas comparações de imediato.
+
+### [Dormi o mesmo tempo. Porque é que a Recuperação mudou?](https://aerahealth.app/support-pt-pt.html#recovery)
+
+Mesmo que durmas o mesmo número de horas, a frequência cardíaca, a variabilidade da frequência cardíaca (VFC), a respiração e a temperatura do pulso podem variar durante a noite. Abre Recuperação para veres que valores ficaram fora do teu intervalo habitual.
+
+### [A idade do corpo é um resultado médico?](https://aerahealth.app/support-pt-pt.html#medical)
+
+Não. A idade do corpo é uma estimativa com base nas medições a que a Aera tem acesso. A Aera é uma app de bem-estar. Não faz diagnósticos nem trata doenças. Se algo te preocupa em relação à tua saúde, fala com um profissional de saúde.
+
+### [O que posso usar gratuitamente?](https://aerahealth.app/support-pt-pt.html#free)
+
+Podes consultar as pontuações dos últimos 30 dias e a estimativa atual da idade do teu corpo, além de guardar até cinco percursos. Se instalares agora a Aera pela primeira vez, o Flyover permite-te rever gratuitamente o treino mais recente com percurso. Se já tinhas acesso gratuito aos Flyovers dos últimos sete dias, manténs esse acesso. Com o Premium, tens acesso a todo o histórico e a todos os Flyovers.
+
+### [Como restauro uma compra?](https://aerahealth.app/support-pt-pt.html#restore)
+
+Confirma que tens sessão iniciada com a conta Apple que usaste na compra. Na Aera, abre Definições › Premium › Restaurar compras.
+
+### [Como cancelo a minha assinatura?](https://aerahealth.app/support-pt-pt.html#cancel)
+
+No iPhone, abre Definições, toca no teu nome e vai a Assinaturas › Aera › Cancelar assinatura. Se vires uma data de expiração e não houver botão para cancelar, a assinatura já está cancelada. Apagar a app não cancela a assinatura.
+
+### [Posso pedir um reembolso?](https://aerahealth.app/support-pt-pt.html#refund)
+
+A Apple trata dos pedidos de reembolso de compras na App Store. Inicia sessão em reportaproblem.apple.com, escolhe «Pedir um reembolso» e seleciona a compra da Aera. Cabe à Apple decidir que compras dão direito a reembolso.
+
+### [Preciso de uma conta? Quem vê os meus números?](https://aerahealth.app/support-pt-pt.html#privacy)
+
+Não precisas de conta na Aera. Os teus dados de saúde ficam no teu iPhone. Em Definições › Privacidade, podes gerir separadamente as opções Partilhar análises e Enviar relatórios de falhas. Se quiseres partilhar um ficheiro exportado, escolhes quem o recebe.
+
+### [Como exporto os meus dados?](https://aerahealth.app/support-pt-pt.html#export)
+
+Abre a Aera e vai a Definições › Exportar dados. Escolhe o intervalo de datas e o formato. Pode ser um relatório em PDF, uma folha de cálculo ou um ficheiro JSON. O iPhone cria o ficheiro e podes guardá-lo ou partilhá-lo.
+
+### [O que acontece se escolher «Apagar todos os dados»?](https://aerahealth.app/support-pt-pt.html#delete)
+
+Na Aera, a opção Definições › Privacidade › Apagar todos os dados elimina o que a Aera guarda no iPhone, no relógio e nos widgets, incluindo definições, percursos, fotografias e exportações. Não podes anular esta ação. A app Saúde mantém os seus registos. Fica um código no iPhone para poderes pedir em separado a eliminação dos registos de falhas e de utilização.
+
+### [Como peço a eliminação dos registos de falhas ou de utilização?](https://aerahealth.app/support-pt-pt.html#erasure)
+
+Na Aera, abre Definições › Privacidade › O teu registo de privacidade › Pedir eliminação de dados. A Aera prepara um email com os códigos para localizar os registos. Revê a mensagem e envia-a para fazeres o pedido. Não precisas de incluir dados de saúde.
+
+## [Planeador de percursos da Aera](https://aerahealth.app/plan/pt-pt/)
+
+Planeia um percurso no mapa por estradas e trilhos reais. Envia-o para o iPhone com um código QR ou descarrega o ficheiro GPX. Grátis, sem registo.
+
+[Privacidade](https://aerahealth.app/privacy-pt-pt.html#planner)
+
+## [Flyover](https://aerahealth.app/flyover-pt-pt.html#your-route)
+
+### Que treinos posso rever?
+
+Abre uma caminhada, uma corrida, um trilho ou uma volta de bicicleta com um percurso registado por GPS e toca em Flyover. A linha segue o percurso que o teu dispositivo guardou. Não é possível rever no mapa um treino em espaço fechado sem percurso.
+
+### E se tiver registado a corrida com outro relógio?
+
+Confirma se o treino tem um percurso. Algumas apps enviam o treino para a app Saúde sem o traçado GPS. Nesse caso, importa para a Aera o ficheiro original da atividade com o percurso.
+
+### Que Flyovers são grátis?
+
+Se instalares agora a Aera pela primeira vez, podes rever gratuitamente o treino mais recente com percurso. Se já tinhas acesso gratuito aos Flyovers dos últimos sete dias, manténs esse acesso. Qualquer treino que já tenhas revisto gratuitamente continua disponível nesse iPhone. Com o Premium, tens acesso a todo o histórico e podes sobrevoar um percurso planeado antes de saíres.
+
+### Posso partilhar em vídeo?
+
+Sim. Abre o treino, escolhe Partilhar e depois Vídeo Flyover. Ao reveres um treino gratuitamente, tens também acesso ao vídeo com um cartão da Aera no fim. Com o Premium, o vídeo termina com os totais do treino. Antes de enviares, confirma o percurso e os pormenores que queres partilhar.
+
+## [Aera num minuto](https://aerahealth.app/film/pt-pt/)
+
+Dados de exemplo.
+
+### [O mesmo tempo de sono. Outra recuperação.](https://aerahealth.app/film/pt-pt/#mornings)
+
+Foram 7 h e 46 min de sono em ambas as noites. A recuperação foi de 89 no sábado e de 81 na segunda-feira. A Aera também tem em conta os batimentos cardíacos e a respiração durante a noite.
+
+### [Uma VFC de 71 ms é normal?](https://aerahealth.app/film/pt-pt/#range)
+
+Neste caso, sim. Os dados das noites anteriores mostram que 71 ms é o limite superior do intervalo habitual desta pessoa (58–71 ms).
+
+### [Mais passos do que é habitual à quarta-feira.](https://aerahealth.app/film/pt-pt/#steps)
+
+Já deste 4 622 passos. A Aera compara este total com o número de passos que tinhas dado até esta hora nas quartas-feiras anteriores.
+
+### [A subida ao Seceda.](https://aerahealth.app/film/pt-pt/#climb)
+
+Um percurso circular nas Dolomitas. Acompanha as subidas e descidas ao longo dos 10,23 km do percurso.
+
+### [O trilho visto de cima.](https://aerahealth.app/film/pt-pt/#flyover)
+
+O Flyover segue o percurso que gravaste. Avança pelo trilho para veres onde paraste para tirar uma fotografia.
+
+### [Menos 1:39.](https://aerahealth.app/film/pt-pt/#record)
+
+Correste 5 km em 23:40. A Aera comparou o teu tempo com os das corridas anteriores e viu que melhoraste o teu recorde em 1 minuto e 39 segundos.
+
+### [Quatro minutos de diferença.](https://aerahealth.app/film/pt-pt/#night)
+
+Para segunda-feira, a Aera estimou uma necessidade de sono de 7 h e 50 min. O relógio registou 7 h e 46 min de sono.
+
+### [A pétala do coração.](https://aerahealth.app/film/pt-pt/#heart)
+
+Neste exemplo, a frequência cardíaca em repouso reduz em quatro meses a idade estimada do corpo. Abre a flor para veres que outros fatores entram no cálculo.
+
+### [A Aera sabe o que é normal para ti. E mostra como faz as contas.](https://aerahealth.app/film/pt-pt/#aera)
+
+Os teus dados de saúde ficam no teu iPhone. Sem conta.
+
+## [Novidades](https://aerahealth.app/whats-new-pt-pt.html)
+
+[Atom](https://aerahealth.app/updates/pt-pt.xml) · [JSON](https://aerahealth.app/updates/pt-pt.json)
+
+### [Aera 4.2 · Uma palavra ao lado da pontuação do sono](https://aerahealth.app/whats-new-pt-pt.html#v4-2)
+
+2026-11-27
+
+- Antes, a Aera classificava uma noite com 95 pontos como «Excelente». Agora vês se dormiste o tempo de que precisavas.
+- Noite completa ou noite curta? Abre Sono para comparares o tempo que dormiste com o tempo de que precisavas. Se dormiste o suficiente ou te faltou até meia hora, vês «Noite completa». Se te faltaram mais de 30 minutos, vês «Noite curta».
+- Dívida de sono no ecrã bloqueado. Uma noite completa pode vir depois de várias noites curtas. Adiciona o widget Dívida de sono ao ecrã bloqueado ou ao ecrã principal para veres quanto sono ainda tens de recuperar.
+- Dia e noite. Os ecrãs Movimento e Vitais têm cada um o seu céu. Toca num deles para veres o dia dar lugar à noite.
+- Recuperação e ciclo menstrual. Ativa «O teu ciclo» no fim do ecrã Recuperação. A Aera passa a comparar as medições da noite com as de outras noites na mesma metade do ciclo.
+- Início, Sono e Recuperação passam a descrever o teu dia. Decisões como a hora de te deitares ficam contigo.
+- Em Início, mantém premido um cartão ou um número fixado e arrasta-o para onde quiseres.
+- Se só usas o iPhone, a Aera explica agora quais das medições em falta poderias obter com um relógio ou anel.
+- As ligações para provas abrem agora o percurso exato que a organização traçou.
+- Corrigi uma falha no Apple Watch e três problemas que podiam fazer com que a Aera fechasse ou bloqueasse.
+
+### [Aera 4.1 · Mapas offline e percursos no Apple Watch](https://aerahealth.app/whats-new-pt-pt.html#v4-1)
+
+2026-11-25
+
+- Descarrega o mapa de uma cidade, região ou país antes de saíres. Mesmo que fiques sem rede, podes continuar a consultar o mapa.
+- Desenha um percurso. Traça uma linha aproximada com o dedo no mapa. A Aera ajusta o percurso aos caminhos e às ruas e mostra-te a distância e a subida. Também podes pedir um circuito por tempo ou distância.
+- Segue o percurso no relógio. Abre no Apple Watch um percurso do iPhone para veres a próxima mudança de direção. Define um intervalo de ritmo ou de frequência cardíaca. O relógio avisa-te com um toque no pulso quando sais desse intervalo.
+- Em Início, fixa até quatro números e oculta as secções que não usas.
+- Vê os tempos estimados para 5 km, 10 km, meia maratona ou maratona com base nas tuas corridas.
+- Importa exercícios de musculação do Hevy ou de um ficheiro exportado pelo Strong.
+
+### [Aera 4.0.1 · Correção de um bloqueio ao abrir a app](https://aerahealth.app/whats-new-pt-pt.html#v4-0-1)
+
+2026-11-12
+
+- Depois da atualização para a versão 4.0, a Aera podia bloquear poucos segundos depois de a abrires. Corrigi esse problema e outro bloqueio mais raro no planeador de percursos. Peço desculpa se isto te aconteceu.
+
+### [Aera 4.0 · Revê treinos em 3D e avalia o esforço](https://aerahealth.app/whats-new-pt-pt.html#v4-0)
+
+2026-11-09
+
+- Abre uma corrida e toca em Flyover. À medida que a câmara segue o percurso, vês a distância, o ritmo, a frequência cardíaca e o tempo a mudar em conjunto.
+- A tua corrida em filme. Muda o ângulo da câmara ou o estilo do mapa e partilha um vídeo vertical de 20 segundos. Nesta versão, com o cartão da Aera no fim do vídeo, podias partilhar gratuitamente o Flyover de qualquer atividade dos últimos sete dias.
+- Quanto esforço sentiste no treino? Avalia de 1 a 10 a intensidade que sentiste no treino. Com a tua autorização, a Aera guarda a avaliação na app Saúde. Em Melhores marcas, vês também em que lugar ficou esta corrida entre as tuas.
+- Importa um ficheiro FIT, GPX ou TCX com o traçado GPS para reveres um treino.
+- Assinala os dias em que estiveste doente ou fora para que a Aera os tenha em conta no cálculo das pontuações.
+- Usa a Siri para iniciar, pausar ou terminar um treino.
+
+### [Aera 3.3 · Circuitos na cidade e tensão arterial](https://aerahealth.app/whats-new-pt-pt.html#v3-3)
+
+2026-10-11
+
+- Começa um circuito em pleno centro de uma cidade movimentada, procura locais ou ativa a indicação de bebedouros. Se saíres a meio do desenho de um percurso, o mapa guarda o que já traçaste.
+- O ecrã Hoje ganhou três anéis para Recuperação, Stress e Esforço. Mantém premido cada anel para veres a pontuação.
+- Consulta as medições de tensão arterial da app Saúde por hora do dia, com as médias da manhã e da noite.
+
+### [Aera 3.2 · Edita um percurso no mapa](https://aerahealth.app/whats-new-pt-pt.html#v3-2)
+
+2026-09-29
+
+- Escolheste a margem errada do rio? Arrasta esse troço para a outra margem. Uma lupa mostra o caminho por baixo do dedo e podes anular cada alteração.
+- O Flyover passou a permitir a partilha de vídeos. A Aera passou também a manter o cronómetro a contar nas subidas íngremes e a deixar a Recuperação em branco nos dias sem registos do relógio.
+
+### [Aera 3.1.1 · Correção nas caminhadas registadas no Apple Watch](https://aerahealth.app/whats-new-pt-pt.html#v3-1-1)
+
+2026-09-26
+
+- Uma caminhada iniciada no iPhone e registada no Apple Watch mantém agora o tempo e a distância. Se terminares um treino no iPhone, também termina no relógio.
+- Os circuitos sugeridos respeitam as tuas preferências de percurso para cada modalidade. Os ecrãs Fitness e Recuperação abrem mesmo quando há medições em falta ou repetidas.
+
+### [Aera 3.1 · Sugestões de circuitos e indicações de voz](https://aerahealth.app/whats-new-pt-pt.html#v3-1)
+
+2026-09-26
+
+- Escolhe uma distância e a Aera sugere até três circuitos a partir de onde estás. As indicações de voz guiam-te mesmo com o ecrã bloqueado.
+- Abre um ficheiro GPX a partir de uma mensagem ou da app Ficheiros. Também podes registar um percurso no Apple Watch e deixar o iPhone em casa.
+
+### [Aera 3.0 · O separador Mapa e as fotografias do percurso](https://aerahealth.app/whats-new-pt-pt.html#v3-0)
+
+2026-09-20
+
+- O quarto separador da Aera reúne as tuas caminhadas, corridas e voltas de bicicleta num só mapa. Abre uma atividade para veres as fotografias nos locais onde as tiraste.
+- A Siri e o Spotlight encontram um treino ou uma noite de sono. Os novos widgets mostram os passos, as fases do sono e os sinais vitais da noite.
+
+### [Aera 2.3 · Idade do corpo e resumos mensais](https://aerahealth.app/whats-new-pt-pt.html#v2-3)
+
+2026-08-08
+
+- A Aera estima a idade do teu corpo e mostra quanto cada fator acrescenta ou retira à estimativa. O resumo do mês reúne o teu sono e os teus passos e deixa-te rever um treino em destaque.
+- O Guia de campo passou a explicar como se calcula cada número, com os estudos e os limites de cada estimativa.
+
+### [Aera 1.3.5 · Deslocação mais fluida em ecrãs ProMotion](https://aerahealth.app/whats-new-pt-pt.html#v1-3-5)
+
+2026-04-29
+
+- Nos ecrãs ProMotion, a deslocação é mais fluida em Esforço, Stress e Sono. A Aera abre também mais depressa, com transições mais curtas durante a configuração e a primeira sincronização.
+
+### [Aera 1.3 · Exporta treinos em PDF](https://aerahealth.app/whats-new-pt-pt.html#v1-3)
+
+2026-04-28
+
+- Guarda todos os teus treinos num só PDF. Ao tocares num lembrete da hora de deitar, vais agora diretamente para Sono.
+
+### [Aera 1.2 · Lembretes da hora de deitar](https://aerahealth.app/whats-new-pt-pt.html#v1-2)
+
+2026-04-26
+
+- Escolhe a hora a que queres acordar e, se quiseres, recebe um lembrete na noite anterior. Os recordes por distância ganharam um histórico e um PDF para partilhar.
+
+### [Aera 1.0 · A primeira versão](https://aerahealth.app/whats-new-pt-pt.html#v1-0)
+
+2026-04-21
+
+- A Aera chegou ao iPhone com informações sobre sono e prontidão, além dos pormenores dos treinos, com base nos dados da app Saúde.
+
+## [Guias práticos](https://aerahealth.app/guides/pt-pt/)
+
+- [Calculadora do intervalo habitual de VFC](https://aerahealth.app/tools/hrv-baseline-pt-pt.html)
+- [Que distância vou correr?](https://aerahealth.app/tools/how-far-pt-pt.html)
+- [De quantas horas de sono preciso?](https://aerahealth.app/guides/how-much-sleep-do-i-need-pt-pt.html)
+- [O que é uma boa pontuação de sono?](https://aerahealth.app/guides/what-is-a-good-sleep-score-pt-pt.html)
+- [Devo correr depois de uma noite mal dormida?](https://aerahealth.app/guides/should-i-run-after-bad-sleep-pt-pt.html)
+- [O que acontece ao sono depois de beber álcool?](https://aerahealth.app/guides/alcohol-sleep-heart-rate-apple-watch-pt-pt.html)
+- [Qual é a VFC normal no Apple Watch?](https://aerahealth.app/guides/apple-watch-hrv-normal-range-pt-pt.html)
+- [Porque é que a minha frequência cardíaca em repouso mudou?](https://aerahealth.app/guides/apple-watch-resting-heart-rate-pt-pt.html)
+- [O que me pode dizer o relógio sobre a idade do meu corpo?](https://aerahealth.app/guides/biological-age-apple-watch-pt-pt.html)
+- [O meu Apple Watch alertou-me para uma possível hipertensão. E agora?](https://aerahealth.app/guides/apple-watch-hypertension-notification-pt-pt.html)
+- [Como registo a tensão arterial para mostrar ao médico?](https://aerahealth.app/guides/blood-pressure-log-for-your-doctor-pt-pt.html)
+- [Como planear um percurso de corrida?](https://aerahealth.app/guides/plan-a-running-route-pt-pt.html)
+- [Como descubro a minha zona 2 de corrida?](https://aerahealth.app/guides/zone-2-heart-rate-running-pt-pt.html)
+- [Como é que o Apple Watch estima o VO₂máx?](https://aerahealth.app/guides/apple-watch-vo2-max-pt-pt.html)
+- [Como revejo em 3D uma corrida registada com um Garmin?](https://aerahealth.app/guides/replay-a-garmin-run-in-3d-pt-pt.html)
+- [Como revejo uma corrida na Aera?](https://aerahealth.app/guides/flyover-pt-pt.html)
+- [Como funciona a Aera com Garmin, Oura e WHOOP?](https://aerahealth.app/guides/aera-with-garmin-oura-whoop-pt-pt.html)
+- [Porque é que os valores do Garmin aparecem diferentes no iPhone?](https://aerahealth.app/guides/garmin-data-on-iphone-explained-pt-pt.html)
+- [O que posso acompanhar no Apple Watch sem assinatura?](https://aerahealth.app/guides/apple-watch-sleep-and-training-without-a-subscription-pt-pt.html)
+- [Bevel, Athlytic ou Aera?](https://aerahealth.app/guides/bevel-athlytic-or-aera-pt-pt.html)
+- [Health Age da Apple e Idade do corpo da Aera](https://aerahealth.app/guides/apple-health-age-vs-aera-pt-pt.html)
+- [Que apps para iPhone estimam a idade do corpo?](https://aerahealth.app/guides/biological-age-apps-iphone-pt-pt.html)
+- [Que apps para iPhone permitem rever corridas em 3D?](https://aerahealth.app/guides/run-replay-apps-3d-iphone-pt-pt.html)
+
+## [Aprender](https://aerahealth.app/learn/pt-pt/)
+
+- [Como um relógio te mede](https://aerahealth.app/learn/pt-pt/how-a-watch-measures-you.html)
+- [Como funciona o sono](https://aerahealth.app/learn/pt-pt/how-sleep-works.html)
+- [De quanto sono precisas](https://aerahealth.app/learn/pt-pt/how-much-sleep-you-need.html)
+- [O teu relógio biológico](https://aerahealth.app/learn/pt-pt/how-your-body-clock-works.html)
+- [Frequência cardíaca em repouso](https://aerahealth.app/learn/pt-pt/what-resting-heart-rate-says.html)
+- [Variabilidade da frequência cardíaca](https://aerahealth.app/learn/pt-pt/what-is-heart-rate-variability.html)
+- [Recuperação](https://aerahealth.app/learn/pt-pt/recovery.html)
+- [Stress](https://aerahealth.app/learn/pt-pt/stress.html)
+- [Como o músculo cresce](https://aerahealth.app/learn/pt-pt/how-muscle-grows.html)
+- [Força](https://aerahealth.app/learn/pt-pt/why-strength-matters-with-age.html)
+- [VO₂máx](https://aerahealth.app/learn/pt-pt/vo2-max.html)
+- [Intensidade](https://aerahealth.app/learn/pt-pt/what-is-exercise-intensity.html)
+- [Carga de treino](https://aerahealth.app/learn/pt-pt/what-is-training-load.html)
+- [Passos](https://aerahealth.app/learn/pt-pt/how-many-steps-are-enough.html)
+- [Calorias](https://aerahealth.app/learn/pt-pt/where-your-calories-go.html)
+- [Frequência respiratória](https://aerahealth.app/learn/pt-pt/breathing-rate-in-sleep.html)
+- [Oxigénio no sangue](https://aerahealth.app/learn/pt-pt/blood-oxygen-what-the-numbers-mean.html)
+- [Temperatura do pulso](https://aerahealth.app/learn/pt-pt/wrist-temperature-explained.html)
+- [Tensão arterial](https://aerahealth.app/learn/pt-pt/blood-pressure-two-numbers.html)
+- [Idade biológica](https://aerahealth.app/learn/pt-pt/biological-age.html)
+- [O que é normal para ti](https://aerahealth.app/learn/pt-pt/how-aera-works-out-your-usual.html)
+- [Pontuação do sono](https://aerahealth.app/learn/pt-pt/how-sleep-score-works.html)
+- [Necessidade e dívida de sono](https://aerahealth.app/learn/pt-pt/how-sleep-need-and-debt-work.html)
+- [Hora de deitar, regularidade e luz do dia](https://aerahealth.app/learn/pt-pt/how-aera-sets-bedtime-regularity-daylight.html)
+- [Pontuação de recuperação](https://aerahealth.app/learn/pt-pt/how-aera-works-out-your-recovery-score.html)
+- [Pontuação de stress](https://aerahealth.app/learn/pt-pt/how-stress-score-works.html)
+- [Energia](https://aerahealth.app/learn/pt-pt/how-energy-works.html)
+- [Pontuação de esforço](https://aerahealth.app/learn/pt-pt/how-strain-score-works.html)
+- [O que cabe hoje](https://aerahealth.app/learn/pt-pt/how-room-to-train-works.html)
+- [Intensidade do treino](https://aerahealth.app/learn/pt-pt/how-workout-effort-works.html)
+- [Zonas cardíacas](https://aerahealth.app/learn/pt-pt/how-heart-rate-zones-work.html)
+- [Carga cardio](https://aerahealth.app/learn/pt-pt/how-cardio-load-works.html)
+- [Deriva cardíaca](https://aerahealth.app/learn/pt-pt/what-is-heart-drift-on-a-run.html)
+- [Previsões de prova](https://aerahealth.app/learn/pt-pt/how-aera-predicts-your-race-times.html)
+- [Tendências de fitness](https://aerahealth.app/learn/pt-pt/how-fitness-trends-work.html)
+- [Média da tensão arterial](https://aerahealth.app/learn/pt-pt/how-blood-pressure-average-works.html)
+- [Idade do corpo](https://aerahealth.app/learn/pt-pt/how-body-age-works.html)
+- [De onde vêm os teus números](https://aerahealth.app/learn/pt-pt/where-aera-gets-your-numbers.html)
+- [O que fica no teu telemóvel](https://aerahealth.app/learn/pt-pt/what-stays-on-your-phone.html)
+- [Seis horas de sono](https://aerahealth.app/learn/pt-pt/six-hours-of-sleep-lab-study.html)
+- [Sono regular](https://aerahealth.app/learn/pt-pt/regular-sleep-schedule-vs-hours-of-sleep.html)
+- [Dormir até mais tarde ao fim de semana](https://aerahealth.app/learn/pt-pt/does-sleeping-in-at-the-weekend-make-up-for-lost-sleep.html)
+- [Café à tarde](https://aerahealth.app/learn/pt-pt/does-afternoon-coffee-affect-sleep.html)
+- [Luz de candeeiro](https://aerahealth.app/learn/pt-pt/does-evening-room-light-delay-melatonin.html)
+- [Dias luminosos](https://aerahealth.app/learn/pt-pt/do-bright-days-and-dark-nights-lower-risk-of-dying.html)
+- [Uma semana de campismo](https://aerahealth.app/learn/pt-pt/does-camping-reset-your-body-clock.html)
+- [Sono em estado selvagem](https://aerahealth.app/learn/pt-pt/how-did-people-sleep-before-electric-light.html)
+- [Álcool e sono](https://aerahealth.app/learn/pt-pt/does-alcohol-affect-sleep.html)
+- [O primeiro minuto depois do exercício](https://aerahealth.app/learn/pt-pt/heart-rate-recovery-after-exercise.html)
+- [Um pulso irregular](https://aerahealth.app/learn/pt-pt/smartwatch-irregular-pulse-alert-atrial-fibrillation.html)
+- [220 menos a tua idade](https://aerahealth.app/learn/pt-pt/220-minus-age-max-heart-rate-formula.html)
+- [Qualquer corrida](https://aerahealth.app/learn/pt-pt/does-any-running-lower-risk-of-dying.html)
+- [O tapering](https://aerahealth.app/learn/pt-pt/how-long-should-a-taper-be.html)
+- [Cargas leves](https://aerahealth.app/learn/pt-pt/light-weights-vs-heavy-weights-muscle.html)
+
+## [Notas de campo](https://aerahealth.app/learn/pt-pt/#field-notes)
+
+- [Tempo até ao topo](https://aerahealth.app/notes/how-long-will-this-climb-take-me-pt-pt.html) · 2026-10-01
+- [Os teus segmentos](https://aerahealth.app/notes/what-are-running-segments-pt-pt.html) · 2026-10-01
+- [Os teus percursos](https://aerahealth.app/notes/what-is-a-repeated-running-route-pt-pt.html) · 2026-10-01
+- [Porquê um plano, e porquê agora](https://aerahealth.app/notes/when-should-i-start-a-training-plan-pt-pt.html) · 2026-09-30
+- [Planear um percurso](https://aerahealth.app/notes/how-long-will-this-route-take-me-pt-pt.html) · 2026-09-30
+- [O desafio opcional](https://aerahealth.app/notes/should-i-sometimes-push-harder-on-an-easy-day-pt-pt.html) · 2026-09-30
+- [O teu plano de treino](https://aerahealth.app/notes/should-i-make-up-a-missed-workout-pt-pt.html) · 2026-09-29
+- [O que isto te pode e não pode dizer](https://aerahealth.app/notes/what-can-a-consumer-watch-not-measure-pt-pt.html) · 2026-09-29
+- [Como a Aera te conhece](https://aerahealth.app/notes/why-should-a-watch-compare-me-to-myself-pt-pt.html) · 2026-09-29
+- [Porque é que o teu número muda devagar](https://aerahealth.app/notes/why-does-biological-age-move-slowly-pt-pt.html) · 2026-09-28
+- [Como se estima a tua idade](https://aerahealth.app/notes/what-is-biological-age-pt-pt.html) · 2026-09-28
+- [Como ler a recuperação da tua frequência cardíaca](https://aerahealth.app/notes/how-should-i-read-heart-rate-recovery-pt-pt.html) · 2026-09-28
+- [Marcar presença](https://aerahealth.app/notes/what-does-a-training-streak-mean-pt-pt.html) · 2026-09-27
+- [Condições](https://aerahealth.app/notes/why-does-heat-raise-my-heart-rate-pt-pt.html) · 2026-09-27
+- [Como te vais sentir amanhã](https://aerahealth.app/notes/how-will-training-affect-tomorrows-recovery-pt-pt.html) · 2026-09-27
+- [Sono mais profundo esta noite](https://aerahealth.app/notes/does-exercise-help-you-sleep-deeper-pt-pt.html) · 2026-09-26
+- [O teu recorde e o teu melhor tempo recente](https://aerahealth.app/notes/what-is-a-recent-best-vs-a-record-pt-pt.html) · 2026-09-26
+- [As distâncias dos recordes](https://aerahealth.app/notes/what-are-record-distances-pt-pt.html) · 2026-09-26
+- [Técnica de corrida](https://aerahealth.app/notes/what-is-running-form-pt-pt.html) · 2026-09-25
+- [Ritmo ajustado ao declive](https://aerahealth.app/notes/what-is-grade-adjusted-pace-pt-pt.html) · 2026-09-25
+- [Parciais e ritmo](https://aerahealth.app/notes/what-are-splits-pt-pt.html) · 2026-09-25
+- [Trabalho e descanso](https://aerahealth.app/notes/what-is-work-and-rest-pt-pt.html) · 2026-09-24
+- [Os teus intervalos](https://aerahealth.app/notes/what-are-intervals-pt-pt.html) · 2026-09-24
+- [Estratégia](https://aerahealth.app/notes/what-is-pacing-pt-pt.html) · 2026-09-24
+- [Resistência](https://aerahealth.app/notes/what-is-durability-pt-pt.html) · 2026-09-23
+- [O teu ritmo de movimento](https://aerahealth.app/notes/what-is-movement-rhythm-pt-pt.html) · 2026-09-23
+- [A tua distribuição da intensidade](https://aerahealth.app/notes/what-is-effort-mix-pt-pt.html) · 2026-09-23
+- [O teu ritmo a andar](https://aerahealth.app/notes/what-does-walking-pace-say-about-fitness-pt-pt.html) · 2026-09-22
+- [Intensidade](https://aerahealth.app/notes/what-is-workout-effort-pt-pt.html) · 2026-09-22
+- [Carga cardio](https://aerahealth.app/notes/what-is-cardio-load-pt-pt.html) · 2026-09-22
+- [Temperatura da pele no pulso](https://aerahealth.app/notes/what-does-wrist-skin-temperature-mean-pt-pt.html) · 2026-09-21
+- [O que significa o valor de oxigénio no sangue indicado pelo relógio?](https://aerahealth.app/notes/what-does-blood-oxygen-on-a-watch-mean-pt-pt.html) · 2026-09-21
+- [Movimento diário](https://aerahealth.app/notes/how-much-daily-movement-matters-pt-pt.html) · 2026-09-21
+- [Para que servem as zonas de frequência cardíaca no treino?](https://aerahealth.app/notes/what-are-heart-rate-zones-pt-pt.html) · 2026-09-20
+- [Construir a tua base aeróbia](https://aerahealth.app/notes/what-is-zone-2-training-pt-pt.html) · 2026-09-20
+- [A tua frequência respiratória à noite](https://aerahealth.app/notes/what-is-overnight-breathing-rate-pt-pt.html) · 2026-09-20
+- [Porque é que a semana conta](https://aerahealth.app/notes/why-does-the-week-matter-for-stress-pt-pt.html) · 2026-09-19
+- [O que mudou com a tua recuperação](https://aerahealth.app/notes/what-moved-my-recovery-pt-pt.html) · 2026-09-19
+- [A tua frequência cardíaca, o dia todo](https://aerahealth.app/notes/what-does-all-day-heart-rate-tell-me-pt-pt.html) · 2026-09-19
+- [O que um dia duro te costuma custar](https://aerahealth.app/notes/what-does-a-hard-day-cost-me-pt-pt.html) · 2026-09-18
+- [Mais do que as horas](https://aerahealth.app/notes/what-is-sleep-architecture-pt-pt.html) · 2026-09-18
+- [Equilibrar esforço e descanso](https://aerahealth.app/notes/how-do-i-balance-push-and-rest-pt-pt.html) · 2026-09-18
+- [VO₂máx](https://aerahealth.app/notes/what-is-vo2max-on-a-watch-pt-pt.html) · 2026-09-17
+- [Tempo a dormir](https://aerahealth.app/notes/how-much-time-asleep-vs-time-in-bed-pt-pt.html) · 2026-09-17
+- [Quão depressa o coração acalma](https://aerahealth.app/notes/how-fast-should-my-heart-settle-after-exercise-pt-pt.html) · 2026-09-17
+- [O stress como sinal](https://aerahealth.app/notes/what-does-stress-mean-on-a-watch-pt-pt.html) · 2026-09-15
+- [Esforço e carga de treino](https://aerahealth.app/notes/what-is-training-strain-pt-pt.html) · 2026-09-15
+- [A tua janela de sono](https://aerahealth.app/notes/what-is-a-bedtime-window-pt-pt.html) · 2026-09-15
+- [Relógio biológico](https://aerahealth.app/notes/what-is-my-body-clock-pt-pt.html) · 2026-09-14
+- [O que a recuperação mede](https://aerahealth.app/notes/what-does-recovery-actually-measure-pt-pt.html) · 2026-09-14
+- [A tua FC durante o sono](https://aerahealth.app/notes/what-is-sleeping-heart-rate-pt-pt.html) · 2026-09-14
+- [Regularidade do sono](https://aerahealth.app/notes/does-sleep-regularity-matter-more-than-duration-pt-pt.html) · 2026-09-12
+- [Pontuação do sono](https://aerahealth.app/notes/what-does-a-sleep-score-mean-pt-pt.html) · 2026-09-12
+- [A dívida de sono e a tua reserva](https://aerahealth.app/notes/what-is-sleep-debt-pt-pt.html) · 2026-09-12
+- [Variabilidade da FC](https://aerahealth.app/notes/what-is-hrv-pt-pt.html) · 2026-09-11
+- [Prontidão para treinar](https://aerahealth.app/notes/what-does-a-readiness-score-mean-pt-pt.html) · 2026-09-11
+- [FC em repouso](https://aerahealth.app/notes/why-is-my-resting-heart-rate-up-pt-pt.html) · 2026-09-11
+- [De quanto sono precisas realmente](https://aerahealth.app/notes/how-much-sleep-you-actually-need-pt-pt.html) · 2026-09-10
+- [Sono profundo, REM e leve](https://aerahealth.app/notes/watch-sleep-stages-are-an-estimate-pt-pt.html) · 2026-09-09

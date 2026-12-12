@@ -1,1225 +1,536 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="aera-site" content="2026-12">
+<script>
+// The old single-page site lived at /#privacy, /#support, /#terms and /#eula.
+// Those URLs are registered with the App Store, so keep them working.
+(function () {
+  var legacy = { '#privacy': 'adatvedelem.html', '#support': 'sugo.html', '#terms': 'felhasznalasi-feltetelek.html', '#eula': 'felhasznalasi-feltetelek.html#eula' };
+  var target = legacy[location.hash];
+  if (target) location.replace(target);
+})();
+</script>
+<title>Aera iPhone-ra · Alvás, HRV, testkor és 3D-s Flyover</title>
 <meta name="apple-itunes-app" content="app-id=6762456252">
-<title>Aera: nézd vissza a futásod, értsd meg a tested</title>
-<meta name="description" content="Az Aera ahhoz méri az Apple Watch-od számait, ami nálad megszokott. Minden reggel megmutatja, hogy állsz ma, edzés után pedig azt, mi változott. Ingyenes, fiók nélkül.">
-<meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Nézd vissza a futásod. Értsd meg a tested.">
-<meta property="og:description" content="Az Aera ahhoz méri az Apple Watch-od számait, ami nálad megszokott. Minden reggel megmutatja, hogy állsz ma, edzés után pedig azt, mi változott. Ingyenes, fiók nélkül.">
+<meta name="description" content="Az Aera az Egészség appban tárolt előzményekhez méri az alvásodat, a HRV-det és a mozgásodat. Nézd meg a becsült testkorodat, és játszd vissza a GPS-szel rögzített edzéseidet 3D-ben. Ingyen elkezdheted.">
+<meta property="og:title" content="Az Aera tudja, mi a megszokott nálad. És megmutatja, hogyan számol.">
+<meta property="og:description" content="Érthető szavak arról, amit az órád, a gyűrűd vagy az iPhone-od már rögzít. Minden szám megmutatja, hogyan jött ki és mennyire lehet bízni benne. Az egészségadataid az iPhone-odon maradnak. Fiók nélkül.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aera">
-<meta property="og:locale" content="hu_HU"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:url" content="https://aerahealth.app/hu.html">
 <meta property="og:image" content="https://aerahealth.app/assets/og-hu.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Egy napsütötte hegyi ösvény fölött az Aera öt éjszakai életjelet mutat egy iPhone kijelzőjén.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nézd vissza a futásod. Értsd meg a tested.">
-<meta name="twitter:description" content="Az Aera ahhoz méri az Apple Watch-od számait, ami nálad megszokott. Minden reggel megmutatja, hogy állsz ma, edzés után pedig azt, mi változott. Ingyenes, fiók nélkül.">
+<meta name="twitter:title" content="Az Aera tudja, mi a megszokott nálad. És megmutatja, hogyan számol.">
+<meta name="twitter:description" content="Érthető szavak arról, amit az órád, a gyűrűd vagy az iPhone-od már rögzít. Minden szám megmutatja, hogyan jött ki és mennyire lehet bízni benne. Az egészségadataid az iPhone-odon maradnak. Fiók nélkül.">
 <meta name="twitter:image" content="https://aerahealth.app/assets/og-hu.jpg">
+<meta name="twitter:image:alt" content="Egy napsütötte hegyi ösvény fölött az Aera öt éjszakai életjelet mutat egy iPhone kijelzőjén.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://aerahealth.app/hu.html">
-<link rel="alternate" hreflang="en" href="https://aerahealth.app/"><link rel="alternate" hreflang="hu" href="https://aerahealth.app/hu.html"><link rel="alternate" hreflang="de" href="https://aerahealth.app/de.html"><link rel="alternate" hreflang="x-default" href="https://aerahealth.app/">
-<link rel="icon" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "@id": "https://aerahealth.app/#app", "name": "Aera", "alternateName": "Nézd vissza a futásod. Értsd meg a tested.", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, watchOS", "inLanguage": ["en", "hu", "de", "es", "fr", "it", "ja", "pt", "zh-Hant"], "url": "https://aerahealth.app/hu.html", "downloadUrl": "https://apps.apple.com/hu/app/id6762456252", "installUrl": "https://apps.apple.com/hu/app/id6762456252", "description": "Az Aera ahhoz méri az Apple Watch-od számait, ami nálad megszokott. Minden reggel megmutatja, hogy állsz ma, edzés után pedig azt, mi változott. Ingyenes, fiók nélkül.", "screenshot": ["https://aerahealth.app/img/k/hu/hero-pair-1800.webp", "https://aerahealth.app/img/k/hu/art-sleep-light-800.webp", "https://aerahealth.app/img/k/hu/scr-run-light-800.webp", "https://aerahealth.app/img/k/hu/scr-route-800.webp"], "author": {"@id": "https://aerahealth.app/#maker"}, "publisher": {"@id": "https://aerahealth.app/#org"}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "free"}}, {"@type": "Person", "@id": "https://aerahealth.app/#maker", "name": "Gergő Varga", "url": "https://aerahealth.app/"}, {"@type": "Organization", "@id": "https://aerahealth.app/#org", "name": "Aera", "url": "https://aerahealth.app/", "logo": "https://aerahealth.app/assets/icon.png", "email": "hello@aerahealth.app", "founder": {"@id": "https://aerahealth.app/#maker"}, "sameAs": ["https://apps.apple.com/app/id6762456252"]}, {"@type": "WebSite", "@id": "https://aerahealth.app/#site", "name": "Aera", "url": "https://aerahealth.app/", "inLanguage": "hu", "publisher": {"@id": "https://aerahealth.app/#org"}}, {"@type": "FAQPage", "inLanguage": "hu", "mainEntity": [{"@type": "Question", "name": "Mit csinál az Aera?", "acceptedAnswer": {"@type": "Answer", "text": "Azt olvassa, amit az órád, a gyűrűd vagy a telefonod az Apple Health-be ment, és elmondja, mit jelentenek ezek a számok neked. Az alvást, a stresszt, a terhelést és minden futást ahhoz méri, ami nálad szokásos, érthetően elmondja, és minden szám mögött ott van egy rövid cikk arról, hogyan jött ki. Útvonalat is tervez, kanyarról kanyarra navigál, és 3D-ben visszajátssza a futásaidat."}}, {"@type": "Question", "name": "Kell hozzá Apple Watch?", "acceptedAnswer": {"@type": "Answer", "text": "Nem. Az Aera az Apple Health-ből dolgozik, így jó hozzá bármilyen óra, gyűrű vagy app, ami oda menti az alvásodat, a pulzusodat és az edzéseidet: Apple Watch, Garmin, Oura, WHOOP és a többi. Ha csak iPhone-od van, a lépésekből és az edzésekből dolgozik, az éjszakai szívadatra épülő részek pedig akkor indulnak, amikor már ilyen adat is van."}}, {"@type": "Question", "name": "Ingyenes az Aera?", "acceptedAnswer": {"@type": "Answer", "text": "Igen. Ingyenesek a pontszámaid minden nap az elmúlt 30 nappal, az elmúlt hét minden futása 3D-ben, az útvonaltervező kanyarról kanyarra navigációval, öt mentett útvonal, a Field Guide és minden export az elmúlt 30 napra. A Premium megőrzi a teljes előzményedet, minden futásodat 3D-ben, akármilyen régi, a visszajátszást megosztható videóként, több mentett útvonalat és a hosszabb jelentéseket. Az éves előfizetés egy ingyenes héttel indul."}}, {"@type": "Question", "name": "Kell fiók? Hová kerülnek az adataim?", "acceptedAnswer": {"@type": "Answer", "text": "Nem kell fiók. Az Aera az iPhone-odon olvassa az Apple Health-et, és ott is számol, így az egészségadataid a telefonodon maradnak. Az analitika alapból ki van kapcsolva, és egészségadat akkor sem kerül bele, ha bekapcsolod."}}, {"@type": "Question", "name": "Honnan tudja az Aera, mi a normális nálam?", "acceptedAnswer": {"@type": "Answer", "text": "Néhány hét alatt megtanulja a saját éjszakáidból és edzéseidből, mi a szokásos nálad, és minden új napot ehhez hasonlít. Amíg kevés az adat, nem találgat: kiírja, hogy még tanul."}}, {"@type": "Question", "name": "Orvosi eszköz az Aera?", "acceptedAnswer": {"@type": "Answer", "text": "Nem. Az Aera a mindennapi jólléthez és az edzéshez készült. Az órák mérései, például az alvásfázisok, becslések, és minden cikk megírja, meddig lehet bízni a számában."}}, {"@type": "Question", "name": "Milyen nyelveken érhető el?", "acceptedAnswer": {"@type": "Answer", "text": "Teljes egészében angolul, magyarul, németül, spanyolul és franciául, részben olaszul, japánul, portugálul és hagyományos kínaiul."}}]}]}</script>
-<script>try{var l=localStorage.getItem('aera-look');if(l==='light'||l==='dark')document.documentElement.dataset.theme=l}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var R=document.documentElement;R.classList.add('mo');setTimeout(function(){if(!R.classList.contains('mo-ok'))R.classList.remove('mo')},3500)}}catch(e){}</script>
-<style>
-/* The home page, in the one Aera look (scripts/chrome.py holds the tokens, header, footer and closing band).
-   A warm white page, white panels, black type. A panel says one thing: a small label, one big real figure,
-   one sentence, then the real screen. Follows the system's light or dark look; the footer switch overrides it.
-   Motion (html.mo, see chrome.py): the opening plays like the film. The phone arrives in 3D and plays the real replay
-   of the Budapest run, the big figures count with it, headlines rise word by word, each number builds from its parts.
-   All of it runs on time, once, when it comes into view. Nothing is pinned and nothing follows the scroll position. */
-:root{
-  color-scheme:light;
-  --paper:#f5f5f3; --panel:#ffffff; --ink:#131313; --ink-2:#6b6b68; --ink-3:#8c8c88; --rule:#e4e3de;
-  --btn:#131313; --btn-ink:#ffffff; --route:#f0672b;
-  --t-peach:#fbe2cf; --t-lav:#e7e1f8; --t-sky:#dbe8f8; --t-sage:#dcebdf; --t-rose:#f9dfe4; --aura:.9;
-  --head-bg:rgba(245,245,243,.8); --head-rule:rgba(0,0,0,.08); --foot:#111211; --foot-rule:transparent; --lift:0 1px 2px rgba(20,20,18,.04),0 18px 44px -22px rgba(20,20,18,.22);
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
-  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
-  --head-h:52px; --r:30px;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#000000; --panel:#141514; --ink:#f3f3f1; --ink-2:#a2a29f; --ink-3:#7c7c79; --rule:#282927;
-    --btn:#f3f3f1; --btn-ink:#131313;
-    --t-peach:#33200f; --t-lav:#221c38; --t-sky:#132437; --t-sage:#14271b; --t-rose:#351820; --aura:.2;
-    --head-bg:rgba(0,0,0,.72); --head-rule:rgba(255,255,255,.1); --foot:#000000; --foot-rule:#282927; --lift:0 0 0 1px rgba(255,255,255,.06);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#000000; --panel:#141514; --ink:#f3f3f1; --ink-2:#a2a29f; --ink-3:#7c7c79; --rule:#282927;
-  --btn:#f3f3f1; --btn-ink:#131313;
-  --t-peach:#33200f; --t-lav:#221c38; --t-sky:#132437; --t-sage:#14271b; --t-rose:#351820; --aura:.2;
-  --head-bg:rgba(0,0,0,.72); --head-rule:rgba(255,255,255,.1); --foot:#000000; --foot-rule:#282927; --lift:0 0 0 1px rgba(255,255,255,.06);
-}
-
-/* header */
-.site-head{position:sticky;top:0;z-index:40;background:var(--head-bg);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:inset 0 -1px 0 var(--head-rule);font-family:var(--font);letter-spacing:-.01em;line-height:1.2;padding-top:env(safe-area-inset-top,0px)}
-.site-head .sh-w{display:flex;align-items:center;gap:26px;height:var(--head-h);max-width:1120px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-.sh-brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-family:var(--font);font-weight:600;font-size:17px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.sh-brand img{width:26px;height:26px;border-radius:6.5px;display:block;box-shadow:0 0 0 .5px rgba(0,0,0,.16)}
-.site-head nav{display:flex;gap:26px;margin-left:auto;font-size:13.5px}
-.site-head nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:none;transition:color .2s}
-.site-head nav a:hover,.site-head nav a[aria-current]{color:var(--ink)}
-.sh-langs{display:flex;gap:1px;font-size:12.5px;font-weight:500}
-.sh-langs a{position:relative;padding:5px 7px;border-radius:7px;color:var(--ink-2);text-decoration:none}
-.sh-langs a::after{content:"";position:absolute;inset:-9px -1px}
-.sh-langs a:hover{color:var(--ink)}
-.sh-langs a[aria-current]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--head-rule)}
-.sh-get{position:relative;flex:none;display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .2s}
-.sh-get::after{content:"";position:absolute;inset:-7px 0}
-.sh-get:hover{color:var(--btn-ink);opacity:.86}
-.sh-get:active{transform:scale(.96)}
-@media (max-width:820px){.site-head nav{display:none}.sh-langs{margin-left:auto}.site-head .sh-w{gap:12px}}
-
-/* App Store badge */
-.store{display:inline-flex;align-items:center;gap:9px;height:52px;background:#000;color:#fff;text-decoration:none;border-radius:12px;padding:0 19px 0 16px;line-height:1.1;font-family:var(--font);box-shadow:inset 0 0 0 1px rgba(255,255,255,var(--store-edge,0));transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.store:hover{color:#fff}
-.store:active{transform:scale(.97)}
-.store svg{width:20px;height:24px;flex:none;margin-top:-2px}
-.store span{display:flex;flex-direction:column;font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-.store small{font-size:10.5px;font-weight:500;letter-spacing:0;margin-bottom:1px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .store{--store-edge:.32}}
-:root[data-theme="dark"] .store{--store-edge:.32}
-
-/* the closing band: the slogan, the badge, and a code to scan on a computer */
-.site-get{position:relative;overflow:hidden;isolation:isolate;text-align:center;font-family:var(--font);color:var(--ink);background:var(--paper);padding:clamp(84px,10vw,136px) 22px clamp(84px,10vw,128px)}
-.site-get::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:max(1100px,120%);height:560px;transform:translate(-50%,-46%);background:url(/h/aura.webp) center/100% 100% no-repeat;opacity:var(--aura)}
-.site-get .sg-icon{width:84px;height:84px;border-radius:19px;display:block;margin:0 auto 28px;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 18px 34px -14px rgba(20,20,18,.35)}
-.site-get h2{margin:0;font-family:var(--display);font-size:clamp(30px,8.2vw,80px);font-weight:700;letter-spacing:-.042em;line-height:1.02;color:var(--ink)}
-.site-get h2 span{display:block}
-.sg-cta{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:clamp(30px,3.4vw,42px)}
-.sg-qr{display:none;align-items:center;gap:12px;text-align:left;font-size:13.5px;line-height:1.3;color:var(--ink-2);max-width:11.5em}
-.sg-qr img{width:76px;height:76px;flex:none;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--rule)}
-@media (min-width:900px) and (hover:hover){.sg-qr{display:flex}}
-.site-get p{margin:18px auto 0;max-width:30em;font-size:15px;line-height:1.45;color:var(--ink-2)}
-
-/* footer */
-.site-foot{background:var(--foot);box-shadow:inset 0 1px 0 var(--foot-rule);color:rgba(255,255,255,.62);font-family:var(--font);font-size:13.5px;line-height:1.45;letter-spacing:-.005em;padding:56px 0 calc(48px + env(safe-area-inset-bottom,0px));text-align:left}
-.site-foot .sf-w{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:30px;max-width:1120px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-.site-foot .sh-brand{color:#fff;margin-bottom:6px}
-.site-foot p{margin:0;max-width:23em;color:inherit}
-.site-foot h4{margin:12px 0 12px;font:600 13px/1.3 var(--font);letter-spacing:0;color:#fff;text-transform:none}
-.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.site-foot li{margin:0}
-.site-foot a{color:inherit;text-decoration:none}
-.site-foot a:hover{color:#fff}
-.sf-base{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:22px;padding-top:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-.sf-langs{display:flex;gap:16px;margin-right:auto;margin-left:22px}
-.sf-langs a[aria-current]{color:#fff}
-.sf-look{display:inline-flex;padding:2px;border-radius:9px;background:rgba(255,255,255,.1)}
-.sf-look button{border:0;background:transparent;color:rgba(255,255,255,.72);font:500 12.5px/1.2 var(--font);padding:6px 12px;border-radius:7px;cursor:pointer}
-.sf-look button[aria-pressed="true"]{background:rgba(255,255,255,.18);color:#fff}
-@media (max-width:820px){.site-foot .sf-w{grid-template-columns:repeat(2,minmax(0,1fr))}.site-foot .sf-about{grid-column:1/-1}.sf-langs{margin-left:0;flex-basis:100%;order:3}}
-
-/* one quiet offer of the reader's own language, never a redirect */
-.lsw-hint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:5px 5px 5px 18px;border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 14px 36px rgba(0,0,0,.2),0 0 0 .5px var(--head-rule);font:500 15px/1.2 var(--font);white-space:nowrap;transform:translateX(-50%);animation:lsw-up .6s cubic-bezier(.16,1,.3,1) both}
-@keyframes lsw-up{from{opacity:0;transform:translate(-50%,18px)}}
-.lsw-hint.out{animation:lsw-down .3s cubic-bezier(.4,0,1,1) both;pointer-events:none}
-@keyframes lsw-down{to{opacity:0;transform:translate(-50%,18px)}}
-.lsw-hint span{min-width:0;margin-right:8px;white-space:normal;line-height:1.25}
-.lsw-hint a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none;white-space:nowrap}
-.lsw-hint button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer;opacity:.6}
-@media (hover:hover){.lsw-hint button:hover{opacity:1}}
-@media (max-width:359px){.lsw-hint{padding-left:14px;font-size:14px}.lsw-hint span{margin-right:4px}.lsw-hint a{padding:0 14px}}
-@media (prefers-reduced-motion:reduce){.sh-get,.store{transition:none}.lsw-hint{animation:none}.lsw-hint.out{animation:none;opacity:0}}
-
-/* motion, shared by every page. Only where html.mo is set (in <head>, when the reader has not asked for less motion).
-   Pages cross-fade into each other and the header stays put; headlines rise word by word; blocks ease in as they arrive;
-   the aura breathes. Everything is time-based and plays once: nothing is pinned or tied to the scroll position. */
-@view-transition{navigation:auto}
-.site-head{view-transition-name:site-head}
-::view-transition-old(root){animation:vt-out .2s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:vt-in .55s cubic-bezier(.16,1,.3,1) both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translate3d(0,16px,0)}}
-html.vt-look::view-transition-old(root){animation:none;z-index:0}
-html.vt-look::view-transition-new(root){animation:vt-look .7s cubic-bezier(.4,0,.2,1) both;z-index:1}
-html.vt-look::view-transition-group(site-head){display:none}
-@keyframes vt-look{from{clip-path:circle(0 at var(--lx,50%) var(--ly,100%))}to{clip-path:circle(150vmax at var(--lx,50%) var(--ly,100%))}}
-html.mo .kin .kw{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .05em .18em;margin:-.1em -.05em -.18em}
-html.mo .kin .kw>i{display:inline-block;font-style:normal;transform:translate3d(0,115%,0);transition:transform .95s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*60ms + var(--d,0ms))}
-html.mo .kin.in .kw>i{transform:none}
-html.mo .rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity .7s ease,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
-html.mo .rv.in{opacity:1;transform:none}
-html.mo :is(.page-head h1,.site-get h2):not(.kin),html.mo :is(.page-head .eyebrow,.page-head .lede,.page-head .meta):not(.rv){opacity:0}
-html.mo .site-get::before{animation:aura-a 17s ease-in-out infinite alternate}
-@keyframes aura-a{from{transform:translate(-50%,-46%)}to{transform:translate(-46%,-52%) scale(1.14) rotate(5deg)}}
-@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
-:root{
-  --card:var(--panel); --grey:var(--paper); --accent:var(--ink); --sans:var(--font); --wide:1120px; --nav-h:var(--head-h);
-  --paddle:#e9e8e3; --paddle-hover:#dddcd6; --paddle-ink:#2c2c2a; --shadow:rgba(20,20,18,.17); --shadow-2:rgba(20,20,18,.36); --amber:var(--route); --sage:#80b49e; --works-ink:var(--ink-2);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paddle:#232423;--paddle-hover:#2e2f2d;--paddle-ink:#e6e6e3;--shadow:transparent;--shadow-2:transparent}}
-:root[data-theme="dark"]{--paddle:#232423;--paddle-hover:#2e2f2d;--paddle-ink:#e6e6e3;--shadow:transparent;--shadow-2:transparent}
-*{box-sizing:border-box}
-html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal}
-a{color:inherit;-webkit-tap-highlight-color:transparent}
-button{-webkit-tap-highlight-color:transparent;font:inherit}
-img{max-width:100%}
-.w{max-width:var(--wide);margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;text-rendering:optimizeLegibility}
-p{text-wrap:pretty}
-sup{font-size:.6em;line-height:0;vertical-align:.7em;margin-left:1px}
-sup a{text-decoration:none;color:var(--ink-2);padding:0 2px}
-section[id],[id^="n"]{scroll-margin-top:calc(var(--nav-h) + 12px)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
-.link{color:var(--ink);text-decoration:none;font-size:17px;font-weight:500;white-space:nowrap}
-.link:hover{text-decoration:underline;text-underline-offset:3px}
-.nw{white-space:nowrap}
-
-/* phone in Apple's own iPhone frame */
-.ph{position:relative;flex:none;width:var(--w,300px);aspect-ratio:1350/2760}
-.fxo{position:absolute;container-type:inline-size;pointer-events:none;transition:opacity .3s}
-.fxo > *{position:absolute;display:block;transition:opacity .25s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
-.fxo img{width:100%;height:100%}
-.fxo .off-disc{border-radius:50%;background:#e6e5e1;color:#8b8a86;font:italic 600 3.3cqw/1 -apple-system,BlinkMacSystemFont,sans-serif;display:grid;place-items:center}
-.fxo .word{font:500 4.2cqw/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:#7b7a76;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center}
-.fxo .tap{border-radius:50%;background:rgba(40,40,40,.22);opacity:0;transform:scale(.5)}
-.fxo .tap.go{animation:fxtap .7s ease-out}
-@keyframes fxtap{0%{opacity:0;transform:scale(.45)}25%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.25)}}
-.ph .scr{position:absolute;left:5.48%;top:2.57%;width:89.04%;height:94.86%;border-radius:12.8% / 5.88%;overflow:hidden;background:#000}
-.ph .scr > img:first-child{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
-.ph .fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-
-/* ---------- the opening: the poster. Slogan, badge, the replay on a phone, its figures beside it ---------- */
-.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(44px,6vw,88px) 22px clamp(56px,7vw,96px)}
-.hero::before{content:"";position:absolute;z-index:-1;left:50%;bottom:clamp(40px,8vw,120px);width:max(1180px,150%);height:clamp(520px,60vw,760px);transform:translateX(-50%);background:url(h/aura.webp) center/100% 100% no-repeat;opacity:var(--aura)}
-.hero .kicker{margin:0 0 14px;font-size:clamp(16px,1.4vw,19px);font-weight:600;letter-spacing:-.01em;color:var(--ink-2)}
-.hero h1{font-size:var(--h1,clamp(46px,7.2vw,104px));font-weight:700;letter-spacing:-.045em;line-height:.98;color:var(--ink)}
-:lang(de) .hero h1{--h1:clamp(40px,5.6vw,84px)}
-.hero h1 span{display:block}
-.hero .sub{margin:clamp(18px,2vw,26px) auto 0;font-size:clamp(20px,2.5vw,32px);line-height:1.25;font-weight:500;letter-spacing:-.022em;color:var(--ink-2)}
-.hero .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;margin-top:clamp(26px,3vw,38px)}
-.hero .cta p{margin:0;font-size:16px;color:var(--ink-2)}
-.stage{--mw:clamp(250px,25vw,326px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(40px,7vw,104px);max-width:1060px;margin:clamp(48px,5.5vw,76px) auto 0;text-align:left}
-.stage .dev{position:relative;perspective:1500px;perspective-origin:50% 38%}
-.tilt,.sway{position:relative;transform-style:preserve-3d}
-.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.stage .ph{--w:var(--mw)}
-.stage .ph::before{content:"";position:absolute;inset:6% 6% 0;border-radius:17% / 8%;background:var(--shadow-2);filter:blur(30px);transform:translate3d(0,36px,-80px)}
-.stage .wt{position:absolute;right:calc(var(--mw) * -.42);bottom:calc(var(--mw) * -.04);width:calc(var(--mw) * .6);height:auto;display:block;transform:translateZ(54px);filter:drop-shadow(0 30px 34px rgba(40,30,20,.26))}
-/* the phone arrives turned and settles; then it sways a little, and on a computer leans toward the pointer */
-html.mo .hero::before{animation:aura-h 19s ease-in-out infinite alternate}
-@keyframes aura-h{from{transform:translateX(-50%)}to{transform:translateX(-46%) translateY(-5%) scale(1.13) rotate(-4deg)}}
-html.mo .dev.rv{opacity:1;transform:none;transition:none}
-html.mo .dev.rv .tilt{opacity:0;transform:translate3d(0,80px,0) rotateX(22deg) rotateY(-28deg) scale(.88);transition:transform 1.7s cubic-bezier(.16,1,.3,1) .28s,opacity .7s ease .28s}
-html.mo .dev.rv.in .tilt{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-html.mo .dev.rv.set .tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-html.mo .dev.in .sway{animation:sway 11s ease-in-out 2s infinite alternate}
-html.mo .dev.off .sway,html.mo .hero.off::before{animation-play-state:paused}
-@keyframes sway{from{transform:rotateY(0deg) rotateX(0deg)}33%{transform:rotateY(-6deg) rotateX(1.4deg)}to{transform:rotateY(6deg) rotateX(-1deg)}}
-/* the replay itself: the recording under the app's own figures, drawn here so they are sharp and in the page's language */
-.film .scr{background:#3b3a36}
-.film .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease}
-.film .scr.live video{opacity:1}
-.hud{position:absolute;inset:0;container-type:inline-size;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",sans-serif;letter-spacing:0;pointer-events:none;text-align:left}
-.h-pill{position:absolute;left:27.8%;top:7.17%;width:44.5%;height:6.37%;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;font-size:3.1cqw;line-height:1.2}
-.h-pill b{font-weight:600;font-size:3.75cqw}
-.h-pill span{font-size:3.1cqw;color:rgba(255,255,255,.76)}
-.h-fig{position:absolute;left:9.1%;top:83.3%;width:86%;display:grid;grid-template-columns:50.9% 1fr;row-gap:3.9cqw}
-.h-fig span{display:block;font-size:5cqw;line-height:1.1;white-space:nowrap}
-.h-fig small{display:block;font-size:3.3cqw;font-weight:400;color:rgba(255,255,255,.8)}
-.h-fig b{font-weight:700;font-variant-numeric:tabular-nums}
-.h-fig i{font-style:normal;font-size:3.3cqw;color:rgba(255,255,255,.82);margin-left:.9cqw}
-.hf{display:grid;gap:clamp(30px,3.6vw,52px);margin:0}
-.hf.l{justify-self:end}
-.hf.r{justify-self:start;padding-left:calc(var(--mw) * .26)}
-.hf div{display:flex;flex-direction:column}
-.hf dt{font-size:clamp(15px,1.3vw,18px);font-weight:500;color:var(--ink-2)}
-.hf dd{margin:2px 0 0;min-width:4.1ch;font-family:var(--display);font-size:clamp(46px,5.4vw,78px);font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hf .fk{transition:opacity .6s ease}
-.hf .fk.dim{opacity:.26}
-.hf dd i{font-style:normal;font-size:.34em;font-weight:600;letter-spacing:-.01em;color:var(--ink-2);margin-left:.2em}
-
-/* works with */
-.works{padding-block:6px clamp(18px,3vw,30px)}
-.works .w{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 30px}
-.works p{margin:0;font-size:14px;color:var(--ink-3)}
-.works ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.02em;color:var(--works-ink)}
-
-/* ---------- chapters and panels ---------- */
-.chap{padding-top:clamp(84px,10vw,144px)}
-.huge{font-size:clamp(50px,8vw,108px);font-weight:700;letter-spacing:-.045em;line-height:.98}
-:lang(de) .chap .huge{font-size:clamp(38px,7vw,96px)}
-.intro{font-size:clamp(19px,1.8vw,23px);line-height:1.36;font-weight:500;letter-spacing:-.015em;color:var(--ink-2);max-width:29em;margin:clamp(18px,2vw,26px) 0 0}
-.intro em{font-style:normal;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;max-width:var(--wide);margin:clamp(36px,4.6vw,60px) auto 0;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-.pn{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;margin:0;border-radius:var(--r);background:var(--panel)}
-.pn::before{content:"";position:absolute;z-index:-1;left:-25%;right:-25%;bottom:-34%;height:92%;background:radial-gradient(closest-side,var(--tint,transparent),transparent)}
-.pn.peach{--tint:var(--t-peach)}.pn.lav{--tint:var(--t-lav)}.pn.sky{--tint:var(--t-sky)}.pn.sage{--tint:var(--t-sage)}.pn.rose{--tint:var(--t-rose)}
-.pn .tx{padding:clamp(28px,3.3vw,44px) clamp(24px,3.3vw,44px) 0}
-.pn h3{font:inherit;letter-spacing:inherit}
-.pn-l,.pn-n{display:block}
-.pn-l{margin:0;font-size:16px;font-weight:600;letter-spacing:-.012em;color:var(--ink-2)}
-.pn-n{margin:8px 0 0;font-family:var(--display);font-size:var(--n,clamp(60px,7.2vw,100px));font-weight:700;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
-.pn-n small{font-size:.3em;font-weight:600;letter-spacing:-.015em;color:var(--ink-2);margin-left:.26em}
-.pn-s{margin:16px 0 0;font-size:clamp(16.5px,1.42vw,18.5px);line-height:1.42;letter-spacing:-.012em;color:var(--ink-2);max-width:24em}
-.pn-s b{color:var(--ink);font-weight:600}
-.pn .ph{--w:min(70%,290px);margin:clamp(28px,3vw,40px) auto 0;filter:drop-shadow(0 26px 40px var(--shadow))}
-.pn.crop .ph{margin-bottom:calc(var(--w) * -.58)}
-.steps .pn.replay{grid-column:span 7;flex-direction:row;align-items:center;justify-content:space-between}
-.steps .pn.replay::before{left:30%;right:-30%;bottom:-20%;height:120%}
-.steps .pn.replay .tx{padding-bottom:clamp(28px,3.3vw,44px);flex:1;min-width:0}
-.steps .pn.replay .ph{--w:clamp(200px,19vw,236px);margin:clamp(30px,3.3vw,44px) clamp(28px,3.3vw,44px) clamp(30px,3.3vw,44px) 0}
-.steps .pn.run{grid-column:span 5}
-.steps .pn.work{grid-column:span 12;flex-direction:row;align-items:flex-start;justify-content:space-between}
-.steps .pn.work::before{left:38%;right:-20%;bottom:-40%;height:120%}
-.steps .pn.work .tx{flex:1;min-width:0;padding-bottom:clamp(28px,3.3vw,44px)}
-.steps .pn.work .ph{--w:clamp(250px,26vw,310px);margin:clamp(34px,4vw,56px) clamp(40px,7vw,104px) calc(var(--w) * -.7) clamp(20px,3vw,40px)}
-.parts .pn.age{grid-column:span 12;flex-direction:row;align-items:flex-start;justify-content:space-between}
-.parts .pn.age::before{left:38%;right:-20%;bottom:-40%;height:120%}
-.parts .pn.age .tx,.parts .pn.night .tx{flex:1;min-width:0;padding-bottom:clamp(28px,3.3vw,44px)}
-.parts .pn.age .ph{--w:clamp(250px,26vw,310px);margin:clamp(34px,4vw,56px) clamp(40px,7vw,104px) calc(var(--w) * -.86) clamp(20px,3vw,40px)}
-.parts .pn.night{grid-column:span 7;flex-direction:row;align-items:flex-start;justify-content:space-between}
-.parts .pn.night::before{left:30%;right:-30%;bottom:-20%;height:120%}
-.parts .pn.night .ph{--w:clamp(210px,20vw,252px);align-self:flex-end;margin:clamp(30px,3.3vw,44px) clamp(28px,3.3vw,44px) calc(var(--w) * -.42) 0}
-.parts .pn.bp{grid-column:span 5}
-.parts .pn-n{--n:clamp(60px,7.2vw,100px)}
-.parts .pn.night .pn-n,.parts .pn.bp .pn-n{--n:clamp(54px,6vw,84px)}
-.led{margin:clamp(22px,2.4vw,30px) 0 0;max-width:27em;font-size:clamp(15.5px,1.3vw,17px);line-height:1.3;letter-spacing:-.01em}
-.led div{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:11px 0;box-shadow:inset 0 1px 0 var(--rule)}
-.led dt{color:var(--ink);font-weight:600}
-.led dt i{font-style:normal;font-weight:400;color:var(--ink-2);margin-left:.35em}
-.led dd{margin:0;flex:none;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
-.led .tot{box-shadow:inset 0 1.5px 0 var(--ink)}
-.led .tot dd{font-family:var(--display);font-size:1.5em;letter-spacing:-.03em;line-height:1}
-.led-n{margin:12px 0 0;max-width:30em;font-size:14.5px;line-height:1.4;color:var(--ink-3)}
-
-/* the working: one minute of the run, counted */
-.calc{position:relative;margin:34px 0 0;max-width:470px;padding:24px 24px 22px;border-radius:24px;background:var(--card);--p:1}
-.calc .c-top{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-.calc .c-clock{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:500}
-.calc .lane{margin-top:20px}
-.calc .l-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--ink-2)}
-.calc .v{font-size:15px;color:var(--ink-2)}
-.calc .v b{font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-.calc .trk{position:relative;height:40px;margin-top:6px}
-.calc .trk.d svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.calc .rt-bg,.calc .rt{fill:none;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.calc .rt-bg{stroke:var(--rule)}
-.calc .rt{stroke:var(--amber);stroke-dasharray:1 1}
-.calc .trk.h{height:auto;margin-top:12px}
-.calc .beats{position:static;display:block;width:100%;height:auto}
-.calc .beats circle{fill:var(--rule);transition:fill .15s}
-.calc .beats circle.on{fill:var(--ink)}
-.calc .dot{position:absolute;top:0;left:0;margin-top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2.5px var(--card),0 1px 4px rgba(0,0,0,.25)}
-.calc .sum{position:relative;margin-top:24px;padding-top:20px;border-top:1px solid var(--rule)}
-.calc .s-l{font-size:15px;font-weight:600;color:var(--ink-2)}
-.calc .eq{display:flex;align-items:center;gap:18px;margin-top:10px}
-.calc .fr{display:inline-flex;flex-direction:column;align-items:center;min-width:6.2em;font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.1}
-.calc .bar{display:block;align-self:stretch;height:2px;margin:6px 0;border-radius:1px;background:var(--ink-2);transform-origin:left}
-.calc .is{font-size:30px;font-weight:600;color:var(--ink-2)}
-.calc .res{font-size:46px;font-weight:700;letter-spacing:-.035em;color:var(--ink)}
-.calc .res small{font-size:20px;font-weight:600;margin-left:3px;letter-spacing:0}
-.calc .again{position:absolute;right:-4px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--paddle);color:var(--paddle-ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
-.calc .again svg{width:18px;height:18px}
-.calc.done .again{opacity:1;pointer-events:auto}
-.calc.anim .num,.calc.anim .den,.calc.anim .is,.calc.anim .res,.calc.anim .s-l{opacity:0;transform:translate3d(0,10px,0)}
-.calc.anim .bar{transform:scaleX(0)}
-.calc.anim.solve .num,.calc.anim.solve .den,.calc.anim.solve .is,.calc.anim.solve .res,.calc.anim.solve .s-l{opacity:1;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.calc.anim.solve .bar{transform:none;transition:transform .4s cubic-bezier(.4,0,.2,1) .25s}
-.calc.anim.solve .num{transition-delay:.1s}
-.calc.anim.solve .den{transition-delay:.45s}
-.calc.anim.solve .is{transition-delay:.85s}
-.calc.anim.solve .res{transition-delay:1s}
-.calc{--card:var(--paper);margin-top:clamp(26px,3vw,36px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .calc{--card:#1d1e1d}}
-:root[data-theme="dark"] .calc{--card:#1d1e1d}
-
-/* a panel eases in and its phone settles from a turn */
-html.mo .pn.rv .ph{transform:perspective(1100px) translate3d(0,0,0) rotateX(0deg) rotateY(0deg) scale(1);transition:transform 1.4s cubic-bezier(.16,1,.3,1) .1s,opacity .7s ease .1s}
-html.mo .pn.rv:not(.in) .ph{opacity:0;transform:perspective(1100px) translate3d(0,54px,0) rotateX(18deg) rotateY(var(--turn,-16deg)) scale(.94)}
-.pn.run,.pn.night,.pn.bp{--turn:16deg}
-/* a ledger builds row by row; the night's two rows carry their lengths as bars */
-html.mo .led.sq > div,html.mo .led.sq + .led-n{opacity:0;transform:translate3d(0,10px,0);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-html.mo .led.sq > div.on,html.mo .led.sq + .led-n.on{opacity:1;transform:none}
-.pn-l{transition:opacity .22s ease}
-.pn-n{transition:opacity .3s ease}
-.pn-n.pre{opacity:0}
-.pn-l.sw{opacity:0}
-.night .led > div{position:relative}
-.night .led > div:not(.tot){padding-bottom:22px}
-.led .m{position:absolute;left:0;right:0;bottom:9px;height:4px;border-radius:2px;background:var(--rule);overflow:hidden}
-.led .m::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--w,1))}
-html.mo .led.sq .m::after{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .2s}
-html.mo .led.sq > div.on .m::after{transform:scaleX(var(--w,1))}
-html.mo .cards .c.rv:nth-child(2){--d:110ms}html.mo .cards .c.rv:nth-child(3){--d:220ms}
-html.mo .three > .rv:nth-child(2){--d:110ms}html.mo .three > .rv:nth-child(3){--d:220ms}
-html.mo .wgs > .rv:nth-child(even){--d:110ms}
-
-.body{padding-bottom:clamp(84px,10vw,140px)}
-
-/* ---------- the store pictures: a carousel in depth. The front one faces you, its neighbours turn away ---------- */
-.shelf{background:var(--paper);color:var(--ink);padding-block:clamp(84px,10vw,128px) clamp(20px,4vw,48px);overflow:hidden}
-.shelf .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 30px}
-.shelf h2{font-size:clamp(40px,5.6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.04}
-.flow{--cw:clamp(210px,58vw,300px);position:relative;height:calc(var(--cw) * 2.1727);margin-top:clamp(40px,5vw,60px);outline:none;-webkit-user-select:none;user-select:none}
-.deck{display:flex;gap:16px;height:100%;overflow-x:auto;scrollbar-width:none;padding-inline:22px}
-.deck::-webkit-scrollbar{display:none}
-.cd{flex:none;width:var(--cw);height:100%;margin:0;border-radius:calc(var(--cw) * .1);overflow:hidden;background:var(--panel);box-shadow:var(--lift)}
-.cd img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
-.flow.on{perspective:1500px;perspective-origin:50% 42%;touch-action:pan-y;cursor:grab}
-.flow.on.drag{cursor:grabbing}
-.flow.on .deck{display:block;position:absolute;inset:0;overflow:visible;padding:0;transform-style:preserve-3d}
-.flow.on .cd{position:absolute;left:50%;top:0;margin-left:calc(var(--cw) / -2);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;cursor:pointer}
-.flow.on .cd.on{cursor:inherit}
-.paddles{display:flex;justify-content:flex-end;gap:12px;margin-top:22px}
-.paddles button{width:36px;height:36px;border-radius:50%;border:0;background:var(--paddle);color:var(--paddle-ink);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,opacity .2s}
-.paddles button:hover{background:var(--paddle-hover)}
-.paddles button:disabled{opacity:.4;cursor:default}
-.paddles svg{width:14px;height:14px}
-
-.gal{display:flex;align-items:center;gap:12px;margin-top:26px}
-.gal .dots{display:flex;align-items:center;gap:8px;margin-right:auto}
-.gal .dots button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:4px;background:var(--dot,rgba(20,20,18,.2));cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.3,.7,.2,1),background-color .3s}
-.gal .dots button::before{content:"";position:absolute;inset:-10px -4px}
-.gal .dots button:hover{background:var(--ink-3)}
-.gal .dots button[aria-current="true"]{width:34px;background:var(--ink)}
-.gal .arrows{display:flex;gap:12px}
-.gal button.pp,.gal .arrows button{width:36px;height:36px;border-radius:50%;border:0;background:var(--paddle);color:var(--paddle-ink);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,opacity .2s}
-.gal button.pp:hover,.gal .arrows button:hover{background:var(--paddle-hover)}
-.gal .arrows button:disabled{opacity:.4;cursor:default}
-.gal svg{width:14px;height:14px;grid-area:1/1}
-.gal .pp svg{transition:opacity .2s,transform .3s}
-.gal .pp:not([data-s="play"]) .i-pause,.gal .pp:not([data-s="paused"]) .i-play,.gal .pp:not([data-s="end"]) .i-again{opacity:0;transform:scale(.6)}
-.gal .pp .i-again{width:17px;height:17px}
-
-/* ---------- out the door: a row of panels ---------- */
-.topic{padding-block:clamp(84px,10vw,128px) clamp(64px,7vw,96px)}
-.topic h2{font-size:clamp(40px,5.6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.04;max-width:12em}
-.cards{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(36px,4.6vw,60px);padding-bottom:4px;scrollbar-width:none;scroll-padding-left:max(22px,calc((100vw - var(--wide))/2 + 22px));overscroll-behavior-x:contain}
-.cards::-webkit-scrollbar{display:none}
-.cards::before,.cards::after{content:"";flex:none;width:max(2px,calc((100vw - var(--wide))/2))}
-.c{flex:none;width:min(346px,78vw);scroll-snap-align:start;margin:0}
-.c .art{position:relative;isolation:isolate;height:470px;border-radius:var(--r);background:var(--panel);overflow:hidden;display:flex;justify-content:center}
-.c .art::before{content:"";position:absolute;z-index:-1;left:-25%;right:-25%;bottom:-30%;height:90%;background:radial-gradient(closest-side,var(--tint,transparent),transparent)}
-.c:nth-child(1) .art{--tint:var(--t-sage)}.c:nth-child(3) .art{--tint:var(--t-sky)}
-.c .art .ph{--w:250px;margin-top:44px;filter:drop-shadow(0 26px 40px var(--shadow))}
-.c figcaption{font-size:15px;line-height:1.45;color:var(--ink-2);margin-top:18px;padding-right:12px}
-.c figcaption b{color:var(--ink);font-weight:600}
-.c.watch .art{background:#0b0c0d;align-items:center}
-.c.watch .art::before{display:none}
-.c.watch .art img{width:260px;height:auto;border-radius:44px;display:block}
-.ov{position:absolute;pointer-events:none;z-index:2}
-.ov > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lp-r{fill:none;stroke:none}
-.lp-t{fill:none;stroke:#fff1c9;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-.lp-d .h{fill:#ffb02e;opacity:.9}.lp-d .c{fill:#fff;stroke:#f29a1d;stroke-width:3}
-.c.watch .art{position:relative}
-.w-ar{position:absolute;left:19.2%;top:41.3%;width:0;height:0}
-.w-ar::before{content:"";position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(150,210,170,.45),rgba(150,210,170,0) 70%);opacity:0}
-.ov.on .w-ar::before{animation:wbreath 1.6s ease-in-out infinite}
-@keyframes wbreath{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
-.w-me{position:absolute;left:50.2%;top:57.1%;width:0;height:0}
-.w-me::before,.w-me::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(80,160,255,.9);opacity:0}
-.ov.on .w-me::before{animation:wping 2s ease-out infinite}.ov.on .w-me::after{animation:wping 2s ease-out 1s infinite}
-@keyframes wping{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
-.w-go{position:absolute;left:50%;top:91.6%;transform:translate(-50%,-50%);padding:.42em 1.05em;border-radius:999px;background:rgb(30,40,60);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;font:700 6.1cqw/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em;opacity:0;transition:background-color .4s,color .4s}
-.ov.on .w-go{opacity:1}
-.w-go.near{background:rgb(52,120,74)}
-.ov:has(.w-go){container-type:inline-size}
-.d-hl{position:absolute;left:4.1%;right:4.1%;border-radius:2.2cqw;background:rgba(242,160,43,.13);box-shadow:inset 3px 0 0 #f2a02b;opacity:0;transition:top .55s cubic-bezier(.3,.7,.2,1),height .55s cubic-bezier(.3,.7,.2,1),opacity .4s}
-.d-hl.on{opacity:1}
-.ov:has(.d-hl){container-type:inline-size}
-
-/* privacy: one panel */
-.priv{padding-bottom:clamp(84px,10vw,128px)}
-.priv .pn{padding:clamp(30px,4vw,56px) clamp(24px,4vw,56px) clamp(30px,4vw,52px)}
-.priv .pn::before{left:-10%;right:40%;bottom:-60%;height:140%}
-.priv h2{margin-top:8px;font-size:clamp(38px,5.4vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.02;max-width:11em}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:clamp(34px,4vw,52px);box-shadow:inset 0 1px 0 var(--rule);padding-top:26px}
-.three h3{font-family:var(--font);font-size:18px;font-weight:600;letter-spacing:-.015em;margin:0 0 6px}
-.three p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.45}
-
-/* what's new */
-.new{padding-block:clamp(80px,10vw,120px)}
-.new .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 30px}
-.new h2{font-size:clamp(34px,4.4vw,48px);font-weight:700;letter-spacing:-.03em}
-.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px;margin-top:44px}
-.list h3{font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0 0 6px}
-.list p{margin:0;font-size:15.5px;color:var(--ink-2)}
-.wgs{gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"cam cam all" "eff trd dev" "day day fg"}
-.wg[data-w=cam]{grid-area:cam}.wg[data-w=all]{grid-area:all}.wg[data-w=eff]{grid-area:eff}.wg[data-w=trd]{grid-area:trd}.wg[data-w=dev]{grid-area:dev}.wg[data-w=day]{grid-area:day}.wg[data-w=fg]{grid-area:fg}
-.wg[data-w=cam] .st{flex:1;height:auto;min-height:300px}
-.wg[data-w=all] .st{flex:1;height:auto;min-height:300px;display:flex;flex-direction:column;background:transparent;padding:0;overflow:visible}
-.all .ah{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 0;font-size:13.5px;font-weight:500;color:var(--ink-2)}
-.all .ct{font-variant-numeric:tabular-nums;color:var(--ink-3)}
-.all .ct b{font-weight:500;color:var(--ink-2)}
-.areas{position:relative;flex:1;margin-top:12px}
-.ar{position:absolute;left:0;right:0;top:30px;bottom:0;padding:18px 18px 10px;border-radius:18px;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 30px -8px rgba(0,0,0,.12);transform-origin:50% 0;transform:translateY(-42px) scale(.85);opacity:0;z-index:1;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
-.ar[data-d="0"]{transform:none;opacity:1;z-index:4}
-.ar[data-d="1"]{transform:translateY(-15px) scale(.95);opacity:.8;z-index:3}
-.ar[data-d="2"]{transform:translateY(-28px) scale(.9);opacity:.5;z-index:2}
-.ar.gone{transform:translateY(36px) scale(1.03) rotate(-1.2deg);opacity:0;z-index:5;transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .45s ease .05s}
-.ar h4{margin:0 0 8px;font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
-.ar ul{list-style:none;margin:0;padding:0}
-.ar li{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
-.ar.on li{opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
-.ar.on li:nth-child(1){transition-delay:.15s}.ar.on li:nth-child(2){transition-delay:.37s}.ar.on li:nth-child(3){transition-delay:.59s}.ar.on li:nth-child(4){transition-delay:.81s}.ar.on li:nth-child(5){transition-delay:1.03s}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dot:rgba(255,255,255,.26)}:root:not([data-theme="light"]) .ar{background:#222624;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}}
-:root[data-theme="dark"]{--dot:rgba(255,255,255,.26)}
-:root[data-theme="dark"] .ar{background:#222624;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
-.mk{--h:var(--ink);flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--h);background:var(--rule)}
-.mk.hr{--h:#e8833a;background:color-mix(in srgb,#e8833a 15%,transparent)}
-.mk.hs{--h:#6c6ad8;background:color-mix(in srgb,#6c6ad8 15%,transparent)}
-.mk.hg{--h:#2f9e6e;background:color-mix(in srgb,#2f9e6e 15%,transparent)}
-.mk.hw{--h:#5aa646;background:color-mix(in srgb,#5aa646 15%,transparent)}
-.mk.hh{--h:#e2457a;background:color-mix(in srgb,#e2457a 15%,transparent)}
-.mk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.wg{display:flex;flex-direction:column;gap:20px;padding:18px 18px 24px;border-radius:26px;background:var(--card)}
-.wg > div:last-child{padding-inline:4px}
-.st{position:relative;height:156px;border-radius:16px;background:var(--paper);overflow:hidden;padding:16px 18px}
-.st .eh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
-.st .eh b{font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
-.st .eh b small{font-size:14px;font-weight:600;color:var(--ink-2);margin-left:3px;letter-spacing:0}
-.cam{padding:0}
-.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 100%;transform-origin:7% 86%;transition:transform 2.6s cubic-bezier(.45,0,.25,1)}
-.cam.b img{transform:scale(1.18)}
-.cam .figs{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:auto auto;gap:6px 22px;padding:11px 16px 12px;border-radius:16px;background:rgba(250,250,248,.8);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 4px 18px rgba(0,0,0,.18);color:#111613}
-.cam .figs span{display:flex;flex-direction:column}
-.cam .figs small{font-size:12px;font-weight:500;color:#5e635f}
-.cam .figs b{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
-.cam .figs b i{font-style:normal;font-size:12px;font-weight:600;color:#5e635f;margin-left:2px;letter-spacing:0}
-.eff .eh{flex-direction:row-reverse;justify-content:flex-end;gap:12px}
-.t10{position:relative;display:flex;justify-content:space-between;align-items:center;height:28px;margin:22px 6px 0}
-.t10::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--rule)}
-.t10 i{position:relative;width:4px;height:4px;border-radius:50%;background:var(--ink-3)}
-.t10 em{position:absolute;top:50%;left:calc((var(--v,8) - 1) / 9 * 100%);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px var(--ink),0 2px 6px rgba(0,0,0,.18);transition:left .7s cubic-bezier(.3,1.3,.5,1)}
-.ends{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--ink-2)}
-.sw{position:relative;display:inline-grid}
-.sw > span{grid-area:1/1;opacity:0;transform:translateY(6px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.sw > span.on{opacity:1;transform:none}
-.trd b.sw{justify-items:end}
-.trd svg{position:absolute;left:18px;right:18px;bottom:16px;width:calc(100% - 36px);height:84px;overflow:visible}
-.trd .band{fill:var(--sage);opacity:.22}
-.trd .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .3s}
-.trd .ln.on{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1),opacity .2s}
-.trd .dt{fill:var(--amber);stroke:var(--paper);stroke-width:2.5;opacity:0;transition:opacity .3s}
-.trd .dt.on{opacity:1;transition:opacity .3s 1.15s}
-.roll{position:relative;height:44px;overflow:hidden}
-.roll span{position:absolute;inset:0;font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(105%);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.roll span.on{transform:none;opacity:1}
-.roll span.up{transform:translateY(-105%);opacity:0}
-.dev .roll{margin-top:12px}
-.fg .roll{margin-top:24px;height:30px}
-.fg .roll span{font-size:20px;letter-spacing:-.02em}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{padding:6px 12px;border-radius:999px;background:var(--card);font-size:13.5px;font-weight:600;color:var(--ink-2);transition:background .4s,color .4s}
-.dev .chips{margin-top:16px}
-.day{display:flex;align-items:center}
-.day .chips{gap:8px}
-.day .chips span{padding:6px 11px;font-size:13px}
-.pick span.off{background:transparent;box-shadow:inset 0 0 0 1px var(--rule)}
-.pick span.on{background:var(--ink);color:var(--paper);box-shadow:none}
-.new{padding-block:0 clamp(84px,10vw,128px)}
-.wg{border-radius:var(--r)}
-.wg[data-w=all]{background:linear-gradient(180deg,var(--t-lav),var(--panel) 78%)}
-.ar{background:var(--panel)}
-
-/* footnotes */
-.notes{box-shadow:inset 0 1px 0 var(--rule);padding-block:30px 40px;font-size:12px;line-height:1.55;color:var(--ink-3)}
-.notes ol{margin:0;padding-left:18px;display:grid;gap:8px;max-width:62em}
-
-/* phones and portrait screens: one column, the phone under its words */
-@media (max-width:940px),(max-aspect-ratio:4/5){
-  .hero h1{--h1:min(12.6vw,84px)}
-  :lang(de) .hero h1{--h1:min(10.4vw,76px)}
-  :lang(hu) .hero h1{--h1:min(11.6vw,80px)}
-  .stage{--mw:min(60vw,270px);grid-template-columns:auto auto;justify-content:center;gap:34px clamp(30px,12vw,72px);margin-top:44px}
-  .stage .dev{grid-column:1/-1;grid-row:1;justify-self:center;margin-right:calc(var(--mw) * .2)}
-  .stage .wt{right:calc(var(--mw) * -.34);width:calc(var(--mw) * .56)}
-  .hf.l,.hf.r{justify-self:start;padding:0;gap:22px}
-  .hf dd{font-size:clamp(40px,11.4vw,54px)}
-  .hf dt{font-size:15px}
-  .grid{gap:16px}
-  .steps .pn.replay,.steps .pn.run,.steps .pn.work{grid-column:1/-1;flex-direction:column;align-items:stretch}
-  .steps .pn.replay::before,.steps .pn.work::before{left:-25%;right:-25%;bottom:-34%;height:92%}
-  .steps .pn.replay .tx,.steps .pn.work .tx{padding-bottom:0}
-  .steps .pn.replay .ph{--w:min(70%,290px);margin:clamp(28px,3vw,40px) auto 34px}
-  .steps .pn.work .ph{--w:min(70%,290px);margin:clamp(28px,3vw,40px) auto calc(var(--w) * -.86)}
-  .parts .pn.age,.parts .pn.night,.parts .pn.bp{grid-column:1/-1;flex-direction:column;align-items:stretch}
-  .parts .pn.age::before,.parts .pn.night::before{left:-25%;right:-25%;bottom:-34%;height:92%}
-  .parts .pn.age .tx,.parts .pn.night .tx{padding-bottom:0}
-  .parts .pn.age .ph,.parts .pn.night .ph{--w:min(70%,290px);align-self:auto;margin:clamp(28px,3vw,40px) auto calc(var(--w) * -.58)}
-  .parts .pn-n,.parts .pn.night .pn-n,.parts .pn.bp .pn-n{--n:clamp(60px,17vw,84px)}
-  .led{max-width:none}
-  .st{height:140px}
-  .calc{padding:20px 18px 18px;border-radius:20px;width:100%}
-  .calc .v b{font-size:26px}
-  .calc .fr{font-size:24px}
-  .calc .res{font-size:38px}
-  .calc .eq{gap:14px}
-  .three,.list{grid-template-columns:minmax(0,1fr);gap:22px}
-  .wgs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"cam cam" "all all" "eff trd" "dev fg" "day day";gap:16px}
-  .c .art{height:430px}
-}
-@media (max-width:359px){.gal .dots{gap:5px}.gal .dots button{width:6px}.gal .dots button[aria-current="true"]{width:22px}.gal .arrows{gap:8px}}
-@media (max-width:560px){
-  :root{--r:26px}
-  .w,.grid{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .chap.w,.topic > .w:first-child{padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-  .wgs{grid-template-columns:minmax(0,1fr);grid-template-areas:"cam" "all" "eff" "trd" "dev" "day" "fg"}
-  .wg[data-w=cam] .st{min-height:220px}
-  .cam .figs{right:10px;bottom:10px;gap:4px 16px;padding:9px 12px 10px}
-  .cam .figs b{font-size:17px}
-  .works ul{gap:4px 20px;font-size:16.5px}
-}
-
-/* Questions: the live site's answers, in this page's look. */
-.faq-sec{padding:0 0 clamp(72px,9vw,112px);background:var(--paper)}
-.faq-sec .qa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px;align-items:start}
-.faq-sec h2{font-size:clamp(40px,5.6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin:0}
-.faq-sec .faq{border-top:1px solid var(--rule)}
-.faq-sec details{border-bottom:1px solid var(--rule)}
-.faq-sec summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:20px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.faq-sec summary::-webkit-details-marker{display:none}
-.faq-sec summary h3{margin:0;font-size:clamp(18px,1.9vw,21px);font-weight:600;letter-spacing:-.012em;line-height:1.3;color:var(--ink)}
-.faq-sec summary i{flex:none;position:relative;width:14px;height:14px}
-.faq-sec summary i::before,.faq-sec summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;border-radius:1px;background:var(--ink-2);transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.faq-sec summary i::after{transform:rotate(90deg)}
-.faq-sec details[open] summary i::after{transform:rotate(0deg)}
-.faq-sec details p{margin:0 0 24px;max-width:44em;font-size:17px;line-height:1.5;color:var(--ink-2)}
-@media (hover:hover){.faq-sec summary:hover h3{color:var(--accent)}}
-@media (max-width:860px){.faq-sec .qa-grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.faq-sec summary i::before,.faq-sec summary i::after{transition:none}}
-</style>
-</head>
-<body>
-<header class="site-head" id="nav"><div class="sh-w"><a class="sh-brand" href="/hu.html"><img src="/assets/icon.png" alt="" width="26" height="26">Aera</a><nav aria-label="Oldal"><a href="/hu.html#replay">Visszajátszás</a><a href="/hu.html#body">A tested</a><a href="/learn/hu/">Tudástár</a><a href="/guides/#hu">Útmutatók</a><a href="/ujdonsagok.html">Újdonságok</a></nav><div class="sh-langs lsw" data-alt="1" role="group" aria-label="Nyelv"><a href="/" lang="en" hreflang="en" data-lsw="en">EN</a><a href="/hu.html" lang="hu" hreflang="hu" data-lsw="hu" aria-current="page">HU</a><a href="/de.html" lang="de" hreflang="de" data-lsw="de">DE</a></div><a class="sh-get" href="/get/nav/hu/">Letöltés</a></div></header>
-
-<main id="top">
-
-<section class="hero" aria-label="Szombat reggeli futás Budapesten, 3D-ben visszajátszva">
-  <p class="kicker rv">Aera iPhone-ra és Apple Watch-ra</p>
-  <h1 class="kin" style="--d:80ms"><span>Nézd vissza a futásod.</span> <span>Értsd meg a tested.</span></h1>
-  <p class="sub rv" style="--d:560ms">Minden számhoz jár magyarázat. Semmi&nbsp;találgatás.</p>
-  <div class="cta rv" style="--d:700ms"><a class="store" href="/get/hero/hu/"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM11.7 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg><span><small>Letölthető az</small>App Store-ból</span></a>
-    <p>Ingyen letölthető. Regisztráció nélkül.</p>
-  </div>
-  <div class="stage">
-    <dl class="hf l rv" style="--d:1000ms"><div><dt>Táv</dt><dd><span data-b="d">11,57</span><i>km</i></dd></div><div><dt>Idő</dt><dd><span data-b="t">58:59</span></dd></div></dl>
-    <div class="dev rv"><div class="tilt"><div class="sway"><div class="ph film"><div class="scr"><img src="h/film.webp" alt="Egy budapesti reggeli futás visszajátszása: a teljes, 11,57 km-es útvonal felülről, a Duna mindkét partján" width="600" height="1304" fetchpriority="high"><div class="hud" aria-hidden="true"><div class="h-pill"><b>Reggeli futás</b><span>nov. 7., szo. · Budapest</span></div><div class="h-fig"><span><small>Táv</small><b data-h="d">11,57</b><i>km</i></span><span><small>Idő</small><b data-h="t">58:59</b></span><span><small>Tempó</small><b data-h="p">5:06</b><i>/km</i></span><span><small>Pulzus</small><b data-h="h">148</b><i>bpm</i></span></div></div></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249"></div><img class="wt" src="h/hu/watch-real.webp" alt="Apple Watch: elágazás, tarts balra, még 92 méter" width="520" height="844"></div></div></div>
-    <dl class="hf r rv" style="--d:1100ms"><div class="fk"><dt>Leggyorsabb km</dt><dd>4:38</dd></div><div><dt>Tempó</dt><dd><span data-b="p">5:06</span><i>/km</i></dd></div></dl>
-  </div>
-</section>
-
-<div class="works">
-  <div class="w">
-    <p>Ezekkel működik</p>
-    <ul><li>Apple Watch</li><li>Garmin</li><li>Polar</li><li>COROS</li><li>Oura</li><li>iPhone</li></ul>
-  </div>
-</div>
-
-<section id="replay">
-  <div class="w chap">
-    <h2 class="huge kin">Nézd vissza<br>a futásod.</h2>
-    <p class="intro rv" style="--d:260ms">Szombat reggeli futás Budapesten, 11,57&nbsp;km. <em>Ezt hozta ki belőle az Aera.</em></p>
-  </div>
-  <div class="grid steps">
-    <figure class="pn step replay peach rv">
-      <div class="tx"><h3><span class="pn-l">Leggyorsabb kilométer</span><span class="pn-n"><span class="ct">4:38</span></span></h3><p class="pn-s"><b>A Szabadság hídon.</b> Az Aera az elmúlt hét bármelyik futását lejátssza a valódi terep fölött. Közben végig látod a távot, az időt, a tempót és a pulzust, a leggyorsabb kilométeredet pedig ott jelöli meg, ahol futottad.<sup><a href="#n3">3</a></sup></p></div>
-      <div class="ph"><div class="scr"><img src="h/hu/replay.webp" alt="A visszajátszás megállítva a Szabadság hídon: a leggyorsabb kilométer 4:38, 7,07 km, 36:24, pulzus 148" width="828" height="1800" loading="lazy"></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy"></div>
-    </figure>
-    <figure class="pn step run sky crop rv">
-      <div class="tx"><h3><span class="pn-l">Az egész futás</span><span class="pn-n"><span class="ct">11,57</span><small>km</small></span></h3><p class="pn-s"><b>5:06-os tempóban.</b> Minden adat mellett ott van, mi a megszokott nálad.<sup><a href="#n1">1</a></sup> Általában 5:23-as tempót futsz. Az átlagpulzusod most 149 volt, máskor 154 körül&nbsp;van.</p></div>
-      <div class="ph"><div class="scr"><img src="h/hu/run.webp" alt="A futás oldala: 11,57 km, 59 perc, 5:06-os tempó a szokásos 5:23 helyett, 149-es pulzus a szokásos 154 helyett" width="828" height="1800" loading="lazy"></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy"></div>
-    </figure>
-    <figure class="pn step work lav rv">
-      <div class="tx"><h3><span class="pn-l">Táv szívverésenként</span><span class="pn-n"><span class="ct">1,32</span><small>m</small></span></h3><p class="pn-s"><b>Minden szám mögött ott a számítás.</b> 196 méter 149 szívverés alatt: ennyire egyenletesen futottál. Koppints az Aerában bármelyik számra, és megmutatja, hogyan jött&nbsp;ki.</p>
-        <figure class="calc" aria-label="Így jön ki az 1,32 méter szívverésenként: a futás egy perce alatt 196 métert tettél meg, a szíved pedig 149-et vert. 196 méter osztva 149-cel, az 1,32 méter.">
-          <div class="c-top" aria-hidden="true"><span>Egy perc ebből a futásból</span><span class="c-clock" data-n="c">1:00</span></div>
-          <div class="lane" aria-hidden="true"><div class="l-h"><span>Táv</span><span class="v"><b data-n="m">196</b>&#8239;m</span></div><div class="trk d"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="rt-bg" d="M3 30 C 70 31, 105 9, 175 12 S 290 37, 372 28 S 515 7, 597 15"/><path class="rt" pathLength="1" d="M3 30 C 70 31, 105 9, 175 12 S 290 37, 372 28 S 515 7, 597 15"/></svg><i class="dot"></i></div></div>
-          <div class="lane" aria-hidden="true"><div class="l-h"><span>Szívverés</span><span class="v"><b data-n="b">149</b></span></div><div class="trk h"><svg class="beats" viewBox="0 0 300 50"></svg></div></div>
-          <div class="sum"><div class="s-l" aria-hidden="true">Táv szívverésenként</div><div class="eq" aria-hidden="true"><span class="fr"><span class="num">196&#8239;m</span><i class="bar"></i><span class="den">149</span></span><span class="is">=</span><span class="res">1,32<small>m</small></span></div><button class="again" type="button" aria-label="Lejátszás újra"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.6 2.6v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-        </figure>
-      </div>
-      <div class="ph"><div class="scr"><img src="h/hu/formula.webp" alt="Egyenletesség: 196 méter 149 szívverés alatt, vagyis 1,32 méter szívverésenként" width="828" height="1800" loading="lazy"></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy"></div>
-    </figure>
-  </div>
-</section>
-
-<section class="body" id="body">
-  <div class="w chap">
-    <h2 class="huge kin">Értsd meg<br>a tested.</h2>
-    <p class="intro rv" style="--d:260ms">Ami az egyik embernél teljesen normális nyugalmi pulzus, az a másiknál már szokatlan.<sup><a href="#n2">2</a></sup> Ezért az Aera <em>az éjszakáidat, a szívedet és a vérnyomásodat a saját heteidhez méri</em>, és azt is megmutatja, miért.</p>
-  </div>
-  <div class="grid parts">
-    <figure class="pn part age sage rv">
-      <div class="tx"><h3><span class="pn-l" data-cal="Naptár szerint" data-from="38,4">Testkor</span><span class="pn-n"><span class="ag">35,0</span><small>év</small></span></h3><p class="pn-s"><b>3,4 évvel fiatalabb, mint amennyit a naptár mutat.</b> És azt is látod, miből áll össze ez a 3,4 év.<sup><a href="#n4">4</a></sup></p>
-        <dl class="led sq"><div><dt>Fitnesz <i>VO&#8322;max</i></dt><dd>2,3 év</dd></div><div><dt>Szív <i>nyugalmi pulzus</i></dt><dd>6 hónap</dd></div><div><dt>Mozgás <i>aktív percek</i></dt><dd>5 hónap</dd></div><div><dt>Alvás <i>mennyire rendszeresek az éjszakáid</i></dt><dd>2 hónap</dd></div><div class="tot"><dt>Ennyivel vagy fiatalabb a naptárnál</dt><dd>3,4 év</dd></div></dl>
-        <p class="led-n">Az erőedzést és a sétát még nem számolja bele, és ezt ki is írja: 4/6.</p>
-      </div>
-      <div class="ph"><div class="scr"><img src="h/hu/age.webp" alt="A testkor 35,0 év, 3,4 évvel kevesebb a valódi életkornál" width="828" height="1800" loading="lazy"></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy"></div>
-    </figure>
-    <figure class="pn part night lav rv">
-      <div class="tx"><h3><span class="pn-l">Múlt éjjel</span><span class="pn-n"><span class="ct">80</span><small>Nagyszerű</small></span></h3><p class="pn-s"><b>6&nbsp;óra 53&nbsp;percet aludtál.</b> Hogy mennyi alvás kell neked, azt a saját éjszakáidból tanulja meg, nem táblázatból veszi.</p>
-        <dl class="led sq"><div><dt>Az igényed</dt><dd>7 ó 30 p</dd><i class="m"></i></div><div><dt>Ennyit aludtál</dt><dd>6 ó 53 p</dd><i class="m" style="--w:.918"></i></div><div class="tot"><dt>Az igényed alatt</dt><dd>37 perc</dd></div></dl>
-      </div>
-      <div class="ph"><div class="scr"><img src="h/hu/sleep.webp" alt="Alváspontszám 80, Nagyszerű: 6 óra 53 perc alvás, 37 perccel kevesebb a szükségesnél" width="828" height="1800" loading="lazy"></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy"></div>
-    </figure>
-    <figure class="pn part bp rose crop rv">
-      <div class="tx"><h3><span class="pn-l">Vérnyomás</span><span class="pn-n"><span class="ct">124/77</span></span></h3><p class="pn-s"><b>Reggeli és esti mérések egymás mellett.</b> Címkézve, PDF-ben, amit megmutathatsz az orvosodnak.</p></div>
-      <div class="ph"><div class="scr"><img src="h/hu/bp.webp" alt="Vérnyomás 124/77, reggeli és esti mérésekkel" width="828" height="1800" loading="lazy"></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy"></div>
-    </figure>
-  </div>
-</section>
-
-<section class="shelf" id="inside">
-  <div class="w top"><h2 class="kin">Nézz bele az appba.</h2><a class="link" href="/get/shelf/hu/">Nézd meg az App Store-ban &#8250;</a></div>
-  <div class="flow rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Az Aera képei az App Store-ban"><div class="deck"><figure class="cd"><img src="h/store/hu/l01.webp" alt="Nézd vissza a futásod 3D-ben. Apple Watch-csal vagy iPhone-nal." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l02.webp" alt="Testkor, nem a naptár szerint." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l03.webp" alt="Az éjszakád, az alvásigényedhez mérve." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l04.webp" alt="Minden futásod, a többihez mérve." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l05.webp" alt="Minden szám megmutatja, honnan jön." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l06.webp" alt="Ismerd meg az utat, mielőtt lefutod." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l07.webp" alt="Vérnyomásnapló, az orvosodnak." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l08.webp" alt="Minden kanyar a csuklódon." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l09.webp" alt="Az órád. Az iPhone-od. Fiók nélkül." width="600" height="1304" loading="lazy" draggable="false"></figure><figure class="cd"><img src="h/store/hu/l10.webp" alt="Oszd meg a futásod videóként." width="600" height="1304" loading="lazy" draggable="false"></figure></div></div>
-  <div class="w gal"><div class="dots" role="group" aria-label="Képek"></div><button class="pp" type="button" aria-label="Szünet" data-pause="Szünet" data-play="Lejátszás" data-again="Lejátszás újra"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5v9M9.5 2.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.6v8.8l7-4.4z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><svg class="i-again" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.6 2.6v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="arrows"><button type="button" data-dir="-1" aria-label="Előző"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Következő"><svg viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
-</section>
-
-<section class="topic" id="out">
-  <div class="w">
-    <h2 class="kin">Ki a szabadba.</h2>
-    <p class="intro rv" style="--d:220ms">Kérj egy kört onnan, ahol éppen állsz, kilométerre vagy percre, és <em>a csuklódon kövesd a kanyarokat</em>. Apple Watch-csal, bármilyen más órával, de óra nélkül is megy.</p>
-  </div>
-  <div class="cards" data-row>
-    <figure class="c rv"><div class="art"><div class="ph"><div class="scr"><img src="h/hu/loops.webp" alt="9,8 km-es kör 30 látnivaló mellett, indulásra készen" width="828" height="1800" loading="lazy"></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy"></div></div><figcaption><b>Körök egyenesen a kapudtól.</b> Akár három közül is választhatsz, sétához, futáshoz, bringázáshoz vagy túrához.</figcaption></figure>
-    <figure class="c watch rv"><div class="art"><img src="h/hu/watch.webp" alt="Apple Watch: elágazás, tarts balra, még 92 méter" width="416" height="496" loading="lazy"></div><figcaption><b>Minden kanyar a csuklódon.</b> Az Apple Watch még a kanyar előtt szól, és hat sportot tud rögzíteni.</figcaption></figure>
-    <figure class="c rv"><div class="art"><div class="ph"><div class="scr"><img src="h/hu/devices.webp" alt="Eszközök: Apple Watch, Garmin, COROS, Oura és egy összekötött Polar" width="828" height="1800" loading="lazy"></div><img class="fr" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy"></div></div><figcaption><b>Bármilyen óra jó, de óra nélkül is megy.</b> A Garmin, a COROS és az Oura adatai az Apple Health-en keresztül érkeznek. A Polart közvetlenül is összekötheted, így az éjszakáid és az edzéseid is átjönnek.<sup><a href="#n5">5</a></sup></figcaption></figure>
-  </div>
-  <div class="w paddles"><button type="button" data-dir="-1" aria-label="Előző"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-dir="1" aria-label="Következő"><svg viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-</section>
-
-<section class="priv">
-  <div class="w">
-    <div class="pn sage rv">
-      <p class="pn-l">Adatvédelem</p>
-      <h2 class="kin" style="--d:160ms">Az egészségadataid az iPhone&#8209;odon maradnak.</h2>
-      <div class="three">
-        <div class="rv"><h3>Nincs fiók</h3><p>Megnyitod az appot, és már használhatod. Nem kell regisztrálni.</p></div>
-        <div class="rv"><h3>Nincs szerver az adataidnak</h3><p>Az Aera a telefonodon olvassa ki az Apple Health adatait, és ott is számol mindent.</p></div>
-        <div class="rv"><h3>Egészségadat sosem megy ki</h3><p>A használati statisztikában és a hibajelentésekben soha nincs egészségadat. Mindkettőt kikapcsolhatod a Beállításokban.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="new" id="new">
-  <div class="w">
-    <div class="top"><h2 class="kin">Újdonságok az Aera 4.0-ban</h2><a class="link" href="ujdonsagok.html">A teljes lista &#8250;</a></div>
-    <div class="list wgs">
-      <div class="wg rv" data-w="cam"><div class="st cam" aria-hidden="true"><img src="h/replay-wide.webp" alt="" width="1600" height="900" loading="lazy"><div class="figs"><span><small>Táv</small><b>11,57<i>km</i></b></span><span><small>Idő</small><b>59<i>perc</i></b></span><span><small>Tempó</small><b>5:06<i>/km</i></b></span><span><small>Pulzus</small><b>149<i>bpm</i></b></span></div></div><div><h3>Megújult a visszajátszás</h3><p>Négy élő adat, kameranézetek és térképstílusok, Premiummal pedig álló videó, amit megoszthatsz.</p></div></div>
-      <div class="wg rv" data-w="all"><div class="st all" aria-hidden="true"><div class="ah"><span class="wn">Újdonságok</span><span class="ct"><b>1</b>/8</span></div><div class="areas"><section class="ar on" data-d="0"><h4>Főoldal és a mutatóid</h4><ul><li><i class="mk " data-g="bolt"></i>Az Idővonal élén az Energia áll</li><li><i class="mk hg" data-g="ring"></i>A Regenerálódásnál többet számít az alvás alatti pulzusod</li><li><i class="mk " data-g="ring"></i>A gyűrűk a mai pontszámokat mutatják</li><li><i class="mk hh" data-g="heart"></i>Vérnyomás a Főoldalon</li></ul></section><section class="ar"><h4>Alvás</h4><ul><li><i class="mk " data-g="clock"></i>Az óraátállítás</li><li><i class="mk " data-g="sun"></i>Az ébredés utáni szundi szundinak számít</li><li><i class="mk hs" data-g="moon"></i>Alváspontszám, ami utólag sem változik</li></ul></section><section class="ar"><h4>Edzések és Fitnesz</h4><ul><li><i class="mk hr" data-g="run"></i>Te mondod meg, mennyire volt nehéz</li><li><i class="mk " data-g="gauge"></i>Tempótartás és pulzusdrift a megszokotthoz képest</li><li><i class="mk " data-g="drag"></i>Húzd az ujjad a grafikonon, és leolvasod</li><li><i class="mk " data-g="plane"></i>A Flyover a térképeden indul</li></ul></section><section class="ar"><h4>A Térkép</h4><ul><li><i class="mk " data-g="map"></i>Forgatható, dönthető térkép</li><li><i class="mk " data-g="pin"></i>A látnivalók jelzőoszlopot kaptak</li><li><i class="mk " data-g="flame"></i>Élesebb hőtérkép</li><li><i class="mk " data-g="loop"></i>Körök, amiket tényleg lefutnál</li></ul></section><section class="ar"><h4>Az órád</h4><ul><li><i class="mk " data-g="compass"></i>Iránytű oldal</li><li><i class="mk " data-g="map"></i>Térkép útvonal nélkül</li><li><i class="mk " data-g="battery"></i>Lépések és akkumulátor útközben</li><li><i class="mk hr" data-g="run"></i>Szabad futásnál is látod a nyomvonalad</li></ul></section><section class="ar"><h4>Widgetek, Siri és értesítések</h4><ul><li><i class="mk " data-g="sync"></i>Szinkronizálás a zárolási képernyőn</li><li><i class="mk " data-g="mic"></i>Sirivel is indíthatod az edzést</li><li><i class="mk " data-g="switch"></i>Futástervezés és Múlt éjszaka a Vezérlőközpontban</li><li><i class="mk " data-g="sun"></i>Reggeli értesítés az éjszakádról</li></ul></section><section class="ar"><h4>Megosztás és adataid</h4><ul><li><i class="mk " data-g="frame"></i>Képernyőfotóból megosztható kártya</li><li><i class="mk hs" data-g="moon"></i>Oszd meg a múlt éjszakád</li><li><i class="mk " data-g="star"></i>Egyéni csúcsok és a heted</li><li><i class="mk " data-g="globe"></i>Kártyák a saját nyelveden</li></ul></section><section class="ar"><h4>Általános</h4><ul><li><i class="mk " data-g="palette"></i>Harmadik megjelenés: Szín</li><li><i class="mk " data-g="book"></i>Bővebb Field Guide</li><li><i class="mk " data-g="bolt"></i>Azonnal használható</li><li><i class="mk hw" data-g="hike"></i>Minden túra, a teljes tempógörbével</li></ul></section></div></div><div><h3>És még sok minden</h3><p>A frissítés összes változását, a javításokkal együtt, a Beállítások › Újdonságok alatt találod.</p></div></div>
-      <div class="wg rv" data-w="eff"><div class="st eff" aria-hidden="true"><div class="eh"><b data-v>8</b><span>Érzett terhelés</span></div><div class="t10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><em></em></div><div class="ends"><span>Könnyű</span><span>Maximális</span></div></div><div><h3>Mennyire volt nehéz</h3><p>Bármelyik edzést értékelheted 1&#8209;től 10&#8209;ig. A legjobb eredményeidnél azt is látod, hol áll egy futás: például a 2. leggyorsabb a&nbsp;41-ből.</p></div></div>
-      <div class="wg rv" data-w="trd"><div class="st trd" aria-hidden="true"><div class="eh"><span class="sw"><span class="on">VO2 max</span><span>Nyugalmi pulzus</span></span><b class="sw"><span class="on">48,9</span><span>54<small>bpm</small></span></b></div><svg viewBox="0 0 300 80" preserveAspectRatio="none"><path class="band" d="M0 22 C60 20 120 26 180 24 S260 20 300 23 L300 52 C240 50 180 55 120 53 S40 50 0 52Z"/><path class="ln on" pathLength="1" d="M0 30 C25 26 40 40 62 36 S95 24 118 31 S150 44 172 38 S205 30 228 40 S262 47 282 44 L300 46"/><path class="ln" pathLength="1" d="M0 46 C22 44 44 34 66 38 S100 48 124 42 S158 30 180 36 S214 46 236 38 S270 30 300 33"/><circle class="dt on" cx="300" cy="46" r="4.5"/><circle class="dt" cx="300" cy="33" r="4.5"/></svg></div><div><h3>Trendek</h3><p>VO2 max, nyugalmi pulzus, állóképesség. Mindegyiknél megmondja, valódi-e a változás.</p></div></div>
-      <div class="wg rv" data-w="dev"><div class="st dev" aria-hidden="true"><div class="eh"><span>Ezekkel működik</span></div><div class="roll"><span class="on">Apple Watch</span><span>Garmin</span><span>Polar</span><span>COROS</span><span>Óra nélkül</span></div><div class="chips"><span>FIT</span><span>GPX</span><span>TCX</span></div></div><div><h3>Bármilyen óra jó, de óra nélkül is megy</h3><p>Saját oldalt kapott a Garmin, a Polar és a COROS. A Garmin-exportok és a FIT-, GPX- és TCX-fájlok az útvonalukkal együtt importálhatók.</p></div></div>
-      <div class="wg rv" data-w="day"><div class="st day" aria-hidden="true"><div class="chips pick"><span>Kimerült</span><span>Fáradt</span><span class="on">Rendben</span><span>Topformában</span><span class="off">Beteg</span><span class="off">Sérült</span><span class="off">Úton</span></div></div><div><h3>Milyen a napod?</h3><p>Megmondhatod az Aerának, hogy érzed magad, és jelezheted, ha beteg vagy, vagy éppen úton.</p></div></div>
-      <div class="wg rv" data-w="fg"><div class="st fg" aria-hidden="true"><div class="eh"><b>+10</b><span>Field Guide</span></div><div class="roll"><span class="on">Szokásos</span><span>Biológiai kor</span><span>Alvásigény és tartalék</span><span>Pulzuszónák</span><span>Biológiai óra</span></div></div><div><h3>Bővebb Field Guide</h3><p>16 cikk újraírva, 10 új, mindegyik forrásokkal.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="faq-sec" id="faq">
-  <div class="w qa-grid">
-    <h2>Kérdések.</h2>
-    <div class="faq"><details class="qa"><summary><h3>Mit csinál az Aera?</h3><i aria-hidden="true"></i></summary><p>Azt olvassa, amit az órád, a gyűrűd vagy a telefonod az Apple Health-be ment, és elmondja, mit jelentenek ezek a számok neked. Az alvást, a stresszt, a terhelést és minden futást ahhoz méri, ami nálad szokásos, érthetően elmondja, és minden szám mögött ott van egy rövid cikk arról, hogyan jött ki. Útvonalat is tervez, kanyarról kanyarra navigál, és 3D-ben visszajátssza a futásaidat.</p></details><details class="qa"><summary><h3>Kell hozzá Apple Watch?</h3><i aria-hidden="true"></i></summary><p>Nem. Az Aera az Apple Health-ből dolgozik, így jó hozzá bármilyen óra, gyűrű vagy app, ami oda menti az alvásodat, a pulzusodat és az edzéseidet: Apple Watch, Garmin, Oura, WHOOP és a többi. Ha csak iPhone-od van, a lépésekből és az edzésekből dolgozik, az éjszakai szívadatra épülő részek pedig akkor indulnak, amikor már ilyen adat is van.</p></details><details class="qa"><summary><h3>Ingyenes az Aera?</h3><i aria-hidden="true"></i></summary><p>Igen. Ingyenesek a pontszámaid minden nap az elmúlt 30 nappal, az elmúlt hét minden futása 3D-ben, az útvonaltervező kanyarról kanyarra navigációval, öt mentett útvonal, a Field Guide és minden export az elmúlt 30 napra. A Premium megőrzi a teljes előzményedet, minden futásodat 3D-ben, akármilyen régi, a visszajátszást megosztható videóként, több mentett útvonalat és a hosszabb jelentéseket. Az éves előfizetés egy ingyenes héttel indul.</p></details><details class="qa"><summary><h3>Kell fiók? Hová kerülnek az adataim?</h3><i aria-hidden="true"></i></summary><p>Nem kell fiók. Az Aera az iPhone-odon olvassa az Apple Health-et, és ott is számol, így az egészségadataid a telefonodon maradnak. Az analitika alapból ki van kapcsolva, és egészségadat akkor sem kerül bele, ha bekapcsolod.</p></details><details class="qa"><summary><h3>Honnan tudja az Aera, mi a normális nálam?</h3><i aria-hidden="true"></i></summary><p>Néhány hét alatt megtanulja a saját éjszakáidból és edzéseidből, mi a szokásos nálad, és minden új napot ehhez hasonlít. Amíg kevés az adat, nem találgat: kiírja, hogy még tanul.</p></details><details class="qa"><summary><h3>Orvosi eszköz az Aera?</h3><i aria-hidden="true"></i></summary><p>Nem. Az Aera a mindennapi jólléthez és az edzéshez készült. Az órák mérései, például az alvásfázisok, becslések, és minden cikk megírja, meddig lehet bízni a számában.</p></details><details class="qa"><summary><h3>Milyen nyelveken érhető el?</h3><i aria-hidden="true"></i></summary><p>Teljes egészében angolul, magyarul, németül, spanyolul és franciául, részben olaszul, japánul, portugálul és hagyományos kínaiul.</p></details></div>
-  </div>
-  
-</section>
-<section class="site-get"><img class="sg-icon rv" src="/assets/icon.png" alt="Az Aera ikonja" width="84" height="84" loading="lazy"><h2><span>Nézd vissza a futásod.</span> <span>Értsd meg a tested.</span></h2><div class="sg-cta rv" style="--d:420ms"><a class="store" href="/get/closing/hu/"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM11.7 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg><span><small>Letölthető az</small>App Store-ból</span></a><span class="sg-qr"><img src="/assets/qr-hu.svg" alt="QR-kód, amely megnyitja az Aerát az App Store-ban" width="76" height="76" loading="lazy">Vagy olvasd be az iPhone-oddal</span></div><p>Ingyen letölthető. Regisztráció nélkül. Azzal az órával is megy, amit most hordasz.</p></section>
-
-<div class="notes">
-  <div class="w">
-    <ol>
-      <li id="n1">Fisher AJ, Medaglia JD, Jeronimus BF. Lack of group-to-individual generalizability is a threat to human subjects research. <i>PNAS</i>. 2018;115(27):E6106&#8211;E6115.</li>
-      <li id="n2">Quer G, Gouda P, Galarnyk M, Topol EJ, Steinhubl SR. Inter- and intraindividual variability in daily resting heart rate and its associations with age, sex, sleep, BMI, and time of year. <i>PLOS ONE</i>. 2020;15(2):e0227709.</li>
-      <li id="n3">A 3D-s visszajátszás az elmúlt 7 nap futásainál, sétáinál, bringázásainál és túráinál ingyenes. A régebbi edzésekhez Premium kell.</li>
-      <li id="n4">A testkor becslés, amely a mindennapi jóllétedhez készült, nem orvosi mérés. Olyan óra kell hozzá, amely méri a VO&#8322;max-ot és a pulzust.</li>
-      <li id="n5">A Garmin-, Polar- és COROS-edzések útvonal nélkül érkeznek meg az Apple Health-ből. Ha vissza akarod játszani őket, importáld az edzésfájlt (<a href="/guides/garmin-futas-3d-visszajatszasa.html">így megy</a>).</li>
-    </ol>
-  </div>
-</div>
-
-</main>
-
-<footer class="site-foot"><div class="sf-w"><div class="sf-about"><a class="sh-brand" href="/hu.html"><img src="/assets/icon.png" alt="" width="26" height="26" loading="lazy">Aera</a><p>Egészségapp, amelyik megmutatja, hogyan számol. Magyarországon készül.</p></div><div><h4>Aera</h4><ul><li><a href="/hu.html#replay">Visszajátszás</a></li><li><a href="/hu.html#body">A tested</a></li><li><a href="/ujdonsagok.html">Újdonságok</a></li><li><a href="/plan/">Útvonaltervező</a></li></ul></div><div><h4>Olvasnivaló</h4><ul><li><a href="/learn/hu/">Tudástár</a></li><li><a href="/guides/#hu">Útmutatók</a></li><li><a href="/press/">Sajtó</a></li></ul></div><div><h4>Segítség</h4><ul><li><a href="/support.html">Kapcsolat</a></li><li><a href="/otletek.html">Ötletek</a></li><li><a href="/adatvedelem.html">Adatvédelem</a></li><li><a href="/felhasznalasi-feltetelek.html">Felhasználási feltételek</a></li></ul></div><div class="sf-base"><p>&#169; 2026 Aera</p><div class="sf-langs"><a href="/" lang="en" hreflang="en" data-lsw="en">English</a><a href="/hu.html" lang="hu" hreflang="hu" data-lsw="hu" aria-current="page">Magyar</a><a href="/de.html" lang="de" hreflang="de" data-lsw="de">Deutsch</a></div><div class="sf-look" role="group" aria-label="Megjelenés"><button type="button" data-look="auto" aria-pressed="true">Auto</button><button type="button" data-look="light" aria-pressed="false">Világos</button><button type="button" data-look="dark" aria-pressed="false">Sötét</button></div></div></div></footer>
-
-<script>
-(() => {
-  const root = document.documentElement;
-
-  // Card rows and the store strip: paddles move one item and dim at the ends.
-  document.querySelectorAll('.paddles').forEach(p => {
-    const row = p.previousElementSibling;
-    const [prev, next] = p.querySelectorAll('button');
-    const ends = () => {
-      prev.disabled = row.scrollLeft < 4;
-      next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
-    };
-    [prev, next].forEach(b => b.addEventListener('click', () => {
-      const item = row.querySelector('.c, img');
-      const step = item ? item.getBoundingClientRect().width + (row.classList.contains('pano') ? 0 : 20) : 380;
-      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      row.scrollBy({ left: step * Number(b.dataset.dir), behavior: smooth ? 'smooth' : 'auto' });
-    }));
-    row.addEventListener('scroll', ends, { passive: true });
-    addEventListener('resize', ends);
-    ends();
-  });
-
-  const mo = root.classList.contains('mo');
-
-  // ---------- The opening: the phone plays the real replay of the Budapest run. The recording carries no words;
-  // its figures are drawn here from what the app showed at each moment, so they are sharp and in the page's language,
-  // and the big figures beside the phone count with them. Starts after the page has loaded; stays a still otherwise. ----------
-  (() => {
-    const scr = document.querySelector('.film .scr');
-    if (!scr) return;
-    const hero = scr.closest('.hero'), dev = scr.closest('.dev'), tilt = dev.querySelector('.tilt'), fk = hero.querySelector('.fk');
-    const dec = (root.lang || 'en').slice(0, 2) === 'en' ? '.' : ',';
-    // read off the recording every 0.2 s, from 0.8 s in: distance (km x 100), time (s), pace (s per km), heart rate
-    const T0 = .8, DT = .2;
-    const D = [5,6,7,10,18,29,46,64,86,109,134,157,181,205,228,251,275,302,325,348,372,398,422,446,471,494,521,548,572,596,623,649,668,679,687,693,698,703,711,729,754,778,801,824,848,872,895,918,944,968,991,1015,1038,1061,1084,1104,1124,1136,1145,1150,1151,1157];
-    const S = [16,16,20,30,53,86,137,193,257,329,403,474,548,622,691,761,834,916,985,1054,1126,1205,1280,1355,1432,1505,1599,1696,1783,1870,1948,2020,2073,2103,2126,2141,2155,2170,2194,2251,2327,2401,2472,2542,2614,2686,2755,2823,2903,2974,3043,3115,3183,3253,3323,3381,3441,3478,3505,3517,3523,3539];
-    const P = [260,260,260,260,260,300,300,300,301,306,306,305,306,304,304,304,305,303,302,301,301,305,312,311,312,329,361,361,360,329,278,276,276,277,282,287,291,296,301,307,308,308,304,301,301,303,301,299,301,300,299,298,300,301,299,298,298,298,298,298,298,306];
-    const H = [117,117,118,119,119,122,127,131,135,146,145,146,147,148,148,149,147,149,148,147,147,147,149,150,150,149,156,161,165,169,145,146,147,147,147,147,147,147,148,147,149,148,150,149,149,150,150,151,151,152,151,152,152,154,151,152,152,153,153,152,152,148];
-    const END = { d: 1157, s: 3539, p: 306, h: 148 }, FAST_AT = 6.8;
-    const ix = t => Math.max(0, Math.min(D.length - 1, (t - T0) / DT));
-    const lerp = (A, t) => { const x = ix(t), i = Math.floor(x), j = Math.min(D.length - 1, i + 1); return A[i] + (A[j] - A[i]) * (x - i); };
-    const near = (A, t) => A[Math.round(ix(t))];
-    const mmss = v => { const n = Math.round(v); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
-    const out = {}; hero.querySelectorAll('[data-h],[data-b]').forEach(e => { const k = e.dataset.h || e.dataset.b; (out[k] = out[k] || []).push(e); });
-    const put = (k, txt) => (out[k] || []).forEach(e => { if (e.textContent !== txt) e.textContent = txt; });
-    const paint = v => { put('d', (v.d / 100).toFixed(2).replace('.', dec)); put('t', mmss(v.s)); put('p', mmss(v.p)); put('h', String(Math.round(v.h))); };
-    const mix = (a, b, k) => ({ d: a.d + (b.d - a.d) * k, s: a.s + (b.s - a.s) * k, p: a.p + (b.p - a.p) * k, h: a.h + (b.h - a.h) * k });
-    const ease = k => 1 - Math.pow(1 - k, 3);
-    if (!mo) return;
-
-    // the big figures count up as the phone lands
-    const big = { d: out.d.filter(e => e.dataset.b), t: out.t.filter(e => e.dataset.b), p: out.p.filter(e => e.dataset.b) };
-    let filmOn = false;
-    const zero = { d: 0, s: 0, p: END.p, h: END.h };
-    const bigPaint = v => { big.d.forEach(e => e.textContent = (v.d / 100).toFixed(2).replace('.', dec)); big.t.forEach(e => e.textContent = mmss(v.s)); };
-    bigPaint(zero);
-    let c0 = 0;
-    const countIn = ts => { if (filmOn) return; if (!c0) c0 = ts; const k = Math.min(1, (ts - c0) / 1500); bigPaint(mix(zero, END, ease(k))); if (k < 1) requestAnimationFrame(countIn); };
-    setTimeout(() => requestAnimationFrame(countIn), 1150);
-    setTimeout(() => dev.classList.add('set'), 2300);
-
-    // a computer's pointer leans the phone
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      hero.addEventListener('pointermove', e => { const r = dev.getBoundingClientRect(); const x = (e.clientX - r.left - r.width / 2) / innerWidth, y = (e.clientY - r.top - r.height / 2) / innerHeight; tilt.style.setProperty('--ry', (x * 18).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg'); }, { passive: true });
-      hero.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
-    }
-    // nothing in the opening moves while it is off screen
-    let seen = true;
-    const conn = navigator.connection || {};
-    const wantFilm = !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || '');
-    let v = null, ready = false, raf = 0, blend0 = 0, wait = 0;
-    const tick = ts => {
-      raf = 0; if (!v || v.paused || v.ended) return;
-      const t = v.currentTime, live = { d: lerp(D, t), s: lerp(S, t), p: near(P, t), h: near(H, t) };
-      const k = blend0 ? Math.min(1, (ts - blend0) / 800) : 1;
-      paint(k < 1 ? mix(END, live, ease(k)) : live);
-      fk.classList.toggle('dim', t < FAST_AT);
-      raf = requestAnimationFrame(tick);
-    };
-    const go = () => { if (!v || !ready || !seen || document.hidden) return; const pr = v.play(); if (pr && pr.then) pr.then(() => { filmOn = true; scr.classList.add('live'); if (!blend0) blend0 = performance.now(); if (!raf) raf = requestAnimationFrame(tick); }).catch(() => {}); };
-    const start = () => {
-      v = document.createElement('video');
-      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1; v.disableRemotePlayback = true;
-      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-      // Safari on iPhone may not fetch a video until it is asked to play, so do not wait for the whole film:
-      // the first frame is enough, and after a moment ask anyway (a refused play leaves the still in place).
-      const can = () => { if (ready) return; ready = true; go(); };
-      ['loadeddata', 'canplay', 'canplaythrough'].forEach(n => v.addEventListener(n, can, { once: true }));
-      setTimeout(can, 1500);
-      // at the end the whole route stands for a moment with its final figures, then the run starts over
-      v.addEventListener('ended', () => { scr.classList.remove('live'); paint(END); fk.classList.remove('dim'); clearTimeout(wait); wait = setTimeout(() => { v.currentTime = 0; blend0 = 0; go(); }, 2600); });
-      v.addEventListener('error', () => { scr.classList.remove('live'); paint(END); });
-      v.src = 'https://media.aerahealth.app/h/film.mp4';
-      scr.insertBefore(v, scr.querySelector('.hud'));
-      v.load();
-    };
-    new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); dev.classList.toggle('off', !seen); hero.classList.toggle('off', !seen); if (!v) return; if (seen) { if (v.paused && !v.ended) go(); } else v.pause(); }, { threshold: .05 }).observe(hero);
-    document.addEventListener('visibilitychange', () => { if (!v) return; if (document.hidden) v.pause(); else if (v.paused && !v.ended) go(); });
-    if (wantFilm) { if (document.readyState === 'complete') setTimeout(start, 300); else addEventListener('load', () => setTimeout(start, 300)); }
-  })();
-
-  // ---------- A look inside: the store pictures as a carousel in depth. The front picture faces you and its neighbours
-  // turn away behind it. It steps on by itself while in view; a drag, the arrows, the dots or a tap on a picture take over. ----------
-  (() => {
-    const flow = document.querySelector('.flow'), gal = document.querySelector('.gal');
-    if (!flow || !gal) return;
-    const cards = [...flow.querySelectorAll('.cd')], N = cards.length;
-    const dots = gal.querySelector('.dots'), pp = gal.querySelector('.pp');
-    const [prev, next] = gal.querySelectorAll('.arrows button');
-    if (!N) return;
-    let pos = 0, cur = 0, raf = 0, last = 0, inView = false, paused = !mo, holdUntil = 0, drag = null, W = 0, shown = -1;
-    for (let i = 0; i < N; i++) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (i + 1) + ' / ' + N); b.addEventListener('click', () => { const d = ((i - cur) % N + N) % N; to(cur + (d > N / 2 ? d - N : d)); }); dots.appendChild(b); }
-    flow.classList.add('on');
-    let wide = false;
-    const measure = () => { W = cards[0].offsetWidth; wide = flow.clientWidth > 900; };
-    const place = () => {
-      cards.forEach((c, i) => {
-        let o = ((i - pos) % N + N) % N; if (o > N / 2) o -= N;
-        const a = Math.abs(o), sg = o < 0 ? -1 : 1, n = Math.min(a, 1), far = Math.max(0, a - 1);
-        const step = wide ? .5 : .27, end = wide ? 3.6 : 3.3, from = end - (wide ? .6 : 1);
-        c.style.transform = `translate3d(${(sg * (n * W * .62 + far * W * step)).toFixed(1)}px,0,${(-(n * 190 + far * 80)).toFixed(1)}px) rotateY(${(-sg * n * 42).toFixed(2)}deg)`;
-        c.style.opacity = a > end ? 0 : a > from ? ((end - a) / (end - from)).toFixed(2) : 1;
-        c.style.zIndex = String(100 - Math.round(a * 10));
-        c.classList.toggle('on', a < .5);
-      });
-      const k = ((Math.round(pos) % N) + N) % N;
-      if (k !== shown) { shown = k; [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === k ? 'true' : 'false')); }
-    };
-    const frame = t => {
-      raf = 0;
-      const dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t;
-      if (!drag) { const d = cur - pos; pos = (!mo || Math.abs(d) < .002) ? cur : pos + d * (1 - Math.exp(-dt * 6)); }
-      place();
-      if (drag || pos !== cur) kick(); else last = 0;
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    const hold = (ms = 6000) => { holdUntil = performance.now() + ms; };
-    const to = n => { cur = n; hold(); kick(); };
-    const setPP = () => { pp.dataset.s = paused ? 'paused' : 'play'; pp.setAttribute('aria-label', pp.dataset[paused ? 'play' : 'pause']); };
-    if (!mo) pp.hidden = true;
-    pp.addEventListener('click', () => { paused = !paused; holdUntil = 0; setPP(); });
-    prev.addEventListener('click', () => to(cur - 1)); next.addEventListener('click', () => to(cur + 1));
-    cards.forEach((c, i) => c.addEventListener('click', () => { if (drag && drag.live) return; let o = ((i - cur) % N + N) % N; if (o > N / 2) o -= N; if (o) to(cur + o); }));
-    flow.addEventListener('pointerdown', e => { if (e.button) return; drag = { x0: e.clientX, y0: e.clientY, p0: pos, id: e.pointerId, live: false, t: performance.now(), x: e.clientX, v: 0 }; });
-    flow.addEventListener('pointermove', e => {
-      if (!drag) return; const dx = e.clientX - drag.x0;
-      if (!drag.live) { if (Math.abs(dx) < 8) return; if (Math.abs(e.clientY - drag.y0) > Math.abs(dx)) { drag = null; return; } drag.live = true; flow.classList.add('drag'); try { flow.setPointerCapture(drag.id); } catch (x) {} }
-      const now = performance.now(); drag.v = (e.clientX - drag.x) / Math.max(1, now - drag.t); drag.x = e.clientX; drag.t = now;
-      pos = drag.p0 - dx / (W * .62); kick();
-    });
-    const up = () => { if (!drag) return; const d = drag; drag = null; flow.classList.remove('drag'); if (d.live) { cur = Math.round(pos - Math.max(-1, Math.min(1, d.v * .9))); hold(); kick(); setTimeout(() => { d.live = false; }, 0); } };
-    flow.addEventListener('pointerup', up); flow.addEventListener('pointercancel', up);
-    flow.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (performance.now() < (flow._w || 0)) return; flow._w = performance.now() + 380; to(cur + (e.deltaX > 0 ? 1 : -1)); }, { passive: false });
-    flow.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); to(cur + (e.key === 'ArrowRight' ? 1 : -1)); } });
-    addEventListener('resize', () => { measure(); place(); });
-    measure(); place(); setPP();
-    if (mo) {
-      new IntersectionObserver(es => { inView = es.some(e => e.isIntersecting); if (inView) hold(1400); }, { threshold: .35 }).observe(flow);
-      setInterval(() => { if (inView && !paused && !drag && !document.hidden && performance.now() > holdUntil) { cur++; kick(); } }, 3200);
-    }
-  })();
-
-  // ---------- Out the door, alive: a runner goes round the loop, the watch counts down to the turn,
-  // the device list lights one row at a time. All drawn over the real screens, time-based, still under reduced motion. ----------
-  (() => {
-    const motion = mo;
-    // the row scrolls sideways on a phone: its cards arrive together with the first one, not when each is swiped to
-    { const row = document.querySelector('.cards'); if (mo && row) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); row.querySelectorAll('.c.rv').forEach(c => c.classList.add('in')); } }, { rootMargin: '0px 0px -8% 0px' }); io.observe(row); } }
-    const lang = (document.documentElement.lang || 'en').slice(0, 2);
-    const SVGNS = 'http://www.w3.org/2000/svg';
-    // an overlay that sits exactly on an object-fit:cover picture, in the picture's own pixels
-    const onCover = (img, W, H, contain) => {
-      const box = img.parentNode, o = document.createElement('div');
-      o.className = 'ov'; o.setAttribute('aria-hidden', 'true'); box.appendChild(o);
-      const fit = () => {
-        if (contain) { Object.assign(o.style, { left: img.offsetLeft + 'px', top: img.offsetTop + 'px', width: img.offsetWidth + 'px', height: img.offsetHeight + 'px' }); return; }
-        const w = box.clientWidth, h = box.clientHeight, k = Math.max(w / W, h / H);
-        Object.assign(o.style, { left: (w - W * k) / 2 + 'px', top: '0px', width: W * k + 'px', height: H * k + 'px' });
-      };
-      new ResizeObserver(fit).observe(box); fit();
-      return o;
-    };
-    const live = (el, start, stop) => { if (!motion) return; let on = false; new IntersectionObserver(es => { const v = es.some(e => e.isIntersecting); if (v !== on) { on = v; v ? start() : stop(); } }, { threshold: .35 }).observe(el); };
-    // 1. Loops: a runner of light goes round the loop from the start pin
-    const li = document.querySelector('.cards img[src$="loops.webp"]');
-    if (li && motion) {
-      const o = onCover(li, 828, 1800);
-      o.innerHTML = `<svg viewBox="0 0 828 1800" class="lp"><defs><filter id="lpg" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7"/></filter></defs><path class="lp-r" d="M627 440 C621.5 438.4 607.0 435.9 593.8 430.7 C580.5 425.5 556.9 407.5 547.5 408.9 C538.1 410.3 542.4 427.3 537.2 438.9 C532.0 450.5 524.8 463.4 516.5 478.7 C508.2 493.9 495.3 514.5 487.7 530.4 C480.1 546.2 477.6 559.0 470.6 573.8 C463.6 588.6 456.4 600.8 445.7 619.0 C435.0 637.2 414.9 669.6 406.5 683.0 C398.1 696.4 397.0 694.2 395.1 699.6 C393.2 705.0 393.3 690.4 395.4 715.3 C397.5 740.2 411.6 826.0 407.6 848.8 C403.6 871.6 379.6 852.8 371.4 852.3 C363.1 851.8 365.0 855.3 358.1 846.0 C351.2 836.7 337.4 814.5 330.0 796.4 C322.6 778.3 315.3 749.9 313.8 737.5 C312.3 725.1 320.5 734.7 321.2 722.3 C321.9 709.9 320.9 677.8 318.0 662.9 C315.1 648.0 306.6 645.9 304.0 633.0 C301.4 620.1 314.1 596.3 302.1 585.3 C290.1 574.2 245.0 575.2 232.1 566.7 C219.2 558.2 227.5 544.8 224.8 534.5 C222.2 524.2 218.7 515.6 216.2 504.8 C213.7 494.0 211.5 477.3 209.9 469.7 C208.3 462.1 209.2 462.2 206.4 459.0 C203.6 455.8 194.7 454.9 192.8 450.2 C190.9 445.5 191.8 441.5 195.0 430.8 C198.2 420.1 200.4 392.1 211.8 385.8 C223.2 379.5 241.9 394.0 263.2 392.9 C284.5 391.8 320.5 382.8 339.7 379.4 C358.9 376.0 370.0 374.3 378.3 372.4 C386.6 370.5 385.2 364.2 389.7 368.2 C394.2 372.2 386.1 390.5 405.3 396.4 C424.5 402.3 481.4 401.7 505.1 403.8 C528.8 405.9 532.7 404.4 547.5 408.9 C562.3 413.4 580.5 425.5 593.8 430.7 C607.0 435.9 621.5 438.4 627 440"/><path class="lp-t" d="M627 440 C621.5 438.4 607.0 435.9 593.8 430.7 C580.5 425.5 556.9 407.5 547.5 408.9 C538.1 410.3 542.4 427.3 537.2 438.9 C532.0 450.5 524.8 463.4 516.5 478.7 C508.2 493.9 495.3 514.5 487.7 530.4 C480.1 546.2 477.6 559.0 470.6 573.8 C463.6 588.6 456.4 600.8 445.7 619.0 C435.0 637.2 414.9 669.6 406.5 683.0 C398.1 696.4 397.0 694.2 395.1 699.6 C393.2 705.0 393.3 690.4 395.4 715.3 C397.5 740.2 411.6 826.0 407.6 848.8 C403.6 871.6 379.6 852.8 371.4 852.3 C363.1 851.8 365.0 855.3 358.1 846.0 C351.2 836.7 337.4 814.5 330.0 796.4 C322.6 778.3 315.3 749.9 313.8 737.5 C312.3 725.1 320.5 734.7 321.2 722.3 C321.9 709.9 320.9 677.8 318.0 662.9 C315.1 648.0 306.6 645.9 304.0 633.0 C301.4 620.1 314.1 596.3 302.1 585.3 C290.1 574.2 245.0 575.2 232.1 566.7 C219.2 558.2 227.5 544.8 224.8 534.5 C222.2 524.2 218.7 515.6 216.2 504.8 C213.7 494.0 211.5 477.3 209.9 469.7 C208.3 462.1 209.2 462.2 206.4 459.0 C203.6 455.8 194.7 454.9 192.8 450.2 C190.9 445.5 191.8 441.5 195.0 430.8 C198.2 420.1 200.4 392.1 211.8 385.8 C223.2 379.5 241.9 394.0 263.2 392.9 C284.5 391.8 320.5 382.8 339.7 379.4 C358.9 376.0 370.0 374.3 378.3 372.4 C386.6 370.5 385.2 364.2 389.7 368.2 C394.2 372.2 386.1 390.5 405.3 396.4 C424.5 402.3 481.4 401.7 505.1 403.8 C528.8 405.9 532.7 404.4 547.5 408.9 C562.3 413.4 580.5 425.5 593.8 430.7 C607.0 435.9 621.5 438.4 627 440"/><g class="lp-d"><circle r="20" class="h" filter="url(#lpg)"/><circle r="8" class="c"/></g></svg>`;
-      const r = o.querySelector('.lp-r'), tr = o.querySelector('.lp-t'), dot = o.querySelector('.lp-d'), L = r.getTotalLength();
-      let raf = 0, t0 = 0;
-      const tick = t => { if (!t0) t0 = t; const lap = 9000, k = ((t - t0) % (lap + 1400)) / lap, p = Math.min(1, k), e = p < 1 ? p : 1, at = e * L;
-        const pt = r.getPointAtLength(at); dot.setAttribute('transform', `translate(${pt.x},${pt.y})`); dot.style.opacity = k > 1 ? Math.max(0, 1 - (k - 1) * 8) : Math.min(1, k * 30);
-        tr.style.strokeDasharray = `${Math.min(at, 260)} ${L * 2}`; tr.style.strokeDashoffset = -Math.max(0, at - 260); tr.style.opacity = dot.style.opacity;
-        raf = requestAnimationFrame(tick); };
-      live(o, () => { t0 = 0; raf = requestAnimationFrame(tick); }, () => cancelAnimationFrame(raf));
-    }
-    // 2. The watch: the turn arrow breathes, your dot sends out a ring, the metres count down to the fork
-    const wi = document.querySelector('.cards .watch img');
-    if (wi && motion) {
-      const o = onCover(wi, 416, 496, true);
-      const words = { en: n => n + ' m to go', hu: n => n + ' m van hátra', de: n => n + ' m übrig' }[lang] || (n => n + ' m');
-      o.innerHTML = '<i class="w-ar"></i>' + (lang === 'hu' ? '' : '<i class="w-me"></i>') + '<b class="w-go"></b>';
-      const go = o.querySelector('.w-go');
-      let timer = 0, n = 240;
-      const step = () => { n = n <= 92 ? 240 : Math.max(92, n - (n > 140 ? 9 : 4)); go.textContent = words(n); go.classList.toggle('near', n <= 100); timer = setTimeout(step, n === 92 ? 2600 : 260); };
-      go.textContent = words(92);
-      live(o, () => { o.classList.add('on'); n = 240; step(); }, () => { clearTimeout(timer); o.classList.remove('on'); go.textContent = words(92); });
-    }
-    // 3. Devices: one row at a time lights up, as if each watch were checked in turn
-    const di = document.querySelector('.cards img[src$="devices.webp"]');
-    if (di && motion) {
-      const o = onCover(di, 828, 1800);
-      const rows = [[785, 905], [905, 1015], [1015, 1127], [1127, 1237], [1237, 1375]];
-      const hl = document.createElement('i'); hl.className = 'd-hl'; o.appendChild(hl);
-      let k = -1, timer = 0;
-      const step = () => { k = (k + 1) % rows.length; const [a, b] = rows[k]; Object.assign(hl.style, { top: a / 1800 * 100 + '%', height: (b - a) / 1800 * 100 + '%' }); hl.classList.add('on'); timer = setTimeout(step, 1500); };
-      live(o, step, () => { clearTimeout(timer); hl.classList.remove('on'); });
-    }
-    // the card row moves on by itself where it does not fit the screen
-    const row = document.querySelector('.cards');
-    if (row && motion) {
-      let t = 0, held = 0, seen = false;
-      const items = [...row.querySelectorAll('.c')];
-      const tick = () => {
-        if (!seen || document.hidden || Date.now() < held || row.scrollWidth <= row.clientWidth + 4) return;
-        const x = row.scrollLeft, w = items[0].getBoundingClientRect().width + 20;
-        const nx = x >= row.scrollWidth - row.clientWidth - 4 ? 0 : x + w;
-        row.scrollTo({ left: nx, behavior: 'smooth' });
-      };
-      ['pointerdown', 'touchstart', 'wheel'].forEach(e => row.addEventListener(e, () => { held = Date.now() + 8000; }, { passive: true }));
-      new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); clearInterval(t); if (seen) t = setInterval(tick, 4200); }, { threshold: .5 }).observe(row);
-    }
-  })();
-
-  // ---------- numbers build as their panel arrives (time-based, once; with less motion they simply stand) ----------
-  const reduce = !mo;
-  if (mo) {
-    const once = (el, fn, th = .6) => { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: th }); io.observe(el); };
-    const tween = (ms, fn, done) => { let t0 = 0; const st = ts => { if (!t0) t0 = ts; const k = Math.min(1, (ts - t0) / ms); fn(1 - Math.pow(1 - k, 4)); if (k < 1) requestAnimationFrame(st); else if (done) done(); }; requestAnimationFrame(st); };
-    // a figure counts up to itself: 4:38 as a time, 11.57 with its decimals, 124/77 as a pair
-    document.querySelectorAll('.pn-n .ct').forEach(el => {
-      const txt = el.textContent.trim(), m = txt.match(/^(\d+)(?:([:.,\/])(\d+))?$/);
-      if (!m) return;
-      const sep = m[2], a = +m[1], b = m[3];
-      const fmt = sep === ':' ? k => { const n = Math.round((a * 60 + +b) * k); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); }
-        : sep === '/' ? k => Math.round(a * k) + '/' + Math.round(+b * k)
-        : sep ? k => (parseFloat(a + '.' + b) * k).toFixed(b.length).replace('.', sep)
-        : k => String(Math.round(a * k));
-      // until it counts, the figure is not shown at all: a panel peeking in at the edge never reads "0"
-      const box = el.closest('.pn-n'); el.textContent = fmt(0); box.classList.add('pre');
-      once(el, () => setTimeout(() => { box.classList.remove('pre'); tween(1200, k => { el.textContent = fmt(k); }, () => { el.textContent = txt; }); }, 180),.9);
-    });
-    // body age: it starts at the calendar's age and each part takes its share off, row by row, down to 35.0
-    const age = document.querySelector('.pn.age');
-    if (age) {
-      const lab = age.querySelector('.pn-l'), num = age.querySelector('.ag'), rows = [...age.querySelectorAll('.led > div')], note = age.querySelector('.led-n');
-      const endLab = lab.textContent, endNum = num.textContent, sep = endNum.indexOf(',') > 0 ? ',' : '.';
-      const from = parseFloat(String(lab.dataset.from).replace(',', '.')), parts = [2.3, 6 / 12, 5 / 12, 2 / 12];
-      const f = x => x.toFixed(1).replace('.', sep);
-      age.querySelector('h3').setAttribute('aria-label', endLab + ' ' + endNum + ' ' + age.querySelector('.pn-n small').textContent);
-      lab.textContent = lab.dataset.cal; num.textContent = f(from);
-      once(num, () => {
-        let at = 650, x = from;
-        parts.forEach((p, i) => { const a0 = x, a1 = x - p; x = a1; setTimeout(() => { rows[i].classList.add('on'); tween(520, k => { num.textContent = f(a0 + (a1 - a0) * k); }); }, at); at += 640; });
-        setTimeout(() => { lab.classList.add('sw'); setTimeout(() => { lab.textContent = endLab; lab.classList.remove('sw'); }, 230); num.textContent = endNum; rows[4].classList.add('on'); if (note) note.classList.add('on'); }, at + 120);
-      }, 1);
-    }
-    // every other ledger: its rows land one after another
-    document.querySelectorAll('.led.sq').forEach(led => { if (led.closest('.age')) return; const rows = [...led.children]; once(led, () => rows.forEach((r, i) => setTimeout(() => r.classList.add('on'), 250 + i * 320)), .5); });
-  }
-
-  // ---------- New in this release, the app's own closing film: each area in turn, its changes arriving one under another ----------
-  (() => {
-    const G = {
-      bolt: '<path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z"/>',
-      ring: '<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="3"/>',
-      heart: '<path d="M10 16.2s-6.2-3.7-6.2-8.3A3.3 3.3 0 0 1 10 6.1a3.3 3.3 0 0 1 6.2 1.8c0 4.6-6.2 8.3-6.2 8.3z"/>',
-      clock: '<circle cx="10" cy="10" r="7"/><path d="M10 6v4.2l2.8 1.8"/>',
-      sun: '<path d="M3 14.5h14M6.5 14.5a3.5 3.5 0 0 1 7 0M10 5.5v2M4.6 8.6l1.4 1.4M15.4 8.6 14 10"/>',
-      moon: '<path d="M15.5 12.4A6.2 6.2 0 0 1 7.6 4.5a6.2 6.2 0 1 0 7.9 7.9z"/>',
-      run: '<circle cx="12.3" cy="3.8" r="1.5"/><path d="m6.2 9.1 2.6-2.4 3.4.7 1.6 2.7 2.3.6M9.6 7.2l-1.5 4.6 3.1 1.9-.6 3.9M8.1 11.8 6.6 15l-3 .3"/>',
-      gauge: '<path d="M3.5 14a6.5 6.5 0 1 1 13 0"/><path d="m10 14 3.2-4.1"/>',
-      pause: '<circle cx="10" cy="10" r="7"/><path d="M8.3 7.5v5M11.7 7.5v5"/>',
-      map: '<path d="m3 5.2 4.6-1.9 4.8 1.9L17 3.3v11.5l-4.6 1.9-4.8-1.9L3 16.7zM7.6 3.3v11.5M12.4 5.2v11.5"/>',
-      loop: '<path d="M6.5 15.5a4 4 0 0 1 0-8h7a2.5 2.5 0 0 0 0-5"/><circle cx="6.5" cy="15.5" r="1.2"/><path d="m11.5 5 2-2.5-2-2"/>',
-      shoe: '<path d="M3 11.5c2 .2 3.6-.4 4.6-2l1.2-1.8 1.7 1.4c1.6 1.2 3.4 1.8 5 2.1.9.2 1.5.9 1.5 1.8V14H3z"/><path d="M3 16.5h14"/>',
-      compass: '<circle cx="10" cy="10" r="7"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/>',
-      mic: '<rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.8 10a5.2 5.2 0 0 0 10.4 0M10 15.2v2.5"/>',
-      sync: '<path d="M15.6 8.2A5.8 5.8 0 0 0 5 6.6M4.4 11.8A5.8 5.8 0 0 0 15 13.4"/><path d="M4.6 3.4v3.4H8M15.4 16.6v-3.4H12"/>',
-      frame: '<path d="M3.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2M13 3.5h2A1.5 1.5 0 0 1 16.5 5v2M16.5 13v2a1.5 1.5 0 0 1-1.5 1.5h-2M7 16.5H5A1.5 1.5 0 0 1 3.5 15v-2"/><circle cx="10" cy="10" r="2.3"/>',
-      globe: '<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 2.8 4.4 2.8 7S12 15 10 17c-2-2-2.8-4.4-2.8-7S8 5 10 3z"/>',
-      palette: '<path d="M10 3a7 7 0 1 0 0 14c1 0 1.4-.8 1-1.6-.5-1 .1-2.1 1.2-2.1H14a3 3 0 0 0 3-3C17 6.1 13.9 3 10 3z"/><circle cx="6.8" cy="9.2" r=".9"/><circle cx="9.5" cy="6.4" r=".9"/><circle cx="13" cy="7.4" r=".9"/>',
-      drag: '<path d="M7.5 10.5V5a1.5 1.5 0 0 1 3 0v4.5l3.6.8a1.8 1.8 0 0 1 1.4 2l-.6 3.7H8.6L5.6 12a1.4 1.4 0 0 1 1.9-1.5z"/>',
-      plane: '<path d="M17 10c0-.8-.7-1.3-1.5-1.3h-3.6L8.6 3H6.8l1.9 5.7H5.1L3.8 7H2.5l.9 3-.9 3h1.3l1.3-1.7h3.6L6.8 17h1.8l3.3-5.7h3.6c.8 0 1.5-.5 1.5-1.3z"/>',
-      pin: '<circle cx="10" cy="6" r="3"/><path d="M10 9v8.5"/>',
-      flame: '<path d="M10 17.5c3 0 5-2.1 5-5 0-3.4-2.7-5-3.6-8.5-1.9 1.4-2.6 3.3-2.4 5.4C8 8.7 7.3 7.6 7.2 6.4 5.9 7.9 5 10 5 12.5c0 2.9 2 5 5 5z"/>',
-      battery: '<rect x="2.5" y="6" width="13" height="8" rx="2"/><path d="M17.5 8.6v2.8M5 8.5v3M7.5 8.5v3M10 8.5v3"/>',
-      switch: '<rect x="3" y="3.5" width="14" height="5.5" rx="2.75"/><circle cx="14.2" cy="6.25" r="1.3"/><rect x="3" y="11" width="14" height="5.5" rx="2.75"/><circle cx="5.8" cy="13.75" r="1.3"/>',
-      grid: '<rect x="3.5" y="3.5" width="5" height="5" rx="1.3"/><rect x="11.5" y="3.5" width="5" height="5" rx="1.3"/><rect x="3.5" y="11.5" width="5" height="5" rx="1.3"/><rect x="11.5" y="11.5" width="5" height="5" rx="1.3"/>',
-      star: '<path d="m10 2.8 2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L2.8 8l5-.6z"/>',
-      copy: '<rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/>',
-      hike: '<circle cx="11" cy="3.8" r="1.5"/><path d="m8.3 17.2 1.6-5.4 2.3 2v3.4M9.9 11.8l.9-4.4-2.6 1.3-.8 2.6M10.8 7.4l1.6 2.3 2.1.6M15 8.5v9"/>',
-      book: '<path d="M10 5.5C8.4 4.2 6 3.8 3.5 4v11.2c2.5-.2 4.9.2 6.5 1.5 1.6-1.3 4-1.7 6.5-1.5V4c-2.5-.2-4.9.2-6.5 1.5zM10 5.5v11.2"/>'
-    };
-    document.querySelectorAll('.mk[data-g]').forEach(m => { m.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true">' + (G[m.dataset.g] || '') + '</svg>'; });
-    const st = document.querySelector('.st.all');
-    if (!st) return;
-    const ars = [...st.querySelectorAll('.ar')], ct = st.querySelector('.ct b'), box = st.querySelector('.areas');
-    let k = 0;
-    const fitH = () => { const h = Math.max(...ars.map(a => a.offsetHeight)); ars.forEach(a => a.style.minHeight = h + 'px'); box.style.minHeight = h + 'px'; };
-    const depth = () => ars.forEach((a, i) => { a.dataset.d = (i - k + ars.length) % ars.length; });
-    fitH(); depth(); addEventListener('resize', fitH);
-    if (reduce || !('IntersectionObserver' in window)) return;
-    let timer = 0, seen = false;
-    // the front card drops away, the deck steps forward, and the new front's rows arrive one under another
-    const show = n => {
-      const out = ars[k]; out.classList.remove('on'); out.classList.add('gone');
-      k = n % ars.length; ct.textContent = k + 1;
-      ars.forEach((a, i) => { if (a !== out) a.dataset.d = (i - k + ars.length) % ars.length; });
-      setTimeout(() => { out.classList.remove('gone'); out.style.transition = 'none'; out.dataset.d = ars.length - 1; void out.offsetWidth; out.style.transition = ''; }, 600);
-      setTimeout(() => ars[k].classList.add('on'), 380);
-    };
-    const go = () => { if (!timer) timer = setInterval(() => show(k + 1), 3200); };
-    const halt = () => { clearInterval(timer); timer = 0; };
-    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; seen && !document.hidden ? go() : halt(); }), { threshold: .3 }).observe(st);
-    document.addEventListener('visibilitychange', () => { document.hidden ? halt() : seen && go(); });
-  })();
-
-  // ---------- New in 3.4: small widgets that shuffle, one at a time, while the section is in view ----------
-  const wgs = document.querySelector('.wgs');
-  if (wgs && !reduce && 'IntersectionObserver' in window) {
-    const rollNext = box => { const sp = [...box.children], i = sp.findIndex(x => x.classList.contains('on')), n = (i + 1) % sp.length; sp.forEach(x => x.classList.remove('up')); sp[i].classList.replace('on', 'up'); sp[n].classList.add('on'); setTimeout(() => sp[i].classList.remove('up'), 750); };
-    const effV = [8, 5, 9, 7], dayOrder = [2, 3, 0, 4, 1, 6, 2];
-    let effI = 0, dayI = 0;
-    const steps = {
-      cam: w => w.querySelector('.cam').classList.toggle('b'),
-      eff: w => { effI = (effI + 1) % effV.length; const v = effV[effI], st = w.querySelector('.eff'), b = st.querySelector('[data-v]'); st.style.setProperty('--v', v); let from = +b.textContent, t0 = 0; const tick = ts => { if (!t0) t0 = ts; const p = Math.min(1, (ts - t0) / 600); b.textContent = Math.round(from + (v - from) * p); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); },
-      trd: w => { w.querySelectorAll('.trd .sw').forEach(rollSw); const ls = w.querySelectorAll('.ln'), ds = w.querySelectorAll('.dt'); const k = ls[0].classList.contains('on') ? 1 : 0; ls.forEach((l, i) => l.classList.toggle('on', i === k)); ds.forEach((d, i) => d.classList.toggle('on', i === k)); },
-      dev: w => rollNext(w.querySelector('.roll')),
-      day: w => { dayI = (dayI + 1) % dayOrder.length; w.querySelectorAll('.pick span').forEach((c, i) => c.classList.toggle('on', i === dayOrder[dayI])); },
-      fg: w => rollNext(w.querySelector('.roll'))
-    };
-    function rollSw(box) { const sp = [...box.children]; const i = sp.findIndex(x => x.classList.contains('on')); sp[i].classList.remove('on'); sp[(i + 1) % sp.length].classList.add('on'); }
-    const tiles = [...wgs.querySelectorAll('.wg')].filter(t => steps[t.dataset.w]);
-    let timer = 0, last = [];
-    const beat = () => {
-      const pool = tiles.filter(t => !last.includes(t));
-      const t = pool[Math.floor(Math.random() * pool.length)];
-      last = [t, ...last].slice(0, 2);
-      steps[t.dataset.w](t);
-    };
-    const start = () => { if (!timer) { beat(); timer = setInterval(beat, 1500); } };
-    const stop = () => { clearInterval(timer); timer = 0; };
-    let seen = false;
-    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; seen && !document.hidden ? start() : stop(); }), { threshold: .25 }).observe(wgs);
-    document.addEventListener('visibilitychange', () => { document.hidden ? stop() : seen && start(); });
-  }
-
-
-  // ---------- the formula phone: a tap on ƒx, then the app's own open sequence (WorkoutFigureTile.playOpen) ----------
-  const FX = {"en":{"dy":0,"bar":[41,508,334,517],"num":[111,457,266,501],"den":[139,527,238,571],"eq":[359,503,397,533],"ans":[421,489,583,537],"pill":[64,734,764,794],"disc":[729,388,788,448],"bg":[246,244,240],"barColor":[97,95,91]},"hu":{"dy":28,"bar":[41,536,420,545],"num":[154,485,309,529],"den":[182,555,282,599],"eq":[444,531,483,561],"ans":[507,518,669,574],"pill":[64,762,764,822],"disc":[729,416,788,476],"bg":[246,244,240],"barColor":[95,93,89]},"de":{"dy":22,"bar":[41,531,386,540],"num":[137,479,292,523],"den":[165,549,265,593],"eq":[410,525,448,554],"ans":[473,511,634,568],"pill":[64,756,764,815],"disc":[729,410,788,470],"bg":[246,244,240],"barColor":[115,113,109]}};
-  const fxImg = document.querySelector('.steps img[src$="formula.webp"]');
-  let fxPlay = null;
-  if (fxImg && !reduce) {
-    const lang = (document.documentElement.lang || 'en').slice(0, 2), b = FX[lang] || FX.en, dy = b.dy;
-    const W = 828, H = 1800, o = document.createElement('div');
-    o.className = 'fxo'; o.setAttribute('aria-hidden', 'true');
-    const scr = fxImg.parentNode;
-    const fit = () => { const w = scr.clientWidth, h = scr.clientHeight, k = Math.max(w / W, h / H); Object.assign(o.style, { left: (w - W * k) / 2 + 'px', top: '0px', width: W * k + 'px', height: H * k + 'px' }); };
-    new ResizeObserver(fit).observe(scr);
-    const put = (el, x0, y0, x1, y1) => { Object.assign(el.style, { left: x0 / W * 100 + '%', top: y0 / H * 100 + '%', width: (x1 - x0) / W * 100 + '%', height: (y1 - y0) / H * 100 + '%' }); o.appendChild(el); return el; };
-    const div = (cls) => { const d = document.createElement('div'); d.className = cls; return d; };
-    const spr = (k, box) => { const i = new Image(); i.src = `h/fx/${lang}-${k}.webp`; i.alt = ''; const d = div('s-' + k); d.appendChild(i); return put(d, ...(box || b[k])); };
-    const patch = put(div('patch'), 26, 440 + dy, 724, 602 + dy); patch.style.background = `rgb(${b.bg})`;
-    const offDisc = put(div('off-disc'), b.disc[0] + 2, b.disc[1] + 2, b.disc[2] - 2, b.disc[3] - 2); offDisc.textContent = 'ƒx';
-    const onDisc = spr('disc');
-    // closed: the answer sits as the tile's figure, the pill under it
-    const ah = b.ans[3] - b.ans[1], aw = b.ans[2] - b.ans[0], fy = 467 + dy;
-    const fig = spr('ans', [40, fy - ah / 2, 40 + aw, fy + ah / 2]);
-    const ph = b.pill[3] - b.pill[1], py = 522 + dy;
-    const pill = spr('pill', [b.pill[0], py - ph / 2, b.pill[2], py + ph / 2]);
-    const bar = spr('bar');
-    const bc = (b.bar[0] + b.bar[2]) / 2, bm = (b.bar[1] + b.bar[3]) / 2;
-    const wordTop = put(div('word'), b.bar[0] - 40, b.num[1], b.bar[2] + 40, b.num[3]); wordTop.textContent = ({en:'Metres a minute',hu:'Méter percenként',de:'Meter pro Minute'})[lang];
-    const wordBot = put(div('word'), b.bar[0] - 40, b.den[1], b.bar[2] + 40, b.den[3]); wordBot.textContent = ({en:'Beats a minute',hu:'Szívverés percenként',de:'Schläge pro Minute'})[lang];
-    const num = spr('num'), den = spr('den'), eq = spr('eq'), ans = spr('ans');
-    const dc = [(b.disc[0] + b.disc[2]) / 2, (b.disc[1] + b.disc[3]) / 2];
-    const tap = put(div('tap'), dc[0] - 44, dc[1] - 44, dc[0] + 44, dc[1] + 44);
-    scr.appendChild(o); fit();
-    const set = (el, op, tf) => { el.style.opacity = op; el.style.transform = tf || ''; };
-    const sx = (b.bar[2] - b.bar[0]) / (b.pill[2] - b.pill[0]), sy = (b.bar[3] - b.bar[1]) / ph;
-    const pillToBar = `translate(${(bc - (b.pill[0] + b.pill[2]) / 2) / (b.pill[2] - b.pill[0]) * 100}%, ${(bm - py) / ph * 100}%) scale(${sx}, ${sy})`;
-    const closed = () => {
-      o.style.transition = 'none'; o.style.opacity = 1;
-      o.querySelectorAll('*').forEach(e => e.style.transition = 'none');
-      set(onDisc, 0); set(fig, 1); set(pill, 1); set(bar, 0); set(wordTop, 0, 'translateY(-25%)'); set(wordBot, 0, 'translateY(25%)');
-      set(num, 0, 'translateY(35%)'); set(den, 0, 'translateY(-35%)'); set(eq, 0); set(ans, 0, 'translateY(12%)');
-      void o.offsetWidth; o.style.transition = ''; o.querySelectorAll('*').forEach(e => e.style.transition = '');
-    };
-    closed();
-    let ts = [];
-    const at = (t, f) => ts.push(setTimeout(f, t * 1000));
-    fxPlay = () => new Promise(done => {
-      ts.forEach(clearTimeout); ts = []; closed();
-      at(.05, () => { tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); });
-      at(.15, () => set(onDisc, 1));
-      at(.35, () => set(fig, 0, 'translateY(-14%)'));
-      at(.55, () => { pill.style.transition = 'transform .5s cubic-bezier(.3,.9,.3,1), opacity .2s linear .32s'; set(pill, 0, pillToBar); bar.style.transition = 'opacity .2s linear .3s'; set(bar, 1); });
-      at(1.1, () => { set(wordTop, 1); set(wordBot, 1); });
-      at(1.7, () => { wordTop.style.transition = 'opacity .18s'; set(wordTop, 0); num.style.transitionDelay = '.18s'; set(num, 1); });
-      at(2.3, () => { wordBot.style.transition = 'opacity .18s'; set(wordBot, 0); den.style.transitionDelay = '.18s'; set(den, 1); });
-      at(2.9, () => { set(eq, 1); ans.style.transition = 'opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1)'; set(ans, 1); });
-      at(3.6, () => { o.style.opacity = 0; done(); }); // the capture underneath is this same open state, pixel for pixel
-    });
-  }
-  const calc = document.querySelector('.calc');
-  if (calc) {
-    // 149 beats as a heart trace, 10 units each; the route as a drawn line with the dot at its head
-    const bs = calc.querySelector('.beats'), beats = [];
-    for (let i = 0; i < 149; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', 5 + Math.floor(i / 5) * 10); c.setAttribute('cy', 5 + (i % 5) * 10); c.setAttribute('r', 2.7); bs.appendChild(c); beats.push(c); }
-    let lit = -1;
-    const beat = k => { if (k === lit) return; beats.forEach((c, i) => c.classList.toggle('on', i < k)); lit = k; };
-    const rt = calc.querySelector('.rt'), rtLen = rt.getTotalLength(), dot = calc.querySelector('.dot');
-    const route = p => { rt.setAttribute('stroke-dashoffset', 1 - p); const pt = rt.getPointAtLength(rtLen * p); dot.style.left = pt.x / 600 * 100 + '%'; dot.style.top = pt.y / 44 * 100 + '%'; };
-    const n = k => calc.querySelector('[data-n="' + k + '"]');
-    const nm = n('m'), nb = n('b'), nc = n('c');
-    const set = p => { calc.style.setProperty('--p', p); route(p); beat(Math.floor(p * 149 + 1e-6)); nm.textContent = Math.round(p * 196); nb.textContent = Math.floor(p * 149 + 1e-6); nc.textContent = p >= 1 ? '1:00' : '0:' + String(Math.floor(p * 60)).padStart(2, '0'); };
-    let timers = [];
-    const play = () => {
-      timers.forEach(clearTimeout); timers = [];
-      calc.classList.remove('solve', 'done'); set(0);
-      let t0 = 0; const D = 3400;
-      const tick = ts => { if (!t0) t0 = ts; const p = Math.min(1, (ts - t0) / D); set(p); if (p < 1) requestAnimationFrame(tick); else { timers.push(setTimeout(() => calc.classList.add('solve'), 250)); timers.push(setTimeout(() => calc.classList.add('done'), 1900)); } };
-      requestAnimationFrame(tick);
-    };
-    calc.querySelector('.again').addEventListener('click', () => { if (fxPlay) { calc.classList.remove('solve', 'done'); set(0); fxPlay().then(play); } else play(); });
-    if (reduce || !('IntersectionObserver' in window)) { set(1); calc.classList.add('done'); }
-    else {
-      calc.classList.add('anim'); set(0);
-      let phoneDone = fxPlay ? null : Promise.resolve();
-      const step3 = calc.closest('.step');
-      const io3 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io3.disconnect(); phoneDone = phoneDone || new Promise(r => setTimeout(() => fxPlay().then(r), 500)); } }, { threshold: .45 });
-      if (fxPlay) io3.observe(step3.querySelector('.ph'));
-      const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); phoneDone = phoneDone || new Promise(r => setTimeout(() => fxPlay().then(r), 300)); phoneDone.then(() => setTimeout(play, 250)); } }, { threshold: .6 });
-      io2.observe(calc);
-    }
-  }
-})();
-</script>
-<script>(function(){var d=document,r=d.documentElement,b=[].slice.call(d.querySelectorAll('[data-look]')),K='aera-lang';
-var mq=matchMedia('(prefers-color-scheme: dark)');
-function tc(){var k=r.dataset.theme==='dark'||(!r.dataset.theme&&mq.matches);[].slice.call(d.querySelectorAll('meta[name="theme-color"]')).forEach(function(m){m.parentNode.removeChild(m)});var m=d.createElement('meta');m.name='theme-color';m.content=k?'#000000':'#f5f5f3';d.head.appendChild(m)}
-try{mq.addEventListener('change',tc)}catch(e){}
-function set(v){if(v==='light'||v==='dark')r.dataset.theme=v;else delete r.dataset.theme;tc();b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.look===(v==='light'||v==='dark'?v:'auto')))})}
-var s=null;try{s=localStorage.getItem('aera-look')}catch(e){}set(s);
-b.forEach(function(x){x.addEventListener('click',function(ev){var go=function(){set(x.dataset.look)};try{localStorage.setItem('aera-look',x.dataset.look)}catch(e){}if(d.startViewTransition&&r.classList.contains('mo')){r.style.setProperty('--lx',ev.clientX+'px');r.style.setProperty('--ly',ev.clientY+'px');r.classList.add('vt-look');var t=d.startViewTransition(go);t.finished.then(function(){r.classList.remove('vt-look')},function(){r.classList.remove('vt-look')})}else go()})});
-if(r.classList.contains('mo')){try{var split=function(el){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.nodeValue.split(/( +|\n+)/).forEach(function(w){if(!w)return;if(/^[ \n]+$/.test(w)){f.appendChild(d.createTextNode(' '));return}var o=d.createElement('span'),k=d.createElement('i');o.className='kw';k.textContent=w;k.style.setProperty('--i',i++);o.appendChild(k);f.appendChild(o)});n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='SUP'&&c.tagName!=='BR')walk(c)})})(el)};[].forEach.call(d.querySelectorAll('.page-head h1,.site-get h2'),function(e){e.classList.add('kin')});[].forEach.call(d.querySelectorAll('.page-head .eyebrow,.page-head .lede,.page-head .meta'),function(e,i){e.classList.add('rv');e.style.setProperty('--d',(120+i*90)+'ms')});[].forEach.call(d.querySelectorAll('.kin'),split);var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});void r.offsetWidth;[].forEach.call(d.querySelectorAll('.kin,.rv'),function(e){io.observe(e)});r.classList.add('mo-ok')}catch(e){r.classList.remove('mo')}}
-d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lsw]');if(a){try{localStorage.setItem(K,a.getAttribute('data-lsw'))}catch(x){}}});
-d.addEventListener('touchstart',function(){},{passive:true});
-var w=d.querySelector('.lsw');if(!w)return;
-var l;try{l=localStorage.getItem(K)}catch(x){}
-var H={hu:['Magyarul is olvashatod.','Magyar','Bez\u00e1r\u00e1s'],de:['Gibt es auch auf Deutsch.','Deutsch','Schlie\u00dfen']},HK='aera-lang-hint';
-try{var nv=(navigator.languages||[navigator.language||''])[0].slice(0,2).toLowerCase(),seen=localStorage.getItem(HK),to=w.querySelector('[data-lsw="'+nv+'"]');
-if(!l&&!seen&&H[nv]&&r.lang==='en'&&to&&w.getAttribute('data-hint')!=='0')setTimeout(function(){var c=d.createElement('div');c.className='lsw-hint';c.setAttribute('role','region');c.setAttribute('aria-label',H[nv][1]);c.setAttribute('lang',nv);
-c.innerHTML='<span></span><a data-lsw="'+nv+'" hreflang="'+nv+'"></a><button type="button">\u00d7</button>';
-c.firstChild.textContent=H[nv][0];c.children[1].textContent=H[nv][1];c.children[1].href=to.getAttribute('href');c.lastChild.setAttribute('aria-label',H[nv][2]);
-c.lastChild.onclick=function(){try{localStorage.setItem(HK,'1')}catch(x){}c.classList.add('out');setTimeout(function(){c.remove()},320)};d.body.appendChild(c)},1200)}catch(x){}
-if(w.getAttribute('data-alt')!=='0')return;
-var home={hu:'/hu.html',de:'/de.html'}[l];if(!home||r.lang===l)return;
-[].forEach.call(d.querySelectorAll('a[href]'),function(a){if(a.closest('.lsw,.sf-langs'))return;
-var u=new URL(a.href,location.href);if(u.origin===location.origin&&(u.pathname==='/'||u.pathname==='/index.html'))a.setAttribute('href',home+u.hash)})})();</script>
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/hu.html">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/de.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/">
+<link rel="alternate" type="application/atom+xml" title="Aera · Újdonságok" href="https://aerahealth.app/updates/hu.xml">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://aerahealth.app/#app","name":"Aera","alternateName":"Aera: Biological Age & HRV","applicationCategory":"HealthApplication","operatingSystem":"iOS 26 or later, optional watchOS 26 or later","inLanguage":["en","hu","de","es","fr","it","ja","pt-BR","pt-PT","zh-Hant"],"url":"https://aerahealth.app/","downloadUrl":"https://apps.apple.com/app/id6762456252","installUrl":"https://apps.apple.com/app/id6762456252","sameAs":"https://apps.apple.com/app/id6762456252","description":"Az Aera az Egészség appban tárolt előzményekhez méri az alvásodat, a HRV-det és a mozgásodat. Nézd meg a becsült testkorodat, és játszd vissza a GPS-szel rögzített edzéseidet 3D-ben. Ingyen elkezdheted.","featureList":["Életjelek","HRV","Alvásigény","Regenerálódás","Mozgás","Egyéni rekordok","Testkor","Flyover"],"image":"https://aerahealth.app/assets/icon.png","screenshot":["https://aerahealth.app/assets/screens/hu/vitals.webp","https://aerahealth.app/assets/screens/hu/age.webp","https://aerahealth.app/assets/screens/hu/sleep-room.webp","https://aerahealth.app/assets/screens/hu/recovery.webp","https://aerahealth.app/assets/screens/hu/movement.webp","https://aerahealth.app/assets/screens/hu/mile.webp","https://aerahealth.app/assets/screens/hu/heart.webp","https://aerahealth.app/assets/screens/hu/learn.webp","https://aerahealth.app/assets/screens/hu/sleep.webp","https://aerahealth.app/assets/screens/hu/export.webp"],"softwareHelp":{"@type":"WebPage","url":"https://aerahealth.app/sugo.html"},"releaseNotes":"https://aerahealth.app/ujdonsagok.html","subjectOf":{"@id":"https://aerahealth.app/film/hu/#story"},"author":{"@id":"https://aerahealth.app/#maker"},"publisher":{"@id":"https://aerahealth.app/#org"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://apps.apple.com/app/id6762456252"}},{"@type":"Person","@id":"https://aerahealth.app/#maker","name":"Gergő Varga","url":"https://aerahealth.app/press/#facts"},{"@type":"Organization","@id":"https://aerahealth.app/#org","name":"Aera","url":"https://aerahealth.app/","logo":"https://aerahealth.app/assets/icon.png","email":"hello@aerahealth.app","founder":{"@id":"https://aerahealth.app/#maker"},"sameAs":["https://www.youtube.com/@aerahealthapp"]},{"@type":"WebSite","@id":"https://aerahealth.app/#site","name":"Aera","url":"https://aerahealth.app/","inLanguage":["en","hu","de","es","fr","it","ja","pt-BR","pt-PT","zh-Hant"],"publisher":{"@id":"https://aerahealth.app/#org"}},{"@type":"WebPage","@id":"https://aerahealth.app/hu.html#webpage","url":"https://aerahealth.app/hu.html","inLanguage":"hu","name":"Aera iPhone-ra · Alvás, HRV, testkor és 3D-s Flyover","description":"Az Aera az Egészség appban tárolt előzményekhez méri az alvásodat, a HRV-det és a mozgásodat. Nézd meg a becsült testkorodat, és játszd vissza a GPS-szel rögzített edzéseidet 3D-ben. Ingyen elkezdheted.","mainEntity":{"@id":"https://aerahealth.app/#app"},"isPartOf":{"@id":"https://aerahealth.app/#site"},"hasPart":{"@id":"https://aerahealth.app/hu.html#faq"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://aerahealth.app/assets/og-hu.jpg","width":1200,"height":630}},{"@type":"FAQPage","@id":"https://aerahealth.app/hu.html#faq","inLanguage":"hu","about":{"@id":"https://aerahealth.app/#app"},"isPartOf":{"@id":"https://aerahealth.app/#site"},"mainEntity":[{"@type":"Question","url":"https://aerahealth.app/hu.html#what-is-aera","name":"Mi az Aera?","acceptedAnswer":{"@type":"Answer","text":"Az Aera egy egészség- és fitneszapp iPhone-ra. Az alvásodat, a szíved működését és a mozgásodat az Egészség appban tárolt korábbi adataidhoz hasonlítja. Koppints egy értékre, és látod, miből áll össze. A GPS-szel rögzített útvonaladat 3D-ben is visszanézheted. Az Aerához iOS 26 vagy újabb rendszer kell."}},{"@type":"Question","url":"https://aerahealth.app/hu.html#apple-watch","name":"Kell hozzá Apple Watch?","acceptedAnswer":{"@type":"Answer","text":"Nem. Az Aera az iPhone-odon lévő Egészség appból olvas. Kezdheted a lépéseiddel és az edzéseiddel. A pulzusodat és az alvásodat egy kompatibilis óra, gyűrű vagy app is rögzítheti. Az ezekre épülő értékek akkor jelennek meg, ha már van hozzájuk adat."}},{"@type":"Question","url":"https://aerahealth.app/hu.html#free","name":"Mi ingyenes?","acceptedAnswer":{"@type":"Answer","text":"Ingyen láthatod az elmúlt 30 nap pontszámait és a mostani testkorodat, és öt útvonalat menthetsz. Ha most telepíted az Aerát, a Flyoverben a legutóbbi útvonalas edzésedet nézheted vissza. Ha eddig az utolsó hét nap Flyovereihez fértél hozzá, ez így is marad. A Premiummal eléred a teljes előzményedet, a régebbi Flyovereket és a testkorod alakulását is."}},{"@type":"Question","url":"https://aerahealth.app/hu.html#recovery-score","name":"Mi alapján méri az Aera a regenerálódást?","acceptedAnswer":{"@type":"Answer","text":"Az Aera az éjszakai szívadataidat, köztük a HRV-t és a nyugalmi pulzust, a korábbi értékeidhez hasonlítja. Az alváspontszám azt mutatja, hogyan telt az éjszakád. Ezért a két pontszám eltérhet."}},{"@type":"Question","url":"https://aerahealth.app/hu.html#body-age","name":"Hogyan becsüli meg az Aera a testkoromat?","acceptedAnswer":{"@type":"Answer","text":"Az Aera az erőnlétedet, az aktivitásodat, a nyugalmi pulzusodat és az alvásodat kutatásokban közzétett népességi adatokhoz hasonlítja. Látod, melyik tényező mennyit számít. A testkor tájékoztató becslés, orvosi vizsgálatot nem helyettesít."}},{"@type":"Question","url":"https://aerahealth.app/hu.html#health-data","name":"Hová kerülnek az adataim?","acceptedAnswer":{"@type":"Answer","text":"Az Aera a pontszámokat az iPhone-odon számolja ki. Te döntöd el, mit olvashat az Egészség appból, és mit exportálsz vagy osztasz meg. Fiók nélkül használhatod."}}]}]}</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4fc0403d67364f1ab92526387bdd0b81"}'></script>
+<link rel="preload" href="assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<script defer src="assets/home/shell.js"></script>
+<script defer src="assets/home/site.js"></script>
+<link rel="stylesheet" href="assets/home/shell.css">
+<link rel="stylesheet" href="assets/home/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#body">Ugrás a tartalomra</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="Főmenü"><a href="#body">Az appban</a><a href="/learn/hu/">Tudástár</a><a href="/ujdonsagok.html">Újdonságok</a><a href="/otletek.html">Ötletek</a><a href="/sugo.html">Súgó</a><div class="sky" role="group" aria-label="Megjelenés"><button type="button" aria-label="Hajnal" title="Hajnal" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Nappal" title="Nappal" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Éjjel" title="Éjjel" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="Nyelv · HU"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>HU</span></summary><div><a lang="en" hreflang="en" href="/">English</a><a lang="de" hreflang="de" href="/de.html">Deutsch</a><a lang="es" hreflang="es" href="/es.html">Español</a><a lang="fr" hreflang="fr" href="/fr.html">Français</a><a lang="it" hreflang="it" href="/it.html">Italiano</a><a lang="ja" hreflang="ja" href="/ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/hu/">Letöltés <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="Menü" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/night.webp"><source data-morning media="not all" srcset="assets/home/morning.webp"><img class="valley" alt="" src="assets/home/day.webp" width="1774" height="887" fetchpriority="high"></picture>
+  <svg class="swifts" viewBox="0 0 148 76" aria-hidden="true">
+    <g transform="translate(60 15) rotate(-8)"><path d="M-21 -4Q-9 -5 0 2Q6 -8 19 -9Q8 -6 1 6L-1 6Q-8 -1 -21 -4Z"/></g>
+    <g transform="translate(112 31) scale(.66) rotate(9)"><path d="M-22 -8Q-8 -5 0 2Q10 -7 22 -6Q9 -3 1 6L-1 6Q-8 -2 -22 -8Z"/></g>
+    <g transform="translate(26 54) scale(.5) rotate(12)"><path d="M-22 -9Q-8 -6 0 2Q9 -8 23 -6Q10 -4 1 6L-1 6Q-8 -4 -22 -9Z"/></g>
+  </svg>
+  <div class="wrap opening">
+    <div class="intro">
+      <h1>Az Aera tudja, mi a<br> megszokott nálad.<span> És megmutatja, hogyan számol.</span></h1>
+      <p class="lead">Érthető szavak arról, amit az órád, a gyűrűd vagy az iPhone-od már rögzít. Minden szám megmutatja, hogyan jött ki és mennyire lehet bízni benne.</p>
+      <div class="start">
+        <a href="/get/hero/hu/"><img src="assets/home/store-hu.svg" width="153" height="51" alt="Letölthető az App Store-ból"></a>
+        <button type="button" class="tour" aria-controls="viewer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg>Bemutató</button>
+      </div>
+      <p class="fine"><span>Egészség · iOS 26+</span> <a href="#free">Ingyen elkezdheted. Fiók nélkül.</a></p>
+    </div>
+    <div class="first-look">
+      <div class="handset vitals-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/vitals-night.webp"><img class="screen" src="assets/screens/hu/vitals.webp" width="828" height="1800" fetchpriority="high" alt="Mind az öt érték stabil. A 71 ms-os szívritmus-változékonyság épp a megszokott 58–71 ms-os tartomány felső határán van."></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" fetchpriority="high">
+      </div>
+      <div class="handset age-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/age-night.webp"><img class="screen" src="assets/screens/hu/age.webp" width="828" height="1800" loading="lazy" decoding="async" alt="A virágon a becsült testkor 35 év és 11 hónap. A szívvel jelölt szirom négy hónapot von le a becslésből."></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+      <div class="peek" aria-hidden="true">
+        <span>Életjelek</span>
+        <small>Múlt éjszaka</small>
+        <strong>Minden stabil</strong>
+      </div>
+      <div class="detail-links" data-first="Életjelek" data-second="Testkor">
+        <button type="button" class="shuffle" title="Másik képernyőpár"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h2.5c5.5 0 7 12 13 12H22m-4-4 4 4-4 4M3 18h2.5c2.3 0 3.8-2 5.1-4.1m3-4.6C15 7.2 16.4 6 18.5 6H22m-4-4 4 4-4 4"/></svg><span>Keverés</span></button>
+        <a class="browse" href="/film/hu/"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" stroke="none" d="M6 4Q6 1.4 8.6 3l12 7.3q2.4 1.7 0 3.4L8.6 21Q6 22.6 6 20Z"/></svg>Az Aera egy percben</a>
+        <span class="sr" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="body">
+  <div class="wrap section pair">
+    <div class="story">
+      <h2 aria-live="polite">Normális a 71 ms?</h2>
+      <div class="explanation" aria-live="polite">
+        <p class="without-history">Ennyi volt múlt éjjel a szívritmus-változékonyság (HRV). Hasonlítsd össze az előző három hónappal.</p>
+        <p class="with-history">Itt igen. A korábbi éjszakák alapján 58–71 ms a megszokott tartomány. Az aranyszínű pont épp a felső határon van.</p>
+      </div>
+      <button class="compare get" aria-expanded="false" aria-controls="reading" type="button">
+        <span class="without-history" data-history="Mutasd a három hónapot" data-reset="A HRV alakulása">Mutasd a három hónapot</span>
+        <span class="with-history">Vissza az életjelekhez</span>
+        <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+      </button>
+      <a class="read" href="/learn/hu/how-aera-works-out-your-usual.html">Így határozza meg az Aera a tartományodat<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="read calculator" href="/tools/hrv-kalkulator.html">Számold ki a saját HRV-tartományodat<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <figure class="evidence" id="reading" data-motion>
+      <figcaption class="measure"><span>Minden stabil</span><small>Életjelek · Múlt éjszaka</small></figcaption>
+      <div class="lab">
+        <div class="pillars" role="group" aria-label="Éjszakai életjelek">
+          <button type="button" class="vital" aria-description="Szívritmus-változékonyság" aria-pressed="true" data-title="Normális a 71 ms?" data-note="Ennyi volt múlt éjjel a szívritmus-változékonyság (HRV). Hasonlítsd össze az előző három hónappal." data-article="/learn/hu/how-aera-works-out-your-usual.html" data-link="Így határozza meg az Aera a tartományodat">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M1 12h5l3-9 5 18 2.8-12 2.2 3h4"/></svg><span class="gauge"></span><span>HRV</span> <strong>71<small> ms</small></strong>
+          </button>
+          <button type="button" class="vital" aria-description="Nyugalmi pulzus" aria-pressed="false" data-title="Nyugalmi pulzus" data-note="Az 50-es nyugalmi pulzus a zöld sávba esik. A sáv határait az Aera a korábbi éjszakák adataiból számolja ki." data-article="/learn/hu/what-resting-heart-rate-says.html" data-link="A nyugalmi pulzusról">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 21C10.7 21 2 14 2 8a5.4 5.4 0 0 1 10-2.6A5.4 5.4 0 0 1 22 8c0 6-8.7 13-10 13Z"/></svg><span class="gauge"></span><span>Nyugalmi</span> <strong>50<small> bpm</small></strong>
+          </button>
+          <button type="button" class="vital" aria-pressed="false" data-title="Légzés" data-note="A percenkénti 15 légvétel itt megszokott. A zöld sávot a korábbi éjszakák adatai rajzolják ki." data-article="/learn/hu/breathing-rate-in-sleep.html" data-link="Légzés alvás közben">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M2 8h9a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M2 16h10a3 3 0 1 1-3 3"/></svg><span class="gauge"></span><span>Légzés</span> <strong>15<small> /min</small></strong>
+          </button>
+          <button type="button" class="vital" aria-description="Véroxigénszint" aria-pressed="false" data-title="Véroxigénszint" data-note="A 97% ennél a személynél a megszokott tartományba esik. A mérést a mozgás és az óra illeszkedése is befolyásolhatja." data-article="/learn/hu/blood-oxygen-what-the-numbers-mean.html" data-link="Mit jelent a véroxigénszint?">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg><span class="gauge"></span><span>Oxigén</span> <strong>97<small> %</small></strong>
+          </button>
+          <button type="button" class="vital" aria-description="Csuklóhőmérséklet" aria-pressed="false" data-title="Csuklóhőmérséklet" data-note="A csuklód hőmérséklete hasonló volt a korábbi éjszakákon mérthez." data-article="/learn/hu/wrist-temperature-explained.html" data-link="A csuklóhőmérsékletről">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M6 4a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM9 8v9M16 5h4m-4 4h3m-3 4h4"/><circle fill="currentColor" cx="9" cy="17" r="1.5"/></svg><span class="gauge"></span><span>Hőm.</span> <strong class="status">Szokásos</strong>
+          </button>
+        </div>
+        <div class="graph" aria-hidden="true">
+          <div class="stat"><strong>71<small> ms</small></strong><span>Megszokott tartomány<b>58–71 ms</b></span></div>
+          <div class="trace">
+            <svg viewBox="0 0 480 156" preserveAspectRatio="none">
+              <g>
+                <path class="samples" d="M4 28v69M43 32v79M82 46v42M121 26v66M160 35v74M199 45v63M238 37v47M277 32v52M316 21v71M355 53v45M394 37v80M433 40v56M472 20v58"/>
+                <path class="trend" pathLength="1" d="M4 60C22 62 32 65 43 65 S70 66 82 66 S108 60 121 60 S148 71 160 72 S187 78 199 78 S224 62 238 62 S264 59 277 59 S300 57 316 57 S340 72 355 72 S378 73 394 73 S419 73 433 70 Q454 65 472 20"/>
+              </g>
+            </svg>
+            <div class="scale"><span>71</span><span>58</span></div>
+          </div>
+          <div class="legend"><span>Heti átlagok</span><span>Múlt éjszaka</span></div>
+        </div>
+        <span class="band"></span>
+        <span class="pearl"></span>
+      </div>
+    </figure>
+    <p class="sample-note">A példában mintaadatok szerepelnek.</p>
+  </div>
+</section>
+
+<section id="inside" class="overnight" data-motion aria-label="Az appban">
+  <img class="evening" src="assets/home/night.webp" width="1774" height="887" loading="lazy" alt="">
+  <div class="wrap pair night-story">
+    <div class="story" id="sleep">
+      <h2>Ugyanannyi alvás. Más reggel.</h2>
+      <p>Szombaton és hétfőn is 7 óra 46 perc volt az alvásidő. Válts a két nap között. A regenerálódásba az éjszakai szívritmus és a légzés is beleszámít.</p>
+      <a class="read" href="/learn/hu/how-sleep-need-and-debt-work.html">Az alvásigényről<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="read" href="/learn/hu/how-aera-works-out-your-recovery-score.html">Így méri az Aera a regenerálódást<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <div class="night-looks">
+        <time datetime="2026-11-18"><span>Sze</span> 18</time>
+        <button type="button" class="expand" data-screen="sleep-room" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Alvás">
+          <span class="glimpse"><span class="handset sleep-room-view">
+            <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/sleep-room-night.webp"><img class="screen" src="assets/screens/hu/sleep-room.webp" width="828" height="1800" loading="lazy" decoding="async" alt="A szerdai 7 óra 58 perc alvás pontosan megfelelt az arra az éjszakára becsült alvásigénynek. Az alváspontszám 92 volt."></picture>
+            <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+          </span></span>
+          <span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg>Alvás</span>
+        </button>
+        <button type="button" class="expand" data-screen="recovery" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Regenerálódás">
+          <span class="glimpse"><span class="handset recovery-view">
+            <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/recovery-night.webp"><img class="screen" src="assets/screens/hu/recovery.webp" width="828" height="1800" loading="lazy" decoding="async" alt="A regenerálódás pontszáma szerdán 64 volt. Ennél a személynél 50 és 66 között szokott lenni. Az alvási pulzus kicsit jobb volt a szokásosnál."></picture>
+            <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+          </span></span>
+          <span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg>Regenerálódás</span>
+        </button>
+      </div>
+    </div>
+    <div class="weekglass" id="recovery">
+      <div class="week-scores" aria-live="polite" aria-atomic="true">
+        <div><span><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 0 0 11.53 11.53ZM17 3v6m-3-3h6"/></svg>Alvás</span><strong data-value="sleep">95</strong></div>
+        <div><span><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M21.5 11.6a9.5 9.5 0 1 1-3.1-6.7l2 2m.3-5-.2 5.4-5.3-.1"/><path fill="currentColor" stroke="none" d="M12 17.9C9.8 16.7 6.7 14 6.7 11.5c0-3.1 3.8-4 5.3-1.6 1.5-2.4 5.3-1.5 5.3 1.6 0 2.5-3.1 5.2-5.3 6.4Z"/></svg>Regenerálódás</span><strong data-value="recovery">81</strong></div>
+      </div>
+      <div class="weekpick" role="group" aria-labelledby="week-label">
+        <button type="button" aria-pressed="false" data-sleep="94" data-recovery="70" data-asleep="8 ó 41 p" data-need="7 ó 48 p" data-heart="52" data-breath="14,7" data-hrv="80" style="--column:0"><span class="bars"><i style="--amount:94%"></i><i style="--amount:70%"></i></span><span>K</span> <b>17</b><span class="sr"> · Alvás 94, Regenerálódás 70</span></button>
+        <button type="button" aria-pressed="false" data-sleep="92" data-recovery="64" data-asleep="7 ó 58 p" data-need="7 ó 58 p" data-heart="50" data-breath="15" data-hrv="71" style="--column:1"><span class="bars"><i style="--amount:92%"></i><i style="--amount:64%"></i></span><span>Sze</span> <b>18</b><span class="sr"> · Alvás 92, Regenerálódás 64</span></button>
+        <button type="button" aria-pressed="false" data-sleep="97" data-recovery="73" data-asleep="8 ó 09 p" data-need="7 ó 49 p" data-heart="51" data-breath="14,7" data-hrv="85" style="--column:2"><span class="bars"><i style="--amount:97%"></i><i style="--amount:73%"></i></span><span>Cs</span> <b>19</b><span class="sr"> · Alvás 97, Regenerálódás 73</span></button>
+        <button type="button" aria-pressed="false" data-sleep="99" data-recovery="82" data-asleep="8 ó 19 p" data-need="7 ó 49 p" data-heart="50" data-breath="14,4" data-hrv="85" style="--column:3"><span class="bars"><i style="--amount:99%"></i><i style="--amount:82%"></i></span><span>P</span> <b>20</b><span class="sr"> · Alvás 99, Regenerálódás 82</span></button>
+        <button type="button" aria-pressed="false" data-sleep="95" data-recovery="89" data-asleep="7 ó 46 p" data-need="7 ó 49 p" data-heart="50" data-breath="14,7" data-hrv="88" style="--column:4"><span class="bars"><i style="--amount:95%"></i><i style="--amount:89%"></i></span><span>Szo</span> <b>21</b><span class="sr"> · Alvás 95, Regenerálódás 89</span></button>
+        <button type="button" aria-pressed="false" data-sleep="93" data-recovery="85" data-asleep="8 ó 01 p" data-need="7 ó 49 p" data-heart="50" data-breath="14,2" data-hrv="88" style="--column:5"><span class="bars"><i style="--amount:93%"></i><i style="--amount:85%"></i></span><span>V</span> <b>22</b><span class="sr"> · Alvás 93, Regenerálódás 85</span></button>
+        <button type="button" aria-pressed="true" data-sleep="95" data-recovery="81" data-asleep="7 ó 46 p" data-need="7 ó 50 p" data-heart="50" data-breath="15" data-hrv="88" style="--column:6"><span class="bars"><i style="--amount:95%"></i><i style="--amount:81%"></i></span><span>H</span> <b>23</b><span class="sr"> · Alvás 95, Regenerálódás 81</span></button>
+      </div>
+      <div class="eights" aria-live="polite" aria-atomic="true">
+        <div><span>Alvásidő</span><b data-value="asleep">7 ó 46 p</b></div>
+        <div><span>Alvásigény</span><b data-value="need">7 ó 50 p</b></div>
+      </div>
+      <div class="reasons">
+        <div><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 21C9 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 11-10 13ZM3 12h5l2-4 3 8 2-4h5"/></svg><span>Nyugalmi pulzus</span><b><span data-value="heart">50</span> bpm</b></div>
+        <div><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 3v7M8 7c-3 1-7 9-6 13 3 0 7-2 7-4V8ZM16 7c3 1 7 9 6 13-3 0-7-2-7-4V8ZM8 12l4-3 4 3"/></svg><span>Légzés</span><b><span data-value="breath">15</span>/min</b></div>
+        <div><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-12 2 3h3"/></svg><span>HRV</span><b><span data-value="hrv">88</span> ms</b></div>
+      </div>
+      <div class="choose-morning"><span id="week-label">Válassz egy novemberi reggelt</span><button type="button" class="shuffle-day"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h2.5c5.5 0 7 12 13 12H22m-4-4 4 4-4 4M3 18h2.5c2.3 0 3.8-2 5.1-4.1m3-4.6C15 7.2 16.4 6 18.5 6H22m-4-4 4 4-4 4"/></svg>Másik reggel</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="motion" class="activity" data-motion>
+  <div class="wrap story chapter">
+    <h2>Egy nap mozgásban.</h2>
+    <p>A napi lépéseid, egy új rekord és a futás utáni első perc.</p>
+  </div>
+  <div class="forest">
+    <img alt="" class="terrace" loading="lazy" width="1774" height="887" src="assets/home/morning.webp">
+  </div>
+  <div class="wrap steps-head">
+    <div class="stage-pick" role="group" aria-label="Egy nap mozgásban">
+      <button type="button" aria-controls="movement" aria-pressed="true">Lépések</button>
+      <button type="button" aria-controls="mile" aria-pressed="false">5 km-es csúcs</button>
+      <button type="button" aria-controls="heart" aria-pressed="false">Szív</button>
+    </div>
+  </div>
+  <div class="wrap milestones">
+    <article id="movement">
+      <div class="demonstration">
+        <div class="handset movement-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/movement-night.webp"><img class="screen" src="assets/screens/hu/movement.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Már 4 622 lépésnél jársz, 3 500-zal előrébb, mint szerdánként ilyenkor szoktál."></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+        <button type="button" class="expand" data-screen="movement" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Mozgás"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>Mozgás</span></button>
+      </div>
+      <div class="story">
+        <h3>Több lépés, mint más szerdákon ilyenkor.</h3>
+        <p>Ha már van elég adat, az Aera megmutatja, mennyit szoktál lépni szerdánként eddig az időpontig.</p>
+        <a class="read" href="/learn/hu/how-many-steps-are-enough.html">Mit mutat a lépésszám?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article id="mile">
+      <div class="demonstration">
+        <div class="handset mile-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/mile-night.webp"><img class="screen" src="assets/screens/hu/mile.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Az Aera új egyéni rekordot talált 5 km-en. Az új idő 23:40, a korábbi 25:19 volt."></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+        <button type="button" class="expand" data-screen="mile" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Egyéni rekordok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>Egyéni rekordok</span></button>
+      </div>
+      <div class="story">
+        <h3>A legjobb időd 5 km-en.</h3>
+        <p>Az 5 km-t 23:40 alatt futottad le. Az Aera átnézte a korábbi futásaidat. 1 perccel és 39 másodperccel javítottál a rekordodon.</p>
+        <a class="read" href="/learn/hu/how-fitness-trends-work.html">Hogyan változik az erőnléted?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article id="heart">
+      <div class="demonstration">
+        <div class="handset heart-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/heart-night.webp"><img class="screen" src="assets/screens/hu/heart.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Az edzések utáni első percben a pulzus jellemzően 39 ütéssel csökkent. Augusztusban 37-tel."></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+        <button type="button" class="expand" data-screen="heart" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Pulzusmegnyugvás"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>Pulzusmegnyugvás</span></button>
+      </div>
+      <div class="story">
+        <h3>Az első perc megállás után.</h3>
+        <p>Pihenés közben lassul a pulzusod. Nézd meg, mennyit esett az edzéseid utáni első percben az elmúlt három hónapban.</p>
+        <a class="read" href="/learn/hu/heart-rate-recovery-after-exercise.html">A pulzusmegnyugvásról<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="flyover" id="replay">
+  <div class="wrap seawall">
+    <div class="run-copy">
+      <div class="story">
+        <div class="route-label"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="6" cy="21" r="3"/><circle cx="22" cy="7" r="3"/><path d="M9 21h10a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h10"/></svg>Flyover</div>
+        <h2>Fusd újra a Seawallt.</h2>
+        <p>Nézd vissza 3D-ben, merre sétáltál, futottál vagy bringáztál. <span class="run-help">Húzd végig az ujjad a grafikonon, és figyeld, hogyan változott a tempó és a pulzus a vancouveri futás alatt.</span></p>
+      </div>
+      <div class="run-control" hidden data-samples="[[0,38,148],[3,37,148],[6,36,149],[10,35,149],[16,34,149],[19,34,150],[25,33,150],[32,33,151],[35,32,151],[41,31,151],[48,30,151],[51,29,151],[55,28,152],[58,27,152],[61,26,152],[64,25,152],[67,23,152],[70,22,152],[74,21,152],[77,19,153],[80,18,153],[83,17,153],[86,16,153],[93,15,154],[109,16,154],[115,17,154],[119,19,155],[122,20,154],[125,22,154],[128,23,154],[131,25,154],[134,26,154],[138,28,154],[141,30,154],[145,32,154],[148,33,154],[151,34,153],[154,35,153],[157,36,153],[160,37,153],[167,38,153],[173,38,152],[179,37,152],[186,36,152],[190,35,152],[193,34,152],[199,33,152],[205,32,152],[209,31,152],[212,31,153],[224,32,153],[231,33,153],[235,34,153],[241,35,153],[244,36,153],[247,37,153],[250,38,153],[257,39,153],[266,39,152]]">
+        <div class="run-stats">
+          <div><span>Tempó</span> <b>5:16</b> perc/km</div>
+          <div><span>Pulzus</span> <b>153</b> bpm</div>
+        </div>
+        <div class="run-track">
+          <button id="seawall-play" type="button" aria-controls="seawall-run" aria-label="Futás lejátszása" data-play="Futás lejátszása" data-pause="Lejátszás szüneteltetése"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 1.8 8 3L20 10.5Q22 12 20 13.5L8 21Q6 22 6 20Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
+          <label class="run-pace">
+            <svg aria-hidden="true" viewBox="0 0 269 35" preserveAspectRatio="none"><path id="seawall-pace"/><use href="#seawall-pace"/></svg>
+            <input type="range" min="0" max="269" step="1" value="90" aria-label="Hely a futásban" aria-controls="seawall-run">
+          </label>
+        </div>
+      </div>
+      <div class="links">
+        <a class="watch" data-film="https://media.aerahealth.app/media/web/replay-phone-39f6aba4.mp4" href="https://media.aerahealth.app/media/web/replay-wide-d11989a6.mp4"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M13 10.9q0-1.6 1.4-.7l7.35 4.78q1.5 1 0 2l-7.35 4.78q-1.4.9-1.4-.7Z" stroke="none" fill="currentColor"/></svg>Megnézem a filmet</a>
+        <a class="read" id="out" href="/plan/hu/">Útvonaltervezés<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="handset">
+      <video id="seawall-run" loading="lazy" class="screen" width="480" height="1044" preload="none" muted playsinline disablepictureinpicture aria-label="Az Aerában egy futás útvonala látszik a vancouveri Seawallon, a kikötő mentén. A narancssárga vonal a már megtett utat jelzi." poster="img/k/hu/place-seawall-480.webp" src="media/k/hu/place-seawall.mp4"></video>
+      <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <div class="wrap story trail-copy">
+    <h3>A parttól a Dolomitokig.</h3>
+    <p>Húzd végig az ujjad a szintgörbén, és nézd meg a Seceda gerincét felülről.</p>
+  </div>
+  <div class="relief" role="group" aria-label="10,23 km-es körtúra a Dolomitokban, 664 m emelkedéssel.">
+    <img alt="" class="still" width="1600" height="816" loading="lazy" src="assets/home/seceda.webp">
+    <canvas class="terrain" aria-hidden="true"></canvas>
+    <canvas class="track" aria-hidden="true"></canvas>
+    <div class="altitude" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" width="23" height="23"><circle cx="13" cy="4" r="2"/><path d="M5 11.5 6 8l5.5-.5 3.5 4 3-1M11.5 7.5 10 14l4.7 2.7.7 5M10 14l-2.8 5-4.2 1m16-13-2 14"/></svg>
+    </div>
+    <div class="flight">
+      <button type="button" aria-label="Túra lejátszása" data-play="Túra lejátszása" data-pause="Lejátszás szüneteltetése"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5Q5 1.8 8 3.3L20 10.5Q22.2 12 20 13.5L8 20.7Q5 22.2 5 19Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
+      <div class="place"><strong>Seceda, Dolomitok</strong><span>664 m emelkedés</span></div>
+      <label class="profile">
+        <svg preserveAspectRatio="none" aria-hidden="true"><path id="profile"/><use href="#profile"/></svg>
+        <input aria-label="Megtett táv" type="range" min="0" max="10230" step="10" value="0">
+      </label>
+      <div class="miles"><strong class="distance"></strong><span>10,23 km</span></div>
+    </div>
+    <div class="map-source">
+      <a href="https://www.openstreetmap.org/copyright">© Az OpenStreetMap közreműködői</a> · <button type="button" aria-haspopup="dialog" aria-controls="credits">© Provincia Autonoma di Bolzano<span> · Copernicus</span> ⓘ</button>
+    </div>
+  </div>
+  <dialog id="credits" aria-label="A térkép forrásai">
+    <form method="dialog"><button aria-label="Bezárás"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+    <h3>A térkép forrásai</h3>
+    <p>Útvonal © <a href="https://www.openstreetmap.org/copyright">az OpenStreetMap közreműködői</a> · Licenc <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. A szintprofil forrása az <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a>.</p>
+    <p><a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AOrthoimagery%3AAerial-2023-RGB">2023-as légifelvételek</a> © Provincia Autonoma di Bolzano, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. A képeket megvágtuk, a színeket kiigazítottuk, majd rávetítettük őket a tartomány <a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AElevation%3ADigitalTerrainModel-2.5m">2,5 méteres felbontású domborzatmodelljére</a>.</p>
+    <p lang="en">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+    <p lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=23">Licenc</a></p>
+  </dialog>
+</section>
+
+<section id="age" class="age-story" data-motion>
+  <div class="wrap pair">
+    <div class="story">
+      <p class="room">Testkor</p>
+      <h2>35 év, szirmonként.</h2>
+      <p>Koppints egy sziromra. Látni fogod, mi mennyit számít a becslésben, és melyik érték segít az értelmezésben.</p>
+    </div>
+    <div class="garden">
+      <svg class="cradle" viewBox="0 0 402 150" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-900 131 H-220 C-69 131 -74 11 0 32 C65 50 132 76 201 76 S337 50 402 32 Q512-10 910 50 V590 H-900Z"/>
+        <path d="M-900 154 H-217 C-75 154 -68 51 0 66 C74 82 138 100 201 100 S328 82 402 66 Q521 30 910 88 V590 H-900Z"/>
+        <path d="M-900 174 H-210 C-75 174 -58 92 0 100 C95 114 142 126 201 126 S307 114 402 100 Q513 73 910 122 V590 H-900Z"/>
+      </svg>
+      <svg class="bloom" viewBox="0 0 600 610" role="group" aria-label="Testkor">
+      <g transform="translate(300 300) rotate(0)">
+        <g class="petal tone0" role="button" data-part="0" aria-label="Fitnesz, 1 év 7 hónappal fiatalabb" tabindex="0" aria-pressed="false" style="--step:0">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(0)"><g class="symbol" transform="translate(0 -18) scale(1.95)"><path d="M3-2V-6C3-11 9-11 10-6L13.3 5.3C14 8.4 12.7 10 9.5 9.2L4.5 8C2.8 7.6 2.7 6.1 2.7 4.2V2.3L7.5 4.7C9.2 5.6 10.2 3.8 8.8 3L6.7 1.9L8.7-.3C9.8-1.7 8.3-2.8 7.1-1.7L4.8.7 3-.4Z" stroke="none" fill="currentColor"/><g transform="scale(-1 1)"><path d="M3-2V-6C3-11 9-11 10-6L13.3 5.3C14 8.4 12.7 10 9.5 9.2L4.5 8C2.8 7.6 2.7 6.1 2.7 4.2V2.3L7.5 4.7C9.2 5.6 10.2 3.8 8.8 3L6.7 1.9L8.7-.3C9.8-1.7 8.3-2.8 7.1-1.7L4.8.7 3-.4Z" stroke="none" fill="currentColor"/></g><path d="M0-9V0M-4.3 2.5 0 0 4.3 2.5"/></g><text y="23">1 év 7 hónappal</text> <text class="younger" y="49">fiatalabb</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(60)">
+        <g class="petal tone1" role="button" data-part="1" aria-label="Mozgás, 6 hónappal fiatalabb" tabindex="0" aria-pressed="false" style="--step:1">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-60)"><g class="symbol" transform="translate(0 -18) scale(1.95)"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M-6 9C-11 3-4-1-6-5Q-4-5-2-3C-2-6-3-9-5-11C1-12 10-6 9 3C8.5 12-2 14-6 9ZM-1 2Q0 4 1 4.5Q2 3 1.5-.4C7 3 4 9 1 8.8C-2 8.8-3.3 6.4-1 2Z"/></g><text y="23">6 hónappal</text> <text class="younger" y="49">fiatalabb</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(120)">
+        <g class="petal tone2" role="button" data-part="4" aria-label="Erőedzés, kiegészítő adat" tabindex="0" aria-pressed="false" style="--step:2">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-120)"><g class="symbol" transform="translate(0 0) scale(1.95)"><circle cx="0" cy="-10" r="2.4" fill="currentColor" stroke="none"/><path d="M-11 1H11M-9-2V4M9-2V4M-5 1L-3-4H3L5 1M-2-3L-1-1H1L2-3M-4 11L-2 5H2L4 11"/></g></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(180)">
+        <g class="petal tone3" role="button" data-part="2" aria-label="Szív, 4 hónappal fiatalabb" tabindex="0" aria-pressed="true" style="--step:3">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-180)"><g class="symbol" transform="translate(0 -18) scale(1.95)"><path fill="currentColor" stroke="none" d="M0 10.6C-1.6 10.6-11.6 3-11.6-3.4C-11.6-10.4-3.4-12.4 0-6.8C3.4-12.4 11.6-10.4 11.6-3.4C11.6 3 1.6 10.6 0 10.6Z"/></g><text y="23">4 hónappal</text> <text class="younger" y="49">fiatalabb</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(240)">
+        <g class="petal tone4" role="button" data-part="3" aria-label="Alvás, 2 hónappal fiatalabb" tabindex="0" aria-pressed="false" style="--step:4">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-240)"><g class="symbol" transform="translate(0 -18) scale(1.95)"><path fill="currentColor" stroke="none" d="M9 5A9.6 9.6 0 0 1-4-8A9.6 9.6 0 1 0 9 5Z"/><path stroke-width="1.25" d="M2-11H6L2-6H6M8-7H11L8-3H11M2-3H5L2 1H5"/></g><text y="23">2 hónappal</text> <text class="younger" y="49">fiatalabb</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(300)">
+        <g class="petal tone5" role="button" data-part="5" aria-label="Járástempó, kiegészítő adat" tabindex="0" aria-pressed="false" style="--step:5">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-300)"><g class="symbol" transform="translate(0 0) scale(1.95)"><circle cx="1.6" cy="-10" r="2.35" fill="currentColor" stroke="none"/><path d="M-5 11L-2 6.5-1.4 2.4M-6-.5L-5.4-3.6-1.3-6 .3-5.7 3-2.3 7-1M-.5-5.1L-1.3.5 2.5 5 4.8 11"/></g></g>
+        </g>
+      </g>
+      <g class="core" transform="translate(300 300)">
+        <circle r="109"/>
+        <text class="name" y="-49">Testkor</text><text y="25">35</text><text y="57">év 11 hónap</text>
+      </g>
+      </svg>
+    </div>
+    <div class="explain-age">
+      <div aria-live="polite" aria-atomic="true">
+      <div class="contribution" data-part-read="0" hidden><h3>Fitnesz</h3><strong>1 év 7 hónappal fiatalabb</strong><p>Az edzéseid alapján becsült állóképességed.</p></div>
+      <div class="contribution" data-part-read="1" hidden><h3>Mozgás</h3><strong>6 hónappal fiatalabb</strong><p>Mennyit mozogsz a nap folyamán.</p></div>
+      <div class="contribution" data-part-read="2"><h3>Szív</h3><strong>4 hónappal fiatalabb</strong><p>Így változik a nyugalmi pulzusod.</p></div>
+      <div class="contribution" data-part-read="3" hidden><h3>Alvás</h3><strong>2 hónappal fiatalabb</strong><p>Mennyi időt töltesz alvással.</p></div>
+      <div class="contribution" data-part-read="4" hidden><h3>Erőedzés</h3><strong>Kiegészítő adat</strong><p>Az erőedzéseidet is láthatod a becslés mellett, de a testkorodba nem számítanak bele.</p></div>
+      <div class="contribution" data-part-read="5" hidden><h3>Járástempó</h3><strong>Kiegészítő adat</strong><p>A járástempód segít az értelmezésben, de a testkorodba nem számít bele.</p></div>
+      </div>
+      <a class="read" href="/learn/hu/how-body-age-works.html">Így becsüli meg az Aera a testkorodat<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <p class="medical">Tájékoztató jellegű becslés, nem orvosi értékelés.</p>
+    </div>
+  </div>
+</section>
+
+<section class="library" id="articles">
+  <div class="wrap section">
+    <div class="pages">
+      <div><div class="handset learn-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/learn-night.webp"><img class="screen" src="assets/screens/hu/learn.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Az Aera Tudástára a pulzuszónákról és a számítások hátteréről."></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div><button type="button" class="expand" data-screen="learn" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Tudástár"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>Tudástár</span></button></div>
+      <div><div class="handset sleep-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/sleep-night.webp"><img class="screen" src="assets/screens/hu/sleep.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Az „Alvásigény és adósság” című cikk bemutatja, hogyan becsüli meg az Aera a korábbi éjszakáid alapján, mennyi alvásra van szükséged."></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div><button type="button" class="expand" data-screen="sleep" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Alvásigény és adósság"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>Alvásigény és adósság</span></button></div>
+    </div>
+    <div class="story">
+      <h2>Nézz utána a számoknak.</h2>
+      <p>A Tudástárban megtalálod a számítás menetét, a kutatásokat és azt is, hol lehet pontatlan a becslés.</p>
+      <div class="shelf">
+        <a href="/learn/hu/what-is-heart-rate-variability.html">Mit jelent a HRV?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/hu/how-aera-works-out-your-recovery-score.html">Jól aludtam. Miért vagyok mégis fáradt?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/hu/how-sleep-score-works.html">Mit tud az órám az alvásomról?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <a class="read" href="/learn/hu/">Minden cikk<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="wrap section pair questions" id="questions">
+  <div class="story">
+    <h2>Mielőtt elkezded.</h2>
+    <a class="read" href="/sugo.html">Súgó<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div id="faq">
+      <details id="what-is-aera"><summary>Mi az Aera?</summary><p>Az Aera egy egészség- és fitneszapp iPhone-ra. Az alvásodat, a szíved működését és a mozgásodat az Egészség appban tárolt korábbi adataidhoz hasonlítja. Koppints egy értékre, és látod, miből áll össze. A GPS-szel rögzített útvonaladat 3D-ben is visszanézheted. Az Aerához iOS 26 vagy újabb rendszer kell.</p></details>
+      <details id="apple-watch"><summary>Kell hozzá Apple Watch?</summary><p>Nem. Az Aera az iPhone-odon lévő Egészség appból olvas. Kezdheted a lépéseiddel és az edzéseiddel. A pulzusodat és az alvásodat egy kompatibilis óra, gyűrű vagy app is rögzítheti. Az ezekre épülő értékek akkor jelennek meg, ha már van hozzájuk adat.</p></details>
+      <details id="free"><summary>Mi ingyenes?</summary><p>Ingyen láthatod az elmúlt 30 nap pontszámait és a mostani testkorodat, és öt útvonalat menthetsz. Ha most telepíted az Aerát, a Flyoverben a legutóbbi útvonalas edzésedet nézheted vissza. Ha eddig az utolsó hét nap Flyovereihez fértél hozzá, ez így is marad. A Premiummal eléred a teljes előzményedet, a régebbi Flyovereket és a testkorod alakulását is.</p></details>
+      <details id="recovery-score"><summary>Mi alapján méri az Aera a regenerálódást?</summary><p>Az Aera az éjszakai szívadataidat, köztük a HRV-t és a nyugalmi pulzust, a korábbi értékeidhez hasonlítja. Az alváspontszám azt mutatja, hogyan telt az éjszakád. Ezért a két pontszám eltérhet.</p></details>
+      <details id="body-age"><summary>Hogyan becsüli meg az Aera a testkoromat?</summary><p>Az Aera az erőnlétedet, az aktivitásodat, a nyugalmi pulzusodat és az alvásodat kutatásokban közzétett népességi adatokhoz hasonlítja. Látod, melyik tényező mennyit számít. A testkor tájékoztató becslés, orvosi vizsgálatot nem helyettesít.</p></details>
+      <details id="health-data"><summary>Hová kerülnek az adataim?</summary><p>Az Aera a pontszámokat az iPhone-odon számolja ki. Te döntöd el, mit olvashat az Egészség appból, és mit exportálsz vagy osztasz meg. Fiók nélkül használhatod.</p></details>
+  </div>
+</section>
+<section class="close" data-motion>
+  <div class="wrap pair">
+    <div class="demonstration">
+      <div class="handset export-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/export-night.webp"><img class="screen" src="assets/screens/hu/export.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Exportálás előtt kiválaszthatod a megosztandó értékeket."></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+      <button type="button" class="expand" data-screen="export" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Életjelek exportálása"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>Életjelek exportálása</span></button>
+    </div>
+    <div class="story">
+      <svg class="emblem" aria-hidden="true" viewBox="0 0 1024 1024"><defs><linearGradient id="pine-wing" x1="198.12" y1="172.34" x2="643.97" y2="740.49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#348663"/><stop offset="1" stop-color="#154B36"/></linearGradient></defs><path d="M 233.23 835.89 C 186.08 814.89 148.04 776.26 124.99 724.75 C 101.94 673.24 93.87 608.87 106.64 536.40 C 122.47 446.63 171.46 330.37 241.50 240.08 C 311.55 149.78 402.65 85.44 502.70 99.50 C 668.01 122.73 773.96 175.15 794.51 271.83 C 806.83 329.84 776.10 343.74 726.56 361.76 C 619.24 400.82 552.35 407.86 474.00 478.42 C 389.13 554.84 401.34 666.37 345.64 771.10 C 316.77 825.39 295.43 863.59 233.23 835.89 Z" fill="url(#pine-wing)"/><defs><linearGradient id="ember-seed" x1="514.71" y1="470.61" x2="838.05" y2="851.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F18C59"/><stop offset="1" stop-color="#C9552D"/></linearGradient></defs><path d="M 454.69 774.91 C 433.58 693.29 486.21 627.77 556.54 563.32 C 635.05 491.39 728.98 379.16 806.43 438.59 C 882.11 496.66 938.25 603.01 899.22 702.08 C 878.08 755.75 846.38 810.48 804.22 850.28 C 783.15 870.18 759.46 886.35 733.17 896.78 C 706.88 907.22 678.00 911.92 646.53 908.88 C 531.71 897.83 475.25 854.38 454.69 774.91 Z" fill="url(#ember-seed)"/><defs><linearGradient id="mist-veil" x1="335.30" y1="339.67" x2="715.42" y2="673.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4F8F0"/><stop offset="1" stop-color="#92D4BA"/></linearGradient></defs><path d="M 273.72 606.04 C 274.19 504.79 349.27 375.73 480.50 325.46 C 598.11 280.83 732.07 285.80 775.38 359.29 C 804.87 409.79 778.21 476.18 713.80 515.71 C 649.38 555.24 581.96 574.75 508.32 620.24 C 432.34 667.77 392.68 731.06 329.29 724.42 C 285.62 719.17 273.96 665.50 273.72 606.04 Z" fill="url(#mist-veil)"/></svg>
+      <h2>Az egészségadataid az iPhone-odon maradnak.<span> Fiók nélkül.</span></h2>
+      <p>Te döntöd el, mit olvashat az Aera az Egészség appból, és mely értékeket osztod meg.</p>
+      <a href="/get/closing/hu/" class="badge"><img src="assets/home/store-hu.svg" width="153" height="51" alt="Letölthető az App Store-ból"></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>Az app</h3><a href="#body">Az appban</a><a href="/flyover-hu.html">Flyover</a><a href="/film/hu/">Az Aera egy percben</a><a href="/plan/hu/">Útvonaltervezés</a><a id="new" href="/ujdonsagok.html">Újdonságok</a></div>
+      <div><h3>Továbbiak</h3><a href="/learn/hu/">Tudástár</a><a href="/guides/hu/">Útmutatók</a><a href="/press/hu/">Sajtó</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>Súgó</h3><a href="/sugo.html">Súgó</a><a href="/otletek.html">Ötletek</a><a href="/adatvedelem.html">Adatvédelem</a><a href="/felhasznalasi-feltetelek.html">Feltételek</a></div>
+      <div><h3>Nyelv</h3><details class="language"><summary aria-label="Nyelv · HU"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>HU</span></summary><div><a lang="en" hreflang="en" href="/">English</a><a lang="de" hreflang="de" href="/de.html">Deutsch</a><a lang="es" hreflang="es" href="/es.html">Español</a><a lang="fr" hreflang="fr" href="/fr.html">Français</a><a lang="it" hreflang="it" href="/it.html">Italiano</a><a lang="ja" hreflang="ja" href="/ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/zh-hant.html">繁體中文</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Az Apple Health és az Apple Watch az Apple Inc. védjegye.</p>
+      <div class="themes" role="group" aria-label="Megjelenés"><button data-look="auto" type="button">Automatikus</button><button data-look="dawn" type="button">Hajnal</button><button data-look="light" type="button">Nappal</button><button data-look="dark" type="button">Éjjel</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="cinema" aria-label="Aera">
+  <div class="film-head"><a class="get" href="/get/hero/hu/">Letöltés</a><button type="button" aria-label="Videó bezárása"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+  <video controls playsinline preload="none" aria-label="Flyover"></video>
+  <div hidden class="fallback" role="status">
+    <p>A videót nem sikerült lejátszani.</p>
+    <a class="read-route" href="/flyover-hu.html">A Flyover bemutatása</a>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="Az appban">
+  <button class="dismiss" type="button" aria-label="Bezárás"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <div class="portrait" aria-hidden="true"></div>
+  <div class="view-copy" aria-live="polite" aria-atomic="true"><h2></h2><p></p></div>
+  <div class="view-nav">
+    <button class="previous" type="button" aria-label="Előző kép"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></button>
+    <span></span>
+    <button class="next" type="button" aria-label="Következő kép"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></button>
+    <a class="get" href="/get/hero/hu/">Letöltés</a>
+  </div>
+</dialog>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/hu/app/id6762456252?pt=128795793&amp;ct=site-nav-hu&amp;mt=8" data-hero="https://apps.apple.com/hu/app/id6762456252?pt=128795793&amp;ct=site-hero-hu&amp;mt=8" data-closing="https://apps.apple.com/hu/app/id6762456252?pt=128795793&amp;ct=site-closing-hu&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="Bezárás"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">Aera iPhone-ra</h2>
+  <p id="scan-help">Olvasd be a kódot az iPhone kamerájával, és megnyílik az Aera az App Store-ban.</p>
+  <img class="qr" src="assets/qr-hu.svg" width="222" height="222" alt="Letölthető az App Store-ból">
+  <a class="get" href="https://apps.apple.com/hu/app/id6762456252?pt=128795793&amp;ct=site-hero-hu&amp;mt=8">Megnyitás az App Store-ban<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">Ingyen elkezdheted. Fiók nélkül.</p>
+</dialog>
 </body>
 </html>

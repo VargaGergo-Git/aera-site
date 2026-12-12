@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xml:lang="it" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://aerahealth.app/whats-new-it.html</id>
+  <title>Novità · Aera</title>
+  <updated>2026-11-27T17:14:25Z</updated>
+  <author>
+    <name>Aera</name>
+  </author>
+  <link rel="self" type="application/atom+xml" href="https://aerahealth.app/updates/it.xml" />
+  <link rel="alternate" href="https://aerahealth.app/whats-new-it.html" />
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v4-2</id>
+    <title>Aera 4.2 · Una parola accanto al punteggio del sonno</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v4-2" />
+    <updated>2026-11-27T17:14:25Z</updated>
+    <published>2026-11-27T17:14:25Z</published>
+    <summary>Prima Aera definiva «Eccellente» un punteggio di 95. Ora ti dice se hai dormito quanto ti serviva.
+
+Notte completa o notte breve? Apri Sonno per confrontare quanto hai dormito con il tuo fabbisogno di sonno. Se hai dormito abbastanza o ti è mancata al massimo mezz’ora, vedrai «Notte completa». Se ti sono mancati più di 30 minuti, vedrai «Notte breve».
+
+Il debito di sonno sulla schermata di blocco. Dopo una serie di notti brevi può arrivare una notte completa. Aggiungi il widget Debito di sonno alla schermata di blocco o alla schermata Home per vedere quanto sonno ti resta da recuperare.
+
+Di giorno e di notte. Movimento e Segni vitali hanno ciascuno il proprio cielo. Tocca una delle due schermate per vedere il passaggio dal giorno alla notte.
+
+Il recupero e il tuo ciclo. Attiva «Il tuo ciclo» in fondo a Recupero. Aera confronterà le misurazioni notturne con quelle delle notti nella stessa metà del ciclo.
+
+Home, Sonno e Recupero ora descrivono la tua giornata. Le decisioni, come l’ora di andare a letto, spettano a te.
+
+In Home, tieni il dito su una scheda o su un valore fissato, poi trascina l’elemento dove vuoi.
+
+Se usi solo l’iPhone, ora Aera ti spiega quali dati mancanti potrebbe aggiungere un orologio o un anello.
+
+I link delle gare ora aprono il percorso esatto tracciato dall’organizzatore.
+
+Risolti un arresto anomalo su Apple Watch e tre problemi che potevano causare la chiusura o il blocco di Aera.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v4-1</id>
+    <title>Aera 4.1 · Mappe offline e percorsi su Apple Watch</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v4-1" />
+    <updated>2026-11-25T07:39:46Z</updated>
+    <published>2026-11-25T07:39:46Z</published>
+    <summary>Prima di partire, scarica la mappa di una città, una regione o un Paese. Potrai consultarla anche senza segnale.
+
+Disegna un percorso. Abbozza il percorso con il dito sulla mappa. Aera segue strade e sentieri, poi ti mostra distanza e dislivello. Puoi anche chiedere un percorso ad anello in base al tempo o alla distanza.
+
+Segui il percorso dal polso. Apri su Apple Watch un percorso del tuo iPhone per vedere la prossima svolta. Imposta un intervallo di passo o frequenza cardiaca. L’orologio ti avvisa con un tocco sul polso quando esci dall’intervallo.
+
+Fissa fino a quattro valori in Home e nascondi le sezioni che non usi.
+
+Guarda i tempi stimati per 5 km, 10 km, mezza maratona o maratona in base alle tue corse.
+
+Importa gli esercizi con i pesi da Hevy o da un file esportato da Strong.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v4-0-1</id>
+    <title>Aera 4.0.1 · Risolto un blocco all’avvio</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v4-0-1" />
+    <updated>2026-11-12T00:13:34Z</updated>
+    <published>2026-11-12T00:13:34Z</published>
+    <summary>Dopo l’aggiornamento alla versione 4.0, Aera poteva bloccarsi pochi secondi dopo l’apertura. Ho risolto questo problema e un blocco più raro durante la pianificazione dei percorsi. Mi dispiace se è successo anche a te.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v4-0</id>
+    <title>Aera 4.0 · Allenamenti in 3D e sforzo percepito</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v4-0" />
+    <updated>2026-11-09T22:37:07Z</updated>
+    <published>2026-11-09T22:37:07Z</published>
+    <summary>Apri una corsa e tocca Flyover. Mentre la visuale segue il percorso, vedi come cambiano insieme distanza, passo, frequenza cardiaca e tempo.
+
+Il film della tua corsa. Cambia l’inquadratura o lo stile della mappa e condividi un video verticale di 20 secondi. In questa versione, con la schermata finale di Aera potevi condividere gratis il Flyover di qualsiasi uscita degli ultimi sette giorni.
+
+Quanta fatica hai fatto? Valuta lo sforzo percepito durante un allenamento da 1 a 10. Con il tuo permesso, Aera salva il valore nell’app Salute. In Migliori tempi trovi anche la posizione di questa corsa tra le tue.
+
+Importa un file FIT, GPX o TCX con la traccia GPS per rivivere un allenamento.
+
+Indica i periodi di malattia o di assenza perché Aera possa tenerne conto nel calcolo dei punteggi.
+
+Avvia, metti in pausa o termina un allenamento con Siri.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v3-3</id>
+    <title>Aera 3.3 · Percorsi ad anello in città e pressione arteriosa</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v3-3" />
+    <updated>2026-10-11T23:39:44Z</updated>
+    <published>2026-10-11T23:39:44Z</published>
+    <summary>Inizia un percorso ad anello in pieno centro, cerca luoghi o mostra le fontanelle di acqua potabile. Se esci dalla mappa mentre disegni un percorso, ritrovi il tracciato al tuo ritorno.
+
+In Oggi sono arrivati tre anelli per Recupero, Stress e Sforzo. Tieni premuto un anello per vedere il punteggio.
+
+Puoi consultare le misurazioni della pressione arteriosa dell’app Salute per fascia oraria, con le medie del mattino e della sera.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v3-2</id>
+    <title>Aera 3.2 · Modifica un percorso sulla mappa</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v3-2" />
+    <updated>2026-09-29T21:38:46Z</updated>
+    <published>2026-09-29T21:38:46Z</published>
+    <summary>Hai scelto la sponda sbagliata del fiume? Trascina quel tratto sull’altra sponda. Una lente mostra il sentiero sotto il dito e puoi annullare ogni modifica.
+
+Ora puoi condividere i video di Flyover. Il cronometro continua a scorrere nelle salite ripide. Se l’orologio non registra dati per un giorno, Aera non mostra il punteggio di recupero.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v3-1-1</id>
+    <title>Aera 3.1.1 · Correzione per le camminate registrate su Apple Watch</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v3-1-1" />
+    <updated>2026-09-26T23:07:53Z</updated>
+    <published>2026-09-26T23:07:53Z</published>
+    <summary>Una camminata avviata su iPhone e registrata su Apple Watch ora conserva durata e distanza. Quando termini un allenamento su iPhone, termina anche sull’orologio.
+
+I percorsi ad anello suggeriti rispettano le tue preferenze per ogni sport. Fitness e Recupero si aprono anche se mancano dati o ci sono doppioni.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v3-1</id>
+    <title>Aera 3.1 · Percorsi ad anello e indicazioni vocali</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v3-1" />
+    <updated>2026-09-26T07:37:35Z</updated>
+    <published>2026-09-26T07:37:35Z</published>
+    <summary>Scegli una distanza e Aera ti propone fino a tre percorsi ad anello da dove ti trovi. Le indicazioni vocali ti guidano anche con lo schermo bloccato.
+
+Apri un file GPX da un messaggio o dall’app File, oppure registra un percorso su Apple Watch lasciando l’iPhone a casa.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v3-0</id>
+    <title>Aera 3.0 · La scheda Mappa e le foto lungo il percorso</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v3-0" />
+    <updated>2026-09-20T10:32:28Z</updated>
+    <published>2026-09-20T10:32:28Z</published>
+    <summary>La quarta scheda di Aera riunisce camminate, corse e giri in bici su un’unica mappa. Apri un’uscita per vedere le foto nei punti in cui le hai scattate.
+
+Siri e Spotlight possono trovare un allenamento o una notte di sonno. I nuovi widget mostrano i passi, le fasi del sonno e i segni vitali notturni.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v2-3</id>
+    <title>Aera 2.3 · Età biologica e riepiloghi mensili</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v2-3" />
+    <updated>2026-08-08T08:59:58Z</updated>
+    <published>2026-08-08T08:59:58Z</published>
+    <summary>In Età biologica trovi la stima dell’età del corpo e vedi quanto aggiunge o toglie ogni fattore. Il riepilogo del mese riunisce i dati sul sonno e i passi e ti fa rivivere un allenamento da ricordare.
+
+La Field Guide spiega come si calcola ogni valore, quali studi lo sostengono e quali sono i limiti di ogni stima.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v1-3-5</id>
+    <title>Aera 1.3.5 · Scorrimento più fluido sui display ProMotion</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v1-3-5" />
+    <updated>2026-04-29T16:11:37Z</updated>
+    <published>2026-04-29T16:11:37Z</published>
+    <summary>Le schermate Sforzo, Stress e Sonno scorrono più fluidamente sui display ProMotion. Aera si apre anche più in fretta, con transizioni più brevi durante la configurazione e la prima sincronizzazione.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v1-3</id>
+    <title>Aera 1.3 · Esporta gli allenamenti in PDF</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v1-3" />
+    <updated>2026-04-28T08:51:41Z</updated>
+    <published>2026-04-28T08:51:41Z</published>
+    <summary>Salva tutti gli allenamenti in un solo PDF. Ora, quando tocchi un promemoria per andare a letto, si apre la schermata Sonno.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v1-2</id>
+    <title>Aera 1.2 · Promemoria per andare a letto</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v1-2" />
+    <updated>2026-04-26T03:34:55Z</updated>
+    <published>2026-04-26T03:34:55Z</published>
+    <summary>Scegli a che ora vuoi svegliarti e, se vuoi, ricevi un promemoria la sera prima. Ora puoi consultare lo storico dei record di distanza e condividerlo in PDF.</summary>
+  </entry>
+  <entry>
+    <id>https://aerahealth.app/whats-new-it.html#v1-0</id>
+    <title>Aera 1.0 · La prima versione</title>
+    <link href="https://aerahealth.app/whats-new-it.html#v1-0" />
+    <updated>2026-04-21T20:11:18Z</updated>
+    <published>2026-04-21T20:11:18Z</published>
+    <summary>Al debutto su iPhone, Aera mostrava sonno, predisposizione e dettagli degli allenamenti a partire dai dati dell’app Salute.</summary>
+  </entry>
+</feed>

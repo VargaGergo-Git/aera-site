@@ -30,14 +30,18 @@ ul, ol { padding-left: 1.2em; }
 li { margin: 0.45em 0; }
 
 /* Key numbers */
-.keys { list-style: none; padding: 0; margin: 36px 0 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.keys li { margin: 0; background: var(--card); border-radius: 20px; padding: 18px 16px 16px; box-shadow: var(--shadow); color: var(--ink-2); font-size: 14px; line-height: 1.4; }
-/* The number sizes to its card (container units), and may break between the
-   value and its unit, so "1.5 ml/kg/min" never runs out of a narrow card. */
-.keys li { container-type: inline-size; }
-.keys b { display: block; margin-bottom: 6px; font: 700 clamp(20px, 19cqi, 32px)/1.08 var(--display); color: var(--ink); letter-spacing: -0.035em; text-wrap: balance; }
-.keys small { display: block; margin-top: 6px; color: var(--ink-3); font-size: 12px; }
-@media (max-width: 560px) { .keys { grid-template-columns: 1fr; gap: 10px; } .keys li { padding: 16px 18px; } }
+.keys { list-style: none; padding: 0; margin: 22px 0 0; }
+.keys li {
+  display: grid; grid-template-columns: minmax(0, 38%) 1fr; gap: 5px 16px; align-items: start;
+  margin: 0; padding: 14px 0; border-top: 1px solid var(--line); color: var(--ink-2);
+  font-size: 15px; line-height: 1.35; overflow-wrap: anywhere;
+}
+.keys li:last-child { border-bottom: 1px solid var(--line); }
+.keys b {
+  grid-row: 1 / span 2; color: var(--ink); font: 700 clamp(23px, 6.7vw, 30px)/1.08 var(--display);
+  letter-spacing: -0.035em; text-wrap: balance;
+}
+.keys small { grid-column: 2; color: var(--ink-3); font-size: 13px; }
 
 /* Figures */
 .fig { margin: 40px calc(-1 * min(var(--gutter), 24px)); background: var(--card); border-radius: 24px; padding: clamp(18px, 4vw, 28px); box-shadow: var(--shadow); }
@@ -121,32 +125,17 @@ li { margin: 0.45em 0; }
 .g-do > strong { display: block; margin-bottom: 6px; color: var(--ink-2); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .g-do p, .g-do ul { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .g-more > summary::after { transition: none; } }
-@media (max-width: 560px) {
-  .g-answer ~ .keys { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
-  .g-answer ~ .keys li { padding: 12px 11px; font-size: 12.5px; line-height: 1.3; }
-  .g-answer ~ .keys small { display: none; }
-}
 .g-pill { vertical-align: top; position: relative; top: -4px; }
-@media (max-width: 560px) { .g-answer ~ .keys li { overflow-wrap: anywhere; hyphens: auto; font-size: 12px; } }
 
 /* Guide rework, round 2 (after critic): no glow, no cut text, no extra labels */
 .g-type { margin: 0 0 12px; font: 600 15px/1.2 var(--font); letter-spacing: -0.01em; color: var(--ink-2); }
 .g-hero { margin: 22px 0 0; border-radius: 0; box-shadow: none; aspect-ratio: auto; background: none; overflow: visible; }
 .g-hero img { width: 100%; height: auto; object-fit: initial; }
 .legal > p.g-answer { margin: 4px 0 0; padding: 0; background: none; box-shadow: none; border-radius: 0; font-size: clamp(21px, 2.6vw, 24px); line-height: 1.42; }
-.g-answer ~ .keys { display: block; margin: 22px 0 0; }
-.g-answer ~ .keys li { display: flex; align-items: baseline; gap: 16px; margin: 0; padding: 12px 0; background: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.35; container-type: normal; overflow-wrap: normal; hyphens: manual; }
-.g-answer ~ .keys li:last-child { border-bottom: 1px solid var(--line); }
-.g-answer ~ .keys b { flex: none; min-width: 7.2ch; margin: 0; font: 700 30px/1.05 var(--display); letter-spacing: -0.04em; white-space: nowrap; }
-.g-answer ~ .keys small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); }
 .g-toc { margin: 24px 0 0; display: block; }
 .g-toc li { margin: 0; display: block; }
 .g-toc a { display: flex; align-items: center; min-height: 44px; padding: 0; border-radius: 0; background: none; color: var(--ink); font-size: 17px; font-weight: 500; text-decoration: none; border-top: 1px solid var(--line); }
 .g-toc li:last-child a { border-bottom: 1px solid var(--line); }
-.g-answer ~ .keys li { display: grid; grid-template-columns: minmax(7.4ch, 36%) 1fr; column-gap: 16px; align-items: start; }
-.g-answer ~ .keys b { grid-row: 1 / span 2; }
-.g-answer ~ .keys small { grid-column: 2; }
-.g-answer ~ .keys b { grid-row: 1; }
 .g-toc { margin-top: 0; }
 .g-toc li:first-child a { border-top: 0; }
 .g-cap { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-3); }

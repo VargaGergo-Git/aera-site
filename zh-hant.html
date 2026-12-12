@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="aera-site" content="2026-12">
+<script>
+// The old single-page site lived at /#privacy, /#support, /#terms and /#eula.
+// Those URLs are registered with the App Store, so keep them working.
+(function () {
+  var legacy = { '#privacy': 'privacy-zh-hant.html', '#support': 'support-zh-hant.html', '#terms': 'terms-zh-hant.html', '#eula': 'terms-zh-hant.html#eula' };
+  var target = legacy[location.hash];
+  if (target) location.replace(target);
+})();
+</script>
+<title>iPhone 版 Aera · 睡眠、HRV、身體年齡與 3D Flyover</title>
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<meta name="description" content="Aera 會將睡眠、心率變異（HRV）和活動量，與你在「健康」App 裡的過往紀錄相比。查看估計的身體年齡，用 3D 重溫有 GPS 路線的訓練。免費開始使用。">
+<meta property="og:title" content="Aera 懂你平常的狀態。也告訴你每個數字怎麼算。">
+<meta property="og:description" content="Aera 用簡單的話解讀手錶、智慧戒指或 iPhone 的紀錄。點一下數字，就知道它怎麼算、有多可靠。健康資料留在你的 iPhone 上。不需要帳號。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aera">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:url" content="https://aerahealth.app/zh-hant.html">
+<meta property="og:image" content="https://aerahealth.app/assets/og-zh-hant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="陽光灑在山間步道上，前方的 iPhone 螢幕上顯示 Aera 記錄的五項夜間生命徵象。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aera 懂你平常的狀態。也告訴你每個數字怎麼算。">
+<meta name="twitter:description" content="Aera 用簡單的話解讀手錶、智慧戒指或 iPhone 的紀錄。點一下數字，就知道它怎麼算、有多可靠。健康資料留在你的 iPhone 上。不需要帳號。">
+<meta name="twitter:image" content="https://aerahealth.app/assets/og-zh-hant.jpg">
+<meta name="twitter:image:alt" content="陽光灑在山間步道上，前方的 iPhone 螢幕上顯示 Aera 記錄的五項夜間生命徵象。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://aerahealth.app/zh-hant.html">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/hu.html">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/de.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/">
+<link rel="alternate" type="application/atom+xml" title="Aera · 最新消息" href="https://aerahealth.app/updates/zh-hant.xml">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://aerahealth.app/#app","name":"Aera","alternateName":"Aera: Biological Age & HRV","applicationCategory":"HealthApplication","operatingSystem":"iOS 26 or later, optional watchOS 26 or later","inLanguage":["en","hu","de","es","fr","it","ja","pt-BR","pt-PT","zh-Hant"],"url":"https://aerahealth.app/","downloadUrl":"https://apps.apple.com/app/id6762456252","installUrl":"https://apps.apple.com/app/id6762456252","sameAs":"https://apps.apple.com/app/id6762456252","description":"Aera 會將睡眠、心率變異（HRV）和活動量，與你在「健康」App 裡的過往紀錄相比。查看估計的身體年齡，用 3D 重溫有 GPS 路線的訓練。免費開始使用。","featureList":["生命徵象","HRV","睡眠需求","恢復","活動","個人最佳紀錄","身體年齡","Flyover"],"image":"https://aerahealth.app/assets/icon.png","screenshot":["https://aerahealth.app/assets/screens/zh-hant/vitals.webp","https://aerahealth.app/assets/screens/zh-hant/age.webp","https://aerahealth.app/assets/screens/zh-hant/sleep-room.webp","https://aerahealth.app/assets/screens/zh-hant/recovery.webp","https://aerahealth.app/assets/screens/zh-hant/movement.webp","https://aerahealth.app/assets/screens/zh-hant/mile.webp","https://aerahealth.app/assets/screens/zh-hant/heart.webp","https://aerahealth.app/assets/screens/zh-hant/learn.webp","https://aerahealth.app/assets/screens/zh-hant/sleep.webp","https://aerahealth.app/assets/screens/zh-hant/export.webp"],"softwareHelp":{"@type":"WebPage","url":"https://aerahealth.app/support-zh-hant.html"},"releaseNotes":"https://aerahealth.app/whats-new-zh-hant.html","subjectOf":{"@id":"https://aerahealth.app/film/zh-hant/#story"},"author":{"@id":"https://aerahealth.app/#maker"},"publisher":{"@id":"https://aerahealth.app/#org"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://apps.apple.com/app/id6762456252"}},{"@type":"Person","@id":"https://aerahealth.app/#maker","name":"Gergő Varga","url":"https://aerahealth.app/press/#facts"},{"@type":"Organization","@id":"https://aerahealth.app/#org","name":"Aera","url":"https://aerahealth.app/","logo":"https://aerahealth.app/assets/icon.png","email":"hello@aerahealth.app","founder":{"@id":"https://aerahealth.app/#maker"},"sameAs":["https://www.youtube.com/@aerahealthapp"]},{"@type":"WebSite","@id":"https://aerahealth.app/#site","name":"Aera","url":"https://aerahealth.app/","inLanguage":["en","hu","de","es","fr","it","ja","pt-BR","pt-PT","zh-Hant"],"publisher":{"@id":"https://aerahealth.app/#org"}},{"@type":"WebPage","@id":"https://aerahealth.app/zh-hant.html#webpage","url":"https://aerahealth.app/zh-hant.html","inLanguage":"zh-Hant","name":"iPhone 版 Aera · 睡眠、HRV、身體年齡與 3D Flyover","description":"Aera 會將睡眠、心率變異（HRV）和活動量，與你在「健康」App 裡的過往紀錄相比。查看估計的身體年齡，用 3D 重溫有 GPS 路線的訓練。免費開始使用。","mainEntity":{"@id":"https://aerahealth.app/#app"},"isPartOf":{"@id":"https://aerahealth.app/#site"},"hasPart":{"@id":"https://aerahealth.app/zh-hant.html#faq"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://aerahealth.app/assets/og-zh-hant.jpg","width":1200,"height":630}},{"@type":"FAQPage","@id":"https://aerahealth.app/zh-hant.html#faq","inLanguage":"zh-Hant","about":{"@id":"https://aerahealth.app/#app"},"isPartOf":{"@id":"https://aerahealth.app/#site"},"mainEntity":[{"@type":"Question","url":"https://aerahealth.app/zh-hant.html#what-is-aera","name":"Aera 是什麼？","acceptedAnswer":{"@type":"Answer","text":"Aera 是一款 iPhone 上的健康與健身 App，會將今天的睡眠、心率和活動量，與「健康」App 裡的過往紀錄相比。點一下數字，就能看到計算依據。你也能用 3D 重溫有 GPS 路線的訓練。需要 iOS 26 或以上版本。"}},{"@type":"Question","url":"https://aerahealth.app/zh-hant.html#apple-watch","name":"需要 Apple Watch 嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。Aera 會讀取 iPhone 上「健康」App 的資料。只要有步數和訓練紀錄就能開始使用。搭配相容的手錶、智慧戒指或 App，還能加入睡眠和心率資料。需要這些資料才能計算的項目會等到有紀錄後才顯示。"}},{"@type":"Question","url":"https://aerahealth.app/zh-hant.html#free","name":"哪些功能免費？","acceptedAnswer":{"@type":"Answer","text":"可以免費查看最近 30 天的每日分數和目前的身體年齡，還能儲存最多 5 條路線。第一次安裝 Aera，可以用 Flyover 免費重溫最近一次有路線紀錄的訓練。如果你原本就能免費觀看最近 7 天的 Flyover，現在仍可繼續享有這項權益。使用 Premium 可以查看完整紀錄、重溫更早的 Flyover，並追蹤身體年齡的變化。"}},{"@type":"Question","url":"https://aerahealth.app/zh-hant.html#recovery-score","name":"恢復分數會參考哪些資料？","acceptedAnswer":{"@type":"Answer","text":"Aera 會把睡眠時的心率變異（HRV）、靜止心率等資料和過去的紀錄相比。睡眠分數反映的是當晚睡得如何，所以兩個分數可能不同。"}},{"@type":"Question","url":"https://aerahealth.app/zh-hant.html#body-age","name":"身體年齡是怎麼估算的？","acceptedAnswer":{"@type":"Answer","text":"Aera 會將心適能、活動量、靜止心率和睡眠等資料，與已發表的群體統計資料相比。你可以看到各項數值對估計結果的影響。身體年齡只用來了解日常健康狀況，不能當作醫療評估。"}},{"@type":"Question","url":"https://aerahealth.app/zh-hant.html#health-data","name":"我的資料會去哪裡？","acceptedAnswer":{"@type":"Answer","text":"Aera 在你的 iPhone 上計算分數。你可以選擇讓 Aera 讀取「健康」App 裡的哪些資料，也能決定要匯出或分享哪些內容。不需要建立帳號就能使用。"}}]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4fc0403d67364f1ab92526387bdd0b81"}'></script>
+<link rel="preload" href="assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<script defer src="assets/home/shell.js"></script>
+<script defer src="assets/home/site.js"></script>
+<link rel="stylesheet" href="assets/home/shell.css">
+<link rel="stylesheet" href="assets/home/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#body">跳至主要內容</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="主選單"><a href="#body">認識 Aera</a><a href="/learn/zh-hant/">學習</a><a href="/whats-new-zh-hant.html">最新消息</a><a href="/requests-zh-hant.html">功能建議</a><a href="/support-zh-hant.html">使用說明</a><div class="sky" role="group" aria-label="外觀"><button type="button" aria-label="清晨" title="清晨" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="白天" title="白天" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="夜晚" title="夜晚" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/">English</a><a lang="hu" hreflang="hu" href="/hu.html">Magyar</a><a lang="de" hreflang="de" href="/de.html">Deutsch</a><a lang="es" hreflang="es" href="/es.html">Español</a><a lang="fr" hreflang="fr" href="/fr.html">Français</a><a lang="it" hreflang="it" href="/it.html">Italiano</a><a lang="ja" hreflang="ja" href="/ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/pt-pt.html">Português (Portugal)</a></div></details>
+      <a class="get" href="/get/nav/zh-hant/">取得 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="選單" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/night.webp"><source data-morning media="not all" srcset="assets/home/morning.webp"><img class="valley" alt="" src="assets/home/day.webp" width="1774" height="887" fetchpriority="high"></picture>
+  <svg class="swifts" viewBox="0 0 148 76" aria-hidden="true">
+    <g transform="translate(60 15) rotate(-8)"><path d="M-21 -4Q-9 -5 0 2Q6 -8 19 -9Q8 -6 1 6L-1 6Q-8 -1 -21 -4Z"/></g>
+    <g transform="translate(112 31) scale(.66) rotate(9)"><path d="M-22 -8Q-8 -5 0 2Q10 -7 22 -6Q9 -3 1 6L-1 6Q-8 -2 -22 -8Z"/></g>
+    <g transform="translate(26 54) scale(.5) rotate(12)"><path d="M-22 -9Q-8 -6 0 2Q9 -8 23 -6Q10 -4 1 6L-1 6Q-8 -4 -22 -9Z"/></g>
+  </svg>
+  <div class="wrap opening">
+    <div class="intro">
+      <h1>Aera 懂你<br>平常的狀態。<span>也告訴你每個數字怎麼算。</span></h1>
+      <p class="lead">Aera 用簡單的話解讀手錶、智慧戒指或 iPhone 的紀錄。點一下數字，就知道它怎麼算、有多可靠。</p>
+      <div class="start">
+        <a href="/get/hero/zh-hant/"><img src="assets/home/store-zh-hant.svg" width="153" height="51" alt="在 App Store 下載"></a>
+        <button type="button" class="tour" aria-controls="viewer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg>探索 App</button>
+      </div>
+      <p class="fine"><span>Apple 健康 · iOS 26+</span> <a href="#free">免費開始使用，不需要帳號。</a></p>
+    </div>
+    <div class="first-look">
+      <div class="handset vitals-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/vitals-night.webp"><img class="screen" src="assets/screens/zh-hant/vitals.webp" width="828" height="1800" fetchpriority="high" alt="5 項數值都很平穩。心率變異為 71 毫秒，正好是這個人平常範圍（58 到 71 毫秒）的上限。"></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" fetchpriority="high">
+      </div>
+      <div class="handset age-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/age-night.webp"><img class="screen" src="assets/screens/zh-hant/age.webp" width="828" height="1800" loading="lazy" decoding="async" alt="花朵顯示的身體年齡是 35 歲 11 個月。從「心率」花瓣可以看出，這一項讓估計值降低了 4 個月。"></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+      <div class="peek" aria-hidden="true">
+        <span>生命徵象</span>
+        <small>昨晚</small>
+        <strong>全都平穩</strong>
+      </div>
+      <div class="detail-links" data-first="生命徵象" data-second="身體年齡">
+        <button type="button" class="shuffle" title="隨機切換畫面"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h2.5c5.5 0 7 12 13 12H22m-4-4 4 4-4 4M3 18h2.5c2.3 0 3.8-2 5.1-4.1m3-4.6C15 7.2 16.4 6 18.5 6H22m-4-4 4 4-4 4"/></svg><span>隨機切換</span></button>
+        <a class="browse" href="/film/zh-hant/"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" stroke="none" d="M6 4Q6 1.4 8.6 3l12 7.3q2.4 1.7 0 3.4L8.6 21Q6 22.6 6 20Z"/></svg>一分鐘認識 Aera</a>
+        <span class="sr" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="body">
+  <div class="wrap section pair">
+    <div class="story">
+      <h2 aria-live="polite">71 毫秒算正常嗎？</h2>
+      <div class="explanation" aria-live="polite">
+        <p class="without-history">這是昨晚的心率變異（HRV）。和過去 3 個月比比看。</p>
+        <p class="with-history">對這個人來說很平常。Aera 根據過去的夜間紀錄，算出平常範圍是 58 到 71 毫秒。金色圓點正好落在上限。</p>
+      </div>
+      <button class="compare get" aria-expanded="false" aria-controls="reading" type="button">
+        <span class="without-history" data-history="顯示 3 個月" data-reset="查看 HRV 紀錄">顯示 3 個月</span>
+        <span class="with-history">返回生命徵象</span>
+        <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+      </button>
+      <a class="read" href="/learn/zh-hant/how-aera-works-out-your-usual.html">Aera 怎麼算出平常範圍<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="read calculator" href="/tools/hrv-baseline-zh-hant.html">找出自己的 HRV 範圍<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <figure class="evidence" id="reading" data-motion>
+      <figcaption class="measure"><span>全都平穩</span><small>生命徵象 · 昨晚</small></figcaption>
+      <div class="lab">
+        <div class="pillars" role="group" aria-label="夜間生命徵象">
+          <button type="button" class="vital" aria-description="心率變異" aria-pressed="true" data-title="71 毫秒算正常嗎？" data-note="這是昨晚的心率變異（HRV）。和過去 3 個月比比看。" data-article="/learn/zh-hant/how-aera-works-out-your-usual.html" data-link="Aera 怎麼算出平常範圍">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M1 12h5l3-9 5 18 2.8-12 2.2 3h4"/></svg><span class="gauge"></span><span>HRV</span> <strong>71<small> ms</small></strong>
+          </button>
+          <button type="button" class="vital" aria-description="靜止心率" aria-pressed="false" data-title="靜止心率" data-note="靜止心率為每分鐘 50 下，落在綠色區域內。Aera 根據過去的夜間紀錄算出這個範圍。" data-article="/learn/zh-hant/what-resting-heart-rate-says.html" data-link="認識靜止心率">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 21C10.7 21 2 14 2 8a5.4 5.4 0 0 1 10-2.6A5.4 5.4 0 0 1 22 8c0 6-8.7 13-10 13Z"/></svg><span class="gauge"></span><span>靜止</span> <strong>50<small> bpm</small></strong>
+          </button>
+          <button type="button" class="vital" aria-pressed="false" data-title="呼吸" data-note="這個人每分鐘呼吸 15 次，和平常差不多。綠色區域是根據過去的夜間紀錄算出的範圍。" data-article="/learn/zh-hant/breathing-rate-in-sleep.html" data-link="認識睡眠時的呼吸">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M2 8h9a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M2 16h10a3 3 0 1 1-3 3"/></svg><span class="gauge"></span><span>呼吸</span> <strong>15<small> 次/分</small></strong>
+          </button>
+          <button type="button" class="vital" aria-description="血氧濃度" aria-pressed="false" data-title="血氧濃度" data-note="97% 在這個人的平常範圍內。測量時身體有沒有移動、手錶戴得多緊，都可能影響結果。" data-article="/learn/zh-hant/blood-oxygen-what-the-numbers-mean.html" data-link="怎麼看血氧濃度">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg><span class="gauge"></span><span>血氧</span> <strong>97<small> %</small></strong>
+          </button>
+          <button type="button" class="vital" aria-description="手腕溫度" aria-pressed="false" data-title="手腕溫度" data-note="手腕溫度和過去幾晚差不多。" data-article="/learn/zh-hant/wrist-temperature-explained.html" data-link="手腕溫度怎麼測">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M6 4a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM9 8v9M16 5h4m-4 4h3m-3 4h4"/><circle fill="currentColor" cx="9" cy="17" r="1.5"/></svg><span class="gauge"></span><span>溫度</span> <strong class="status">平常</strong>
+          </button>
+        </div>
+        <div class="graph" aria-hidden="true">
+          <div class="stat"><strong>71<small> ms</small></strong><span>平常範圍<b>58–71 ms</b></span></div>
+          <div class="trace">
+            <svg viewBox="0 0 480 156" preserveAspectRatio="none">
+              <g>
+                <path class="samples" d="M4 28v69M43 32v79M82 46v42M121 26v66M160 35v74M199 45v63M238 37v47M277 32v52M316 21v71M355 53v45M394 37v80M433 40v56M472 20v58"/>
+                <path class="trend" pathLength="1" d="M4 60C22 62 32 65 43 65 S70 66 82 66 S108 60 121 60 S148 71 160 72 S187 78 199 78 S224 62 238 62 S264 59 277 59 S300 57 316 57 S340 72 355 72 S378 73 394 73 S419 73 433 70 Q454 65 472 20"/>
+              </g>
+            </svg>
+            <div class="scale"><span>71</span><span>58</span></div>
+          </div>
+          <div class="legend"><span>每週平均值</span><span>昨晚</span></div>
+        </div>
+        <span class="band"></span>
+        <span class="pearl"></span>
+      </div>
+    </figure>
+    <p class="sample-note">畫面使用範例資料。</p>
+  </div>
+</section>
+
+<section id="inside" class="overnight" data-motion aria-label="認識 Aera">
+  <img class="evening" src="assets/home/night.webp" width="1774" height="887" loading="lazy" alt="">
+  <div class="wrap pair night-story">
+    <div class="story" id="sleep">
+      <h2>睡得一樣久，早上恢復得不一樣。</h2>
+      <p>週六和週一都睡了 7 小時 46 分鐘。切換這兩天比比看。計算恢復分數時，Aera 也會參考睡眠時的心率和呼吸。</p>
+      <a class="read" href="/learn/zh-hant/how-sleep-need-and-debt-work.html">睡眠需求怎麼算<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="read" href="/learn/zh-hant/how-aera-works-out-your-recovery-score.html">恢復分數怎麼算<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <div class="night-looks">
+        <time datetime="2026-11-18"><span>週三</span> 18</time>
+        <button type="button" class="expand" data-screen="sleep-room" aria-haspopup="dialog" aria-controls="viewer" aria-label="查看「睡眠」畫面">
+          <span class="glimpse"><span class="handset sleep-room-view">
+            <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/sleep-room-night.webp"><img class="screen" src="assets/screens/zh-hant/sleep-room.webp" width="828" height="1800" loading="lazy" decoding="async" alt="週三睡了 7 小時 58 分鐘，正好符合當晚估計的睡眠需求。睡眠分數是 92 分。"></picture>
+            <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+          </span></span>
+          <span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg>睡眠</span>
+        </button>
+        <button type="button" class="expand" data-screen="recovery" aria-haspopup="dialog" aria-controls="viewer" aria-label="查看「恢復」畫面">
+          <span class="glimpse"><span class="handset recovery-view">
+            <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/recovery-night.webp"><img class="screen" src="assets/screens/zh-hant/recovery.webp" width="828" height="1800" loading="lazy" decoding="async" alt="週三的恢復分數是 64 分，落在這個人平常的 50 到 66 分之間。睡眠心率比平常好一點。"></picture>
+            <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+          </span></span>
+          <span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg>恢復</span>
+        </button>
+      </div>
+    </div>
+    <div class="weekglass" id="recovery">
+      <div class="week-scores" aria-live="polite" aria-atomic="true">
+        <div><span><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 0 0 11.53 11.53ZM17 3v6m-3-3h6"/></svg>睡眠</span><strong data-value="sleep">95</strong></div>
+        <div><span><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M21.5 11.6a9.5 9.5 0 1 1-3.1-6.7l2 2m.3-5-.2 5.4-5.3-.1"/><path fill="currentColor" stroke="none" d="M12 17.9C9.8 16.7 6.7 14 6.7 11.5c0-3.1 3.8-4 5.3-1.6 1.5-2.4 5.3-1.5 5.3 1.6 0 2.5-3.1 5.2-5.3 6.4Z"/></svg>恢復</span><strong data-value="recovery">81</strong></div>
+      </div>
+      <div class="weekpick" role="group" aria-labelledby="week-label">
+        <button type="button" aria-pressed="false" data-sleep="94" data-recovery="70" data-asleep="8 小時 41 分" data-need="7 小時 48 分" data-heart="52" data-breath="14.7" data-hrv="80" style="--column:0"><span class="bars"><i style="--amount:94%"></i><i style="--amount:70%"></i></span><span>週二</span> <b>17</b><span class="sr"> · 睡眠 94，恢復 70</span></button>
+        <button type="button" aria-pressed="false" data-sleep="92" data-recovery="64" data-asleep="7 小時 58 分" data-need="7 小時 58 分" data-heart="50" data-breath="15" data-hrv="71" style="--column:1"><span class="bars"><i style="--amount:92%"></i><i style="--amount:64%"></i></span><span>週三</span> <b>18</b><span class="sr"> · 睡眠 92，恢復 64</span></button>
+        <button type="button" aria-pressed="false" data-sleep="97" data-recovery="73" data-asleep="8 小時 9 分" data-need="7 小時 49 分" data-heart="51" data-breath="14.7" data-hrv="85" style="--column:2"><span class="bars"><i style="--amount:97%"></i><i style="--amount:73%"></i></span><span>週四</span> <b>19</b><span class="sr"> · 睡眠 97，恢復 73</span></button>
+        <button type="button" aria-pressed="false" data-sleep="99" data-recovery="82" data-asleep="8 小時 19 分" data-need="7 小時 49 分" data-heart="50" data-breath="14.4" data-hrv="85" style="--column:3"><span class="bars"><i style="--amount:99%"></i><i style="--amount:82%"></i></span><span>週五</span> <b>20</b><span class="sr"> · 睡眠 99，恢復 82</span></button>
+        <button type="button" aria-pressed="false" data-sleep="95" data-recovery="89" data-asleep="7 小時 46 分" data-need="7 小時 49 分" data-heart="50" data-breath="14.7" data-hrv="88" style="--column:4"><span class="bars"><i style="--amount:95%"></i><i style="--amount:89%"></i></span><span>週六</span> <b>21</b><span class="sr"> · 睡眠 95，恢復 89</span></button>
+        <button type="button" aria-pressed="false" data-sleep="93" data-recovery="85" data-asleep="8 小時 1 分" data-need="7 小時 49 分" data-heart="50" data-breath="14.2" data-hrv="88" style="--column:5"><span class="bars"><i style="--amount:93%"></i><i style="--amount:85%"></i></span><span>週日</span> <b>22</b><span class="sr"> · 睡眠 93，恢復 85</span></button>
+        <button type="button" aria-pressed="true" data-sleep="95" data-recovery="81" data-asleep="7 小時 46 分" data-need="7 小時 50 分" data-heart="50" data-breath="15" data-hrv="88" style="--column:6"><span class="bars"><i style="--amount:95%"></i><i style="--amount:81%"></i></span><span>週一</span> <b>23</b><span class="sr"> · 睡眠 95，恢復 81</span></button>
+      </div>
+      <div class="eights" aria-live="polite" aria-atomic="true">
+        <div><span>睡眠時間</span><b data-value="asleep">7 小時 46 分</b></div>
+        <div><span>睡眠需求</span><b data-value="need">7 小時 50 分</b></div>
+      </div>
+      <div class="reasons">
+        <div><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 21C9 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 11-10 13ZM3 12h5l2-4 3 8 2-4h5"/></svg><span>靜止心率</span><b><span data-value="heart">50</span> bpm</b></div>
+        <div><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 3v7M8 7c-3 1-7 9-6 13 3 0 7-2 7-4V8ZM16 7c3 1 7 9 6 13-3 0-7-2-7-4V8ZM8 12l4-3 4 3"/></svg><span>呼吸</span><b><span data-value="breath">15</span>次/分</b></div>
+        <div><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-12 2 3h3"/></svg><span>HRV</span><b><span data-value="hrv">88</span> ms</b></div>
+      </div>
+      <div class="choose-morning"><span id="week-label">選個 11 月的早晨</span><button type="button" class="shuffle-day"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h2.5c5.5 0 7 12 13 12H22m-4-4 4 4-4 4M3 18h2.5c2.3 0 3.8-2 5.1-4.1m3-4.6C15 7.2 16.4 6 18.5 6H22m-4-4 4 4-4 4"/></svg>換一天</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="motion" class="activity" data-motion>
+  <div class="wrap story chapter">
+    <h2>一天的活動紀錄。</h2>
+    <p>平常的步數、新的個人紀錄，還有停下來休息的第一分鐘。</p>
+  </div>
+  <div class="forest">
+    <img alt="" class="terrace" loading="lazy" width="1774" height="887" src="assets/home/morning.webp">
+  </div>
+  <div class="wrap steps-head">
+    <div class="stage-pick" role="group" aria-label="一天的活動紀錄">
+      <button type="button" aria-controls="movement" aria-pressed="true">步數</button>
+      <button type="button" aria-controls="mile" aria-pressed="false">最快 5 公里</button>
+      <button type="button" aria-controls="heart" aria-pressed="false">心率</button>
+    </div>
+  </div>
+  <div class="wrap milestones">
+    <article id="movement">
+      <div class="demonstration">
+        <div class="handset movement-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/movement-night.webp"><img class="screen" src="assets/screens/zh-hant/movement.webp" width="828" height="1800" loading="lazy" decoding="async" alt="你今天已經走了 4,622 步，比平常週三這個時候多走了 3,500 步。"></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+        <button type="button" class="expand" data-screen="movement" aria-haspopup="dialog" aria-controls="viewer" aria-label="查看「活動」畫面"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>活動</span></button>
+      </div>
+      <div class="story">
+        <h3>比平常的週三走得更多。</h3>
+        <p>累積足夠的紀錄後，Aera 會把今天到目前為止的步數，和以往週三同一時間的步數相比。</p>
+        <a class="read" href="/learn/zh-hant/how-many-steps-are-enough.html">步數怎麼算<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article id="mile">
+      <div class="demonstration">
+        <div class="handset mile-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/mile-night.webp"><img class="screen" src="assets/screens/zh-hant/mile.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Aera 發現你刷新了 5 公里個人最佳紀錄，成績是 23 分 40 秒。之前的紀錄是 25 分 19 秒。"></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+        <button type="button" class="expand" data-screen="mile" aria-haspopup="dialog" aria-controls="viewer" aria-label="查看「個人最佳紀錄」畫面"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>個人最佳紀錄</span></button>
+      </div>
+      <div class="story">
+        <h3>5 公里，跑出個人最佳成績。</h3>
+        <p>你花了 23 分 40 秒跑完 5 公里。Aera 比對過去的跑步紀錄，發現這次比原本的個人最佳紀錄快了 1 分 39 秒。</p>
+        <a class="read" href="/learn/zh-hant/how-fitness-trends-work.html">查看體能趨勢<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article id="heart">
+      <div class="demonstration">
+        <div class="handset heart-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/heart-night.webp"><img class="screen" src="assets/screens/zh-hant/heart.webp" width="828" height="1800" loading="lazy" decoding="async" alt="運動結束後的第一分鐘，心率通常會下降 39 bpm，8 月則是下降 37 bpm。"></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+        <button type="button" class="expand" data-screen="heart" aria-haspopup="dialog" aria-controls="viewer" aria-label="查看「心率恢復」畫面"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>心率恢復</span></button>
+      </div>
+      <div class="story">
+        <h3>停下來的第一分鐘。</h3>
+        <p>休息時，心率會慢慢下降。回顧過去 3 個月，看看每次訓練結束後的第一分鐘，心率降了多少。</p>
+        <a class="read" href="/learn/zh-hant/heart-rate-recovery-after-exercise.html">認識心率恢復<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="flyover" id="replay">
+  <div class="wrap seawall">
+    <div class="run-copy">
+      <div class="story">
+        <div class="route-label"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="6" cy="21" r="3"/><circle cx="22" cy="7" r="3"/><path d="M9 21h10a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h10"/></svg>Flyover</div>
+        <h2>再跑一次溫哥華海堤。</h2>
+        <p>用 3D 重溫步行、跑步或騎車的路線。 <span class="run-help">沿著圖表拖移，看看這趟溫哥華路跑的配速和心率如何變化。</span></p>
+      </div>
+      <div class="run-control" hidden data-samples="[[0,38,148],[3,37,148],[6,36,149],[10,35,149],[16,34,149],[19,34,150],[25,33,150],[32,33,151],[35,32,151],[41,31,151],[48,30,151],[51,29,151],[55,28,152],[58,27,152],[61,26,152],[64,25,152],[67,23,152],[70,22,152],[74,21,152],[77,19,153],[80,18,153],[83,17,153],[86,16,153],[93,15,154],[109,16,154],[115,17,154],[119,19,155],[122,20,154],[125,22,154],[128,23,154],[131,25,154],[134,26,154],[138,28,154],[141,30,154],[145,32,154],[148,33,154],[151,34,153],[154,35,153],[157,36,153],[160,37,153],[167,38,153],[173,38,152],[179,37,152],[186,36,152],[190,35,152],[193,34,152],[199,33,152],[205,32,152],[209,31,152],[212,31,153],[224,32,153],[231,33,153],[235,34,153],[241,35,153],[244,36,153],[247,37,153],[250,38,153],[257,39,153],[266,39,152]]">
+        <div class="run-stats">
+          <div><span>配速</span> <b>5:16</b> 分/公里</div>
+          <div><span>心率</span> <b>153</b> bpm</div>
+        </div>
+        <div class="run-track">
+          <button id="seawall-play" type="button" aria-controls="seawall-run" aria-label="播放跑步紀錄" data-play="播放跑步紀錄" data-pause="暫停播放跑步紀錄"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 1.8 8 3L20 10.5Q22 12 20 13.5L8 21Q6 22 6 20Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
+          <label class="run-pace">
+            <svg aria-hidden="true" viewBox="0 0 269 35" preserveAspectRatio="none"><path id="seawall-pace"/><use href="#seawall-pace"/></svg>
+            <input type="range" min="0" max="269" step="1" value="90" aria-label="跑步紀錄的播放位置" aria-controls="seawall-run">
+          </label>
+        </div>
+      </div>
+      <div class="links">
+        <a class="watch" data-film="https://media.aerahealth.app/media/web/replay-phone-39f6aba4.mp4" href="https://media.aerahealth.app/media/web/replay-wide-d11989a6.mp4"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M13 10.9q0-1.6 1.4-.7l7.35 4.78q1.5 1 0 2l-7.35 4.78q-1.4.9-1.4-.7Z" stroke="none" fill="currentColor"/></svg>觀看影片</a>
+        <a class="read" id="out" href="/plan/zh-hant/">規劃路線<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="handset">
+      <video id="seawall-run" loading="lazy" class="screen" width="480" height="1044" preload="none" muted playsinline disablepictureinpicture aria-label="iPhone 上的 Aera 重播沿溫哥華海堤繞過遊艇碼頭的跑步路線。橘線標出已經跑過的路段。" poster="img/k/place-seawall-480.webp" src="media/k/place-seawall.mp4"></video>
+      <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <div class="wrap story trail-copy">
+    <h3>從海岸到多洛米蒂山脈。</h3>
+    <p>走一趟 Seceda 環線。沿著爬升曲線拖移，從空中俯瞰稜線。</p>
+  </div>
+  <div class="relief" role="group" aria-label="多洛米蒂山區的環線，全長 10.23 公里，累計爬升 664 公尺。">
+    <img alt="" class="still" width="1600" height="816" loading="lazy" src="assets/home/seceda.webp">
+    <canvas class="terrain" aria-hidden="true"></canvas>
+    <canvas class="track" aria-hidden="true"></canvas>
+    <div class="altitude" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" width="23" height="23"><circle cx="13" cy="4" r="2"/><path d="M5 11.5 6 8l5.5-.5 3.5 4 3-1M11.5 7.5 10 14l4.7 2.7.7 5M10 14l-2.8 5-4.2 1m16-13-2 14"/></svg>
+    </div>
+    <div class="flight">
+      <button type="button" aria-label="播放健行紀錄" data-play="播放健行紀錄" data-pause="暫停播放健行紀錄"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5Q5 1.8 8 3.3L20 10.5Q22.2 12 20 13.5L8 20.7Q5 22.2 5 19Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
+      <div class="place"><strong>多洛米蒂山脈，Seceda</strong><span>爬升 664 公尺</span></div>
+      <label class="profile">
+        <svg preserveAspectRatio="none" aria-hidden="true"><path id="profile"/><use href="#profile"/></svg>
+        <input aria-label="健行距離" type="range" min="0" max="10230" step="10" value="0">
+      </label>
+      <div class="miles"><strong class="distance"></strong><span>10.23 公里</span></div>
+    </div>
+    <div class="map-source">
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 貢獻者</a> · <button type="button" aria-haspopup="dialog" aria-controls="credits">© Provincia Autonoma di Bolzano<span> · Copernicus</span> ⓘ</button>
+    </div>
+  </div>
+  <dialog id="credits" aria-label="地圖資料來源">
+    <form method="dialog"><button aria-label="關閉"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+    <h3>地圖資料來源</h3>
+    <p>路線 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 貢獻者</a> · 授權條款 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · 高度剖面資料來源 <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a>。</p>
+    <p><a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AOrthoimagery%3AAerial-2023-RGB">2023 年航照圖</a> © Provincia Autonoma di Bolzano, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。影像經裁切、調色後，投影到該省的 <a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AElevation%3ADigitalTerrainModel-2.5m">2.5 公尺解析度數值高程模型</a>。</p>
+    <p lang="en">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+    <p lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=23">授權條款</a></p>
+  </dialog>
+</section>
+
+<section id="age" class="age-story" data-motion>
+  <div class="wrap pair">
+    <div class="story">
+      <p class="room">身體年齡</p>
+      <h2>35 歲，怎麼算出來的？</h2>
+      <p>點一下花瓣，看看各項數值讓估計結果差了多少，以及哪些項目僅供參考。</p>
+    </div>
+    <div class="garden">
+      <svg class="cradle" viewBox="0 0 402 150" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-900 131 H-220 C-69 131 -74 11 0 32 C65 50 132 76 201 76 S337 50 402 32 Q512-10 910 50 V590 H-900Z"/>
+        <path d="M-900 154 H-217 C-75 154 -68 51 0 66 C74 82 138 100 201 100 S328 82 402 66 Q521 30 910 88 V590 H-900Z"/>
+        <path d="M-900 174 H-210 C-75 174 -58 92 0 100 C95 114 142 126 201 126 S307 114 402 100 Q513 73 910 122 V590 H-900Z"/>
+      </svg>
+      <svg class="bloom" viewBox="0 0 600 610" role="group" aria-label="身體年齡">
+      <g transform="translate(300 300) rotate(0)">
+        <g class="petal tone0" role="button" data-part="0" aria-label="體能，年輕 1 年 7 個月" tabindex="0" aria-pressed="false" style="--step:0">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(0)"><g class="symbol" transform="translate(0 -18) scale(1.95)"><path d="M3-2V-6C3-11 9-11 10-6L13.3 5.3C14 8.4 12.7 10 9.5 9.2L4.5 8C2.8 7.6 2.7 6.1 2.7 4.2V2.3L7.5 4.7C9.2 5.6 10.2 3.8 8.8 3L6.7 1.9L8.7-.3C9.8-1.7 8.3-2.8 7.1-1.7L4.8.7 3-.4Z" stroke="none" fill="currentColor"/><g transform="scale(-1 1)"><path d="M3-2V-6C3-11 9-11 10-6L13.3 5.3C14 8.4 12.7 10 9.5 9.2L4.5 8C2.8 7.6 2.7 6.1 2.7 4.2V2.3L7.5 4.7C9.2 5.6 10.2 3.8 8.8 3L6.7 1.9L8.7-.3C9.8-1.7 8.3-2.8 7.1-1.7L4.8.7 3-.4Z" stroke="none" fill="currentColor"/></g><path d="M0-9V0M-4.3 2.5 0 0 4.3 2.5"/></g><text class="younger" y="49">年輕</text> <text y="23">1 年 7 個月</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(60)">
+        <g class="petal tone1" role="button" data-part="1" aria-label="活動，年輕 6 個月" tabindex="0" aria-pressed="false" style="--step:1">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-60)"><g class="symbol" transform="translate(0 -18) scale(1.95)"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M-6 9C-11 3-4-1-6-5Q-4-5-2-3C-2-6-3-9-5-11C1-12 10-6 9 3C8.5 12-2 14-6 9ZM-1 2Q0 4 1 4.5Q2 3 1.5-.4C7 3 4 9 1 8.8C-2 8.8-3.3 6.4-1 2Z"/></g><text class="younger" y="49">年輕</text> <text y="23">6 個月</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(120)">
+        <g class="petal tone2" role="button" data-part="4" aria-label="肌力，僅供參考" tabindex="0" aria-pressed="false" style="--step:2">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-120)"><g class="symbol" transform="translate(0 0) scale(1.95)"><circle cx="0" cy="-10" r="2.4" fill="currentColor" stroke="none"/><path d="M-11 1H11M-9-2V4M9-2V4M-5 1L-3-4H3L5 1M-2-3L-1-1H1L2-3M-4 11L-2 5H2L4 11"/></g></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(180)">
+        <g class="petal tone3" role="button" data-part="2" aria-label="心率，年輕 4 個月" tabindex="0" aria-pressed="true" style="--step:3">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-180)"><g class="symbol" transform="translate(0 -18) scale(1.95)"><path fill="currentColor" stroke="none" d="M0 10.6C-1.6 10.6-11.6 3-11.6-3.4C-11.6-10.4-3.4-12.4 0-6.8C3.4-12.4 11.6-10.4 11.6-3.4C11.6 3 1.6 10.6 0 10.6Z"/></g><text class="younger" y="49">年輕</text> <text y="23">4 個月</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(240)">
+        <g class="petal tone4" role="button" data-part="3" aria-label="睡眠，年輕 2 個月" tabindex="0" aria-pressed="false" style="--step:4">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-240)"><g class="symbol" transform="translate(0 -18) scale(1.95)"><path fill="currentColor" stroke="none" d="M9 5A9.6 9.6 0 0 1-4-8A9.6 9.6 0 1 0 9 5Z"/><path stroke-width="1.25" d="M2-11H6L2-6H6M8-7H11L8-3H11M2-3H5L2 1H5"/></g><text class="younger" y="49">年輕</text> <text y="23">2 個月</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(300)">
+        <g class="petal tone5" role="button" data-part="5" aria-label="步行速度，僅供參考" tabindex="0" aria-pressed="false" style="--step:5">
+          <path d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+          <g transform="translate(0 -198) rotate(-300)"><g class="symbol" transform="translate(0 0) scale(1.95)"><circle cx="1.6" cy="-10" r="2.35" fill="currentColor" stroke="none"/><path d="M-5 11L-2 6.5-1.4 2.4M-6-.5L-5.4-3.6-1.3-6 .3-5.7 3-2.3 7-1M-.5-5.1L-1.3.5 2.5 5 4.8 11"/></g></g>
+        </g>
+      </g>
+      <g class="core" transform="translate(300 300)">
+        <circle r="109"/>
+        <text class="name" y="-49">身體年齡</text><text y="25">35</text><text y="57">歲 11 個月</text>
+      </g>
+      </svg>
+    </div>
+    <div class="explain-age">
+      <div aria-live="polite" aria-atomic="true">
+      <div class="contribution" data-part-read="0" hidden><h3>體能</h3><strong>年輕 1 年 7 個月</strong><p>根據訓練紀錄估計的心適能。</p></div>
+      <div class="contribution" data-part-read="1" hidden><h3>活動</h3><strong>年輕 6 個月</strong><p>一整天的活動量。</p></div>
+      <div class="contribution" data-part-read="2"><h3>心率</h3><strong>年輕 4 個月</strong><p>靜止心率隨時間的變化。</p></div>
+      <div class="contribution" data-part-read="3" hidden><h3>睡眠</h3><strong>年輕 2 個月</strong><p>每天睡了多久。</p></div>
+      <div class="contribution" data-part-read="4" hidden><h3>肌力</h3><strong>僅供參考</strong><p>肌力會和估計值一起顯示，不列入身體年齡的計算。</p></div>
+      <div class="contribution" data-part-read="5" hidden><h3>步行速度</h3><strong>僅供參考</strong><p>步行速度僅供參考，不列入身體年齡的計算。</p></div>
+      </div>
+      <a class="read" href="/learn/zh-hant/how-body-age-works.html">身體年齡怎麼估算<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      <p class="medical">這是日常健康狀況的估計值，不能當作醫療評估。</p>
+    </div>
+  </div>
+</section>
+
+<section class="library" id="articles">
+  <div class="wrap section">
+    <div class="pages">
+      <div><div class="handset learn-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/learn-night.webp"><img class="screen" src="assets/screens/zh-hant/learn.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Aera 的「學習」頁面介紹心率區間，以及各項數值背後的研究。"></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div><button type="button" class="expand" data-screen="learn" aria-haspopup="dialog" aria-controls="viewer" aria-label="查看「學習」畫面"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>學習</span></button></div>
+      <div><div class="handset sleep-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/sleep-night.webp"><img class="screen" src="assets/screens/zh-hant/sleep.webp" width="828" height="1800" loading="lazy" decoding="async" alt="〈睡眠需求與負債〉說明 Aera 怎麼根據每晚的紀錄，估計你需要睡多久。"></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div><button type="button" class="expand" data-screen="sleep" aria-haspopup="dialog" aria-controls="viewer" aria-label="查看「睡眠需求與負債」畫面"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>睡眠需求與負債</span></button></div>
+    </div>
+    <div class="story">
+      <h2>看看數字背後的依據。</h2>
+      <p>打開「學習」，就能查看計算方式、閱讀相關研究，了解估計值在哪些情況下可能不準。</p>
+      <div class="shelf">
+        <a href="/learn/zh-hant/what-is-heart-rate-variability.html">HRV 是什麼意思？<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/zh-hant/how-aera-works-out-your-recovery-score.html">為什麼明明睡得好，醒來還是累？<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/zh-hant/how-sleep-score-works.html">從手錶的紀錄能了解多少睡眠細節？<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <a class="read" href="/learn/zh-hant/">所有文章<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="wrap section pair questions" id="questions">
+  <div class="story">
+    <h2>開始之前。</h2>
+    <a class="read" href="/support-zh-hant.html">使用說明<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div id="faq">
+      <details id="what-is-aera"><summary>Aera 是什麼？</summary><p>Aera 是一款 iPhone 上的健康與健身 App，會將今天的睡眠、心率和活動量，與「健康」App 裡的過往紀錄相比。點一下數字，就能看到計算依據。你也能用 3D 重溫有 GPS 路線的訓練。需要 iOS 26 或以上版本。</p></details>
+      <details id="apple-watch"><summary>需要 Apple Watch 嗎？</summary><p>不用。Aera 會讀取 iPhone 上「健康」App 的資料。只要有步數和訓練紀錄就能開始使用。搭配相容的手錶、智慧戒指或 App，還能加入睡眠和心率資料。需要這些資料才能計算的項目會等到有紀錄後才顯示。</p></details>
+      <details id="free"><summary>哪些功能免費？</summary><p>可以免費查看最近 30 天的每日分數和目前的身體年齡，還能儲存最多 5 條路線。第一次安裝 Aera，可以用 Flyover 免費重溫最近一次有路線紀錄的訓練。如果你原本就能免費觀看最近 7 天的 Flyover，現在仍可繼續享有這項權益。使用 Premium 可以查看完整紀錄、重溫更早的 Flyover，並追蹤身體年齡的變化。</p></details>
+      <details id="recovery-score"><summary>恢復分數會參考哪些資料？</summary><p>Aera 會把睡眠時的心率變異（HRV）、靜止心率等資料和過去的紀錄相比。睡眠分數反映的是當晚睡得如何，所以兩個分數可能不同。</p></details>
+      <details id="body-age"><summary>身體年齡是怎麼估算的？</summary><p>Aera 會將心適能、活動量、靜止心率和睡眠等資料，與已發表的群體統計資料相比。你可以看到各項數值對估計結果的影響。身體年齡只用來了解日常健康狀況，不能當作醫療評估。</p></details>
+      <details id="health-data"><summary>我的資料會去哪裡？</summary><p>Aera 在你的 iPhone 上計算分數。你可以選擇讓 Aera 讀取「健康」App 裡的哪些資料，也能決定要匯出或分享哪些內容。不需要建立帳號就能使用。</p></details>
+  </div>
+</section>
+<section class="close" data-motion>
+  <div class="wrap pair">
+    <div class="demonstration">
+      <div class="handset export-view">
+        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/zh-hant/export-night.webp"><img class="screen" src="assets/screens/zh-hant/export.webp" width="828" height="1800" loading="lazy" decoding="async" alt="在 Aera 的匯出畫面，你可以逐項選擇要分享的生命徵象。"></picture>
+        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+      </div>
+      <button type="button" class="expand" data-screen="export" aria-haspopup="dialog" aria-controls="viewer" aria-label="查看「匯出生命徵象」畫面"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg><span>匯出生命徵象</span></button>
+    </div>
+    <div class="story">
+      <svg class="emblem" aria-hidden="true" viewBox="0 0 1024 1024"><defs><linearGradient id="pine-wing" x1="198.12" y1="172.34" x2="643.97" y2="740.49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#348663"/><stop offset="1" stop-color="#154B36"/></linearGradient></defs><path d="M 233.23 835.89 C 186.08 814.89 148.04 776.26 124.99 724.75 C 101.94 673.24 93.87 608.87 106.64 536.40 C 122.47 446.63 171.46 330.37 241.50 240.08 C 311.55 149.78 402.65 85.44 502.70 99.50 C 668.01 122.73 773.96 175.15 794.51 271.83 C 806.83 329.84 776.10 343.74 726.56 361.76 C 619.24 400.82 552.35 407.86 474.00 478.42 C 389.13 554.84 401.34 666.37 345.64 771.10 C 316.77 825.39 295.43 863.59 233.23 835.89 Z" fill="url(#pine-wing)"/><defs><linearGradient id="ember-seed" x1="514.71" y1="470.61" x2="838.05" y2="851.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F18C59"/><stop offset="1" stop-color="#C9552D"/></linearGradient></defs><path d="M 454.69 774.91 C 433.58 693.29 486.21 627.77 556.54 563.32 C 635.05 491.39 728.98 379.16 806.43 438.59 C 882.11 496.66 938.25 603.01 899.22 702.08 C 878.08 755.75 846.38 810.48 804.22 850.28 C 783.15 870.18 759.46 886.35 733.17 896.78 C 706.88 907.22 678.00 911.92 646.53 908.88 C 531.71 897.83 475.25 854.38 454.69 774.91 Z" fill="url(#ember-seed)"/><defs><linearGradient id="mist-veil" x1="335.30" y1="339.67" x2="715.42" y2="673.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4F8F0"/><stop offset="1" stop-color="#92D4BA"/></linearGradient></defs><path d="M 273.72 606.04 C 274.19 504.79 349.27 375.73 480.50 325.46 C 598.11 280.83 732.07 285.80 775.38 359.29 C 804.87 409.79 778.21 476.18 713.80 515.71 C 649.38 555.24 581.96 574.75 508.32 620.24 C 432.34 667.77 392.68 731.06 329.29 724.42 C 285.62 719.17 273.96 665.50 273.72 606.04 Z" fill="url(#mist-veil)"/></svg>
+      <h2>健康資料留在你的 iPhone 上。<span> 不需要帳號。</span></h2>
+      <p>你可以決定 Aera 能讀取「健康」App 裡的哪些資料，分享時也能逐項挑選。</p>
+      <a href="/get/closing/zh-hant/" class="badge"><img src="assets/home/store-zh-hant.svg" width="153" height="51" alt="在 App Store 下載"></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>App</h3><a href="#body">認識 Aera</a><a href="/flyover-zh-hant.html">Flyover</a><a href="/film/zh-hant/">一分鐘認識 Aera</a><a href="/plan/zh-hant/">規劃路線</a><a id="new" href="/whats-new-zh-hant.html">最新消息</a></div>
+      <div><h3>更多</h3><a href="/learn/zh-hant/">學習</a><a href="/guides/zh-hant/">指南</a><a href="/press/zh-hant/">媒體專區</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>使用說明</h3><a href="/support-zh-hant.html">使用說明</a><a href="/requests-zh-hant.html">功能建議</a><a href="/privacy-zh-hant.html">隱私權</a><a href="/terms-zh-hant.html">使用條款</a></div>
+      <div><h3>語言</h3><details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/">English</a><a lang="hu" hreflang="hu" href="/hu.html">Magyar</a><a lang="de" hreflang="de" href="/de.html">Deutsch</a><a lang="es" hreflang="es" href="/es.html">Español</a><a lang="fr" hreflang="fr" href="/fr.html">Français</a><a lang="it" hreflang="it" href="/it.html">Italiano</a><a lang="ja" hreflang="ja" href="/ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/pt-pt.html">Português (Portugal)</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple Health 和 Apple Watch 是 Apple Inc. 的商標。</p>
+      <div class="themes" role="group" aria-label="外觀"><button data-look="auto" type="button">自動</button><button data-look="dawn" type="button">清晨</button><button data-look="light" type="button">淺色</button><button data-look="dark" type="button">深色</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="cinema" aria-label="Aera">
+  <div class="film-head"><a class="get" href="/get/hero/zh-hant/">取得</a><button type="button" aria-label="關閉影片"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+  <video controls playsinline preload="none" aria-label="Flyover"></video>
+  <div hidden class="fallback" role="status">
+    <p>無法播放影片。</p>
+    <a class="read-route" href="/flyover-zh-hant.html">體驗 Flyover</a>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="認識 Aera">
+  <button class="dismiss" type="button" aria-label="關閉"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <div class="portrait" aria-hidden="true"></div>
+  <div class="view-copy" aria-live="polite" aria-atomic="true"><h2></h2><p></p></div>
+  <div class="view-nav">
+    <button class="previous" type="button" aria-label="上一個畫面"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></button>
+    <span></span>
+    <button class="next" type="button" aria-label="下一個畫面"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></button>
+    <a class="get" href="/get/hero/zh-hant/">取得</a>
+  </div>
+</dialog>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-nav-zh-hant&amp;mt=8" data-hero="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-hero-zh-hant&amp;mt=8" data-closing="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-closing-zh-hant&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="關閉"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">在 iPhone 上取得 Aera</h2>
+  <p id="scan-help">用 iPhone 相機掃描 QR 碼，就能在 App Store 開啟 Aera 的頁面。</p>
+  <img class="qr" src="assets/qr-zh-hant.svg" width="222" height="222" alt="在 App Store 下載">
+  <a class="get" href="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-hero-zh-hant&amp;mt=8">開啟 App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">免費開始使用，不需要帳號。</p>
+</dialog>
+</body>
+</html>

@@ -2,45 +2,84 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="aera-site" content="2026-12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-itunes-app" content="app-id=6762456252">
 <title>Aera mit Garmin, Oura, WHOOP und anderen Trackern</title>
-<meta name="description" content="Aera liest Apple Health, nicht deinen Tracker. Was von Garmin, Oura, WHOOP, Strava und anderen ankommt, was fehlen kann und wie du alles verbindest.">
+<meta name="description" content="So gelangen Daten von Garmin, Oura und WHOOP über Apple Health in Aera. Prüfe, welche Werte ankommen und was du bei fehlender HRV oder GPS-Route tun kannst.">
 <meta property="og:title" content="Aera mit Garmin, Oura, WHOOP oder einem anderen Tracker nutzen">
-<meta property="og:description" content="Aera erklärt, was in Apple Health ankommt. Welche Schlaf- und Trainingsdaten anderer Tracker durchkommen, was fehlen kann und wie du sie verbindest.">
+<meta property="og:description" content="So gelangen Daten von Garmin, Oura und WHOOP über Apple Health in Aera. Prüfe, welche Werte ankommen und was du bei fehlender HRV oder GPS-Route tun kannst.">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://aerahealth.app/assets/icon.png">
+<meta property="og:site_name" content="Aera">
+<meta property="og:url" content="https://aerahealth.app/guides/aera-mit-garmin-oura-whoop.html">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/vitals-de.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Vor einem sonnigen Bergpfad zeigt Aera auf einem iPhone fünf Vitalwerte der Nacht.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aerahealth.app/guides/aera-mit-garmin-oura-whoop.html">
 <link rel="alternate" hreflang="en" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop.html">
 <link rel="alternate" hreflang="hu" href="https://aerahealth.app/guides/aera-garmin-oura-whoop-vel.html">
 <link rel="alternate" hreflang="de" href="https://aerahealth.app/guides/aera-mit-garmin-oura-whoop.html">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop-es.html">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop-fr.html">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop-it.html">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop-ja.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop-pt-br.html">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop-pt-pt.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop-zh-hant.html">
 <link rel="alternate" hreflang="x-default" href="https://aerahealth.app/guides/aera-with-garmin-oura-whoop.html">
-<link rel="icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon-180.png">
 
-<!--chrome:head--><script>try{var l=localStorage.getItem('aera-look');if(l==='light'||l==='dark')document.documentElement.dataset.theme=l}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var R=document.documentElement;R.classList.add('mo');setTimeout(function(){if(!R.classList.contains('mo-ok'))R.classList.remove('mo')},3500)}}catch(e){}</script><!--/chrome:head-->
-<link rel="stylesheet" href="../styles.css?v=cb4f69dc">
-<link rel="stylesheet" href="../article.css?v=543d3656">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../article.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Aera mit Garmin, Oura, WHOOP oder einem anderen Tracker nutzen", "name": "Aera mit Garmin, Oura, WHOOP und anderen Trackern", "inLanguage": "de", "datePublished": "2026-10-11", "dateModified": "2026-10-11", "image": "https://aerahealth.app/assets/icon.png", "author": {"@type": "Person", "name": "Gergő Varga"}, "publisher": {"@type": "Organization", "name": "Aera", "url": "https://aerahealth.app/"}, "mainEntityOfPage": "https://aerahealth.app/guides/aera-mit-garmin-oura-whoop.html", "description": "Wie Aera mit Trackern arbeitet, die in Apple Health schreiben: Garmin, Oura, WHOOP, Polar, Strava und andere. Was gelesen wird, was nicht, und wie du verbindest."}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Aera mit Garmin, Oura, WHOOP oder einem anderen Tracker nutzen", "name": "Aera mit Garmin, Oura, WHOOP und anderen Trackern", "inLanguage": "de", "datePublished": "2026-10-11", "dateModified": "2026-12-12", "image": "https://aerahealth.app/assets/covers/vitals-de.jpg", "author": {"@type": "Person", "name": "Gergő Varga"}, "publisher": {"@type": "Organization", "name": "Aera", "url": "https://aerahealth.app/"}, "mainEntityOfPage": "https://aerahealth.app/guides/aera-mit-garmin-oura-whoop.html", "description": "So gelangen Daten von Garmin, Oura und WHOOP über Apple Health in Aera. Prüfe, welche Werte ankommen und was du bei fehlender HRV oder GPS-Route tun kannst."}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Funktioniert Aera mit Garmin?", "acceptedAnswer": {"@type": "Answer", "text": "Aera liest Apple Health, und Garmin Connect kann dort Schlaf, Herzfrequenz und Workouts ablegen. Workouts von Garmin, die in Apple Health ankommen, liest Aera. Mit einem echten Garmin-Konto wurde es noch nicht getestet, und Garmin schreibt die GPS-Strecke eines Workouts nicht in Apple Health."}}, {"@type": "Question", "name": "Funktioniert Aera mit Oura oder WHOOP?", "acceptedAnswer": {"@type": "Answer", "text": "Beide können Schlaf in Apple Health schreiben, und Aera liest ihn aus jeder Quelle. Laut Herstellern und unabhängigen Vergleichen schreibt keiner von beiden HRV dorthin, die HRV kann also fehlen. Mit einem echten Oura- oder WHOOP-Konto wurde es noch nicht getestet."}}, {"@type": "Question", "name": "Brauche ich eine Apple Watch für Aera?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Workouts können von anderen Geräten und Apps kommen, und die Apple-Watch-App ist optional. Für den Schlaf brauchst du ein Wearable, einen Ring oder eine Schlaf-App, die Schlaf in Apple Health schreibt, denn ein iPhone allein protokolliert meist nur die Zeit im Bett."}}, {"@type": "Question", "name": "Schickt Aera meine Daten irgendwohin?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Aera hat kein Konto, und deine Gesundheitszahlen werden auf deinem iPhone berechnet."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Funktioniert Aera mit Garmin?", "acceptedAnswer": {"@type": "Answer", "text": "Aera liest Apple Health, und Garmin Connect kann dort Schlaf, Herzfrequenz und Workouts ablegen. Workouts von Garmin, die in Apple Health ankommen, liest Aera. Mit einem echten Garmin-Konto wurde es noch nicht getestet, und Garmin schreibt die GPS-Strecke eines Workouts nicht in Apple Health."}}, {"@type": "Question", "name": "Funktioniert Aera mit Oura oder WHOOP?", "acceptedAnswer": {"@type": "Answer", "text": "Beide können Schlaf in Apple Health schreiben, und Aera liest ihn aus jeder Quelle. Laut Herstellern und unabhängigen Vergleichen schreibt keiner von beiden HRV dorthin, die HRV kann also fehlen. Mit einem echten Oura- oder WHOOP-Konto wurde es noch nicht getestet."}}, {"@type": "Question", "name": "Brauche ich eine Apple Watch für Aera?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Workouts können von anderen Geräten und Apps kommen, und die Apple-Watch-App ist optional. Für den Schlaf brauchst du ein Wearable, einen Ring oder eine Schlaf-App, die Schlaf in Apple Health schreibt, denn ein iPhone allein protokolliert meist nur die Zeit im Bett."}}, {"@type": "Question", "name": "Schickt Aera meine Daten irgendwohin?", "acceptedAnswer": {"@type": "Answer", "text": "Aera berechnet deine Gesundheitswerte auf deinem iPhone ohne Aera-Konto. Die Datenschutzerklärung erläutert die Geräteverknüpfung, die freiwillige Nutzungsanalyse und die Meldung von App-Abstürzen."}}]}
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4fc0403d67364f1ab92526387bdd0b81"}'></script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!--reader-->
+<link rel="preload" href="../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../assets/home/shell.css">
+<link rel="stylesheet" href="../assets/reading/paper.css">
+<script defer src="../assets/home/shell.js"></script>
+<script defer src="../assets/reading/share.js"></script>
 </head>
-<body>
-<!--chrome:header--><header class="site-head" id="nav"><div class="sh-w"><a class="sh-brand" href="/de.html"><img src="/assets/icon.png" alt="" width="26" height="26">Aera</a><nav aria-label="Seite"><a href="/de.html#replay">3D-Wiedergabe</a><a href="/de.html#body">Dein Körper</a><a href="/guides/#de" aria-current="page">Ratgeber</a><a href="/neuigkeiten.html">Neuigkeiten</a></nav><div class="sh-langs lsw" data-alt="1" role="group" aria-label="Sprache"><a href="/guides/aera-with-garmin-oura-whoop.html" lang="en" hreflang="en" data-lsw="en">EN</a><a href="/guides/aera-garmin-oura-whoop-vel.html" lang="hu" hreflang="hu" data-lsw="hu">HU</a><a href="/guides/aera-mit-garmin-oura-whoop.html" lang="de" hreflang="de" data-lsw="de" aria-current="page">DE</a></div><a class="sh-get" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=guide-aera-mit-garmin-oura-whoop&amp;mt=8">Laden</a></div></header><!--/chrome:header-->
+<body class="reading-page" id="top">
+<a class="skip" href="#body">Zum Inhalt</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/de.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="Hauptmenü"><a href="/de.html#body">In der App</a><a href="/learn/de/">Wissen</a><a href="/neuigkeiten.html">Neu in Aera</a><a href="/wuensche.html">Wünsche</a><a href="/hilfe.html">Hilfe</a><div class="sky" role="group" aria-label="Darstellung"><button type="button" aria-label="Morgen" title="Morgen" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Tag" title="Tag" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Nacht" title="Nacht" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="Sprache · DE"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>DE</span></summary><div><a lang="en" hreflang="en" href="/guides/aera-with-garmin-oura-whoop.html">English</a><a lang="hu" hreflang="hu" href="/guides/aera-garmin-oura-whoop-vel.html">Magyar</a><a lang="es" hreflang="es" href="/guides/aera-with-garmin-oura-whoop-es.html">Español</a><a lang="fr" hreflang="fr" href="/guides/aera-with-garmin-oura-whoop-fr.html">Français</a><a lang="it" hreflang="it" href="/guides/aera-with-garmin-oura-whoop-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/guides/aera-with-garmin-oura-whoop-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/guides/aera-with-garmin-oura-whoop-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/guides/aera-with-garmin-oura-whoop-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/guides/aera-with-garmin-oura-whoop-zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/de/">Aera laden <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="Menü" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="body" class="reader">
 <div class="wrap page-head">
   <p class="g-type">Praxis · Geräte</p>
   <h1>Kann Aera meine Garmin-, Oura- oder WHOOP-Daten nutzen?</h1>
-  <p class="meta lang-switch"><a href="aera-with-garmin-oura-whoop.html" hreflang="en" lang="en">English</a> · <a href="aera-garmin-oura-whoop-vel.html" hreflang="hu" lang="hu">Magyar</a> · <a href="aera-mit-garmin-oura-whoop.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></p>
-<figure class="g-hero" style="--ar:2.378"><picture><source srcset="../assets/guide/hero-hrv-dark.webp" media="(prefers-color-scheme: dark)"><img src="../assets/guide/hero-hrv-light.webp" alt="Aeras Kacheln für HRV und Ruhepuls, beide im eigenen Bereich als Typisch markiert" width="1384" height="582" decoding="async"></picture><figcaption class="g-cap">Aeras eigene Kacheln für HRV und Ruhepuls.</figcaption></figure>
+<figure class="evidence"><picture class="app-detail app-pill"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/screens/de/vitals-night.webp"><img src="../assets/screens/de/vitals.webp" width="828" height="1800" alt="Fünf nächtliche Vitalwerte in Aera. Die HRV liegt bei 71 ms, die Ruheherzfrequenz bei 50 Schlägen pro Minute." decoding="async"></picture><figcaption>Unter „Vitalwerte“ vergleicht Aera die Messwerte aus Apple Health mit deinem persönlichen Bereich.</figcaption></figure>
 </div>
 <div class="wrap legal">
-<p class="g-answer"><strong>Aera liest nicht deinen Tracker, sondern Apple Health.</strong> Alles, was deine Uhr, dein Ring oder dein Armband in Apple Health auf deinem iPhone ablegt, kann Aera an deinem eigenen Normal erklären. Was in der App des Herstellers bleibt, sieht Aera nicht.</p>
-<p>Die nützliche Frage lautet also nicht „Funktioniert Aera mit meiner Marke?“, sondern „Legt meine Marke die Daten, die mich interessieren, in Apple Health ab?“ Hier steht, was Aera mit den ankommenden Daten macht und was du prüfen solltest.</p>
-<p><strong>Eine ehrliche Einschränkung:</strong> Wir haben nachgelesen, wie Aera Daten anderer Tracker behandelt, es aber noch nicht mit einem Garmin, Oura oder WHOOP auf einem echten Gerät getestet. Die Markennamen unten sind Beispiele dafür, wie es funktionieren sollte, keine getestete Kompatibilitätsliste.</p>
+<p class="g-answer"><strong>Ja, über Apple Health.</strong> Wenn deine Uhr, dein Ring oder dein Armband Schlafdaten oder Trainings an Apple Health überträgt, kann Aera sie mit deiner Erlaubnis lesen.</p>
+<p>Fehlt ein Wert? Prüfe zuerst, ob er in der Health-App für dasselbe Datum und dasselbe Gerät steht. Sieh dann nach, ob Aera diesen Datentyp lesen darf.</p>
+<p>Hier geht es um den Austausch über Apple Health. Wir haben die Angaben der Hersteller geprüft, aber nicht jedes Gerät mit einem echten Konto getestet.</p>
 
 
 <ul class="g-toc" aria-label="Auf dieser Seite"><li><a href="#s1">Was Aera mit Daten anderer Tracker macht</a></li><li><a href="#s2">Was eventuell nicht ankommt</a></li><li><a href="#s3">So verbindest du</a></li><li><a href="#s4">Brauche ich eine Apple Watch?</a></li></ul>
@@ -52,12 +91,12 @@
 </ul>
 
 <h2 id="s2">Was eventuell nicht ankommt</h2>
-<p>Was ein Tracker in Apple Health schreibt, entscheidet der Hersteller, und es ändert sich. Nach den Angaben der Hersteller und unabhängigen Vergleichen, Stand Oktober 2026:</p>
+<p>Jeder Hersteller entscheidet, welche Daten er überträgt. Zwei Lücken fallen oft erst später auf.</p>
 <ul>
-<li>Oura und WHOOP schreiben Schlaf in Apple Health, aber keine HRV. WHOOP begründet das damit, dass Apple Health die HRV als SDNN speichert, WHOOP aber RMSSD nutzt, eine andere Berechnung.</li>
-<li>Garmin sendet Schlaf, Herzfrequenz und Workouts, aber nicht die Strecke (GPS-Spur) eines Workouts.</li>
+<li><a href="https://support.ouraring.com/hc/en-us/articles/360025438734-Apple-Health-Integration">Oura</a> und <a href="https://support.whoop.com/s/article/Apple-Health-Integration?language=en_US">WHOOP</a> können Schlafdaten mit Apple Health teilen. Bei beiden fehlt die HRV in der Liste der Daten, die sie an Apple Health übermitteln. WHOOP verwendet dafür RMSSD, Apple Health speichert SDNN.</li>
+<li><a href="https://support.garmin.com/en-US/?faq=lK5FPB9iPF5PXFkIpFlFPA">Garmin Connect</a> kann Schlaf, Herzfrequenz und Trainings an Apple Health übertragen. Die GPS-Route wird dabei ausgelassen.</li>
 </ul>
-<p>Aera kann nur erklären, was bei ihr ankommt. Erreicht eine Zahl Apple Health nicht, gibt es nichts zu erklären, und der Bildschirm bleibt leer, statt zu raten. Schau auf die aktuelle Apple-Health-Seite deines Herstellers, denn diese Listen kann er jederzeit ändern.</p>
+<p>Fehlt der Wert in Apple Health, prüfe zuerst die Freigaben in der App des Herstellers. Ein fehlender Wert ist kein niedriger Wert.</p>
 
 <h2 id="s3">So verbindest du</h2>
 <ol>
@@ -72,7 +111,7 @@
 <h2 id="s5">So macht Aera das</h2>
 <div class="note">
 <p><strong>Aera, für iPhone</strong></p>
-<p>Aera erklärt die Gesundheitsdaten, die deine Uhr, dein Ring oder dein Handy sammeln, an deinem eigenen Normal. Sie zeigt, wie jede Zahl entstanden ist, und alles bleibt auf deinem iPhone: kein Konto, die Gesundheitszahlen werden auf dem Handy berechnet. Tippe auf eine Zahl, und der Field Guide erklärt sie. Aera ist kein Medizinprodukt.</p>
+<p>Aera vergleicht deine Messwerte aus Apple Health mit deinem persönlichen Bereich der letzten Zeit. Dein iPhone berechnet die Werte. Du brauchst kein Aera-Konto. <a href="/learn/de/where-aera-gets-your-numbers.html">Woher Aera deine Werte bezieht</a> Aera ist kein Medizinprodukt.</p>
 </div>
 <p><a class="btn btn-primary" href="https://apps.apple.com/de/app/id6762456252?pt=128795793&amp;ct=guide-aera-mit-garmin-oura-whoop&amp;mt=8">Aera im App Store laden</a></p>
 
@@ -84,33 +123,43 @@
 <h3>Brauche ich eine Apple Watch für Aera?</h3>
 <p>Nein. Workouts können von anderen Geräten und Apps kommen, und die Apple-Watch-App ist optional. Für den Schlaf brauchst du ein Wearable, einen Ring oder eine Schlaf-App, die Schlaf in Apple Health schreibt, denn ein iPhone allein protokolliert meist nur die Zeit im Bett.</p>
 <h3>Schickt Aera meine Daten irgendwohin?</h3>
-<p>Nein. Aera hat kein Konto, und deine Gesundheitszahlen werden auf deinem iPhone berechnet.</p>
-<p>Passender Ratgeber: <a href="garmin-lauf-in-3d-abspielen.html">Einen Garmin-Lauf in 3D abspielen</a> · <a href="garmin-daten-auf-dem-iphone-erklaert.html">Garmin-Daten auf dem iPhone, erklärt</a> · <a href="index.html#de">Alle Ratgeber</a></p>
+<p>Aera berechnet deine Gesundheitswerte auf deinem iPhone ohne Aera-Konto. Die Datenschutzerklärung erläutert die Geräteverknüpfung, die freiwillige Nutzungsanalyse und die Meldung von App-Abstürzen.</p>
+<p><a href="/datenschutz.html">Aeras Datenschutzerklärung lesen</a></p>
+<p>Passender Ratgeber: <a href="garmin-lauf-in-3d-abspielen.html">Einen Garmin-Lauf in 3D abspielen</a> · <a href="garmin-daten-auf-dem-iphone-erklaert.html">Garmin-Daten auf dem iPhone, erklärt</a> · <a href="de/">Alle Anleitungen</a></p>
 </div>
-<!--chrome:footer--><section class="site-get"><img class="sg-icon rv" src="/assets/icon.png" alt="Das Aera-Symbol" width="84" height="84" loading="lazy"><h2><span>Aera kennt dein eigenes Normal.</span> <span>Und zeigt, wie es rechnet.</span></h2><div class="sg-cta rv" style="--d:420ms"><a class="store" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=guide-aera-mit-garmin-oura-whoop&amp;mt=8"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM11.7 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg><span><small>Laden im</small>App Store</span></a><span class="sg-qr"><img src="/assets/qr-de.svg" alt="QR-Code, der Aera im App Store öffnet" width="76" height="76" loading="lazy">Oder mit dem iPhone scannen</span></div><p>Kostenlos laden. Ohne Konto. Läuft mit der Uhr, die du schon trägst.</p></section><footer class="site-foot"><div class="sf-w"><div class="sf-about"><a class="sh-brand" href="/de.html"><img src="/assets/icon.png" alt="" width="26" height="26" loading="lazy">Aera</a><p>Die Gesundheits-App, die zeigt, wie sie rechnet. Entwickelt in Ungarn.</p></div><div><h4>Aera</h4><ul><li><a href="/de.html#replay">3D-Wiedergabe</a></li><li><a href="/de.html#body">Dein Körper</a></li><li><a href="/neuigkeiten.html">Neuigkeiten</a></li><li><a href="/plan/">Routenplaner</a></li></ul></div><div><h4>Lesen</h4><ul><li><a href="/learn/de/">Wissen</a></li><li><a href="/guides/#de">Ratgeber</a></li><li><a href="/press/">Presse</a></li></ul></div><div><h4>Hilfe</h4><ul><li><a href="/support.html">Support</a></li><li><a href="/wuensche.html">Wünsche</a></li><li><a href="/privacy.html">Datenschutz</a></li><li><a href="/terms.html">Nutzungsbedingungen</a></li></ul></div><div class="sf-base"><p>&#169; 2026 Aera</p><div class="sf-langs"><a href="/guides/aera-with-garmin-oura-whoop.html" lang="en" hreflang="en" data-lsw="en">English</a><a href="/guides/aera-garmin-oura-whoop-vel.html" lang="hu" hreflang="hu" data-lsw="hu">Magyar</a><a href="/guides/aera-mit-garmin-oura-whoop.html" lang="de" hreflang="de" data-lsw="de" aria-current="page">Deutsch</a></div><div class="sf-look" role="group" aria-label="Darstellung"><button type="button" data-look="auto" aria-pressed="true">Auto</button><button type="button" data-look="light" aria-pressed="false">Hell</button><button type="button" data-look="dark" aria-pressed="false">Dunkel</button></div></div></div></footer><!--/chrome:footer-->
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/de.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>Die App</h3><a href="/de.html#body">In der App</a><a href="/flyover-de.html">Flyover</a><a href="/film/de/">Aera in einer Minute</a><a href="/plan/de/">Route planen</a><a id="new" href="/neuigkeiten.html">Neu in Aera</a></div>
+      <div><h3>Mehr</h3><a href="/learn/de/">Wissen</a><a href="/guides/de/">Anleitungen</a><a href="/press/de/">Presse</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>Hilfe</h3><a href="/hilfe.html">Hilfe</a><a href="/wuensche.html">Wünsche</a><a href="/datenschutz.html">Datenschutz</a><a href="/nutzungsbedingungen.html">Bedingungen</a></div>
+      <div><h3>Sprache</h3><details class="language"><summary aria-label="Sprache · DE"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>DE</span></summary><div><a lang="en" hreflang="en" href="/guides/aera-with-garmin-oura-whoop.html">English</a><a lang="hu" hreflang="hu" href="/guides/aera-garmin-oura-whoop-vel.html">Magyar</a><a lang="es" hreflang="es" href="/guides/aera-with-garmin-oura-whoop-es.html">Español</a><a lang="fr" hreflang="fr" href="/guides/aera-with-garmin-oura-whoop-fr.html">Français</a><a lang="it" hreflang="it" href="/guides/aera-with-garmin-oura-whoop-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/guides/aera-with-garmin-oura-whoop-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/guides/aera-with-garmin-oura-whoop-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/guides/aera-with-garmin-oura-whoop-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/guides/aera-with-garmin-oura-whoop-zh-hant.html">繁體中文</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple Health und Apple Watch sind Marken von Apple Inc.</p>
+      <div class="themes" role="group" aria-label="Darstellung"><button data-look="auto" type="button">Automatisch</button><button data-look="dawn" type="button">Morgen</button><button data-look="light" type="button">Tag</button><button data-look="dark" type="button">Nacht</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/de/app/id6762456252?pt=128795793&amp;ct=site-nav-de&amp;mt=8" data-hero="https://apps.apple.com/de/app/id6762456252?pt=128795793&amp;ct=site-hero-de&amp;mt=8" data-closing="https://apps.apple.com/de/app/id6762456252?pt=128795793&amp;ct=site-closing-de&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="Schließen"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">Aera fürs iPhone</h2>
+  <p id="scan-help">Scanne den Code mit deiner iPhone-Kamera, um Aera im App Store zu öffnen.</p>
+  <img class="qr" src="../assets/qr-de.svg" width="222" height="222" alt="Laden im App Store">
+  <a class="get" href="https://apps.apple.com/de/app/id6762456252?pt=128795793&amp;ct=site-hero-de&amp;mt=8">App Store öffnen<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">Kostenlos starten. Ohne Konto.</p>
+</dialog>
+<template id="share-link">
+  <span class="share-link">
+    <button type="button" data-share="Link teilen" data-copy="Link kopieren"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="m10 13.9 4-4M7.5 10l-3.3 3.3a4.6 4.6 0 1 0 6.5 6.5l3.3-3.3M10 7.5l3.3-3.3a4.6 4.6 0 0 1 6.5 6.5L16.5 14"/></svg></button>
+    <span role="status" data-copied="Kopiert"></span>
+    <input type="text" aria-label="Link kopieren" readonly hidden>
+  </span>
+</template>
+<!--/reader-->
 <script src="../article.js" defer></script>
-
-<!--chrome:js--><script>(function(){var d=document,r=d.documentElement,b=[].slice.call(d.querySelectorAll('[data-look]')),K='aera-lang';
-var mq=matchMedia('(prefers-color-scheme: dark)');
-function tc(){var k=r.dataset.theme==='dark'||(!r.dataset.theme&&mq.matches);[].slice.call(d.querySelectorAll('meta[name="theme-color"]')).forEach(function(m){m.parentNode.removeChild(m)});var m=d.createElement('meta');m.name='theme-color';m.content=k?'#000000':'#f5f5f3';d.head.appendChild(m)}
-try{mq.addEventListener('change',tc)}catch(e){}
-function set(v){if(v==='light'||v==='dark')r.dataset.theme=v;else delete r.dataset.theme;tc();b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.look===(v==='light'||v==='dark'?v:'auto')))})}
-var s=null;try{s=localStorage.getItem('aera-look')}catch(e){}set(s);
-b.forEach(function(x){x.addEventListener('click',function(ev){var go=function(){set(x.dataset.look)};try{localStorage.setItem('aera-look',x.dataset.look)}catch(e){}if(d.startViewTransition&&r.classList.contains('mo')){r.style.setProperty('--lx',ev.clientX+'px');r.style.setProperty('--ly',ev.clientY+'px');r.classList.add('vt-look');var t=d.startViewTransition(go);t.finished.then(function(){r.classList.remove('vt-look')},function(){r.classList.remove('vt-look')})}else go()})});
-if(r.classList.contains('mo')){try{var split=function(el){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.nodeValue.split(/( +|\n+)/).forEach(function(w){if(!w)return;if(/^[ \n]+$/.test(w)){f.appendChild(d.createTextNode(' '));return}var o=d.createElement('span'),k=d.createElement('i');o.className='kw';k.textContent=w;k.style.setProperty('--i',i++);o.appendChild(k);f.appendChild(o)});n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='SUP'&&c.tagName!=='BR')walk(c)})})(el)};[].forEach.call(d.querySelectorAll('.page-head h1,.site-get h2'),function(e){e.classList.add('kin')});[].forEach.call(d.querySelectorAll('.page-head .eyebrow,.page-head .lede,.page-head .meta'),function(e,i){e.classList.add('rv');e.style.setProperty('--d',(120+i*90)+'ms')});[].forEach.call(d.querySelectorAll('.kin'),split);var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});void r.offsetWidth;[].forEach.call(d.querySelectorAll('.kin,.rv'),function(e){io.observe(e)});r.classList.add('mo-ok')}catch(e){r.classList.remove('mo')}}
-d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lsw]');if(a){try{localStorage.setItem(K,a.getAttribute('data-lsw'))}catch(x){}}});
-d.addEventListener('touchstart',function(){},{passive:true});
-var w=d.querySelector('.lsw');if(!w)return;
-var l;try{l=localStorage.getItem(K)}catch(x){}
-var H={hu:['Magyarul is olvashatod.','Magyar','Bez\u00e1r\u00e1s'],de:['Gibt es auch auf Deutsch.','Deutsch','Schlie\u00dfen']},HK='aera-lang-hint';
-try{var nv=(navigator.languages||[navigator.language||''])[0].slice(0,2).toLowerCase(),seen=localStorage.getItem(HK),to=w.querySelector('[data-lsw="'+nv+'"]');
-if(!l&&!seen&&H[nv]&&r.lang==='en'&&to&&w.getAttribute('data-hint')!=='0')setTimeout(function(){var c=d.createElement('div');c.className='lsw-hint';c.setAttribute('role','region');c.setAttribute('aria-label',H[nv][1]);c.setAttribute('lang',nv);
-c.innerHTML='<span></span><a data-lsw="'+nv+'" hreflang="'+nv+'"></a><button type="button">\u00d7</button>';
-c.firstChild.textContent=H[nv][0];c.children[1].textContent=H[nv][1];c.children[1].href=to.getAttribute('href');c.lastChild.setAttribute('aria-label',H[nv][2]);
-c.lastChild.onclick=function(){try{localStorage.setItem(HK,'1')}catch(x){}c.classList.add('out');setTimeout(function(){c.remove()},320)};d.body.appendChild(c)},1200)}catch(x){}
-if(w.getAttribute('data-alt')!=='0')return;
-var home={hu:'/hu.html',de:'/de.html'}[l];if(!home||r.lang===l)return;
-[].forEach.call(d.querySelectorAll('a[href]'),function(a){if(a.closest('.lsw,.sf-langs'))return;
-var u=new URL(a.href,location.href);if(u.origin===location.origin&&(u.pathname==='/'||u.pathname==='/index.html'))a.setAttribute('href',home+u.hash)})})();</script><!--/chrome:js-->
 </body>
 </html>

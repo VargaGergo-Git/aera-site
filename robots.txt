@@ -1,5 +1,5 @@
 # Aera site crawler policy. Explicit allows for AI search and training bots.
-# User-agent tokens verified from primary docs on 2026-09-09 (see VERIFIED-BOTS.md).
+# User-agent tokens checked against provider documentation on 2026-12-12 (see VERIFIED-BOTS.md).
 
 User-agent: GPTBot
 Allow: /

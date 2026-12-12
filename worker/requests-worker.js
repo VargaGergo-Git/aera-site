@@ -2,6 +2,7 @@
 // No accounts: one vote per browser id per post, plus a per-IP daily post limit.
 // Statuses are set by Gergő with the ADMIN_KEY secret: POST /status {id,status|hidden|title}.
 // Anyone can add a detail under a request: POST /comment {id,text}.
+const LANGUAGES = ["en", "hu", "de", "es", "fr", "it", "ja", "pt-BR", "pt-PT", "zh-Hant"];
 const STATUSES = ["open", "review", "planned", "progress", "done"];
 const ORIGIN = "https://aerahealth.app";
 const cors = { "Access-Control-Allow-Origin": ORIGIN, "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "content-type,x-admin-key" };
@@ -40,7 +41,7 @@ async function handle(req, env) {
       const title = clean(body.title, 120), details = clean(body.details, 2000), email = clean(body.email, 200);
       if (title.length < 4) return json({ error: "title" }, 400);
       const p = await all(env);
-      const post = { id: crypto.randomUUID().slice(0, 8), title, details, votes: 1, status: "open", created: Date.now(), lang: ["en", "hu", "de"].includes(body.lang) ? body.lang : "en" };
+      const post = { id: crypto.randomUUID().slice(0, 8), title, details, votes: 1, status: "open", created: Date.now(), lang: LANGUAGES.includes(body.lang) ? body.lang : "en" };
       p.push(post); await save(env, p);
       if (email) await env.REQ.put(`email:${post.id}`, email);
       await env.REQ.put(k, String(n + 1));

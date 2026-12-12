@@ -1,0 +1,58 @@
+@font-face {
+  font-family: Nunito;
+  font-weight: 400 1000;
+  src: url(nunito.woff2) format('woff2');
+  font-display: swap;
+}
+:root {
+  --paper: #f6f4ef;
+  --ink: #173c30;
+  --muted: #43544a;
+  --land: url(day.webp);
+  --sky: #c3def2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1c1e;
+    --ink: #f7f5eb;
+    --muted: #ccdad7;
+    --land: url(night.webp);
+    --sky: #12282e;
+  }
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; padding: 18px 14px;
+  display: grid; place-items: center; grid-template-columns: minmax(0,1fr);
+  color: var(--ink); background: var(--paper); text-align: center;
+  font: 16px/1.44 -apple-system,system-ui,sans-serif;
+}
+.desk body,.iab body { background: linear-gradient(var(--sky),var(--paper)) }
+main,.desk .go,.iab .go { display: none }
+.desk .panel,.iab .iabp {
+  display: grid; justify-items: center; grid-template-columns: minmax(0,1fr); gap: 14px;
+  width: min(100%,408px); padding: 0 clamp(16px,5vw,32px) 25px; border-radius: 32px;
+  background: var(--paper); overflow: hidden; box-shadow: 0 15px 65px #0f291918;
+}
+.land {
+  width: calc(100% + 2 * clamp(16px,5vw,32px)); height: clamp(85px,16svh,148px);
+  display: grid; place-items: end center; background: var(--sky) var(--land) center 65% / cover;
+}
+.land img { border-radius: 24%; transform: translateY(28%); box-shadow: 0 6px 16px #173a302b }
+h1 { margin: 23px 0 0; font: 815 clamp(26px,4svh,32px)/1.07 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif; letter-spacing: -.033em; text-wrap: balance }
+p { margin: 0; color: var(--muted); text-wrap: balance }
+a { color: var(--ink); text-underline-offset: .2em }
+.btn,.go a {
+  display: block; width: min(100%,304px); padding: 15px 12px; border-radius: 28px;
+  text-decoration: none; background: var(--ink); color: var(--paper); font-weight: 640;
+}
+.btn { margin-top: 6px }
+#code { width: min(100%,clamp(170px,30svh,242px)); aspect-ratio: 1; background: white; border-radius: 22px; overflow: hidden }
+#code svg { display: block; width: 100%; height: auto }
+.fine { font-size: 14px }
+@media (max-height: 535px) {
+  .iab .iabp { gap: 8px; padding-bottom: 14px }
+  .iab .land { height: 64px }
+  .iab .land img { width: 56px; height: 56px }
+  .iab h1 { margin-top: 16px }
+}

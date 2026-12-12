@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6762456252">
+<title>無料のルートプランナー | 実際の道に沿ってラン、ウォーキング、ハイキング、サイクリングを計画</title>
+<meta name="description" content="地図上で実際の道路や山道に沿ってルートを作成。QRコードでiPhoneに送るか、GPXファイルでダウンロードできます。無料で登録も不要です。">
+<meta property="og:title" content="ルートを計画">
+<meta property="og:description" content="実際の道路や山道に沿って作ったルートを、QRコードでiPhoneへ。無料で登録も不要です。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aera">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://aerahealth.app/assets/covers/trail.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="雪を頂く山々のふもとで、曲がりくねった道が旗の立つ場所へと続く。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aerahealth.app/plan/ja/">
+<link rel="alternate" hreflang="en" href="https://aerahealth.app/plan/">
+<link rel="alternate" hreflang="hu" href="https://aerahealth.app/plan/hu/">
+<link rel="alternate" hreflang="de" href="https://aerahealth.app/plan/de/">
+<link rel="alternate" hreflang="es" href="https://aerahealth.app/plan/es/">
+<link rel="alternate" hreflang="fr" href="https://aerahealth.app/plan/fr/">
+<link rel="alternate" hreflang="it" href="https://aerahealth.app/plan/it/">
+<link rel="alternate" hreflang="ja" href="https://aerahealth.app/plan/ja/">
+<link rel="alternate" hreflang="pt-BR" href="https://aerahealth.app/plan/pt-br/">
+<link rel="alternate" hreflang="pt-PT" href="https://aerahealth.app/plan/pt-pt/">
+<link rel="alternate" hreflang="zh-Hant" href="https://aerahealth.app/plan/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://aerahealth.app/plan/">
+<link rel="icon" href="../../assets/icon-180.png">
+<meta name="aera-site" content="2026-12">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="no-referrer">
+<meta property="og:url" content="https://aerahealth.app/plan/ja/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://aerahealth.app/plan/ja/","url":"https://aerahealth.app/plan/ja/","name":"Aeraルートプランナー","description":"地図上で実際の道路や山道に沿ってルートを作成。QRコードでiPhoneに送るか、GPXファイルでダウンロードできます。無料で登録も不要です。","applicationCategory":"SportsApplication","browserRequirements":"地図の表示にはJavaScriptが必要です。","inLanguage":"ja","isAccessibleForFree":true,"featureList":["ラン、ウォーキング、ハイキング、サイクリングのルートを計画","距離を確認","iPhoneでルートを開く","GPXファイルをダウンロード"],"publisher":{"@id":"https://aerahealth.app/#org","@type":"Organization","name":"Aera"},"isPartOf":{"@id":"https://aerahealth.app/#site"},"image":"https://aerahealth.app/assets/covers/trail.jpg"}</script>
+<link rel="preload" href="../../assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="../../assets/home/shell.css">
+<link rel="stylesheet" href="../maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="../plan.css">
+<!-- The route lives in the URL fragment. Keep analytics off this page. -->
+<script defer src="../../assets/home/shell.js"></script>
+</head>
+<body>
+<button type="button" class="skip">ルートの操作に移動</button>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/ja.html"><img alt="" src="../../assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="メイン"><a href="/ja.html#body">Aeraの機能</a><a href="/learn/ja/">学ぶ</a><a href="/whats-new-ja.html">新着情報</a><a href="/requests-ja.html">機能のリクエスト</a><a href="/support-ja.html">ヘルプ</a><div class="sky" role="group" aria-label="外観"><button type="button" aria-label="夜明け" title="夜明け" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="昼" title="昼" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="夜" title="夜" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="言語 · 日本語"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>日本語</span></summary><div><a lang="en" hreflang="en" href="/plan/">English</a><a lang="hu" hreflang="hu" href="/plan/hu/">Magyar</a><a lang="de" hreflang="de" href="/plan/de/">Deutsch</a><a lang="es" hreflang="es" href="/plan/es/">Español</a><a lang="fr" hreflang="fr" href="/plan/fr/">Français</a><a lang="it" hreflang="it" href="/plan/it/">Italiano</a><a lang="pt-BR" hreflang="pt-BR" href="/plan/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/plan/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/plan/zh-hant/">繁體中文</a></div></details>
+      <a class="get" href="/get/planner/ja/">入手 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="メニュー" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="planner">
+  <div id="map" role="region" aria-label="ルートマップ"></div>
+  <section class="workbench" aria-labelledby="title">
+    <div class="crest">
+      <h1 id="title">ルートを計画</h1>
+      <p>実際の道路や山道に沿ってルートを作り、iPhoneに入れて持ち出せます。</p>
+    </div>
+    <div class="settings">
+      <div class="sports" role="radiogroup" aria-label="アクティビティ">
+        <input type="radio" name="sport" id="s-run" value="run" checked><label for="s-run"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM6 10l3-3 4 1 3 4 3-1M13 8l-3 6 5 2 2 5M10 14l-2 4H4"/></svg>ランニング</label>
+        <input type="radio" name="sport" id="s-walk" value="walk"><label for="s-walk"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM6 14l1-4 5-2 3 4 3 1M12 8l-2 6 4 2 2 5M10 14l-1 4-3 3"/></svg>ウォーキング</label>
+        <input type="radio" name="sport" id="s-hike" value="hike"><label for="s-hike"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM12 8l-2 6 4 2 1 5M10 14l-2 4-3 3m7-13 3 4 4-2M20 7l-3 14M8 7l-2 6"/></svg>ハイキング</label>
+        <input type="radio" name="sport" id="s-ride" value="ride"><label for="s-ride"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM8.5 16.8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM22.5 16.8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM12 17l-3-5 4-4 3 3h3"/></svg>サイクリング</label>
+      </div>
+      <div class="readout">
+        <p id="dist">0.00 km</p>
+        <p id="status" aria-live="polite">地図をクリックして出発地点を決めます。</p>
+      </div>
+      <label class="field" for="name">ルート名
+        <input id="name" type="text" maxlength="80" placeholder="朝の周回コース" autocomplete="off">
+      </label>
+      <div class="outputs">
+        <button id="send" type="button" disabled><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 5h2m-2 14h2"/></svg><span>iPhoneに送る</span></button>
+        <button id="download" type="button" aria-label="GPXファイルをダウンロード" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>GPX</button>
+      </div>
+      <div class="edits">
+        <button type="button" id="undo" disabled><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h11a5 5 0 0 1 0 10h-2"/></svg>最後の地点を取り消す</button>
+        <button type="button" id="clear" disabled>ルートを消去</button>
+      </div>
+      <a class="privacy" href="../../privacy-ja.html#planner"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 1 1 10 0v2M5 10h14v9q0 2-2 2H7q-2 0-2-2Zm7 5v2"/></svg>ルートはこのブラウザ内に残ります</a>
+    </div>
+  </section>
+</main>
+<dialog id="qr" aria-labelledby="qr-title">
+  <form method="dialog"><button aria-label="閉じる"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+  <h2 id="qr-title">iPhoneで開く</h2>
+  <p>iPhoneのカメラをコードに向けると、このルートを開けます。</p>
+  <div class="code" id="qr-code" role="img" aria-label="ルートのQRコード"></div>
+  <p class="details">各地点の情報はリンクの「#」の後ろに入ります。リンクを開いたとき、ブラウザはこの部分をサーバーに送りません。</p>
+  <p>Aeraをまだお持ちでない方へ <a href="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-planner-ja&amp;mt=8">App Storeで入手</a></p>
+</dialog>
+<noscript><p>ルートプランナーで地図を表示するにはJavaScriptが必要です。</p></noscript>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-nav-ja&amp;mt=8" data-hero="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-hero-ja&amp;mt=8" data-closing="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-closing-ja&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="閉じる"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="../../assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">iPhoneでAeraを入手</h2>
+  <p id="scan-help">iPhoneのカメラでコードを読み取ると、App StoreでAeraのページが開きます。</p>
+  <img class="qr" src="../../assets/qr-ja.svg" width="222" height="222" alt="App Storeからダウンロード">
+  <a class="get" href="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-hero-ja&amp;mt=8">App Storeを開く<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine">無料で始められます。アカウント不要。</p>
+</dialog>
+<script id="planner-copy" type="application/json">{"start":"地図をクリックして出発地点を決めます。","startTouch":"地図をタップして出発地点を決めます。","next":"次に行きたい場所をクリックします。","nextTouch":"次に行きたい場所をタップします。","ready":"地点をドラッグして移動するか、地図をクリックして地点を追加します。","readyTouch":"地点をドラッグして移動するか、地図をタップして地点を追加します。","zoom":"地図をもう少し拡大してから地点を追加してください。","finding":"ルートを検索中","far":"地点が離れすぎています。間にもう1つ地点を追加してください。","snap":"この地点の近くに道路や山道がありません。","nopath":"地点を結ぶ道が見つかりません。道路や山道に近い場所をお試しください。","sport":"この区間には、選んだアクティビティで通れる道がありません。","offline":"地図を読み込めませんでした。接続を確認して、もう一度お試しください。","full":"これ以上ルートに地点を追加できません。","long":"Aeraに送れるルートは200 kmまでです。地点を減らしてから送信してください。","fromLink":"パソコンで作成したルートです。保存するにはAeraで開いてください。","open":"Aeraで開く","map":{"AttributionControl.ToggleAttribution":"地図のクレジットの表示を切り替える","AttributionControl.MapFeedback":"地図について意見を送る","GeolocateControl.FindMyLocation":"現在地を表示","GeolocateControl.LocationNotAvailable":"現在地を取得できません","Map.Title":"地図","Marker.Title":"地図のマーカー","NavigationControl.ZoomIn":"拡大","NavigationControl.ZoomOut":"縮小"}}</script>
+<script type="module" src="../app.mjs"></script>
+</body>
+</html>
