@@ -17,4 +17,6 @@ for scheme in ('light', 'dark'):
         if layer.get('source-layer') == 'transportation_name':
             named = ['any', ['has', 'name'], ['has', 'name:en'], ['has', 'name:latin']]
             layer['filter'] = ['all', layer['filter'], named]
+        if layer['id'] == 'label-peak':
+            layer['layout']['symbol-sort-key'] = ['-', 0, ['to-number', ['get', 'ele'], 0]]
     (ROOT / 'plan' / name).write_text(json.dumps(style, ensure_ascii=False, separators=(',', ':')) + '\n')
