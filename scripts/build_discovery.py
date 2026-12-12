@@ -56,7 +56,7 @@ def home(lang, doc=None):
     page = {'@type':'WebPage','@id':BASE+path+'#webpage','url':BASE+path,'inLanguage':lang,
             'name':unescape(re.search(r'<title>(.*?)</title>',doc)[1]),'description':desc,
             'mainEntity':{'@id':app['@id']},'isPartOf':{'@id':site['@id']},'hasPart':{'@id':faq['@id']},
-            'primaryImageOfPage':{'@type':'ImageObject','url':BASE+'/assets/og-'+lang.lower()+'.jpg','width':1200,'height':630}}
+            'primaryImageOfPage':{'@type':'ImageObject','url':re.search(r'<meta property="og:image" content="([^"]+)"',doc)[1],'width':1200,'height':630}}
     graph = data({'@context':'https://schema.org','@graph':[app,maker,org,site,page,faq]})
     return GRAPH.sub(lambda m: m[1]+graph+m[3],doc,count=1)
 
