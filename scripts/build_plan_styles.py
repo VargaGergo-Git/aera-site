@@ -13,4 +13,8 @@ for scheme in ('light', 'dark'):
     # Use the provider's linked credits from TileJSON, as on the original planner.
     del style['sources']['ofm']['attribution']
     style['layers'] = [layer for layer in style['layers'] if layer.get('source') != 'dem']
+    for layer in style['layers']:
+        if layer.get('source-layer') == 'transportation_name':
+            named = ['any', ['has', 'name'], ['has', 'name:en'], ['has', 'name:latin']]
+            layer['filter'] = ['all', layer['filter'], named]
     (ROOT / 'plan' / name).write_text(json.dumps(style, ensure_ascii=False, separators=(',', ':')) + '\n')
