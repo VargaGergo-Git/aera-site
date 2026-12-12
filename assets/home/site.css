@@ -695,7 +695,7 @@ html:not(.enhanced) .contribution[hidden] { display:block; margin-top: 20px }
   .played .bars i { animation: rise .75s var(--ease) backwards; animation-delay:calc(.075s * var(--column)) }
   .played .bars i+i { animation-delay: calc(.075s * var(--column) + .13s) }
   .petal { transition: transform .64s cubic-bezier(.15,1.55,.29,1) }
-  .played .petal>path,.played .petal>g { animation: blossom .79s cubic-bezier(.2,1.35,.27,1) calc(.16s + .07s * var(--step)) backwards; transform-origin: 0 -115px }
+  .played .petal { animation: blossom .79s cubic-bezier(.2,1.35,.27,1) calc(.16s + .07s * var(--step)) backwards }
   .played .cradle path { animation:rise 1.16s var(--ease) backwards; transform-origin:50% 140px }
   .played .cradle path:nth-child(2) { animation-delay:.1s }
   .played .cradle path:nth-child(3) { animation-delay:.2s }
@@ -809,7 +809,47 @@ html:not(.enhanced) .contribution[hidden] { display:block; margin-top: 20px }
 .seawall .handset { width: min(96%, clamp(273px, 37svh, 355px)) }
 .run-copy:has(.run-control[hidden]) .run-help { display: none }
 
-.seawall video { background: #102125; object-fit: cover }
+.seawall .case { pointer-events:none }
+.run-window {
+  container-type:inline-size; overflow:hidden; isolation:isolate;
+  background:#102125; color:white; font-family:var(--round); font-variant-numeric:tabular-nums;
+}
+.run-window video { position:absolute; width:100%; height:147%; top:-20%; left:0; object-fit:cover }
+.run-window :is(.run-place,.run-dock,.run-deck) {
+  position:absolute; color:#fff; background:linear-gradient(145deg,#222933aa,#171c23cc);
+  -webkit-backdrop-filter:blur(16px) saturate(145%); backdrop-filter:blur(16px) saturate(145%);
+  box-shadow:inset 0 0 0 1px #ffffff38,inset 0 1px 2px #ffffff63,0 2px 12px #0e172433;
+}
+.run-place { top:8%; left:5%; border-radius:12cqw; padding:2.6cqw 5cqw; font-size:3.5cqw; line-height:1.2; text-align:left }
+.run-place b { display:block; font-size:4.5cqw }
+.run-deck {
+  left:4%; right:4%; bottom:15%; border-radius:7cqw; padding:3.8cqw 4cqw;
+  display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between;
+  text-align:left; line-height:1.25; font-size:4.65cqw; letter-spacing:-.035em; white-space:nowrap;
+}
+.run-deck span { display:block; color:#f4f4f7; font-size:3.25cqw; font-weight:670; margin-bottom:1cqw }
+.run-deck small { font-size:2.85cqw; font-weight:700 }
+.run-deck i {
+  grid-column:1/-1; height:1.15cqw; border-radius:1cqw; margin:3cqw 0 1cqw; position:relative;
+  background:linear-gradient(to right,#ff7837 var(--progress,33.46%),#ffffff59 0);
+}
+.run-deck i::after {
+  content:""; position:absolute; left:var(--progress,33.46%); top:50%; translate:-50% -50%;
+  width:3.4cqw; height:3.4cqw; background:#ff7837; border:.5cqw solid white; border-radius:50%;
+}
+.run-dock { bottom:5%; left:50%; translate:-50% 0; display:flex; border-radius:99px; padding-inline:2cqw }
+.run-window [hidden] { display:none }
+.run-deck input { position:absolute; width:calc(92% + 16px); left:calc(4% - 8px); bottom:0; height:100%; cursor:ew-resize; touch-action:pan-y; opacity:0; margin:0 }
+.run-deck:has(:focus-visible) { outline:3px solid white; outline-offset:3px }
+.run-dock button { color:inherit; width:max(44px,15cqw); height:max(44px,15cqw); display:grid; place-items:center; font-size:5cqw; font-weight:800; border-radius:50% }
+.run-dock button:is(:hover,:focus-visible) { background:#ffffff26 }
+.run-dock svg { width:6cqw; height:auto; stroke:none; fill:currentColor }
+.run-dock button:not(.playing) path+path,.run-dock button.playing path:first-child { display:none }
+.run-attribution { position:absolute; left:5%; bottom:5%; text-shadow:0 1px 3px #000; color:#fff; font-size:max(9px,3cqw); font-weight:760; padding-block:2cqw }
+@container (max-width:222px) {
+  .run-deck { bottom:17% }
+  .run-attribution { bottom:2%; left:50%; translate:-50% 0; padding:0 }
+}
 .seawall .links { margin-top: 21px }
 .run-control { max-width: 465px; margin-top: clamp(23px, 2.45vw, 39px); font-family: var(--round) }
 .run-stats { display: grid; grid-template-columns: 1fr 1fr; color: var(--muted); font-weight: 650; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.12 }
@@ -837,7 +877,7 @@ html:not(.enhanced) .contribution[hidden] { display:block; margin-top: 20px }
   .seawall .story { text-align: center }
   .seawall .story p { margin-inline: auto }
   .seawall .route-label, .seawall .links { justify-content: center }
-  .seawall .handset { grid-row: 2; width: min(72vw, max(206px, 29svh), 287px); margin-top: 24px }
+  .seawall .handset { grid-row: 2; width: min(76vw, max(233px, 32svh), 287px); margin-top: 24px }
   .seawall .links { margin-top: 12px }
   .run-control { width: 100%; margin-top: 18px; max-width: 365px }
   .run-stats { text-align: center; font-size: 15px }

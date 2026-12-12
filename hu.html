@@ -67,9 +67,9 @@
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <script defer src="assets/home/shell.js"></script>
-<script defer src="assets/home/site.js"></script>
+<script defer src="assets/home/site.js?v=1212r"></script>
 <link rel="stylesheet" href="assets/home/shell.css">
-<link rel="stylesheet" href="assets/home/site.css">
+<link rel="stylesheet" href="assets/home/site.css?v=1212r">
 </head>
 <body id="top">
 <a class="skip" href="#body">Ugrás a tartalomra</a>
@@ -323,7 +323,22 @@
       </div>
     </div>
     <div class="handset">
-      <video id="seawall-run" loading="lazy" class="screen" width="480" height="1044" preload="none" muted playsinline disablepictureinpicture aria-label="Az Aerában egy futás útvonala látszik a vancouveri Seawallon, a kikötő mentén. A narancssárga vonal a már megtett utat jelzi." poster="img/k/hu/place-seawall-480.webp" src="media/k/hu/place-seawall.mp4"></video>
+      <div class="screen run-window">
+        <video id="seawall-run" loading="lazy" width="480" height="1044" preload="none" muted playsinline disablepictureinpicture aria-label="Az Aerában egy futás útvonala látszik a vancouveri Seawallon, a kikötő mentén. A narancssárga vonal a már megtett utat jelzi." poster="img/k/place-seawall-480.webp" src="media/k/place-seawall.mp4"></video>
+        <div class="run-place" aria-hidden="true"><b>Stanley Park Seawall</b>Vancouver</div>
+        <div class="run-deck" aria-hidden="true">
+          <div><span>Táv</span><b>851</b> <small>m</small></div>
+          <div><span>Idő</span><b>4:52</b></div>
+          <div><span>Tempó</span><b>5:16</b> <small>perc/km</small></div>
+          <div><span>Pulzus</span><b>153</b> <small>bpm</small></div>
+          <i></i>
+        </div>
+        <div class="run-dock" hidden>
+          <button type="button" aria-controls="seawall-run" aria-label="Futás lejátszása"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 1.8 8 3L20 10.5Q22 12 20 13.5L8 21Q6 22 6 20Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
+          <button type="button" aria-controls="seawall-run" aria-label="Lejátszási sebesség">1×</button>
+        </div>
+        <a class="run-attribution" href="https://www.apple.com/legal/internet-services/maps/" rel="noopener">Apple Maps</a>
+      </div>
       <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
     </div>
   </div>

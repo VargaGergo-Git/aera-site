@@ -9,7 +9,7 @@ WORDS = frozenset('title alt aria-label aria-description aria-valuetext placehol
 META = frozenset('description og:title og:description og:image:alt twitter:title twitter:description twitter:image:alt'.split())
 ELEMENTS = re.compile(r'''<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<details class="language".*?</details>|<h1>Aera knows.*?</h1>|<(?:[^<>"']|"[^"]*"|'[^']*')*>|[^<]+''',re.S)
 ATTR = re.compile(r'''([:\w-]+)=(["'])(.*?)\2''',re.S)
-KEEP = frozenset(('Aera', 'Flyover', 'Aera Premium','App Store','Apple Health','Apple Watch','ms','GPX','km','Strava','OpenStreetMap','YouTube','ODbL','© Provincia Autonoma di Bolzano','CC BY 4.0','Copernicus','© Provincia Autonoma di Bolzano,','Gergő Varga'))
+KEEP = frozenset(('Stanley Park Seawall', 'Vancouver', 'Apple Maps', 'Aera', 'Flyover', 'Aera Premium','App Store','Apple Health','Apple Watch','ms','GPX','m','km','Strava','OpenStreetMap','YouTube','ODbL','© Provincia Autonoma di Bolzano','CC BY 4.0','Copernicus','© Provincia Autonoma di Bolzano,','Gergő Varga'))
 
 
 def localise_markup(source, words):
@@ -89,8 +89,6 @@ def front(source, lang):
         doc = doc.replace(f'<meta property="og:url" content="{BASE}/">',f'<meta property="og:url" content="{BASE}{HOME[lang]}">')
         doc = doc.replace(f'<link rel="canonical" href="{BASE}/">',f'<link rel="canonical" href="{BASE}{HOME[lang]}">')
         doc = doc.replace('assets/og-en.jpg',f'assets/og-{code}.jpg')
-        if lang in ('de','hu'):
-            doc = doc.replace('/k/place-seawall',f'/k/{code}/place-seawall')
         if lang in ('ja','zh-Hant'):
             start, rest = doc.split('<dialog id="credits"',1)
             credits, end = rest.split('</dialog>',1)
