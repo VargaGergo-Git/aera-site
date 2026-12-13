@@ -57,6 +57,7 @@ class DiscoveryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.docs = public_pages()
+        cls.clips = json.loads((ROOT/'scripts/seawall.json').read_text())
         cls.pages = {path:Page(source) for path,source in cls.docs.items()}
 
     def destination(self, path, href):
@@ -66,12 +67,31 @@ class DiscoveryTests(unittest.TestCase):
         dest = unquote(url.path)
         if dest.endswith('/index.html'):
             dest = dest.removesuffix('index.html')
+        if dest.startswith('/media/web/seawall-'):
+            self.assertEqual(dest, '/media/web/'+self.clips[self.pages[path].lang.lower()]['file'])
+            return
         if dest not in self.pages:
             self.assertTrue(file_for(dest).is_file(), (path,href))
             return
         if url.fragment:
             self.assertIn(unquote(url.fragment),self.pages[dest].ids,(path,href))
         return dest
+
+    def test_native_flyovers(self):
+        self.assertEqual(set(self.clips), {lang.lower() for lang in HOME})
+        for lang, path in HOME.items():
+            code = lang.lower()
+            clip = self.clips[code]
+            self.assertRegex(clip['file'], rf'^seawall-{code}-[a-f0-9]{{10}}\.mp4$')
+            url = '/media/web/'+clip['file']
+            self.assertIn(('video', url), self.pages[path].links)
+            self.assertIn(('a', url), self.pages[path].links)
+            self.assertIn(('video', f'assets/screens/{code}/seawall.webp'), self.pages[path].links)
+            frames = [f for f, _, _ in clip['samples']]
+            self.assertEqual(frames, sorted(set(frames)))
+            self.assertEqual(frames[0], 0)
+            self.assertLess(frames[-1], 270)
+            self.assertIn('data-samples="'+json.dumps(clip['samples'],separators=(',',':'))+'"', self.docs[path])
 
     def test_sitemap_and_crawlers(self):
         xml = ET.parse(ROOT/'sitemap.xml')

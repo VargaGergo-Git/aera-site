@@ -67,9 +67,9 @@
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <script defer src="assets/home/shell.js"></script>
-<script defer src="assets/home/site.js?v=1212r"></script>
+<script defer src="assets/home/site.js?v=1213s"></script>
 <link rel="stylesheet" href="assets/home/shell.css">
-<link rel="stylesheet" href="assets/home/site.css?v=1212r">
+<link rel="stylesheet" href="assets/home/site.css?v=1213s">
 </head>
 <body id="top">
 <a class="skip" href="#body">本文へ移動</a>
@@ -304,41 +304,27 @@
         <h2>シーウォールをもう一度。</h2>
         <p>ウォーキングも、ランも、サイクリングも3Dで再生。 <span class="run-help">グラフをなぞると、バンクーバーを走る間のペースと心拍数の変化を一緒に追えます。</span></p>
       </div>
-      <div class="run-control" hidden data-samples="[[0,38,148],[3,37,148],[6,36,149],[10,35,149],[16,34,149],[19,34,150],[25,33,150],[32,33,151],[35,32,151],[41,31,151],[48,30,151],[51,29,151],[55,28,152],[58,27,152],[61,26,152],[64,25,152],[67,23,152],[70,22,152],[74,21,152],[77,19,153],[80,18,153],[83,17,153],[86,16,153],[93,15,154],[109,16,154],[115,17,154],[119,19,155],[122,20,154],[125,22,154],[128,23,154],[131,25,154],[134,26,154],[138,28,154],[141,30,154],[145,32,154],[148,33,154],[151,34,153],[154,35,153],[157,36,153],[160,37,153],[167,38,153],[173,38,152],[179,37,152],[186,36,152],[190,35,152],[193,34,152],[199,33,152],[205,32,152],[209,31,152],[212,31,153],[224,32,153],[231,33,153],[235,34,153],[241,35,153],[244,36,153],[247,37,153],[250,38,153],[257,39,153],[266,39,152]]">
+      <div class="run-control" hidden data-samples="[[0,39,148],[2,38,148],[3,38,149],[6,37,149],[11,36,149],[15,35,149],[16,35,150],[20,34,150],[26,33,150],[31,32,150],[37,31,150],[41,31,151],[43,30,151],[49,29,151],[57,28,151],[60,27,151],[64,26,151],[70,25,151],[73,25,152],[75,24,152],[80,23,152],[85,22,152],[90,21,152],[96,20,152],[99,20,153],[103,19,153],[111,18,153],[122,18,154],[123,17,154],[133,18,154],[138,18,155],[144,19,155],[152,20,155],[158,21,155],[160,22,155],[162,22,154],[165,23,154],[170,24,154],[173,25,154],[177,26,154],[182,27,154],[187,28,154],[191,29,154],[196,30,154],[198,30,153],[202,31,153],[207,32,153],[215,33,153],[220,33,152],[226,34,152],[254,33,152]]">
         <div class="run-stats">
-          <div><span>ペース</span> <b>5:16</b> 分/km</div>
-          <div><span>心拍数</span> <b>153</b> bpm</div>
+          <div><span>ペース</span> <b>5:19</b> 分/km</div>
+          <div><span>心拍数</span> <b>155</b> bpm</div>
         </div>
         <div class="run-track">
           <button id="seawall-play" type="button" aria-controls="seawall-run" aria-label="ランを再生" data-play="ランを再生" data-pause="ランを一時停止"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 1.8 8 3L20 10.5Q22 12 20 13.5L8 21Q6 22 6 20Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
           <label class="run-pace">
             <svg aria-hidden="true" viewBox="0 0 269 35" preserveAspectRatio="none"><path id="seawall-pace"/><use href="#seawall-pace"/></svg>
-            <input type="range" min="0" max="269" step="1" value="90" aria-label="ランの再生位置" aria-controls="seawall-run">
+            <input type="range" min="0" max="269" step="1" value="147" aria-label="ランの再生位置" aria-controls="seawall-run">
           </label>
+          <button class="run-rate" type="button" aria-controls="seawall-run" aria-label="再生速度">1×</button>
         </div>
       </div>
       <div class="links">
-        <a class="watch" data-film="https://media.aerahealth.app/media/web/replay-phone-39f6aba4.mp4" href="https://media.aerahealth.app/media/web/replay-wide-d11989a6.mp4"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M13 10.9q0-1.6 1.4-.7l7.35 4.78q1.5 1 0 2l-7.35 4.78q-1.4.9-1.4-.7Z" stroke="none" fill="currentColor"/></svg>動画を見る</a>
+        <a class="watch" data-film href="/media/web/seawall-ja-dcb43e5404.mp4"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M13 10.9q0-1.6 1.4-.7l7.35 4.78q1.5 1 0 2l-7.35 4.78q-1.4.9-1.4-.7Z" stroke="none" fill="currentColor"/></svg>動画を見る</a>
         <a class="read" id="out" href="/plan/ja/">ルートを計画<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </div>
     <div class="handset">
-      <div class="screen run-window">
-        <video id="seawall-run" loading="lazy" width="480" height="1044" preload="none" muted playsinline disablepictureinpicture aria-label="iPhoneのAeraで、バンクーバーのシーウォール沿いにマリーナを回るランを再生。オレンジの線はすでに走った区間です。" poster="img/k/place-seawall-480.webp" src="media/k/place-seawall.mp4"></video>
-        <div class="run-place" aria-hidden="true"><b>Stanley Park Seawall</b>Vancouver</div>
-        <div class="run-deck" aria-hidden="true">
-          <div><span>距離</span><b>851</b> <small>m</small></div>
-          <div><span>時間</span><b>4:52</b></div>
-          <div><span>ペース</span><b>5:16</b> <small>分/km</small></div>
-          <div><span>心拍数</span><b>153</b> <small>bpm</small></div>
-          <i></i>
-        </div>
-        <div class="run-dock" hidden>
-          <button type="button" aria-controls="seawall-run" aria-label="ランを再生"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 1.8 8 3L20 10.5Q22 12 20 13.5L8 21Q6 22 6 20Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
-          <button type="button" aria-controls="seawall-run" aria-label="再生速度">1×</button>
-        </div>
-        <a class="run-attribution" href="https://www.apple.com/legal/internet-services/maps/" rel="noopener">Apple Maps</a>
-      </div>
+      <video id="seawall-run" class="screen" loading="lazy" width="672" height="1460" preload="none" muted playsinline disablepictureinpicture aria-label="iPhoneのAeraで、バンクーバーのシーウォール沿いにマリーナを回るランを再生。オレンジの線はすでに走った区間です。" poster="assets/screens/ja/seawall.webp" src="/media/web/seawall-ja-dcb43e5404.mp4"></video>
       <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
     </div>
   </div>

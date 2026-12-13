@@ -1,5 +1,6 @@
 """Build the translated front doors from the English homepage. Every phrase must have a translation."""
 from html import escape, unescape
+import json
 import re
 
 from build_home import get_page
@@ -68,8 +69,19 @@ def vital_names(doc, lang):
     return re.sub(r'<button type="button" class="vital".+?</button>',label,doc,flags=re.S)
 
 
+def replay(doc, code):
+    clip = json.loads((ROOT / 'scripts/seawall.json').read_text())[code]
+    samples = clip['samples']
+    _, seconds, pulse = next(row for row in reversed(samples) if row[0] <= 147)
+    doc = re.sub(r'seawall-en[-a-f0-9]*\.mp4', clip['file'], doc)
+    doc = re.sub(r'data-samples="[^"]+"', 'data-samples="'+json.dumps(samples,separators=(',',':'))+'"', doc)
+    doc = re.sub(r'(<span>Pace</span> <b>)[^<]+', rf'\g<1>5:{seconds:02}', doc)
+    return re.sub(r'(<span>Heart rate</span> <b>)\d+', rf'\g<1>{pulse}', doc)
+
+
 def front(source, lang):
     code = lang.lower()
+    source = replay(source, code)
     doc = re.sub(r'class="vital" aria-description="[^"]+"', 'class="vital"',source)
     if lang != 'en':
         doc = localise_markup(doc, messages(lang))

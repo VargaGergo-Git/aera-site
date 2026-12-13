@@ -56,7 +56,7 @@ for (const link of document.querySelectorAll('[data-film]')) {
     cinema.setAttribute('aria-label', link.textContent.trim());
     film.hidden = false;
     fallback.hidden = true;
-    film.src = innerWidth <= 680 ? link.dataset.film : link.href;
+    film.src = link.href;
     cinema.showModal();
     film.play().catch(() => {});
   });
@@ -272,37 +272,13 @@ swipe(deck,delta => { if (!single.matches) swap(delta); });
   const slider = controls.querySelector('input');
   const chart = slider.parentElement;
   const [pace, heart] = controls.querySelectorAll('b');
-  const deck = panel.querySelector('.run-deck');
-  const timeline = slider.cloneNode();
-  deck.append(timeline);
-  deck.removeAttribute('aria-hidden');
-  const [distance, time, phonePace, phoneHeart] = deck.querySelectorAll('b');
-  const unit = distance.nextElementSibling;
-  const dock = panel.querySelector('.run-dock');
-  const [toggle, rate] = dock.querySelectorAll('button');
-  const km = new Intl.NumberFormat(document.documentElement.lang, {minimumFractionDigits:2, maximumFractionDigits:2});
-  // Seawall recording at 30 fps. First frame of each distance (metres) and elapsed time (seconds).
-  const splits = [
-    [0,402,144],[3,419,150],[6,437,156],[10,454,162],[13,469,167],[16,484,172],[19,499,177],[22,514,182],
-    [25,532,188],[29,549,194],[32,566,199],[35,581,204],[38,596,209],[41,611,214],[44,626,219],[48,644,225],
-    [51,661,231],[55,679,237],[58,694,241],[61,708,246],[64,723,251],[67,738,256],[70,756,262],[74,773,267],
-    [77,791,273],[80,806,278],[83,821,282],[86,836,287],[89,851,292],[93,868,297],[96,885,303],[100,903,308],
-    [103,918,313],[106,933,318],[109,948,322],[112,963,327],[115,980,332],[119,998,338],[122,1010,344],
-    [125,1030,348],[128,1040,353],[131,1060,358],[134,1070,363],[138,1090,369],[141,1110,374],[145,1130,380],
-    [148,1140,385],[151,1160,390],[154,1170,395],[157,1190,400],[160,1200,406],[164,1220,412],[167,1240,418],
-    [170,1250,423],[173,1270,428],[176,1280,433],[179,1300,438],[183,1320,444],[186,1330,450],[190,1350,455],
-    [193,1370,461],[196,1380,465],[199,1400,470],[202,1410,475],[205,1430,481],[209,1450,487],[212,1460,493],
-    [215,1480,498],[218,1490,503],[221,1510,508],[224,1520,512],[228,1540,518],[231,1560,524],[235,1570,530],
-    [238,1590,535],[241,1600,540],[244,1620,545],[247,1630,550],[250,1650,556],[254,1670,562],[257,1690,568],
-    [260,1700,573],[263,1720,578],[266,1730,583],[269,1750,588]
-  ];
+  const rate = controls.querySelector('.run-rate');
   const samples = JSON.parse(controls.dataset.samples);
   const last = Number(slider.max);
   const y = seconds => seconds - 10;
   const line = samples.map(([frame, seconds]) => frame + ',' + y(seconds)).join(' ');
   chart.querySelector('path').setAttribute('d', 'M0 36 L' + line + ' H269 V36');
   let seen = false;
-  let preview;
   let callback;
 
   function show(frame) {
@@ -317,23 +293,12 @@ swipe(deck,delta => { if (!single.matches) swap(delta); });
     const speed = '5:' + seconds;
     if (pace.textContent !== speed) pace.textContent = speed;
     if (heart.textContent !== String(bpm)) heart.textContent = bpm;
-    const [,metres,elapsed] = splits.findLast(row => row[0] <= frame);
-    const readings = [metres < 1000 ? String(metres) : km.format(metres / 1000), metres < 1000 ? 'm' : 'km',
-      Math.floor(elapsed / 60) + ':' + String(elapsed % 60).padStart(2,'0'), speed, String(bpm)];
-    [distance, unit, time, phonePace, phoneHeart].forEach((node,i) => {
-      if (node.textContent !== readings[i]) node.textContent = readings[i];
-    });
-    deck.style.setProperty('--progress', position);
     slider.setAttribute('aria-valuetext', Math.round(frame * 100 / last) + '%, ' + pace.parentNode.textContent + ', ' + heart.parentNode.textContent);
-    timeline.value = frame;
-    timeline.setAttribute('aria-valuetext', time.textContent + ', ' + distance.textContent + ' ' + unit.textContent + ', ' + slider.getAttribute('aria-valuetext'));
   }
 
   function playback() {
     button.setAttribute('aria-label', video.paused ? button.dataset.play : button.dataset.pause);
     button.classList.toggle('playing', !video.paused);
-    toggle.setAttribute('aria-label',button.getAttribute('aria-label'));
-    toggle.classList.toggle('playing', !video.paused);
   }
 
   function tick(_, metadata) {
@@ -343,20 +308,16 @@ swipe(deck,delta => { if (!single.matches) swap(delta); });
   }
 
   function pause() {
-    clearTimeout(preview);
     video.pause();
   }
 
-  function play(auto) {
+  function play() {
+    if (!seen || slider.valueAsNumber === last) {
+      show(0);
+      if (video.readyState) seek();
+    }
     seen = true;
-    if (slider.valueAsNumber === last) video.currentTime = 0;
-    video.play().then(() => {
-      if (auto && !video.paused) preview = setTimeout(() => {
-        pause();
-        show(Math.min(last, Math.floor(video.currentTime * 30)));
-        seek();
-      }, 3600);
-    }).catch(playback);
+    video.play().catch(playback);
   }
 
   function seek() {
@@ -366,7 +327,6 @@ swipe(deck,delta => { if (!single.matches) swap(delta); });
   video.addEventListener('loadedmetadata', seek, {once:true});
   video.addEventListener('play', playback);
   video.addEventListener('pause', () => {
-    clearTimeout(preview);
     if (callback != null) video.cancelVideoFrameCallback(callback);
     playback();
   });
@@ -383,32 +343,26 @@ swipe(deck,delta => { if (!single.matches) swap(delta); });
   }
   video.addEventListener('error', () => {
     controls.hidden = true;
-    dock.hidden = true;
-    deck.hidden = true;
     button.disabled = true;
     video.removeAttribute('src');
     video.load();
   }, {once:true});
-  button.addEventListener('click', () => video.paused ? play(false) : pause());
-  toggle.addEventListener('click', () => button.click());
+  button.addEventListener('click', () => video.paused ? play() : pause());
+  video.addEventListener('click', () => button.click());
   rate.addEventListener('click', () => {
-    clearTimeout(preview);
     video.playbackRate = video.playbackRate === 1 ? 2 : video.playbackRate === 2 ? .5 : 1;
     rate.textContent = video.playbackRate.toLocaleString(document.documentElement.lang) + '×';
     rate.setAttribute('aria-label', rate.title + ' ' + rate.textContent);
   });
   rate.title = rate.getAttribute('aria-label');
-  dock.hidden = false;
-  for (const input of [slider, timeline]) {
-    input.addEventListener('pointerdown', () => { seen = true; pause(); });
-    input.addEventListener('input', () => {
-      seen = true;
-      pause();
-      show(input.valueAsNumber);
-      if (video.readyState) seek();
-      else video.preload = 'auto';
-    });
-  }
+  slider.addEventListener('pointerdown', () => { seen = true; pause(); });
+  slider.addEventListener('input', () => {
+    seen = true;
+    pause();
+    show(slider.valueAsNumber);
+    if (video.readyState) seek();
+    else video.preload = 'auto';
+  });
   reduced.addEventListener('change', () => { if (reduced.matches) pause(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   document.addEventListener('click', event => {
@@ -419,7 +373,7 @@ swipe(deck,delta => { if (!single.matches) swap(delta); });
   new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) pause();
     else if (!seen && entry.intersectionRatio >= .72 && !document.hidden && !reduced.matches &&
-      !navigator.connection?.saveData && !document.querySelector('dialog[open]')) play(true);
+      !navigator.connection?.saveData && !document.querySelector('dialog[open]')) play();
   }, {threshold:[0,.72]}).observe(video);
 })();
 

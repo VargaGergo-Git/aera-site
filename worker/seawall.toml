@@ -1,0 +1,6 @@
+name = "aera-seawall"
+main = "seawall.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "aerahealth.app/media/web/seawall-*", zone_name = "aerahealth.app" }]
