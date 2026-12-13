@@ -370,10 +370,36 @@ swipe(deck,delta => { if (!single.matches) swap(delta); });
   });
   show(slider.valueAsNumber);
   controls.hidden = false;
+  let inView = false;
+  let ready = false;
+  const manual = () => reduced.matches || navigator.connection?.saveData;
+  function previewRun() {
+    if (!ready || !inView || seen || manual() || document.hidden || document.querySelector('dialog[open]')) return;
+    play();
+  }
+
+  new IntersectionObserver(async ([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (manual() || seen) return;
+    try {
+      const response = await fetch(video.src);
+      if (!response.ok) return;
+      const clip = await response.blob();
+      if (seen || manual()) return;
+      const speed = video.playbackRate;
+      video.src = URL.createObjectURL(clip);
+      video.playbackRate = speed;
+      ready = true;
+      previewRun();
+    } catch {
+      // The play button can still stream the original URL.
+    }
+  }, {rootMargin:'100% 0px'}).observe(video);
   new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .72;
     if (!entry.isIntersecting) pause();
-    else if (!seen && entry.intersectionRatio >= .72 && !document.hidden && !reduced.matches &&
-      !navigator.connection?.saveData && !document.querySelector('dialog[open]')) play();
+    else previewRun();
   }, {threshold:[0,.72]}).observe(video);
 })();
 
