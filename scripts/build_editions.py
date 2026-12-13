@@ -73,6 +73,8 @@ def front(source, lang):
     doc = replay(source, code)
     if lang != 'en':
         doc = localise_markup(doc, messages(lang))
+        if lang not in ('ja', 'zh-Hant'):
+            doc = doc.replace('>15.0 <span>', '>15,0 <span>')
         doc = doc.replace('assets/screens/en/',f'assets/screens/{code}/')
         doc = doc.replace('<html lang="en">',f'<html lang="{lang}">')
         for table in (HRV, *FILES.values()):
@@ -94,13 +96,12 @@ def front(source, lang):
             credits, end = rest.split('</dialog>',1)
             credits = credits.replace('</a>.</p>','</a>。</p>').replace('</a>·','</a> ·').replace('行い、 <a','行い、<a')
             doc = start+'<dialog id="credits"'+credits+'</dialog>'+end
-            if lang == 'zh-Hant':
-                doc = re.sub(r'(<text y="23">[^<]+</text>) (<text class="younger" y="49">[^<]+</text>)', r'\2 \1', doc)
     og = f'<meta property="og:locale" content="{REGIONS[lang]}">\n'
     og += ''.join(f'<meta property="og:locale:alternate" content="{region}">\n' for l,region in REGIONS.items() if l != lang)
     doc = re.sub(r'(?:<meta property="og:locale[^>]*>\n)+',og,doc)
     doc = re.sub(r'(?:<link rel="alternate" hreflang="[^>]*>\n)+',alternates(HOME),doc)
-    return pickers(doc,lang,HOME)
+    doc = pickers(doc,lang,HOME)
+    return re.sub(r'(<footer>.*?<summary [^>]+>.*?<span>)[^<]+', lambda m: m[1]+LANGUAGES[lang], doc, flags=re.S)
 
 
 if __name__ == '__main__':

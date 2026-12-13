@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1774 887" width="1774" height="887">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#fedfb1"/><stop offset="0.25" stop-color="#fddfa9"/><stop offset="0.5" stop-color="#fddea2"/><stop offset="0.75" stop-color="#fddb9e"/><stop offset="1" stop-color="#fdd99f"/></linearGradient>
+    <radialGradient id="fade"><stop offset=".68" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="edge"><circle cx="943" cy="568" r="36" fill="url(#fade)"/></mask>
+  </defs>
+  <rect x="907" y="532" width="72" height="72" fill="url(#sky)" mask="url(#edge)"/>
+</svg>

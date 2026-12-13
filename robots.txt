@@ -41,6 +41,7 @@ User-agent: Applebot-Extended
 Allow: /
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://aerahealth.app/sitemap.xml
