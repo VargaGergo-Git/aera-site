@@ -138,7 +138,7 @@ Shown with sample data.
 
 ### [Same sleep. Different recovery.](https://aerahealth.app/film/#mornings)
 
-Both nights show 7 h 46 m of sleep. Recovery was 89 on Saturday and 81 on Monday. Aera also looks at what your heart and breathing did overnight.
+Both nights show 7 h 46 m of sleep. Recovery was 82 on Saturday and 44 on Monday. Aera also looks at what your heart and breathing did overnight.
 
 ### [Is 71 ms normal?](https://aerahealth.app/film/#range)
 

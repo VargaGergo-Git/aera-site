@@ -138,7 +138,7 @@ Données d’exemple.
 
 ### [Même durée de sommeil. Autre récupération.](https://aerahealth.app/film/fr/#mornings)
 
-Les deux nuits, le sommeil a duré 7 h 46. Le score de récupération était de 89 samedi et de 81 lundi. Aera tient aussi compte du rythme cardiaque et de la respiration pendant la nuit.
+Les deux nuits, le sommeil a duré 7 h 46. Le score de récupération était de 82 samedi et de 44 lundi. Aera tient aussi compte du rythme cardiaque et de la respiration pendant la nuit.
 
 ### [71 ms, c’est normal ?](https://aerahealth.app/film/fr/#range)
 

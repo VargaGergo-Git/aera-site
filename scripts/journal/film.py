@@ -6,10 +6,10 @@ from .languages import ROOT, translate
 
 
 def recovery(t, home):
-    scores = home.split('<div class="week-scores"',1)[1].split('data-value="recovery"',1)[0]
-    heart = re.findall(r'<svg.*?</svg>',scores,re.S)[-1]
+    heart = '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M21.5 11.6a9.5 9.5 0 1 1-3.1-6.7l2 2m.3-5-.2 5.4-5.3-.1"/><path fill="currentColor" stroke="none" d="M12 17.9C9.8 16.7 6.7 14 6.7 11.5c0-3.1 3.8-4 5.3-1.6 1.5-2.4 5.3-1.5 5.3 1.6 0 2.5-3.1 5.2-5.3 6.4Z"/></svg>'
+    scores = re.findall(r'<div class="score"[^>]*><strong>(\d+)</strong>',home)
     dials = []
-    for day, score in (('Sat',89),('Mon',81)):
+    for day, score in zip(('Sat','Mon'),map(int,scores),strict=True):
         dials.append(f'''<div class="score-dial">
           <svg class="rim" viewBox="0 0 200 200">
             <circle class="track" cx="100" cy="100" r="95"/>

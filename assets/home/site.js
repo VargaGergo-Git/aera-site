@@ -11,36 +11,6 @@ function openQuestion() {
 openQuestion();
 addEventListener('hashchange', openQuestion);
 
-const proof = document.querySelector('.proof');
-const compare = proof.querySelector('.compare');
-const readings = [...proof.querySelectorAll('.vital')];
-const historyLabel = compare.querySelector('.without-history');
-const article = proof.querySelector('.read');
-function selectVital(active) {
-  readings.forEach(button => button.setAttribute('aria-pressed',active === button));
-  proof.querySelector('h2').textContent = active.dataset.title;
-  proof.querySelector('.explanation .without-history').textContent = active.dataset.note;
-  historyLabel.textContent = active === readings[0] ? historyLabel.dataset.history : historyLabel.dataset.reset;
-  article.firstChild.textContent = active.dataset.link;
-  article.href = location.protocol === 'file:' ? active.dataset.article.slice(1) : active.dataset.article;
-}
-readings.forEach((vital,i) => vital.addEventListener('click', () => {
-  selectVital(vital);
-  remember('reading',i);
-  if (single.matches && compare.getBoundingClientRect().bottom > innerHeight) {
-    proof.querySelector('.evidence').scrollIntoView({behavior:reduced.matches ? 'instant' : 'smooth'});
-  }
-}));
-selectVital(readings[recall('reading')] || readings[0]);
-compare.addEventListener('click', () => {
-  proof.classList.add('comparing');
-  const history = proof.classList.toggle('expanded');
-  selectVital(history ? readings[0] : readings[recall('reading')] || readings[0]);
-  compare.setAttribute('aria-expanded',history);
-  proof.querySelector('.graph').setAttribute('aria-hidden',!history);
-  proof.querySelector('.pillars').inert = history;
-});
-
 const cinema = document.querySelector('#cinema');
 const film = cinema.querySelector('video');
 const fallback = cinema.querySelector('.fallback');
@@ -71,11 +41,24 @@ cinema.addEventListener('close', () => {
   film.load();
 });
 
+function countScores(pair) {
+  const scores = [...pair.querySelectorAll('.score strong')];
+  const values = scores.map(score => Number(score.textContent));
+  const start = performance.now() + 350;
+  function tick(now) {
+    const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 1000));
+    scores.forEach((score,i) => score.textContent = Math.round(values[i] * (1 - (1 - t) ** 3)));
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 if ('IntersectionObserver' in window) {
   function revealOnce(selector, name, options) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting || entry.intersectionRatio < (options.threshold || 0)) continue;
+        if (!reduced.matches && entry.target.matches('.mornings')) countScores(entry.target);
         entry.target.classList.add(name);
         observer.unobserve(entry.target);
       }
@@ -103,28 +86,6 @@ const loadFlight = new IntersectionObserver(([entry]) => {
   }
 }, {rootMargin:'500px'});
 loadFlight.observe(relief);
-
-const morningButtons = [...document.querySelectorAll('.weekpick button')];
-function selectDay(day, animate) {
-  morningButtons.forEach(button => button.setAttribute('aria-pressed', day === button));
-  for (const field of document.querySelectorAll('.weekglass [data-value]')) {
-    const reading = day.dataset[field.dataset.value];
-    if (field.textContent === reading) continue;
-    field.textContent = reading;
-    if (animate && !reduced.matches) field.animate([{opacity:.32, translate:'0 7px'}, {opacity:1,translate:'none'}],
-      {duration:330, easing:'cubic-bezier(.15,.83,.31,1)'});
-  }
-  if (animate) remember('morning',morningButtons.indexOf(day));
-}
-morningButtons.forEach(day => day.addEventListener('click', () => selectDay(day,true)));
-selectDay(morningButtons[recall('morning')] || morningButtons[6],false);
-const shuffleDay = document.querySelector('.shuffle-day');
-shuffleDay.addEventListener('click', () => {
-  const order = [6,4,0,3,1,5,2];
-  const current = morningButtons.findIndex(day => day.getAttribute('aria-pressed') === 'true');
-  selectDay(morningButtons[order[(order.indexOf(current)+1)%order.length]],true);
-  twist(shuffleDay);
-});
 
 const petals = [...document.querySelectorAll('[data-part]')];
 const ridges = document.querySelectorAll('.cradle path');
@@ -180,6 +141,7 @@ function showScreen(page) {
   index = (page + screens.length) % screens.length;
   const entry = screens[index];
   const display = entry.source.cloneNode(true);
+  display.hidden = false;
   loadFrame(display);
   portrait.replaceChildren(display);
   viewer.querySelector('h2').textContent = entry.title;
@@ -403,17 +365,16 @@ swipe(deck,delta => { if (!single.matches) swap(delta); });
   }, {threshold:[0,.72]}).observe(video);
 })();
 
-const compactTour = matchMedia('(max-width: 800px)');
 const picks = [...document.querySelectorAll('.stage-pick button')];
 const steps = picks.map(b => document.getElementById(b.getAttribute('aria-controls')));
 function chooseStep(selected, move) {
   picks.forEach((button,i) => {
     button.setAttribute('aria-pressed',selected === i);
-    steps[i].hidden = compactTour.matches && selected !== i;
+    steps[i].hidden = selected !== i;
   });
   if (move) {
     remember('step',selected);
-    if (!reduced.matches) steps[selected].animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
+    if (!reduced.matches) steps[selected].querySelector('.handset').animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
   }
 }
 function currentStep() {
@@ -422,8 +383,7 @@ function currentStep() {
 }
 picks.forEach((key,i) => key.addEventListener('click', () => chooseStep(i,true)));
 swipe(document.querySelector('.milestones'),direction => {
-  if (compactTour.matches) chooseStep((steps.findIndex(s => !s.hidden)+steps.length+direction)%steps.length,true);
+  chooseStep((steps.findIndex(s => !s.hidden)+steps.length+direction)%steps.length,true);
 });
-compactTour.addEventListener('change',currentStep);
 addEventListener('hashchange',currentStep);
 currentStep();

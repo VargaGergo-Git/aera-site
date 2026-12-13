@@ -138,7 +138,7 @@ Alle Werte sind Beispieldaten.
 
 ### [Gleich viel Schlaf. Andere Erholung.](https://aerahealth.app/film/de/#mornings)
 
-Beide Male waren es 7 Std. 46 Min. Schlaf. Die Erholung lag am Samstag bei 89, am Montag bei 81. Aera berücksichtigt auch Herzschlag und Atmung in der Nacht.
+Beide Male waren es 7 Std. 46 Min. Schlaf. Die Erholung lag am Samstag bei 82, am Montag bei 44. Aera berücksichtigt auch Herzschlag und Atmung in der Nacht.
 
 ### [Sind 71 ms normal?](https://aerahealth.app/film/de/#range)
 

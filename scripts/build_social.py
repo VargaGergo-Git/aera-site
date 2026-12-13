@@ -15,19 +15,9 @@ CARD = """
 .intro .brand img { width: 57px; height: 57px }
 .intro h1 { width: 100%; white-space: nowrap; text-wrap: nowrap; max-width: none }
 .intro h1 span { margin-top: .35em }
-.first-look { display:block; position:absolute; top:33px; width:442px; height:220px; right:94px; margin:0; container-type:inline-size }
-.first-look .handset:first-child { margin:0; z-index:0 }
-.first-look picture { clip-path:inset(0 0 90.15%) }
-.peek { display:flex; flex-direction:column; position:absolute; z-index:1; top:15.5cqw; left:5.4%; width:89.2%; height:53cqw; text-align:center;
-        font:720 4cqw/1.26 var(--round); color:#232326; background:linear-gradient(112deg,#edddeb,#fce2d8 72%); padding:3cqw 4.8cqw; mask-image:linear-gradient(transparent,black 6%) }
-.peek::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(170deg,transparent 6%,#f8cec9 67%,#d292a5) }
-.peek small { font-size:3.72cqw; font-weight:550; color:#684e4b }
-.peek strong { text-align:left; font-size:7.7cqw; line-height:1.04; color:#34775d; letter-spacing:-.03em; margin-top:4.7cqw; font-weight:830; white-space:nowrap }
-.evidence { position:absolute; z-index:2; width:494px; right:68px; top:244px; margin:0; padding:23px 16px 21px; border-radius:33px; box-shadow:0 10px 24px #14342818,0 30px 84px -16px #14342840 }
-.evidence .lab { margin:0; height:292px }
-.evidence .vital { font-size:17px }
-.vital:first-child .gauge::before,.vital:first-child .gauge::after { display:block }
-.intro :is(.lead,.start,.fine),.detail-links,.age-view,.measure,.graph,.lab>.band,.lab>.pearl,.evidence>*:not(.lab) { display:none !important }
+.first-look { display:block; position:absolute; top:33px; width:462px; right:84px; margin:0 }
+.first-look .handset:first-child { margin:0 }
+.intro :is(.lead,.start,.works,.fine),.detail-links,.age-view { display:none !important }
 """
 
 
@@ -38,7 +28,6 @@ def card(browser,lang):
     page.evaluate("""() => {
       const hero = document.querySelector('.hero');
       hero.querySelector('.intro').prepend(document.querySelector('.brand'));
-      hero.querySelector('.opening').append(document.querySelector('#reading'));
       document.body.replaceChildren(hero);
       for (const img of document.images) img.loading = 'eager';
     }""")
@@ -57,13 +46,8 @@ def card(browser,lang):
       fit(sub,48,518);
       fit(title,88,518);
       const edge = el => el.getBoundingClientRect().right;
-      const status = document.querySelector('.peek strong');
-      if (status.scrollWidth > status.clientWidth) fit(status,33,status.clientWidth);
-      if (edge(title) + 32 > document.querySelector('.evidence').getBoundingClientRect().left) throw new Error('Headline too close');
+      if (edge(title) + 32 > document.querySelector('.first-look').getBoundingClientRect().left) throw new Error('Headline too close');
       if (title.getBoundingClientRect().bottom > 444) throw new Error('Title covers the valley');
-      for (const pillar of document.querySelectorAll('.vital')) {
-        if (pillar.scrollWidth>pillar.clientWidth+1) throw new Error('Reading too long '+pillar.innerText);
-      }
     }""")
     img = page.screenshot(type='jpeg',quality=94)
     page.close()

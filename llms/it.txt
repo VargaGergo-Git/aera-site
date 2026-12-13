@@ -138,7 +138,7 @@ Dati di esempio.
 
 ### [Stesse ore di sonno. Recupero diverso.](https://aerahealth.app/film/it/#mornings)
 
-In entrambe le notti il sonno è durato 7 h e 46 min. Il recupero era a 89 sabato e a 81 lunedì. Aera tiene conto anche del battito e del respiro durante la notte.
+In entrambe le notti il sonno è durato 7 h e 46 min. Il recupero era a 82 sabato e a 44 lunedì. Aera tiene conto anche del battito e del respiro durante la notte.
 
 ### [71 ms sono normali?](https://aerahealth.app/film/it/#range)
 

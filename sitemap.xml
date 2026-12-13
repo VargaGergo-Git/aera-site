@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aerahealth.app/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://aerahealth.app/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aerahealth.app/adatvedelem.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/datenschutz.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/de.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/es.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://aerahealth.app/de.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aerahealth.app/es.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aerahealth.app/felhasznalasi-feltetelek.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/film/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/film/de/</loc><lastmod>2026-12-12</lastmod></url>
@@ -26,7 +26,7 @@
   <url><loc>https://aerahealth.app/flyover-pt-pt.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/flyover-zh-hant.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/flyover.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/fr.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://aerahealth.app/fr.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aerahealth.app/guides/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/guides/aera-garmin-oura-whoop-vel.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/guides/aera-mit-garmin-oura-whoop.html</loc><lastmod>2026-12-12</lastmod></url>
@@ -248,9 +248,9 @@
   <url><loc>https://aerahealth.app/guides/zone-2-heart-rate-running.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/guides/zone-2-puls-laufen.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/hilfe.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/hu.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/it.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/ja.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://aerahealth.app/hu.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aerahealth.app/it.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aerahealth.app/ja.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aerahealth.app/learn/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/learn/220-minus-age-max-heart-rate-formula.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://aerahealth.app/learn/biological-age.html</loc><lastmod>2026-11-12</lastmod></url>
@@ -1422,8 +1422,8 @@
   <url><loc>https://aerahealth.app/privacy-pt-pt.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/privacy-zh-hant.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/privacy.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/pt-br.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/pt-pt.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://aerahealth.app/pt-br.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aerahealth.app/pt-pt.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aerahealth.app/requests-es.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/requests-fr.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/requests-it.html</loc><lastmod>2026-12-12</lastmod></url>
@@ -1479,5 +1479,5 @@
   <url><loc>https://aerahealth.app/whats-new-zh-hant.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/whats-new.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aerahealth.app/wuensche.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aerahealth.app/zh-hant.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://aerahealth.app/zh-hant.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

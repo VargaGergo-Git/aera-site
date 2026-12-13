@@ -4,9 +4,9 @@ import json
 import re
 
 from build_home import get_page
-from journal.languages import BASE, FILES, HOME, HRV, LANG, LANGUAGES, REGIONS, ROOT, alternates, messages, pickers, translate
+from journal.languages import BASE, FILES, HOME, HRV, LANG, LANGUAGES, REGIONS, ROOT, alternates, messages, pickers
 
-WORDS = frozenset('title alt aria-label aria-description aria-valuetext placeholder data-need data-asleep data-first data-second data-history data-link data-note data-pause data-play data-reset data-title'.split())
+WORDS = frozenset('title alt aria-label aria-description aria-valuetext placeholder data-first data-second data-pause data-play'.split())
 META = frozenset('description og:title og:description og:image:alt twitter:title twitter:description twitter:image:alt'.split())
 ELEMENTS = re.compile(r'''<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<details class="language".*?</details>|<h1>Aera knows.*?</h1>|<(?:[^<>"']|"[^"]*"|'[^']*')*>|[^<]+''',re.S)
 ATTR = re.compile(r'''([:\w-]+)=(["'])(.*?)\2''',re.S)
@@ -58,17 +58,6 @@ def downloads(lang):
         (path/'index.html').write_text(page)
 
 
-def vital_names(doc, lang):
-    labels = iter(translate(('Heart rate variability','Resting heart rate','Breathing','Blood oxygen','Wrist temperature'),lang,'home'))
-    def label(match):
-        full = next(labels)
-        short = re.search(r'<span class="gauge"></span><span>(.*?)</span>',match[0])[1]
-        if short == full:
-            return match[0]
-        return match[0].replace('class="vital"', f'class="vital" aria-description="{escape(full)}"')
-    return re.sub(r'<button type="button" class="vital".+?</button>',label,doc,flags=re.S)
-
-
 def replay(doc, code):
     clip = json.loads((ROOT / 'scripts/seawall.json').read_text())[code]
     samples = clip['samples']
@@ -81,8 +70,7 @@ def replay(doc, code):
 
 def front(source, lang):
     code = lang.lower()
-    source = replay(source, code)
-    doc = re.sub(r'class="vital" aria-description="[^"]+"', 'class="vital"',source)
+    doc = replay(source, code)
     if lang != 'en':
         doc = localise_markup(doc, messages(lang))
         doc = doc.replace('assets/screens/en/',f'assets/screens/{code}/')
@@ -108,13 +96,11 @@ def front(source, lang):
             doc = start+'<dialog id="credits"'+credits+'</dialog>'+end
             if lang == 'zh-Hant':
                 doc = re.sub(r'(<text y="23">[^<]+</text>) (<text class="younger" y="49">[^<]+</text>)', r'\2 \1', doc)
-        else:
-            doc = re.sub(r'data-breath="(\d+)\.',r'data-breath="\1,', doc)
     og = f'<meta property="og:locale" content="{REGIONS[lang]}">\n'
     og += ''.join(f'<meta property="og:locale:alternate" content="{region}">\n' for l,region in REGIONS.items() if l != lang)
     doc = re.sub(r'(?:<meta property="og:locale[^>]*>\n)+',og,doc)
     doc = re.sub(r'(?:<link rel="alternate" hreflang="[^>]*>\n)+',alternates(HOME),doc)
-    return vital_names(pickers(doc,lang,HOME),lang)
+    return pickers(doc,lang,HOME)
 
 
 if __name__ == '__main__':

@@ -254,6 +254,10 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(app['downloadUrl'],APP_STORE)
             self.assertCountEqual(app['inLanguage'],set(self.pages['/learn/'].alternates)-{'x-default'})
             self.assertTrue(all(file_for(url.removeprefix(BASE)).is_file() for url in app['screenshot']))
+            for field, key in (('title','name'),('description','description')):
+                for prefix in ('og','twitter'):
+                    content = re.search(fr'<meta (?:name|property)="{prefix}:{field}" content="([^"]+)"',doc)[1]
+                    self.assertEqual(unescape(content),items['WebPage'][key],path)
             self.assertEqual(items['WebPage']['url'],BASE+path)
             self.assertEqual(items['WebPage']['inLanguage'],lang)
             self.assertEqual(items['WebPage']['mainEntity']['@id'],app['@id'])

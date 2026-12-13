@@ -138,7 +138,7 @@ Datos de ejemplo.
 
 ### [Mismas horas de sueño. Distinta recuperación.](https://aerahealth.app/film/es/#mornings)
 
-Las dos noches hubo 7 h 46 min de sueño. La recuperación fue de 89 el sábado y de 81 el lunes. Aera también tiene en cuenta el ritmo cardiaco y la respiración durante la noche.
+Las dos noches hubo 7 h 46 min de sueño. La recuperación fue de 82 el sábado y de 44 el lunes. Aera también tiene en cuenta el ritmo cardiaco y la respiración durante la noche.
 
 ### [¿Es normal tener 71 ms de VFC?](https://aerahealth.app/film/es/#range)
 

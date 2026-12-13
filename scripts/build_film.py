@@ -10,7 +10,7 @@ DESC = 'Two nights with the same amount of sleep. Two different Recovery scores.
 PLAY, PAUSE = 'Play', 'Pause'
 MOMENTS = (
     ('mornings',8,'Same sleep. Different recovery.',
-     'Both nights show 7 h 46 m of sleep. Recovery was 89 on Saturday and 81 on Monday. Aera also looks at what your heart and breathing did overnight.',
+     'Both nights show 7 h 46 m of sleep. Recovery was 82 on Saturday and 44 on Monday. Aera also looks at what your heart and breathing did overnight.',
      'How Recovery works','learn','how-aera-works-out-your-recovery-score.html'),
     ('range',7,'Is 71 ms normal?',
      'It is here. Earlier nights put 71 ms at the top of this person’s normal range of 58–71 ms.',

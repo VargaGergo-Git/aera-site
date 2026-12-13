@@ -138,7 +138,7 @@ Dados de exemplo.
 
 ### [O mesmo tempo de sono. Outra recuperação.](https://aerahealth.app/film/pt-pt/#mornings)
 
-Foram 7 h e 46 min de sono em ambas as noites. A recuperação foi de 89 no sábado e de 81 na segunda-feira. A Aera também tem em conta os batimentos cardíacos e a respiração durante a noite.
+Foram 7 h e 46 min de sono em ambas as noites. A recuperação foi de 82 no sábado e de 44 na segunda-feira. A Aera também tem em conta os batimentos cardíacos e a respiração durante a noite.
 
 ### [Uma VFC de 71 ms é normal?](https://aerahealth.app/film/pt-pt/#range)
 

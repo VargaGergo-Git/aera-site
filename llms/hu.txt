@@ -138,7 +138,7 @@ A példában mintaadatok szerepelnek.
 
 ### [Ugyanannyi alvás. Más regenerálódás.](https://aerahealth.app/film/hu/#mornings)
 
-Mindkét éjjel 7 óra 46 perc volt az alvásidő. A Regenerálódás pontszáma szombaton 89, hétfőn 81 volt. Az Aera az éjszakai szívritmust és légzést is figyelembe veszi.
+Mindkét éjjel 7 óra 46 perc volt az alvásidő. A Regenerálódás pontszáma szombaton 82, hétfőn 44 volt. Az Aera az éjszakai szívritmust és légzést is figyelembe veszi.
 
 ### [Normális a 71 ms?](https://aerahealth.app/film/hu/#range)
 
