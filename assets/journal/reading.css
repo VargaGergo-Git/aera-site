@@ -31,11 +31,13 @@
 #field-notes { margin-top: clamp(44px,6vw,82px); border-block: 1px solid var(--rule) }
 #field-notes summary { padding-block: 24px; font-size: clamp(24px,2.4vw,36px) }
 #field-notes small,#field-notes time { font: 550 15px/1.35 system-ui; letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums }
-#field-notes>div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,390px),1fr)); gap: 0 clamp(34px,4vw,64px) }
-#field-notes>div a { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding-block: 18px; border-top: 1px solid var(--rule); font: 700 19px/1.2 var(--round) }
-#field-notes>div a:hover { color: var(--green) }
-#field-notes>div span { min-width: 0; overflow-wrap: anywhere }
-#field-notes time { white-space: nowrap; font-size: 13px }
+#field-notes>div { display: grid; grid-template-columns: 24% 1fr; gap: 24px; padding-block: 18px; border-top: 1px solid var(--rule) }
+#field-notes>div:not(:has(a:not([hidden]))) { display: none }
+#field-notes time { padding-top: 13px }
+#field-notes>div>div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,330px),1fr)); column-gap: 40px }
+#field-notes>div a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 11px; font: 700 19px/1.24 var(--round); letter-spacing: -.02em }
+#field-notes>div span { min-width: 0; overflow-wrap: anywhere; text-wrap: pretty }
+#field-notes>div svg { color: var(--green) }
 #field-notes .read { margin: 0 0 20px }
 .language-shelf { margin-top: clamp(50px,5.6vw,82px) }
 #tools .read { margin: 0 }
@@ -46,6 +48,8 @@
   .books h3 { position: static; max-width: unset; margin-bottom: 24px; font-size: 29px }
 }
 @media (max-width: 800px) {
+  #field-notes>div { display: block; padding-block: 20px 10px }
+  #field-notes time { display: block; padding: 0 0 5px; font-size: 14px }
   .learn .panorama img { object-position: 81% bottom }
   :is(.learn,.guides) .vista-actions .read { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 14px; background: color-mix(in srgb,var(--paper) 77%,transparent); border-radius: 40px }
   :is(.learn,.guides) .vista-actions { gap: 8px }
@@ -68,11 +72,11 @@
   #discover .preamble { gap: 9px }
 }
 @media (hover:hover) {
-  .pick:hover,.entry:hover { color: var(--green) }
-  .entry:hover svg { transform: translateX(4px) }
+  .pick:hover,.entry:hover,#field-notes>div a:hover { color: var(--green) }
+  .entry:hover svg,#field-notes>div a:hover svg { transform: translateX(4px) }
   .pick:hover img { transform: translateY(-5px) }
   :is(.jump-to,.language-shelf) a:hover,#shuffle:hover { background: var(--ink); color: var(--paper) }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .entry svg,.pick img { transition: transform .41s var(--ease) }
+  .entry svg,#field-notes>div svg,.pick img { transition: transform .41s var(--ease) }
 }

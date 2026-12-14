@@ -107,6 +107,9 @@
   "Where will you run next?": "Où iras-tu courir la prochaine fois ?",
   "Plan a loop, take it with you on your iPhone or Apple Watch, then see how the run unfolded.": "Planifie une boucle, emporte-la sur ton iPhone ou ton Apple Watch, puis revis le déroulement de ta course.",
   "Get Aera": "Télécharger",
+  "Routes in Aera": "Parcours dans Aera",
+  "On iPhone, Aera estimates your time from your recent runs and hikes.": "Sur iPhone, Aera estime ton temps à partir de tes dernières courses et randonnées.",
+  "Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.": "Explore trois parcours dans Aera. Découvre les montées, les revêtements et les points d’intérêt à Zermatt, New York et Budapest.",
   "Plan a route": "Planifier un parcours",
   "Route planner: plan a run, walk, hike or ride on real paths, free": "Planifie gratuitement ta course, ta marche, ta randonnée ou ta sortie à vélo sur routes et sentiers",
   "Plan a route on the map that keeps to real roads and trails. Send it to your iPhone with a QR code, or download it as a GPX file. Free, no sign-up.": "Trace un parcours sur la carte en suivant les routes et les sentiers existants. Envoie-le sur ton iPhone avec un code QR ou télécharge le fichier GPX. Gratuit, sans inscription.",
@@ -138,7 +141,7 @@
   "Open it on your iPhone": "Ouvre-le sur ton iPhone",
   "Point your iPhone camera at the code to open this route.": "Vise le code avec l’appareil photo de ton iPhone pour ouvrir ce parcours.",
   "QR code for your route": "Code QR de ton parcours",
-  "Your points travel in the link, after the #. Browsers don’t send that part when they open it.": "Les points de ton parcours figurent dans le lien, après le #. Quand un navigateur ouvre le lien, il ne transmet pas cette partie.",
+  "Anyone with the link can see your route. Aera doesn’t upload it.": "Toute personne qui a le lien peut voir ton itinéraire. Aera ne l’envoie à aucun serveur.",
   "No Aera yet?": "Pas encore Aera ?",
   "Get it on the App Store": "Télécharger dans l’App Store",
   "The planner needs JavaScript to draw the map.": "Le planificateur a besoin de JavaScript pour afficher la carte.",
@@ -176,5 +179,6 @@
   "This page has moved or the link is incomplete.": "Cette page a changé d’adresse ou le lien est incomplet.",
   "Go to Aera": "Accéder à Aera",
   "Get help": "Obtenir de l’aide",
-  "Other places to look": "Autres pistes"
+  "Other places to look": "Autres pistes",
+  "This route’s original map is unavailable. Ask the sender for the GPX file.": "La carte d’origine de cet itinéraire est indisponible. Demande le fichier GPX à la personne qui te l’a envoyé."
 }

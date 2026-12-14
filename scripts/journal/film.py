@@ -23,10 +23,15 @@ def recovery(t, home):
 
 
 def range_chart(t, home):
-    trace = re.search(r'<svg viewBox="0 0 480 156".*?<g>(.*?)</g>',home,re.S)[1]
+    values = re.findall(r'<b id="(?:sat|mon)-hrv">(\d+)',home)
+    rows = []
+    for day, value in zip(('Sat','Mon'),values,strict=True):
+        rows.append(f'''<div class="comparison"><span>{t(day)}</span>
+          <div class="scale-line"><i style="--pct:{(int(value)-45)/35*100:.2f}%"></i></div>
+          <b>{t(value+' ms')}</b></div>''')
     return f'''<div class="range-art">
-      <div><span>{t('HRV')}<b>71 <small>ms</small></b></span><span>{t('Normal range')}<b>{t('58–71 ms')}</b></span></div>
-      <svg viewBox="0 0 480 156"><rect y="20" width="480" height="104" rx="8"/>{trace}<circle class="tip" cx="472" cy="20" r="10"/></svg>
+      <div class="range-title"><span>{t('HRV')}</span><span>{t('Your usual range')} <b>{t('58–71 ms')}</b></span></div>
+      {''.join(rows)}
     </div>'''
 
 
@@ -65,28 +70,47 @@ def ribbon(t):
 def flower(home):
     svg = re.search(r'<svg class="bloom".*?</svg>',home,re.S)[0]
     svg = re.sub(r' (?:role|tabindex|aria-label|data-part)="[^"]*"', '',svg)
+    svg = re.sub(r'\n *<text class="years (?:calendar|interim)"[^>]*>[^<]*</text>', '',svg)
     return '<div class="flower-art">'+svg+'</div>'
 
 
 def artwork(lang, home):
     t = lambda key: escape(translate(key,lang,'home'))
     steps = {'en':'4,622','de':'4.622','it':'4.622','fr':'4 622','hu':'4 622','pt-BR':'4.622','ja':'4,622','zh-Hant':'4,622'}.get(lang,'4622')
-    return (
-        ('morning',recovery(t,home)),
-        ('day',range_chart(t,home)),
-        ('day',f'''<div class="pace-ring"><svg viewBox="0 0 300 300">
+    moon = '''<svg class="moonlight" viewBox="0 0 640 180" aria-hidden="true">
+        <defs>
+          <linearGradient id="lunar" x2=".35" y2="1"><stop stop-color="#fffad4"/><stop offset="1" stop-color="#ffbf59"/></linearGradient>
+          <clipPath id="crescent"><path d="M330 33a57 57 0 1 0 45 76 50 50 0 0 1-45-76Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#crescent)">
+          <circle cx="320" cy="90" r="62" fill="url(#lunar)"/>
+          <g fill="#b76332" opacity=".21"><circle cx="286" cy="82" r="8"/><circle cx="312" cy="121" r="11"/>
+            <circle cx="296" cy="101" r="4"/><circle cx="333" cy="128" r="5"/><circle cx="310" cy="51" r="4"/></g>
+        </g>
+        <g fill="#d8e6ff"><circle cx="108" cy="61" r="3"/><circle cx="410" cy="28" r="3"/><circle cx="526" cy="123" r="4"/><circle cx="233" cy="116" r="4"/><circle cx="582" cy="82" r="3"/></g>
+      </svg>'''
+    return {
+        'night':('night',moon+ribbon(t)),
+        'mornings':('morning',recovery(t,home)),
+        'range':('day',range_chart(t,home)),
+        'steps':('day',f'''<div class="pace-ring"><svg viewBox="0 0 300 300">
           <circle cx="150" cy="150" r="129"/>
           <path d="M52 238A132 132 0 1 1 248 238"/>
           <path class="draw" d="M52 238A132 132 0 0 1 20 128" pathLength="1"/>
           <circle cx="20" cy="128" r="12" class="tip"/>
         </svg><div><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 11 2-3 5-1 3 5 3 1M13 7l-3 7 5 3 1 5m-6-8-2 5-4 3"/></svg><b>{steps}</b>{t('Steps')}</div></div>'''),
-        ('seceda',climb(t)),
-        ('map','''<svg class="route-line" viewBox="0 0 1600 817" preserveAspectRatio="xMidYMid slice">
+        'climb':('seceda',climb(t)),
+        'flyover':('map','''<svg class="route-line" viewBox="0 0 1600 817" preserveAspectRatio="xMidYMid slice">
           <path id="summit-trail" pathLength="1" d="M1000,414 985,410 992,407 999,400 997,394 990,390 997,387 995,384 1020,375 1024,357 1035,349 1034,342 1029,334 1030,326 1052,319 1054,313 1071,316 1065,317 1060,308 1053,301 1035,297 1009,296 1006,293 1006,287 987,267 972,256 966,243 952,229 936,224 892,217 851,197 821,205 806,210 800,218 784,222 782,226 783,230 779,237 780,244 769,251 711,248 700,252 690,251 680,255 667,256 653,261 621,267 615,270 613,269 602,272 560,276 555,270 554,261 556,257 555,254 560,248 545,249 463,291 449,293 447,291 432,294 431,290 426,288 407,290 388,299 385,304 385,307 378,332 379,343 383,346 396,348 406,353 420,347 433,345 441,350 454,350 478,339 499,333 504,335 509,341 508,349 520,350 524,358 545,378 548,385 563,392 568,383 604,374 620,365 634,370 662,389 668,396 674,422 695,430 726,423 754,411 793,431 814,439 841,437 880,460 897,465 905,471 915,472 940,490 944,494 946,505 964,521 965,532 969,537 998,553 1011,558 1024,558 1024,545 1014,532 1019,530 1025,504 1025,492 1020,471 1028,455 1021,441 1024,432 1021,434 1020,428 1017,425 1006,424 1000,417"/>
           <use href="#summit-trail"/>
+          <circle class="hiker" cx="1000" cy="417" r="20" fill="#ff712e" stroke="white" stroke-width="8"></circle>
         </svg><div class="overlook">Flyover</div>'''),
-        ('morning',f'''<div class="medal"><div><span>{t('Best 5 km')}</span><b>23:40</b></div></div>'''),
-        ('night',ribbon(t)),
-        ('morning',flower(home)),
-        ('day','<div class="signature"><img src="assets/icon-300.png" alt="" width="300" height="300"><b>Aera</b></div>'),
-    )
+        'record':('morning',f'''<div class="best-time">
+          <span>{t('Best 5 km')}</span>
+          <div class="former">25:19<svg viewBox="0 0 180 34"><path pathLength="1" d="M4 28Q76 9 176 8"/></svg></div>
+          <b>23:40</b>
+          <div class="faster">{t('1:39 faster.')}</div>
+        </div>'''),
+        'heart':('morning',flower(home)),
+        'aera':('day','<div class="signature"><img src="assets/icon-300.png" alt="" width="300" height="300"><b>Aera</b></div>'),
+    }

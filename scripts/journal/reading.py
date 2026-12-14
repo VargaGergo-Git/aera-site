@@ -1,5 +1,7 @@
 """Public reading indexes. All destinations, titles and reading times are in the initial response."""
 from html import escape
+from itertools import groupby
+from build_whats_new import date_label
 from .layout import BASE, FILES, ROOT, draw, icon, link
 from .languages import DISTANCE, HOME, HRV, LANG, LANGUAGES, kit, pick
 
@@ -68,11 +70,14 @@ def collection(page, lang, intro, headings, groups, picks, notes=()):
     reading = 'guides' if page=='learn' else 'learn'
     archive = ''
     if notes:
-        rows = ''.join(f'<a href="{url}"><span>{escape(name)}</span><time datetime="{day}">{day}</time></a>\n' for day,name,url in notes)
+        rows = ''
+        for day,entries in groupby(notes,key=lambda note:note[0]):
+            links = ''.join(f'<a href="{url}"><span>{escape(name)}</span>{icon("arrow",18)}</a>\n' for _,name,url in entries)
+            rows += f'<div><time datetime="{day}">{date_label(day,lang)}</time><div>{links}</div></div>\n'
         feed = link('/notes/feed.xml','RSS') if lang=='en' else ''
         archive = f'''        <details id="field-notes">
           <summary><span>{t["notes"]} <small>{len(notes)}</small></span></summary>
-          <div>{rows}</div>{feed}
+          {rows}{feed}
         </details>'''
     contents = f'''
   <div class="page-sheet">

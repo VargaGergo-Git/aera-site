@@ -34,7 +34,7 @@
 - [How Aera works out Recovery](https://aerahealth.app/learn/how-aera-works-out-your-recovery-score.html)
 - [Movement and personal bests](https://aerahealth.app/#motion)
 - [3D Flyover and video sharing](https://aerahealth.app/flyover.html)
-- [Plan a route](https://aerahealth.app/plan/)
+- [Routes in Aera](https://aerahealth.app/plan/)
 - [What goes into a body age estimate](https://aerahealth.app/learn/how-body-age-works.html)
 - [HRV calculator](https://aerahealth.app/tools/hrv-baseline.html)
 - [Running distance calculator](https://aerahealth.app/tools/how-far.html)

@@ -7,42 +7,39 @@ const mast = document.querySelector('.mast');
 
 function applyTheme(mode) {
   const dark = mode === 'dark' || (!mode && darkMode.matches);
-  root.dataset.theme = dark ? 'dark' : mode === 'dawn' ? 'dawn' : 'light';
-  for (const source of document.querySelectorAll('source[data-morning]')) {
-    source.media = mode === 'dawn' ? 'all' : 'not all';
-  }
+  root.dataset.theme = dark ? 'dark' : 'light';
   for (const source of document.querySelectorAll('source[data-night]')) {
     source.media = dark ? (source.dataset.night || 'all') : 'not all';
   }
   for (const option of document.querySelectorAll('button[data-look]')) {
-    const current = option.closest('.sky') ? root.dataset.theme : (mode || 'auto');
-    option.setAttribute('aria-pressed', option.dataset.look === current);
+    option.setAttribute('aria-pressed', option.dataset.look === root.dataset.theme);
   }
 }
 
 function chooseTheme(mode, button) {
+  if (root.dataset.look === mode) return;
   root.dataset.look = mode;
-  try {
-    if (mode === 'auto') localStorage.removeItem('aera-look');
-    else localStorage.setItem('aera-look', mode);
-  } catch {}
-  const change = () => applyTheme(mode === 'auto' ? null : mode);
-  if (!document.startViewTransition || reduced.matches) return change();
+  try { localStorage.setItem('aera-look', mode); } catch {}
+  if (!document.startViewTransition || reduced.matches || root.dataset.theme === mode) return applyTheme(mode);
   const box = button.getBoundingClientRect();
   root.style.setProperty('--x', box.x + box.width / 2 + 'px');
   root.style.setProperty('--y', box.y + box.height / 2 + 'px');
   document.startViewTransition(async () => {
-    change();
-    await Promise.allSettled([...document.querySelectorAll('picture img')].filter(img => {
+    applyTheme(root.dataset.look);
+    const pictures = [...document.querySelectorAll('picture img')].filter(img => {
       const r = img.getBoundingClientRect();
-      return r.bottom > 0 && r.top < innerHeight;
-    }).map(img => img.decode()));
+      return r.bottom > 0 && r.top < innerHeight && !img.closest('[inert]');
+    });
+    await Promise.race([
+      Promise.allSettled(pictures.map(img => img.decode())),
+      new Promise(resolve => setTimeout(resolve, 220))
+    ]);
   });
 }
 
 applyTheme(root.dataset.look);
 darkMode.addEventListener('change', () => {
-  if (!root.dataset.look || root.dataset.look === 'auto') applyTheme(null);
+  if (!root.dataset.look) applyTheme();
 });
 document.querySelectorAll('button[data-look]').forEach(button => {
   button.addEventListener('click', () => chooseTheme(button.dataset.look, button));
@@ -68,7 +65,37 @@ document.addEventListener('keydown', e => {
 });
 matchMedia('(max-width: 1160px)').addEventListener('change', () => menu(false));
 
+for (const answer of document.querySelectorAll('#faq details,.answers details')) {
+  answer.addEventListener('toggle', () => {
+    if (!answer.open && location.hash !== '#' + answer.id) return;
+    const url = new URL(location.href);
+    url.hash = answer.open ? answer.id : '';
+    if (url.href !== location.href) history.replaceState(history.state,'',url);
+  });
+}
+
+const translatedSections = document.querySelector('.chapters,.answers,.books,.release,main.reading');
 for (const picker of document.querySelectorAll('.language')) {
+  if (picker.closest('.foot')) {
+    const list = picker.querySelector('div');
+    const place = () => {
+      if (!picker.open) return;
+      const box = picker.getBoundingClientRect();
+      const above = box.top - mast.getBoundingClientRect().bottom - 8;
+      const below = innerHeight - box.bottom - 8;
+      const down = above < list.scrollHeight && above < below;
+      picker.classList.toggle('below', down);
+      list.style.maxHeight = (down ? below : above) + 'px';
+    };
+    picker.addEventListener('toggle', place);
+    window.addEventListener('resize', place);
+  }
+  picker.addEventListener('toggle', () => {
+    if (!picker.open || !translatedSections) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const keep = target?.matches('main > section,.chapters,#faq details,.milestones article,.topic,.topic details,.books,#browse,#field-notes,.release,.chapter,.sources');
+    for (const link of picker.querySelectorAll('a')) link.hash = keep ? location.hash : '';
+  });
   const close = e => {
     if (!picker.contains(e.target)) picker.open = false;
   };

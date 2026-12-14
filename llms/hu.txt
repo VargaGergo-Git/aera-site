@@ -108,9 +108,9 @@ Az Aerában a Beállítások › Adatvédelem › Összes adat törlése eltávo
 
 Az Aerában nyisd meg a Beállítások › Adatvédelem › Adatvédelmi másolat és kódok › Adatok törlésének kérése menüpontot. Nézd át a kódokat tartalmazó e-mailt, majd küldd el a kérést. Egészségügyi adatokat nem kell megadnod.
 
-## [Aera útvonaltervező](https://aerahealth.app/plan/hu/)
+## [Útvonalak az Aerában](https://aerahealth.app/plan/hu/)
 
-Tervezz útvonalat a térképen valódi utakon és ösvényeken. Küldd át az iPhone-odra QR-kóddal, vagy töltsd le GPX-fájlként. Ingyen, regisztráció nélkül.
+Járj be három útvonalat az Aerával. Nézd meg az emelkedőket, a burkolatot és a látnivalókat Zermattban, New Yorkban és Budapesten.
 
 [Adatvédelem](https://aerahealth.app/adatvedelem.html#planner)
 
@@ -136,35 +136,35 @@ Igen. Nyisd meg az edzést, majd válaszd a Megosztás › Flyover-videó lehet�
 
 A példában mintaadatok szerepelnek.
 
-### [Ugyanannyi alvás. Más regenerálódás.](https://aerahealth.app/film/hu/#mornings)
+### [Miért vagyok még mindig fáradt?](https://aerahealth.app/film/hu/#night)
 
-Mindkét éjjel 7 óra 46 perc volt az alvásidő. A Regenerálódás pontszáma szombaton 82, hétfőn 44 volt. Az Aera az éjszakai szívritmust és légzést is figyelembe veszi.
+Majdnem nyolc órát aludtál. A nyugalmi pulzusod magasabb volt a megszokottnál.
 
-### [Normális a 71 ms?](https://aerahealth.app/film/hu/#range)
+### [Ugyanannyi alvás. Más közérzet.](https://aerahealth.app/film/hu/#mornings)
 
-Itt igen. A korábbi éjszakák alapján ennél a személynél az 58–71 ms-os tartomány a megszokott. A 71 ms épp a felső határ.
+A regenerálódási pontszámod szombatról hétfőre 82-ről 44-re esett.
 
-### [Több lépés, mint más szerdákon ilyenkor.](https://aerahealth.app/film/hu/#steps)
+### [Nálam alacsony az 52 ms?](https://aerahealth.app/film/hu/#range)
 
-Eddig 4 622 lépés. Az Aera megmutatja, hány lépésnél jártál más szerdákon ugyanebben az időpontban.
+Igen. A HRV-d általában 58 és 71 ms között van. A nyugalmi pulzusod percenként 50-ről 57-re nőtt.
 
-### [Fel a Secedára.](https://aerahealth.app/film/hu/#climb)
+### [Eleget mozogtam ma?](https://aerahealth.app/film/hu/#steps)
 
-Körtúra a Dolomitokban. Kövesd végig a 10,23 km-es út emelkedőit és lejtőit.
+Hétfőn pihentél. Szerda délutánra már többet sétáltál, mint ilyenkor szoktál.
 
-### [Újra az ösvény fölött.](https://aerahealth.app/film/hu/#flyover)
+### [Merre induljak?](https://aerahealth.app/film/hu/#climb)
 
-A Flyover a rögzített útvonaladat követi. Ahogy haladsz, azt is láthatod, hol álltál meg fényképezni.
+Adj meg egy időt vagy távot. Az Aera keres egy kört, és már indulás előtt megmutatja az emelkedőket.
 
-### [1 perc 39 másodperccel gyorsabban.](https://aerahealth.app/film/hu/#record)
+### [Merre vitt az ösvény?](https://aerahealth.app/film/hu/#flyover)
 
-Az 5 km-t 23:40 alatt futottad le. Az Aera átnézte a korábbi futásaidat. 1 perccel és 39 másodperccel javítottál a rekordodon.
+A Flyover 3D-ben játssza vissza a rögzített túrát. Kövesd a narancssárga pontot a Seceda gerincén.
 
-### [Négy perc különbség.](https://aerahealth.app/film/hu/#night)
+### [Gyorsulok?](https://aerahealth.app/film/hu/#record)
 
-Hétfőre az Aera 7 óra 50 percre becsülte az alvásigényt. Az óra 7 óra 46 perc alvást mért.
+Az 5 km-es csúcsod 25:19-ről 23:40-re javult.
 
-### [A szívvel jelölt szirom.](https://aerahealth.app/film/hu/#heart)
+### [Mi számít bele a testkorodba?](https://aerahealth.app/film/hu/#heart)
 
 A nyugalmi pulzus itt négy hónappal csökkenti a becsült testkort. Nyisd meg a virágot, és nézd meg, mi számít még bele.
 

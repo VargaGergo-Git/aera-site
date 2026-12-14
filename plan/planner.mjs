@@ -1,18 +1,12 @@
-// Route finding for the Aera route planner.
-// It reads OpenFreeMap's zoom-14 map tiles (the OpenMapTiles "transportation" layer, from
-// OpenStreetMap) in the browser and finds a path along real roads and trails. The only
-// requests it makes are for those tiles.
+import { GROUND_VERSION, readGround, describe, wayCost } from './ground.mjs';
 
 export const ZOOM = 14;
 const EXTENT = 4096;
 const WORLD = 2 ** ZOOM * EXTENT; // world width in tile units at zoom 14
 const EARTH = 40075016.686; // metres around the equator
 
-const SNAP_METRES = 250; // a placed point moves onto the nearest usable path within this
+const SNAP_METRES = 40; // a placed point moves onto the nearest usable path within this
 const JOIN_METRES = 2; // a dead end joins a line this close: tile seams and simplified junctions
-// Riding against a one-way street costs this many times more. The tiles don't say which one-ways let
-// bikes go both ways, and a rider can walk the bike a few metres, so it's never ruled out.
-const WRONG_WAY = 5;
 const MAX_TILES = 90; // per leg, about 15 km by 15 km
 export const MAX_POINTS = 60;
 export const MAX_METRES = 200000; // the most Aera imports
@@ -174,59 +168,19 @@ function clipLine(pts, minX, minY, maxX, maxY) {
 
 const ROAD_CLASSES = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service',
   'track', 'path', 'pier', 'busway', 'raceway']);
-const KEPT_KEYS = new Set(['class', 'subclass', 'oneway', 'access', 'foot', 'bicycle', 'brunnel', 'indoor']);
-const ALLOWED = new Set(['yes', 'designated', 'permissive']);
-const NO = Infinity;
-
-// Lower is preferred; NO means never.
-const PROFILES = {
-  run: { motorway: NO, trunk: NO, primary: 1.7, secondary: 1.45, tertiary: 1.2, minor: 1, service: 1.1, track: 1.05,
-    path: 1, footway: 0.95, pedestrian: 0.95, cycleway: 1.05, bridleway: 1.1, steps: 1.6, platform: 1.5,
-    corridor: 2.5, pier: 1, busway: NO, raceway: NO },
-  walk: { motorway: NO, trunk: NO, primary: 1.7, secondary: 1.45, tertiary: 1.2, minor: 1, service: 1.1, track: 1.05,
-    path: 1, footway: 0.95, pedestrian: 0.95, cycleway: 1.1, bridleway: 1.1, steps: 1.2, platform: 1.5,
-    corridor: 2.5, pier: 1, busway: NO, raceway: NO },
-  hike: { motorway: NO, trunk: NO, primary: 2.2, secondary: 1.8, tertiary: 1.5, minor: 1.25, service: 1.3, track: 0.9,
-    path: 0.85, footway: 1, pedestrian: 1.1, cycleway: 1.2, bridleway: 0.9, steps: 1.15, platform: 2,
-    corridor: 3, pier: 1.2, busway: NO, raceway: NO },
-  ride: { motorway: NO, trunk: NO, primary: 2, secondary: 1.4, tertiary: 1.15, minor: 1, service: 1.2, track: 1.5,
-    path: 2.2, footway: 2.6, pedestrian: 2.6, cycleway: 0.75, bridleway: 2.6, steps: NO, platform: NO,
-    corridor: NO, pier: 2.5, busway: NO, raceway: NO },
-};
-const CHEAPEST = Object.fromEntries(SPORTS.map(s => [s, Math.min(...Object.values(PROFILES[s]).filter(isFinite))]));
-
+const KEPT_KEYS = new Set(['class', 'subclass', 'oneway', 'access', 'foot', 'bicycle', 'brunnel', 'indoor', 'surface']);
 const INFO = [];
 const INFO_INDEX = new Map();
-const MULTIPLIERS = Object.fromEntries(SPORTS.map(s => [s, []]));
 
 function infoIndex(p) {
-  const key = [p.class, p.subclass, p.oneway, p.access, p.foot, p.bicycle, p.brunnel, p.indoor].join('|');
+  const key = [p.kind, p.class, p.subclass, p.oneway, p.access, p.foot, p.bicycle, p.brunnel, p.indoor, p.surface, p.traits, p.difficulty].join('|');
   let i = INFO_INDEX.get(key);
   if (i === undefined) {
     i = INFO.length;
-    INFO.push({ ...p });
+    INFO.push(describe(p));
     INFO_INDEX.set(key, i);
   }
   return i;
-}
-
-function multiplier(info, sport) {
-  const P = PROFILES[sport], ride = sport === 'ride';
-  const own = ride ? info.bicycle : info.foot;
-  if (own === 'no') return NO;
-  if (info.access === 'no' && !ALLOWED.has(own)) return NO;
-  let m = info.class === 'path' ? (P[info.subclass] ?? P.path) : P[info.class];
-  if (m === undefined) return NO;
-  if (ride && info.class === 'path' && info.subclass !== 'steps' && ALLOWED.has(info.bicycle)) m = Math.min(m, 1.1);
-  if (info.indoor === 1 || info.indoor === true) m *= ride ? NO : 2;
-  if (info.brunnel === 'ford') m *= ride ? 4 : 3;
-  return m;
-}
-
-function multipliersFor(sport) {
-  const list = MULTIPLIERS[sport];
-  for (let i = list.length; i < INFO.length; i++) list.push(multiplier(INFO[i], sport));
-  return list;
 }
 
 // ---------- tiles ----------
@@ -261,16 +215,17 @@ const OFM_INDEX = 'https://tiles.openfreemap.org/planet';
 export class Tiles {
   constructor(template, fetcher = fetch) {
     this.template = template;
-    this.fetcher = url => fetcher(url); // browsers refuse fetch called as a method of another object
+    this.fetcher = url => fetcher(url, { credentials: 'omit' }); // browsers refuse fetch called as a method of another object
     this.cache = new Map();
   }
 
   // The tiles OpenFreeMap serves this week, or a given week's tiles named in a link.
   static async open(version, fetcher = fetch) {
-    if (version && /^[0-9A-Za-z_.-]{4,48}$/.test(version)) {
+    if (version) {
+      if (!/^[0-9A-Za-z_.-]{4,48}$/.test(version)) throw new PlanError('mapVersion');
       return new Tiles(`${OFM_INDEX}/${version}/{z}/{x}/{y}.pbf`, fetcher);
     }
-    const res = await fetcher(OFM_INDEX);
+    const res = await fetcher(OFM_INDEX, { credentials: 'omit' });
     if (!res.ok) throw new PlanError('offline');
     const json = await res.json();
     return new Tiles(json.tiles[0], fetcher);
@@ -290,9 +245,58 @@ export class Tiles {
         .then(r => { if (!r.ok) throw new PlanError('offline'); return r.arrayBuffer(); })
         .then(buf => readTile(new Uint8Array(buf), tx, ty));
       p.catch(() => this.cache.delete(key));
+      if (this.cache.size === 128) this.cache.delete(this.cache.keys().next().value);
       this.cache.set(key, p);
     }
     return p;
+  }
+}
+
+export class AeraPaths {
+  constructor(fetcher = fetch) {
+    this.version = GROUND_VERSION;
+    this.cache = new Map();
+    this.fetcher = url => fetcher(url, { credentials: 'omit', signal: AbortSignal.timeout(8000) });
+  }
+
+  async load(x, y) {
+    const url = '/plan/tiles/' + GROUND_VERSION + '/11/' + x + '/' + y + '.d';
+    const response = await this.fetcher(url);
+    if (!response.ok) throw new PlanError('offline');
+    const ways = readGround(new Uint8Array(await response.arrayBuffer()), x, y, project);
+    const cells = new Map();
+    for (const { props, pts, start, end } of ways) {
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      for (let i = 0; i < pts.length; i += 2) {
+        left = Math.min(left, pts[i]); right = Math.max(right, pts[i]);
+        top = Math.min(top, pts[i + 1]); bottom = Math.max(bottom, pts[i + 1]);
+      }
+      const info = infoIndex(props);
+      for (let cx = Math.max(x * 8, Math.floor(left / EXTENT)); cx <= Math.min(x * 8 + 7, Math.floor(right / EXTENT)); cx++) {
+        for (let cy = Math.max(y * 8, Math.floor(top / EXTENT)); cy <= Math.min(y * 8 + 7, Math.floor(bottom / EXTENT)); cy++) {
+          const key = cx + '/' + cy;
+          if (!cells.has(key)) cells.set(key, []);
+          const ox = cx * EXTENT, oy = cy * EXTENT;
+          for (const piece of clipLine(pts, ox, oy, ox + EXTENT, oy + EXTENT)) {
+            cells.get(key).push({ info, pts: piece,
+              start: piece[0] === pts[0] && piece[1] === pts[1] ? start : undefined,
+              end: piece.at(-2) === pts.at(-2) && piece.at(-1) === pts.at(-1) ? end : undefined });
+          }
+        }
+      }
+    }
+    return cells;
+  }
+
+  async get(tx, ty) {
+    const x = tx >> 3, y = ty >> 3, key = x + '/' + y;
+    if (!this.cache.has(key)) {
+      if (this.cache.size === 6) this.cache.delete(this.cache.keys().next().value);
+      const task = this.load(x, y);
+      task.catch(() => { if (this.cache.get(key) === task) this.cache.delete(key); });
+      this.cache.set(key, task);
+    }
+    return (await this.cache.get(key)).get(tx + '/' + ty) || [];
   }
 }
 
@@ -312,8 +316,9 @@ class Graph {
     this.grid = new Map();
   }
 
-  node(x, y) {
-    const k = (Math.round((x - this.bx) * 4) + 8) * 4194304 + Math.round((y - this.by) * 4) + 8;
+  node(x, y, split) {
+    const cell = (Math.round((x - this.bx) * 4) + 8) * 4194304 + Math.round((y - this.by) * 4) + 8;
+    const k = split === undefined ? cell : cell + ':' + split;
     let n = this.keys.get(k);
     if (n === undefined) {
       n = this.xs.length;
@@ -346,10 +351,8 @@ class Graph {
     return d;
   }
 
-  // The closest point on a usable line to (x, y), within `radius` tile units.
-  nearest(x, y, radius, usable) {
+  *nearby(x, y, radius, usable) {
     const r = Math.ceil(radius / CELL), cx0 = Math.floor((x - this.bx) / CELL), cy0 = Math.floor((y - this.by) / CELL);
-    let best = null;
     const seen = new Set();
     for (let cx = cx0 - r; cx <= cx0 + r; cx++) {
       for (let cy = cy0 - r; cy <= cy0 + r; cy++) {
@@ -363,9 +366,16 @@ class Graph {
           const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
           const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2));
           const px = ax + t * dx, py = ay + t * dy, d = Math.hypot(x - px, y - py);
-          if (d <= radius && (!best || d < best.d)) best = { e, t, x: px, y: py, d };
+          if (d <= radius) yield { e, t, x: px, y: py, d };
         }
       }
+    }
+  }
+
+  nearest(x, y, radius, usable) {
+    let best = null;
+    for (const hit of this.nearby(x, y, radius, usable)) {
+      if (!best || hit.d < best.d) best = hit;
     }
     return best;
   }
@@ -438,15 +448,74 @@ class Graph {
     }
   }
 
+  // Lines.doorstep: returning on a path wholly within 150 metres' walk of home is free of reuse penalties.
+  doorstep(home) {
+    const edges = new Set(), done = new Set(), distance = new Map([[home, 0]]);
+    const queue = new Heap();
+    queue.push(0, home);
+    while (queue.size) {
+      const v = queue.pop();
+      if (done.has(v)) continue;
+      done.add(v);
+      for (const e of this.adj[v]) {
+        if (!this.alive[e]) continue;
+        const d = distance.get(v) + this.el[e];
+        if (d > 150) continue;
+        edges.add(e);
+        const w = this.ea[e] === v ? this.eb[e] : this.ea[e];
+        if (d < (distance.get(w) ?? Infinity)) {
+          distance.set(w, d);
+          queue.push(d, w);
+        }
+      }
+    }
+    return edges;
+  }
+
+  // Paths.alongside samples each stretch at roughly 10 m intervals. Joined edges are turns, not parallel ways.
+  markAlongside(e, used, doorstep) {
+    const { xs, ys, ea, eb } = this, a = ea[e], b = eb[e];
+    const dx = xs[b] - xs[a], dy = ys[b] - ys[a], length = Math.hypot(dx, dy);
+    const count = Math.max(1, Math.floor(this.el[e] / 10)), radius = 15 / unitMetres((ys[a] + ys[b]) / 2);
+    const separate = f => !used.has(f) && !doorstep.has(f) &&
+      ea[f] !== a && ea[f] !== b && eb[f] !== a && eb[f] !== b;
+    for (let i = 0; i < count; i++) {
+      const u = (i + .5) / count;
+      for (const { e: f, t } of this.nearby(xs[a] + u * dx, ys[a] + u * dy, radius, separate)) {
+        if (t <= 0 || t >= 1) continue;
+        const x = xs[eb[f]] - xs[ea[f]], y = ys[eb[f]] - ys[ea[f]];
+        if (Math.abs(dx * x + dy * y) > .85 * length * Math.hypot(x, y)) used.add(f);
+      }
+    }
+  }
+
+  loopPenalties(home, outbound) {
+    const doorstep = this.doorstep(home), used = new Set(), last = new Set();
+    // Legs have separate graphs. Find the same edge in the return graph by its midpoint and endpoints.
+    for (const [key, [mx, my]] of outbound.midpoints) {
+      const cx = Math.floor((mx - this.bx) / CELL), cy = Math.floor((my - this.by) / CELL);
+      for (const e of this.grid.get((cx + 8) * 65536 + cy + 8) || []) {
+        if (!this.alive[e] || doorstep.has(e)) continue;
+        const a = this.ea[e], b = this.eb[e];
+        if (edgeKey(this.xs[a], this.ys[a], this.xs[b], this.ys[b]) !== key) continue;
+        if (key === outbound.last) last.add(e);
+        if (used.has(e)) continue;
+        used.add(e);
+        this.markAlongside(e, used, doorstep);
+      }
+    }
+    return { used, last };
+  }
+
   // Cheapest path between two nodes, or null.
-  path(s, t, sport) {
-    const mult = multipliersFor(sport), ride = sport === 'ride';
+  path(s, t, mult, ride, avoid) {
     const n = this.xs.length, xs = this.xs, ys = this.ys;
     const tx = xs[t], ty = ys[t];
+    const penalties = avoid && this.loopPenalties(t, avoid);
     // Never overestimate: the smallest ground size of a unit in the area, times the cheapest way.
     let far = WORLD / 2;
     for (let i = 0; i < n; i++) if (Math.abs(ys[i] - WORLD / 2) > Math.abs(far - WORLD / 2)) far = ys[i];
-    const hScale = unitMetres(far) * CHEAPEST[sport] * 0.999;
+    const hScale = unitMetres(far) * mult.reduce((least, m) => Math.min(least, m), 1) * 0.999;
     const g = new Float64Array(n).fill(Infinity), via = new Int32Array(n).fill(-1), done = new Uint8Array(n);
     const heap = new Heap();
     g[s] = 0;
@@ -459,10 +528,12 @@ class Graph {
       for (const e of this.adj[v]) {
         if (!this.alive[e]) continue;
         const info = INFO[this.ei[e]], m = mult[this.ei[e]];
-        if (m === NO) continue;
+        if (m === Infinity) continue;
         const forward = this.ea[e] === v, w = forward ? this.eb[e] : this.ea[e];
         const wrongWay = ride && ((info.oneway === 1 && !forward) || (info.oneway === -1 && forward));
-        const c = g[v] + this.el[e] * m * (wrongWay ? WRONG_WAY : 1);
+        if (wrongWay) continue;
+        const cost = this.el[e] * m;
+        const c = g[v] + (penalties?.used.has(e) ? Math.max(cost * 6, penalties.last.has(e) ? 450 : 0) : cost);
         if (c < g[w]) {
           g[w] = c; via[w] = e;
           heap.push(c + Math.hypot(xs[w] - tx, ys[w] - ty) * hScale, w);
@@ -470,16 +541,39 @@ class Graph {
       }
     }
     if (!done[t]) return null;
-    const nodes = [t];
+    const nodes = [t], ground = [], trail = [];
+    const size = 200 / unitMetres(ys[s]);
+    const cell = (x, y) => Math.floor((x - xs[s]) / size) * 65536 + Math.floor((y - ys[s]) / size);
+    const streets = new Map();
+    for (let e = 0; e < this.ea.length; e++) {
+      if (!this.alive[e] || !INFO[this.ei[e]].street) continue;
+      const a = this.ea[e], b = this.eb[e], key = cell((xs[a] + xs[b]) / 2, (ys[a] + ys[b]) / 2);
+      streets.set(key, (streets.get(key) || 0) + this.el[e]);
+    }
+    const town = [];
+    for (let v = t; v !== s;) {
+      const key = cell(xs[v], ys[v]);
+      let sum = 0;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) sum += streets.get(key + dx * 65536 + dy) || 0;
+      town.push(sum >= 2500);
+      const e = via[v];
+      v = this.ea[e] === v ? this.eb[e] : this.ea[e];
+    }
+    let oneWay = false;
     let metres = 0;
     for (let v = t; v !== s;) {
       const e = via[v];
+      const way = INFO[this.ei[e]];
+      ground.push(way.ground);
+      trail.push(way.kind === 'path' || way.kind === 'track' || (way.kind === 'footway' && way.ground !== 'paved'));
+      if (way.oneway) oneWay = true;
       metres += this.el[e];
       v = this.ea[e] === v ? this.eb[e] : this.ea[e];
       nodes.push(v);
     }
     nodes.reverse();
-    return { coords: nodes.map(v => unproject(xs[v], ys[v])), metres };
+    const coords = nodes.map(v => unproject(xs[v], ys[v]));
+    return { coords, metres, ground: ground.reverse(), trail: trail.reverse(), town: town.reverse(), oneWay };
   }
 }
 
@@ -532,15 +626,35 @@ function corridor(a, b, margin) {
   return out;
 }
 
+function edgeKey(x1, y1, x2, y2) {
+  const a = Math.round(x1) + ',' + Math.round(y1), b = Math.round(x2) + ',' + Math.round(y2);
+  return a < b ? a + '/' + b : b + '/' + a;
+}
+
+export function usedEdges(legs) {
+  const midpoints = new Map();
+  let last;
+  for (const { coords } of legs) {
+    let [x, y] = project(...coords[0]);
+    for (let i = 1; i < coords.length; i++) {
+      const [u, v] = project(...coords[i]);
+      last = edgeKey(x, y, u, v);
+      midpoints.set(last, [(x + u) / 2, (y + v) / 2]);
+      x = u; y = v;
+    }
+  }
+  return { midpoints, last };
+}
+
 async function buildGraph(tiles, list) {
   const minTX = Math.min(...list.map(t => t[0])), minTY = Math.min(...list.map(t => t[1]));
   const pieces = await Promise.all(list.map(([x, y]) => tiles.get(x, y)));
   const graph = new Graph(minTX, minTY);
   for (const tile of pieces) {
-    for (const { info, pts } of tile) {
-      let prev = graph.node(pts[0], pts[1]);
+    for (const { info, pts, start, end } of tile) {
+      let prev = graph.node(pts[0], pts[1], start);
       for (let i = 2; i < pts.length; i += 2) {
-        const next = graph.node(pts[i], pts[i + 1]);
+        const next = graph.node(pts[i], pts[i + 1], i === pts.length - 2 ? end : undefined);
         graph.edge(prev, next, info);
         prev = next;
       }
@@ -551,10 +665,12 @@ async function buildGraph(tiles, list) {
 
 // The path for one leg between two placed points ([lng, lat]). Throws PlanError:
 // 'far' (points too far apart), 'snap' (no usable way near a point), 'nopath'.
-export async function routeLeg(tiles, from, to, sport) {
+export async function routeLeg(tiles, from, to, sport, options = {}, avoid = null) {
   const a = project(from[0], from[1]), b = project(to[0], to[1]);
   const mpu = unitMetres((a[1] + b[1]) / 2), span = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (span * mpu > 40000) throw new PlanError('far');
   const margins = [Math.max(0.25 * span, 800 / mpu), Math.max(0.6 * span, 2500 / mpu)];
+  if (avoid && span * mpu < 4000) margins[0] = Math.max(margins[0], span * 1.05);
   let lastError = null;
   for (const margin of margins) {
     const list = corridor(a, b, margin);
@@ -564,11 +680,12 @@ export async function routeLeg(tiles, from, to, sport) {
     }
     const graph = await buildGraph(tiles, list);
     graph.joinDeadEnds(JOIN_METRES / mpu);
-    const mult = multipliersFor(sport);
-    const usable = e => mult[graph.ei[e]] !== NO;
+    const plan = { ...options, sport };
+    const mult = INFO.map(way => wayCost(way, plan));
+    const usable = e => mult[graph.ei[e]] !== Infinity;
     // Both ends go onto the same connected piece of network, the pair closest to the two points,
     // so a stray fragment of path next to a point never strands the leg.
-    const piece = graph.pieces(usable), radius = SNAP_METRES / mpu;
+    const piece = graph.pieces(usable), radius = (options.radius ?? SNAP_METRES) / mpu;
     const nearA = graph.nearestPerPiece(a[0], a[1], radius, usable, piece);
     const nearB = graph.nearestPerPiece(b[0], b[1], radius, usable, piece);
     if (!nearA.size || !nearB.size) throw new PlanError('snap', nearA.size ? 1 : 0);
@@ -581,9 +698,12 @@ export async function routeLeg(tiles, from, to, sport) {
     const s = graph.splitAt(pick.ha);
     const old = piece.length;
     const inPiece = e => usable(e) && [graph.ea[e], graph.eb[e]].some(v => v < old && piece[v] === pick.id);
-    const t = graph.splitAt(graph.nearest(b[0], b[1], radius, inPiece));
-    const found = graph.path(s, t, sport);
-    if (found) return found;
+    const hit = graph.nearest(b[0], b[1], radius, inPiece);
+    if (!hit) throw new PlanError('snap');
+    const t = graph.splitAt(hit);
+    if (s === t) throw new PlanError('snap');
+    const found = graph.path(s, t, mult, sport === 'ride', avoid);
+    if (found && found.metres >= 1) return found;
     lastError = new PlanError('nopath');
   }
   throw lastError || new PlanError('nopath');
@@ -592,20 +712,24 @@ export async function routeLeg(tiles, from, to, sport) {
 // ---------- the finished route ----------
 
 // Fewer points along the same line: drops points within `tolerance` metres of it.
-export function simplify(coords, tolerance) {
+export function simplify(coords, tolerance, stops = [0, coords.length - 1]) {
   if (coords.length < 3) return coords.slice();
   const pts = coords.map(([lng, lat]) => project(lng, lat));
   const mpu = unitMetres(pts[Math.floor(pts.length / 2)][1]), tol = tolerance / mpu;
   const keep = new Uint8Array(pts.length);
-  keep[0] = keep[pts.length - 1] = 1;
-  const stack = [[0, pts.length - 1]];
+  const stack = [];
+  for (let i = 0; i < stops.length; i++) {
+    keep[stops[i]] = 1;
+    if (i) stack.push([stops[i-1], stops[i]]);
+  }
   while (stack.length) {
     const [i, j] = stack.pop();
-    const [ax, ay] = pts[i], [bx, by] = pts[j], dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
+    const [ax, ay] = pts[i], [bx, by] = pts[j], dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
     let far = -1, farD = tol;
     for (let k = i + 1; k < j; k++) {
-      const d = len === 0 ? Math.hypot(pts[k][0] - ax, pts[k][1] - ay)
-        : Math.abs(dy * (pts[k][0] - ax) - dx * (pts[k][1] - ay)) / len;
+      const x = pts[k][0] - ax, y = pts[k][1] - ay;
+      const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, (x * dx + y * dy) / len2));
+      const d = Math.hypot(x - t * dx, y - t * dy);
       if (d > farD) { far = k; farD = d; }
     }
     if (far >= 0) { keep[far] = 1; stack.push([i, far], [far, j]); }
@@ -615,15 +739,21 @@ export function simplify(coords, tolerance) {
 
 // The legs joined into one line, with as few points as Aera keeps whole.
 export function joinLegs(legs) {
-  const line = [];
+  const line = [], stops = [0];
   for (const leg of legs) {
-    for (const c of leg.coords) {
+    let next = 1;
+    for (const [i,c] of leg.coords.entries()) {
       const last = line[line.length - 1];
       if (!last || Math.abs(last[0] - c[0]) > 1e-9 || Math.abs(last[1] - c[1]) > 1e-9) line.push(c);
+      if (leg.stops && leg.cumulative[i] === leg.stops[next]) {
+        stops.push(line.length - 1);
+        next++;
+      }
     }
+    if (stops.at(-1) !== line.length - 1) stops.push(line.length - 1);
   }
-  let tolerance = 1, out = simplify(line, tolerance);
-  while (out.length > MAX_GPX_POINTS) { tolerance *= 2; out = simplify(line, tolerance); }
+  let tolerance = .25, out = line;
+  while (out.length > MAX_GPX_POINTS) { tolerance *= 2; out = simplify(line, tolerance, stops); }
   return out;
 }
 
@@ -659,7 +789,7 @@ function pushNumber(n, out) {
 // opened from the link is found from exactly the same points as the one on screen.
 export const linkPoint = ([lng, lat]) => [Math.round(lng * 1e5) / 1e5, Math.round(lat * 1e5) / 1e5];
 
-export function encodeLink({ sport, points, name, version }) {
+export function encodeLink({ sport, points, name, version, shape = 'one', laps = 1, ground = 'any', bike = 'road', suggested = false, legacy = false }) {
   const out = [];
   let lat0 = 0, lng0 = 0;
   for (const [lng, lat] of points) {
@@ -667,26 +797,34 @@ export function encodeLink({ sport, points, name, version }) {
     pushNumber(la - lat0, out); pushNumber(lo - lng0, out);
     lat0 = la; lng0 = lo;
   }
-  let s = `v=1&s=${LINK_CODE[sport]}&p=${out.join('')}`;
+  let s = `v=${legacy ? 1 : 2}&s=${LINK_CODE[sport]}&p=${out.join('')}`;
   if (version) s += `&t=${version}`;
+  if (shape !== 'one') s += '&shape=' + shape;
+  if (shape === 'loop' && laps > 1) s += '&laps=' + laps;
+  if (ground !== 'any') s += '&ground=' + ground;
+  if (bike !== 'road') s += '&bike=' + bike;
+  if (suggested) s += '&suggest=1';
   if (name) s += `&n=${encodeURIComponent(name)}`;
   return s;
 }
 
 export function decodeLink(hash) {
   const q = new URLSearchParams(hash.replace(/^#/, ''));
-  if (q.get('v') !== '1') return null;
+  if (!['1', '2'].includes(q.get('v'))) return null;
   const sport = Object.keys(LINK_CODE).find(k => LINK_CODE[k] === q.get('s')) || 'run';
+  const packed = q.get('p') || '';
+  if (packed.length > MAX_POINTS * 12) return null;
   const nums = [];
   let v = 0, shift = 0;
-  for (const ch of q.get('p') || '') {
+  for (const ch of packed) {
     const c = B64.indexOf(ch);
-    if (c < 0) return null;
+    if (c < 0 || shift > 25) return null;
     v |= (c & 31) << shift;
     if (c & 32) { shift += 5; continue; }
     nums.push(v & 1 ? ~(v >>> 1) : v >>> 1);
     v = 0; shift = 0;
   }
+  if (shift || nums.length % 2 || nums.length > 2 * MAX_POINTS) return null;
   const points = [];
   let lat = 0, lng = 0;
   for (let i = 0; i + 1 < nums.length && points.length < MAX_POINTS; i += 2) {
@@ -695,5 +833,10 @@ export function decodeLink(hash) {
     points.push([lng / 1e5, lat / 1e5]);
   }
   if (!points.length) return null;
-  return { sport, points, name: (q.get('n') || '').slice(0, 80), version: q.get('t') || '' };
+  const value = (key, choices) => choices.includes(q.get(key)) ? q.get(key) : choices[0];
+  const shape = value('shape', ['one','back','loop']);
+  return { sport, points, name: (q.get('n') || '').slice(0, 80), version: q.get('t') || '',
+    shape, laps: shape === 'loop' ? Number(value('laps', ['1','2','3','4','5'])) : 1,
+    ground: value('ground', ['any','trails','paved']), bike: value('bike', ['road','gravel','mtb']),
+    suggested: q.get('suggest') === '1', legacy: q.get('v') === '1' };
 }

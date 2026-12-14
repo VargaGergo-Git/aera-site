@@ -42,7 +42,7 @@
 <script>
   try {
     const look = localStorage.getItem('aera-look');
-    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+    if (look === 'light' || look === 'dark') document.documentElement.dataset.look = look;
   } catch {}
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
@@ -57,10 +57,10 @@
 <header class="mast">
   <div class="wrap bar">
     <a class="brand" href="/fr.html"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
-    <nav id="menu" aria-label="Navigation principale"><a href="/fr.html#body">Dans Aera</a><a href="/learn/fr/">Apprendre</a><a href="/whats-new-fr.html">Nouveautés</a><a href="/requests-fr.html">Proposer une idée</a><a href="/support-fr.html">Aide</a><div class="sky" role="group" aria-label="Apparence"><button type="button" aria-label="Aube" title="Aube" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Jour" title="Jour" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Nuit" title="Nuit" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <nav id="menu" aria-label="Navigation principale"><a href="/fr.html#body">Dans Aera</a><a href="/plan/fr/">Parcours</a><a href="/learn/fr/">Apprendre</a><a href="/whats-new-fr.html">Nouveautés</a><a href="/requests-fr.html">Proposer une idée</a><a href="/support-fr.html">Aide</a><div class="sky" role="group" aria-label="Apparence"><button type="button" aria-label="Clair" title="Clair" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Sombre" title="Sombre" data-look="dark"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11.1 11.1Z"/></svg></button></div></nav>
     <div class="actions">
-      <details class="language"><summary aria-label="Langue · FR"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>FR</span></summary><div><a lang="en" hreflang="en" href="/flyover.html">English</a><a lang="hu" hreflang="hu" href="/flyover-hu.html">Magyar</a><a lang="de" hreflang="de" href="/flyover-de.html">Deutsch</a><a lang="es" hreflang="es" href="/flyover-es.html">Español</a><a lang="it" hreflang="it" href="/flyover-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/flyover-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/flyover-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/flyover-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/flyover-zh-hant.html">繁體中文</a></div></details>
-      <a class="get" href="/get/nav/fr/">Télécharger <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <details class="language"><summary aria-label="Langue · FR"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>FR</span></summary><div><a lang="en" hreflang="en" href="/flyover.html">English</a><a lang="hu" hreflang="hu" href="/flyover-hu.html">Magyar</a><a lang="de" hreflang="de" href="/flyover-de.html">Deutsch</a><a lang="es" hreflang="es" href="/flyover-es.html">Español</a><a lang="it" hreflang="it" href="/flyover-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/flyover-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/flyover-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/flyover-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/flyover-zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/fr/">Télécharger <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
       <button class="menu-key" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -69,7 +69,6 @@
   <div class="vista">
     <picture class="panorama" aria-hidden="true">
       <source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/night.webp">
-      <source data-morning media="not all" srcset="assets/home/morning.webp">
       <img src="assets/journal/lake.webp" width="1774" height="887" fetchpriority="high" alt="">
     </picture>
     <svg class="swifts" viewBox="0 0 148 76" aria-hidden="true">
@@ -130,7 +129,7 @@
           <span class="kicker"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Tamarama, Sydney · Plans</span>
           <h2>Où iras-tu courir la prochaine fois ?</h2>
           <p>Planifie une boucle, emporte-la sur ton iPhone ou ton Apple Watch, puis revis le déroulement de ta course.</p>
-          <div class="row-actions"><a class="action" href="/get/flyover/fr/">Télécharger<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></a><a class="read" href="/plan/fr/">Planifier un parcours<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+          <div class="row-actions"><a class="action" href="/get/flyover/fr/">Télécharger<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></a><a class="read" href="/plan/fr/">Explorer les parcours dans Aera<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
         </div>
       </section>
     </div>
@@ -140,14 +139,14 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="/fr.html"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
-      <div><h3>L’app</h3><a href="/fr.html#body">Dans Aera</a><a href="/flyover-fr.html">Flyover</a><a href="/film/fr/">Aera en une minute</a><a href="/plan/fr/">Planifier un parcours</a><a id="new" href="/whats-new-fr.html">Nouveautés</a></div>
+      <div><h3>L’app</h3><a href="/fr.html#body">Dans Aera</a><a href="/flyover-fr.html">Flyover</a><a href="/film/fr/">Aera en une minute</a><a href="/plan/fr/">Parcours</a><a id="new" href="/whats-new-fr.html">Nouveautés</a></div>
       <div><h3>Plus</h3><a href="/learn/fr/">Apprendre</a><a href="/guides/fr/">Guides</a><a href="/press/fr/">Presse</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
       <div><h3>Aide</h3><a href="/support-fr.html">Aide</a><a href="/requests-fr.html">Proposer une idée</a><a href="/privacy-fr.html">Confidentialité</a><a href="/terms-fr.html">Conditions d’utilisation</a></div>
-      <div><h3>Langue</h3><details class="language"><summary aria-label="Langue · FR"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>FR</span></summary><div><a lang="en" hreflang="en" href="/flyover.html">English</a><a lang="hu" hreflang="hu" href="/flyover-hu.html">Magyar</a><a lang="de" hreflang="de" href="/flyover-de.html">Deutsch</a><a lang="es" hreflang="es" href="/flyover-es.html">Español</a><a lang="it" hreflang="it" href="/flyover-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/flyover-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/flyover-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/flyover-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/flyover-zh-hant.html">繁體中文</a></div></details></div>
+      <div><h3>Langue</h3><details class="language"><summary aria-label="Langue · FR"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>FR</span></summary><div><a lang="en" hreflang="en" href="/flyover.html">English</a><a lang="hu" hreflang="hu" href="/flyover-hu.html">Magyar</a><a lang="de" hreflang="de" href="/flyover-de.html">Deutsch</a><a lang="es" hreflang="es" href="/flyover-es.html">Español</a><a lang="it" hreflang="it" href="/flyover-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/flyover-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/flyover-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/flyover-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/flyover-zh-hant.html">繁體中文</a></div></details></div>
     </div>
     <div class="base">
       <p>© 2026 Aera. Apple Health et Apple Watch sont des marques d’Apple Inc.</p>
-      <div class="themes" role="group" aria-label="Apparence"><button data-look="auto" type="button">Auto</button><button data-look="dawn" type="button">Aube</button><button data-look="light" type="button">Clair</button><button data-look="dark" type="button">Sombre</button></div>
+      <div class="themes" role="group" aria-label="Apparence"><button data-look="light" type="button">Clair</button><button data-look="dark" type="button">Sombre</button></div>
     </div>
   </div>
 </footer>
@@ -156,9 +155,9 @@
   <div class="install-top"><img src="assets/icon-180.png" width="79" height="79" alt=""></div>
   <h2 id="install-title">Télécharge Aera sur ton iPhone</h2>
   <p id="scan-help">Scanne le code avec l’appareil photo de ton iPhone pour ouvrir la page d’Aera dans l’App Store.</p>
-  <img class="qr" src="assets/qr-fr.svg" width="222" height="222" alt="Télécharger dans l’App Store">
+  <img class="qr" src="assets/qr-fr.svg" loading="lazy" width="222" height="222" alt="Télécharger dans l’App Store">
   <a class="get" href="https://apps.apple.com/fr/app/id6762456252?pt=128795793&amp;ct=site-hero-fr&amp;mt=8">Ouvrir l’App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-  <p class="fine">Commence gratuitement, sans compte.</p>
+  <p class="fine"><a href="/fr.html#free">Commence gratuitement, sans compte.</a></p>
 </dialog>
 </body>
 </html>

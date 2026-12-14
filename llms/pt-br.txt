@@ -108,9 +108,9 @@ No Aera, a opção Ajustes › Privacidade › Apagar todos os dados remove o qu
 
 No Aera, abra Ajustes › Privacidade › Seu registro de privacidade › Solicitar exclusão de dados. O Aera prepara um e-mail com os códigos para localizar os registros. Confira a mensagem e envie o e-mail para fazer o pedido. Não é preciso incluir dados de saúde.
 
-## [Planejador de rotas do Aera](https://aerahealth.app/plan/pt-br/)
+## [Rotas no Aera](https://aerahealth.app/plan/pt-br/)
 
-Planeje uma rota no mapa por estradas e trilhas reais. Envie para o iPhone com um código QR ou baixe o arquivo GPX. Grátis, sem cadastro.
+Explore três rotas no Aera. Veja subidas, tipos de piso e pontos de interesse em Zermatt, Nova York e Budapeste.
 
 [Privacidade](https://aerahealth.app/privacy-pt-br.html#planner)
 
@@ -136,35 +136,35 @@ Sim. Abra o treino, escolha Compartilhar e depois Vídeo do Flyover. Ao rever um
 
 Dados de exemplo.
 
-### [Mesmo tempo de sono. Outra recuperação.](https://aerahealth.app/film/pt-br/#mornings)
+### [Por que ainda estou sem energia?](https://aerahealth.app/film/pt-br/#night)
 
-Foram 7 h e 46 min de sono nas duas noites. A recuperação ficou em 82 no sábado e em 44 na segunda-feira. O Aera também leva em conta os batimentos cardíacos e a respiração durante a noite.
+Você dormiu quase oito horas. Sua frequência cardíaca em repouso ficou acima do habitual.
 
-### [Uma VFC de 71 ms é normal?](https://aerahealth.app/film/pt-br/#range)
+### [Mesmo tempo de sono. Outra manhã.](https://aerahealth.app/film/pt-br/#mornings)
 
-Nesse caso, sim. Os dados das noites anteriores mostram que 71 ms é o limite superior da faixa normal dessa pessoa (58–71 ms).
+Sua pontuação de recuperação caiu de 82 no sábado para 44 na segunda-feira.
 
-### [Mais passos que de costume às quartas-feiras.](https://aerahealth.app/film/pt-br/#steps)
+### [52 ms é pouco para mim?](https://aerahealth.app/film/pt-br/#range)
 
-Já são 4.622 passos. O Aera compara esse total com o número de passos que você tinha dado até esse horário nas quartas-feiras anteriores.
+Sim. Sua VFC costuma ficar entre 58 e 71 ms. Sua frequência cardíaca em repouso subiu de 50 para 57 bpm.
 
-### [Subida ao Seceda.](https://aerahealth.app/film/pt-br/#climb)
+### [Me movimentei o suficiente hoje?](https://aerahealth.app/film/pt-br/#steps)
 
-Um percurso circular pelas Dolomitas. Acompanhe as subidas e descidas ao longo dos 10,23 km do trajeto.
+Você descansou na segunda. Na quarta à tarde, já caminhou mais do que de costume até esse horário.
 
-### [A trilha vista de cima.](https://aerahealth.app/film/pt-br/#flyover)
+### [Por onde posso ir?](https://aerahealth.app/film/pt-br/#climb)
 
-O Flyover segue o trajeto que você gravou. Avance pela trilha para ver onde parou para tirar uma foto.
+Escolha um tempo ou uma distância. O Aera encontra um percurso circular e mostra as subidas antes de você sair.
 
-### [1:39 a menos.](https://aerahealth.app/film/pt-br/#record)
+### [Por onde a trilha passou?](https://aerahealth.app/film/pt-br/#flyover)
 
-Você correu 5 km em 23:40. O Aera comparou seu tempo com os das corridas anteriores e viu que você bateu seu recorde por 1 minuto e 39 segundos.
+O Flyover reproduz em 3D uma trilha registrada. Siga o ponto laranja pela crista de Seceda.
 
-### [Quatro minutos de diferença.](https://aerahealth.app/film/pt-br/#night)
+### [Estou ganhando velocidade?](https://aerahealth.app/film/pt-br/#record)
 
-Para segunda-feira, o Aera estimou uma necessidade de sono de 7 h e 50 min. O relógio registrou 7 h e 46 min de sono.
+Seu melhor tempo nos 5 km passou de 25:19 para 23:40.
 
-### [A pétala do coração.](https://aerahealth.app/film/pt-br/#heart)
+### [O que influencia a idade corporal?](https://aerahealth.app/film/pt-br/#heart)
 
 Neste exemplo, a frequência cardíaca em repouso reduz em quatro meses a idade estimada do corpo. Abra a flor para ver o que mais entra nesse cálculo.
 

@@ -108,9 +108,9 @@ In Aera entfernt Einstellungen › Datenschutz › Alle Daten löschen die Daten
 
 Öffne in Aera Einstellungen › Datenschutz › Dein Datenschutzbericht › Löschung anfordern. Aera bereitet eine E-Mail mit deinen Zuordnungscodes vor. Prüfe sie und schicke sie ab. Gesundheitswerte brauchst du nicht anzugeben.
 
-## [Aera-Routenplaner](https://aerahealth.app/plan/de/)
+## [Routen in Aera](https://aerahealth.app/plan/de/)
 
-Plane deine Route auf der Karte entlang echter Straßen und Wege. Übertrage sie per QR-Code aufs iPhone oder lade sie als GPX-Datei herunter. Kostenlos und ohne Anmeldung.
+Erkunde drei Routen in Aera. Sieh dir Steigungen, Beläge und Sehenswürdigkeiten in Zermatt, New York und Budapest an.
 
 [Datenschutz](https://aerahealth.app/datenschutz.html#planner)
 
@@ -136,35 +136,35 @@ Ja. Öffne das Training und wähle erst „Teilen“, dann „Flyover-Video“. 
 
 Alle Werte sind Beispieldaten.
 
-### [Gleich viel Schlaf. Andere Erholung.](https://aerahealth.app/film/de/#mornings)
+### [Warum bin ich immer noch müde?](https://aerahealth.app/film/de/#night)
 
-Beide Male waren es 7 Std. 46 Min. Schlaf. Die Erholung lag am Samstag bei 82, am Montag bei 44. Aera berücksichtigt auch Herzschlag und Atmung in der Nacht.
+Du hast fast acht Stunden geschlafen. Dein Ruhepuls war höher als üblich.
 
-### [Sind 71 ms normal?](https://aerahealth.app/film/de/#range)
+### [Gleich viel Schlaf. Anders erholt.](https://aerahealth.app/film/de/#mornings)
 
-Hier ja. Aus den Messungen früherer Nächte ergibt sich für diese Person ein Normalbereich von 58 bis 71 ms. Mit 71 ms liegt der Wert genau am oberen Rand.
+Dein Erholungswert fiel von 82 am Samstag auf 44 am Montag.
 
-### [Mehr Schritte als sonst mittwochs.](https://aerahealth.app/film/de/#steps)
+### [Sind 52 ms für mich wenig?](https://aerahealth.app/film/de/#range)
 
-Bisher 4.622 Schritte. Aera zeigt dir zum Vergleich, wie weit du an anderen Mittwochen um diese Zeit schon warst.
+Ja. Deine HRV liegt meist bei 58–71 ms. Dein Ruhepuls stieg von 50 auf 57 Schläge pro Minute.
 
-### [Hinauf zur Seceda.](https://aerahealth.app/film/de/#climb)
+### [Habe ich mich heute genug bewegt?](https://aerahealth.app/film/de/#steps)
 
-Eine Runde durch die Dolomiten. Verfolge auf der 10,23 km langen Strecke jeden Anstieg und jeden Abstieg.
+Montag war Ruhetag. Am Mittwochnachmittag bist du schon mehr zu Fuß gegangen als sonst um diese Zeit.
 
-### [Der Weg aus der Luft.](https://aerahealth.app/film/de/#flyover)
+### [Wohin könnte ich laufen?](https://aerahealth.app/film/de/#climb)
 
-Flyover folgt deiner aufgezeichneten Route. Unterwegs siehst du, wo du für ein Foto angehalten hast.
+Wähle Zeit oder Strecke. Aera findet eine Runde und zeigt dir die Anstiege schon vor dem Start.
 
-### [1:39 Min. schneller.](https://aerahealth.app/film/de/#record)
+### [Wohin führte der Weg?](https://aerahealth.app/film/de/#flyover)
 
-Du bist 5 km in 23:40 gelaufen. Aera hat die Zeit mit deinen früheren Läufen verglichen. Du hast deine Bestzeit um 1 Minute und 39 Sekunden verbessert.
+Flyover zeigt eine aufgezeichnete Wanderung in 3D. Folge dem orangefarbenen Punkt auf dem Grat der Seceda.
 
-### [Vier Minuten Unterschied.](https://aerahealth.app/film/de/#night)
+### [Werde ich schneller?](https://aerahealth.app/film/de/#record)
 
-Für Montag schätzte Aera den Schlafbedarf auf 7 Std. 50 Min. Die Uhr zeichnete 7 Std. 46 Min. Schlaf auf.
+Deine Bestzeit über 5 km sank von 25:19 auf 23:40.
 
-### [Das Blütenblatt mit dem Herz.](https://aerahealth.app/film/de/#heart)
+### [Was fließt ins Körperalter ein?](https://aerahealth.app/film/de/#heart)
 
 Der Ruhepuls senkt das geschätzte Körperalter hier um vier Monate. Öffne die Blüte und sieh dir an, was sonst noch zählt.
 

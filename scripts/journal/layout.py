@@ -64,7 +64,7 @@ def shell(lang, urls, current):
     skip = take('<a class="skip"', '</a>')
     header = header.replace(f'<a href="{current}">',f'<a href="{current}" aria-current="page">')
     foot = localise(take('<footer>', '</footer>'))
-    install = take('<dialog id="install"', '</dialog>')
+    install = take('<dialog id="install"', '</dialog>').replace('href="#free"', f'href="{HOME[lang]}#free"')
     beacon = take('<script defer src="https://static.cloudflareinsights.com/', '</script>')
     theme = take('<link rel="preload" href="assets/home/nunito.', '</script>')
     return src, skip+'\n'+header, foot, install, beacon, theme
@@ -83,11 +83,11 @@ def render(page, lang, title, description, heading, intro, content, *, art="lake
         meta = f'<link rel="canonical" href="{absolute}">\n' + ''.join(f'<link rel="alternate" hreflang="{code}" href="{BASE}{dest}">\n' for code,dest in alts.items())
         info = {'@context':'https://schema.org','@type':'WebPage','@id':absolute+'#webpage', 'url':absolute, 'inLanguage':lang, 'name':title,'description':description,'about':{'@id':BASE+'/#app'},'isPartOf':{'@id':BASE+'/#site'},**(schema or {})}
         meta += f'<script type="application/ld+json">{data(info)}</script>'
-    js = f'<script defer src="assets/journal/{script}.js"></script>' if script else ''
+    version = '?v=5-3' if script=='film' else ''
+    js = f'<script defer src="assets/journal/{script}.js{version}"></script>' if script else ''
     scene = ('home/' if art in ('day','night','morning') else 'journal/') + art
     pic = f'''<picture class="panorama" aria-hidden="true">
       <source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/night.webp">
-      <source data-morning media="not all" srcset="assets/home/morning.webp">
       <img src="assets/{scene}.webp" width="1774" height="887" fetchpriority="high" alt="">
     </picture>'''
     birds = re.search(r'<svg class="swifts".*?</svg>', src, re.S)[0]

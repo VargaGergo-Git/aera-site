@@ -41,7 +41,7 @@
 <script>
   try {
     const look = localStorage.getItem('aera-look');
-    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+    if (look === 'light' || look === 'dark') document.documentElement.dataset.look = look;
   } catch {}
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
@@ -55,10 +55,10 @@
 <header class="mast">
   <div class="wrap bar">
     <a class="brand" href="/ja.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
-    <nav id="menu" aria-label="メイン"><a href="/ja.html#body">Aeraの機能</a><a href="/learn/ja/" aria-current="page">学ぶ</a><a href="/whats-new-ja.html">新着情報</a><a href="/requests-ja.html">機能のリクエスト</a><a href="/support-ja.html">ヘルプ</a><div class="sky" role="group" aria-label="外観"><button type="button" aria-label="夜明け" title="夜明け" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="昼" title="昼" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="夜" title="夜" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <nav id="menu" aria-label="メイン"><a href="/ja.html#body">Aeraの機能</a><a href="/plan/ja/">ルート</a><a href="/learn/ja/" aria-current="page">学ぶ</a><a href="/whats-new-ja.html">新着情報</a><a href="/requests-ja.html">機能のリクエスト</a><a href="/support-ja.html">ヘルプ</a><div class="sky" role="group" aria-label="外観"><button type="button" aria-label="ライト" title="ライト" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="ダーク" title="ダーク" data-look="dark"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11.1 11.1Z"/></svg></button></div></nav>
     <div class="actions">
-      <details class="language"><summary aria-label="言語 · 日本語"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>日本語</span></summary><div><a lang="en" hreflang="en" href="/notes/what-is-effort-mix.html">English</a><a lang="hu" hreflang="hu" href="/notes/what-is-effort-mix-hu.html">Magyar</a><a lang="de" hreflang="de" href="/notes/what-is-effort-mix-de.html">Deutsch</a><a lang="es" hreflang="es" href="/notes/what-is-effort-mix-es.html">Español</a><a lang="fr" hreflang="fr" href="/notes/what-is-effort-mix-fr.html">Français</a><a lang="it" hreflang="it" href="/notes/what-is-effort-mix-it.html">Italiano</a><a lang="pt-BR" hreflang="pt-BR" href="/notes/what-is-effort-mix-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/notes/what-is-effort-mix-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/notes/what-is-effort-mix-zh-hant.html">繁體中文</a></div></details>
-      <a class="get" href="/get/nav/ja/">入手 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <details class="language"><summary aria-label="言語 · 日本語"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>日本語</span></summary><div><a lang="en" hreflang="en" href="/notes/what-is-effort-mix.html">English</a><a lang="hu" hreflang="hu" href="/notes/what-is-effort-mix-hu.html">Magyar</a><a lang="de" hreflang="de" href="/notes/what-is-effort-mix-de.html">Deutsch</a><a lang="es" hreflang="es" href="/notes/what-is-effort-mix-es.html">Español</a><a lang="fr" hreflang="fr" href="/notes/what-is-effort-mix-fr.html">Français</a><a lang="it" hreflang="it" href="/notes/what-is-effort-mix-it.html">Italiano</a><a lang="pt-BR" hreflang="pt-BR" href="/notes/what-is-effort-mix-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/notes/what-is-effort-mix-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/notes/what-is-effort-mix-zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/ja/">入手 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
       <button class="menu-key" type="button" aria-expanded="false" aria-label="メニュー" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -111,14 +111,14 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="/ja.html"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
-      <div><h3>アプリ</h3><a href="/ja.html#body">Aeraの機能</a><a href="/flyover-ja.html">Flyover</a><a href="/film/ja/">1分でわかるAera</a><a href="/plan/ja/">ルートを計画</a><a id="new" href="/whats-new-ja.html">新着情報</a></div>
+      <div><h3>アプリ</h3><a href="/ja.html#body">Aeraの機能</a><a href="/flyover-ja.html">Flyover</a><a href="/film/ja/">1分でわかるAera</a><a href="/plan/ja/">ルート</a><a id="new" href="/whats-new-ja.html">新着情報</a></div>
       <div><h3>その他</h3><a href="/learn/ja/">学ぶ</a><a href="/guides/ja/">ガイド</a><a href="/press/ja/">プレス</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
       <div><h3>ヘルプ</h3><a href="/support-ja.html">ヘルプ</a><a href="/requests-ja.html">機能のリクエスト</a><a href="/privacy-ja.html">プライバシー</a><a href="/terms-ja.html">利用規約</a></div>
-      <div><h3>言語</h3><details class="language"><summary aria-label="言語 · 日本語"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>日本語</span></summary><div><a lang="en" hreflang="en" href="/notes/what-is-effort-mix.html">English</a><a lang="hu" hreflang="hu" href="/notes/what-is-effort-mix-hu.html">Magyar</a><a lang="de" hreflang="de" href="/notes/what-is-effort-mix-de.html">Deutsch</a><a lang="es" hreflang="es" href="/notes/what-is-effort-mix-es.html">Español</a><a lang="fr" hreflang="fr" href="/notes/what-is-effort-mix-fr.html">Français</a><a lang="it" hreflang="it" href="/notes/what-is-effort-mix-it.html">Italiano</a><a lang="pt-BR" hreflang="pt-BR" href="/notes/what-is-effort-mix-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/notes/what-is-effort-mix-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/notes/what-is-effort-mix-zh-hant.html">繁體中文</a></div></details></div>
+      <div><h3>言語</h3><details class="language"><summary aria-label="言語 · 日本語"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>日本語</span></summary><div><a lang="en" hreflang="en" href="/notes/what-is-effort-mix.html">English</a><a lang="hu" hreflang="hu" href="/notes/what-is-effort-mix-hu.html">Magyar</a><a lang="de" hreflang="de" href="/notes/what-is-effort-mix-de.html">Deutsch</a><a lang="es" hreflang="es" href="/notes/what-is-effort-mix-es.html">Español</a><a lang="fr" hreflang="fr" href="/notes/what-is-effort-mix-fr.html">Français</a><a lang="it" hreflang="it" href="/notes/what-is-effort-mix-it.html">Italiano</a><a lang="pt-BR" hreflang="pt-BR" href="/notes/what-is-effort-mix-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/notes/what-is-effort-mix-pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/notes/what-is-effort-mix-zh-hant.html">繁體中文</a></div></details></div>
     </div>
     <div class="base">
       <p>© 2026 Aera. Apple HealthおよびApple WatchはApple Inc.の商標です。</p>
-      <div class="themes" role="group" aria-label="外観"><button data-look="auto" type="button">自動</button><button data-look="dawn" type="button">夜明け</button><button data-look="light" type="button">ライト</button><button data-look="dark" type="button">ダーク</button></div>
+      <div class="themes" role="group" aria-label="外観"><button data-look="light" type="button">ライト</button><button data-look="dark" type="button">ダーク</button></div>
     </div>
   </div>
 </footer>
@@ -127,9 +127,9 @@
   <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
   <h2 id="install-title">iPhoneでAeraを入手</h2>
   <p id="scan-help">iPhoneのカメラでコードを読み取ると、App StoreでAeraのページが開きます。</p>
-  <img class="qr" src="../assets/qr-ja.svg" width="222" height="222" alt="App Storeからダウンロード">
+  <img class="qr" src="../assets/qr-ja.svg" loading="lazy" width="222" height="222" alt="App Storeからダウンロード">
   <a class="get" href="https://apps.apple.com/jp/app/id6762456252?pt=128795793&amp;ct=site-hero-ja&amp;mt=8">App Storeを開く<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-  <p class="fine">無料で始められます。アカウント不要。</p>
+  <p class="fine"><a href="/ja.html#free">無料で始められます。アカウント不要。</a></p>
 </dialog>
 <template id="share-link">
   <span class="share-link">

@@ -14,7 +14,7 @@
 <meta property="og:description" content="你的健康資料會留在你的 iPhone 上。這裡說明 Aera 會傳送哪些資料、傳送到哪裡、用途和保存期限，以及你享有的權利。">
 <meta property="og:url" content="https://aerahealth.app/privacy-zh-hant.html">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://aerahealth.app/assets/og-zh-hant.jpg?v=20261212">
+<meta property="og:image" content="https://aerahealth.app/assets/og-zh-hant.jpg?v=20261213">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="陽光灑在山間步道上，前方的 iPhone 螢幕上顯示 Aera 記錄的五項夜間生命徵象。">
@@ -41,7 +41,7 @@
 <script>
   try {
     const look = localStorage.getItem('aera-look');
-    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+    if (look === 'light' || look === 'dark') document.documentElement.dataset.look = look;
   } catch {}
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
@@ -56,10 +56,10 @@
 <header class="mast">
   <div class="wrap bar">
     <a class="brand" href="/zh-hant.html"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
-    <nav id="menu" aria-label="主選單"><a href="/zh-hant.html#body">認識 Aera</a><a href="/learn/zh-hant/">學習</a><a href="/whats-new-zh-hant.html">最新消息</a><a href="/requests-zh-hant.html">功能建議</a><a href="/support-zh-hant.html">使用說明</a><div class="sky" role="group" aria-label="外觀"><button type="button" aria-label="清晨" title="清晨" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="白天" title="白天" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="夜晚" title="夜晚" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <nav id="menu" aria-label="主選單"><a href="/zh-hant.html#body">認識 Aera</a><a href="/plan/zh-hant/">路線</a><a href="/learn/zh-hant/">學習</a><a href="/whats-new-zh-hant.html">最新消息</a><a href="/requests-zh-hant.html">功能建議</a><a href="/support-zh-hant.html">使用說明</a><div class="sky" role="group" aria-label="外觀"><button type="button" aria-label="淺色" title="淺色" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="深色" title="深色" data-look="dark"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11.1 11.1Z"/></svg></button></div></nav>
     <div class="actions">
-      <details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/privacy.html">English</a><a lang="hu" hreflang="hu" href="/adatvedelem.html">Magyar</a><a lang="de" hreflang="de" href="/datenschutz.html">Deutsch</a><a lang="es" hreflang="es" href="/privacy-es.html">Español</a><a lang="fr" hreflang="fr" href="/privacy-fr.html">Français</a><a lang="it" hreflang="it" href="/privacy-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/privacy-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/privacy-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/privacy-pt-pt.html">Português (Portugal)</a></div></details>
-      <a class="get" href="/get/nav/zh-hant/">取得 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/privacy.html">English</a><a lang="hu" hreflang="hu" href="/adatvedelem.html">Magyar</a><a lang="de" hreflang="de" href="/datenschutz.html">Deutsch</a><a lang="es" hreflang="es" href="/privacy-es.html">Español</a><a lang="fr" hreflang="fr" href="/privacy-fr.html">Français</a><a lang="it" hreflang="it" href="/privacy-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/privacy-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/privacy-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/privacy-pt-pt.html">Português (Portugal)</a></div></details>
+      <a class="get" href="/get/nav/zh-hant/">取得 <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
       <button class="menu-key" type="button" aria-expanded="false" aria-label="選單" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -68,7 +68,6 @@
   <div class="vista">
     <picture class="panorama" aria-hidden="true">
       <source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/night.webp">
-      <source data-morning media="not all" srcset="assets/home/morning.webp">
       <img src="assets/journal/lake.webp" width="1774" height="887" fetchpriority="high" alt="">
     </picture>
     <svg class="swifts" viewBox="0 0 148 76" aria-hidden="true">
@@ -86,7 +85,7 @@
       <aside aria-label="本頁內容">
         <details id="sections">
           <summary>本頁內容</summary>
-          <ol><li><a href="#who">誰負責管理你的資料</a></li><li><a href="#stays">哪些資料會留在 iPhone 上</a></li><li><a href="#leaves">哪些資料會傳出手機，傳到哪裡</a></li><li><a href="#analytics">使用統計資料</a></li><li><a href="#crash">當機報告</a></li><li><a href="#maps">地圖與地點</a></li><li><a href="#devices">已連結的裝置</a></li><li><a href="#security">我們如何保護你的資料</a></li><li><a href="#purchases">購買</a></li><li><a href="#ads">沒有廣告，也不追蹤</a></li><li><a href="#rights">你的權利</a></li><li><a href="#children">兒童</a></li><li><a href="#website">關於本網站</a></li><li><a href="#planner">路線規劃工具</a></li><li><a href="#changes">政策變更</a></li></ol>
+          <ol><li><a href="#who">誰負責管理你的資料</a></li><li><a href="#stays">哪些資料會留在 iPhone 上</a></li><li><a href="#leaves">哪些資料會傳出手機，傳到哪裡</a></li><li><a href="#analytics">使用統計資料</a></li><li><a href="#crash">當機報告</a></li><li><a href="#maps">地圖與地點</a></li><li><a href="#devices">已連結的裝置</a></li><li><a href="#security">我們如何保護你的資料</a></li><li><a href="#purchases">購買</a></li><li><a href="#ads">沒有廣告，也不追蹤</a></li><li><a href="#rights">你的權利</a></li><li><a href="#children">兒童</a></li><li><a href="#website">關於本網站</a></li><li><a href="#planner">Aera 的路線</a></li><li><a href="#changes">政策變更</a></li></ol>
         </details>
       </aside>
       <article class="policy-text">
@@ -163,11 +162,9 @@
 <p>Aera 的年齡分級是 9+。未滿 16 歲的使用者，請在同意提供使用統計資料前先詢問家長。</p>
 <h2 id="website">關於本網站</h2>
 <p>aerahealth.app 使用 Cloudflare Web Analytics 統計造訪次數。這項服務不設定 Cookie、不在你的裝置上儲存任何內容，也不會跨網站追蹤你。它會記錄你開啟的頁面、連到這裡的來源頁面、瀏覽器類型和所在國家。</p>
-<h3 id="planner">路線規劃工具</h3>
-<p>aerahealth.app/plan 的路線規劃工具在瀏覽器中執行。你標記的地點和工具找出的路線，絕不會傳送給 Aera。</p>
-<p>地圖和路徑由 OpenFreeMap 提供。這是一項以 OpenStreetMap 資料建置的免費地圖服務。你的瀏覽器會直接從 OpenFreeMap 下載地圖圖磚。和你造訪的其他網站一樣，OpenFreeMap 會收到你的 IP 位址和你載入的地圖區域。</p>
-<p>將路線傳送到 iPhone 時，QR 碼裡的連結會把你標記的地點寫在 # 符號後面。瀏覽器開啟網頁時不會傳送這部分內容，因此 Aera 和 OpenFreeMap 都不會收到。如果你下載 GPX 檔案，瀏覽器會將檔案儲存在你的電腦上。</p>
-<p>如果你按下定位按鈕，瀏覽器會先徵求你的同意，才會分享位置。規劃工具只會用這項資訊移動地圖。由於 Cloudflare 的造訪計數器會讀取完整網址，包括 # 後面的部分，這個頁面沒有使用該計數器。</p>
+<h3 id="planner">Aera 的路線</h3>
+<p>aerahealth.app/plan 使用預先設定的路線和地圖展示範例。此頁面不會要求你提供位置，也不會讀取你的運動紀錄。此頁面沒有訪客計數器。</p>
+
 <h2 id="changes">政策變更</h2>
 <p>本政策如有變更，我們會在這裡公布新版本並註明日期。若需取得你的同意，Aera 會再次詢問。</p>
       </article>
@@ -178,14 +175,14 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="/zh-hant.html"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
-      <div><h3>App</h3><a href="/zh-hant.html#body">認識 Aera</a><a href="/flyover-zh-hant.html">Flyover</a><a href="/film/zh-hant/">一分鐘認識 Aera</a><a href="/plan/zh-hant/">規劃路線</a><a id="new" href="/whats-new-zh-hant.html">最新消息</a></div>
+      <div><h3>App</h3><a href="/zh-hant.html#body">認識 Aera</a><a href="/flyover-zh-hant.html">Flyover</a><a href="/film/zh-hant/">一分鐘認識 Aera</a><a href="/plan/zh-hant/">路線</a><a id="new" href="/whats-new-zh-hant.html">最新消息</a></div>
       <div><h3>更多</h3><a href="/learn/zh-hant/">學習</a><a href="/guides/zh-hant/">指南</a><a href="/press/zh-hant/">媒體專區</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
       <div><h3>使用說明</h3><a href="/support-zh-hant.html">使用說明</a><a href="/requests-zh-hant.html">功能建議</a><a href="/privacy-zh-hant.html">隱私權</a><a href="/terms-zh-hant.html">使用條款</a></div>
-      <div><h3>語言</h3><details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/privacy.html">English</a><a lang="hu" hreflang="hu" href="/adatvedelem.html">Magyar</a><a lang="de" hreflang="de" href="/datenschutz.html">Deutsch</a><a lang="es" hreflang="es" href="/privacy-es.html">Español</a><a lang="fr" hreflang="fr" href="/privacy-fr.html">Français</a><a lang="it" hreflang="it" href="/privacy-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/privacy-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/privacy-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/privacy-pt-pt.html">Português (Portugal)</a></div></details></div>
+      <div><h3>語言</h3><details class="language"><summary aria-label="語言 · 繁中"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>繁中</span></summary><div><a lang="en" hreflang="en" href="/privacy.html">English</a><a lang="hu" hreflang="hu" href="/adatvedelem.html">Magyar</a><a lang="de" hreflang="de" href="/datenschutz.html">Deutsch</a><a lang="es" hreflang="es" href="/privacy-es.html">Español</a><a lang="fr" hreflang="fr" href="/privacy-fr.html">Français</a><a lang="it" hreflang="it" href="/privacy-it.html">Italiano</a><a lang="ja" hreflang="ja" href="/privacy-ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/privacy-pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/privacy-pt-pt.html">Português (Portugal)</a></div></details></div>
     </div>
     <div class="base">
       <p>© 2026 Aera. Apple Health 和 Apple Watch 是 Apple Inc. 的商標。</p>
-      <div class="themes" role="group" aria-label="外觀"><button data-look="auto" type="button">自動</button><button data-look="dawn" type="button">清晨</button><button data-look="light" type="button">淺色</button><button data-look="dark" type="button">深色</button></div>
+      <div class="themes" role="group" aria-label="外觀"><button data-look="light" type="button">淺色</button><button data-look="dark" type="button">深色</button></div>
     </div>
   </div>
 </footer>
@@ -194,9 +191,9 @@
   <div class="install-top"><img src="assets/icon-180.png" width="79" height="79" alt=""></div>
   <h2 id="install-title">在 iPhone 上取得 Aera</h2>
   <p id="scan-help">用 iPhone 相機掃描 QR 碼，就能在 App Store 開啟 Aera 的頁面。</p>
-  <img class="qr" src="assets/qr-zh-hant.svg" width="222" height="222" alt="在 App Store 下載">
+  <img class="qr" src="assets/qr-zh-hant.svg" loading="lazy" width="222" height="222" alt="在 App Store 下載">
   <a class="get" href="https://apps.apple.com/tw/app/id6762456252?pt=128795793&amp;ct=site-hero-zh-hant&amp;mt=8">開啟 App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-  <p class="fine">免費開始使用，不需要帳號。</p>
+  <p class="fine"><a href="/zh-hant.html#free">免費開始使用，不需要帳號。</a></p>
 </dialog>
 </body>
 </html>

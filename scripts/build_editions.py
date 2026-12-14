@@ -6,11 +6,12 @@ import re
 from build_home import get_page
 from journal.languages import BASE, FILES, HOME, HRV, LANG, LANGUAGES, REGIONS, ROOT, alternates, messages, pickers
 
-WORDS = frozenset('title alt aria-label aria-description aria-valuetext placeholder data-first data-second data-pause data-play'.split())
+WORDS = frozenset('title alt aria-label aria-description aria-valuetext placeholder data-caption data-first data-second data-pause data-play'.split())
 META = frozenset('description og:title og:description og:image:alt twitter:title twitter:description twitter:image:alt'.split())
 ELEMENTS = re.compile(r'''<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<details class="language".*?</details>|<h1>Aera knows.*?</h1>|<(?:[^<>"']|"[^"]*"|'[^']*')*>|[^<]+''',re.S)
 ATTR = re.compile(r'''([:\w-]+)=(["'])(.*?)\2''',re.S)
-KEEP = frozenset(('Stanley Park Seawall', 'Vancouver', 'Apple Maps', 'Aera', 'Flyover', 'Aera Premium','App Store','Apple Health','Apple Watch','ms','GPX','m','km','Strava','OpenStreetMap','YouTube','ODbL','© Provincia Autonoma di Bolzano','CC BY 4.0','Copernicus','© Provincia Autonoma di Bolzano,','Gergő Varga'))
+KEEP = frozenset(('Stanley Park Seawall', 'Vancouver', 'Apple Maps', 'Aera', 'Flyover', 'Aera Premium','App Store','Apple Health','Apple Watch','ms','GPX','m','km','/km','Strava','OpenStreetMap','YouTube','ODbL','© Provincia Autonoma di Bolzano','CC BY 4.0','Copernicus','© Provincia Autonoma di Bolzano,','Gergő Varga',
+                  'Buda','Pest','OpenFreeMap','OpenMapTiles','AWS Terrain Tiles'))
 
 
 def localise_markup(source, words):
@@ -72,9 +73,12 @@ def front(source, lang):
     code = lang.lower()
     doc = replay(source, code)
     if lang != 'en':
+        doc = doc.replace('<span data-original="en"></span>', '<span data-original="en">Translated from English</span>')
+        doc = re.sub(f'<span data-original="{lang}">[^<]*</span>', '', doc)
         doc = localise_markup(doc, messages(lang))
         if lang not in ('ja', 'zh-Hant'):
             doc = doc.replace('>15.0 <span>', '>15,0 <span>')
+            doc = re.sub(r'>(\+\d+)\.(\d+)%<', r'>\1,\2%<', doc)
         doc = doc.replace('assets/screens/en/',f'assets/screens/{code}/')
         doc = doc.replace('<html lang="en">',f'<html lang="{lang}">')
         for table in (HRV, *FILES.values()):

@@ -1,69 +1,54 @@
-"""Keep the planner's controls and share links in the visitor's language, with no tracking script."""
+"""Render the three in-app route examples without loading the editor or analytics."""
 from html import escape
-import re
-from build_editions import localise_markup, store
+import json
 from journal.layout import BASE, FILES, ROOT, data, shell
-from journal.languages import LANGUAGES, alternates, kit, messages
+from journal.languages import LANGUAGES, alternates, kit
 from journal.covers import cover, image_tags
 
-STATES = {
-    'start': 'Click the map to place your start.',
-    'startTouch': 'Tap the map to place your start.',
-    'next': 'Click where you want to go next.',
-    'nextTouch': 'Tap where you want to go next.',
-    'ready': 'Drag a point to move it, or click to add more.',
-    'readyTouch': 'Drag a point to move it, or tap to add more.',
-    'zoom': 'Zoom in closer to place a point.',
-    'finding': 'Finding a path',
-    'far': 'These points are too far apart. Add one in between.',
-    'snap': 'No road or trail near this point.',
-    'nopath': 'No path between these points. Try nearer a road or trail.',
-    'sport': 'No path for that activity between these points.',
-    'offline': 'The map didn’t load. Check your connection and try again.',
-    'full': 'That’s the most points a route can have.',
-    'long': 'Aera takes routes up to 200 km. Remove a point to send it.',
-    'fromLink': 'Your route from the computer. Open it in Aera to keep it.',
-    'open': 'Open in Aera',
-}
+APP = json.loads((ROOT / 'plan/app-copy.json').read_text())
 
-CONTROLS = {
-    'AttributionControl.ToggleAttribution': 'Toggle attribution',
-    'AttributionControl.MapFeedback': 'Map feedback',
-    'GeolocateControl.FindMyLocation': 'Find my location',
-    'GeolocateControl.LocationNotAvailable': 'Location not available',
-    'Map.Title': 'Map',
-    'Marker.Title': 'Map marker',
-    'NavigationControl.ZoomIn': 'Zoom in',
-    'NavigationControl.ZoomOut': 'Zoom out',
+# The app has English and Hungarian for the newer grade labels.
+GRADE = {
+    'en': ('Under 5%', 'Uphill'), 'hu': ('5% alatt', 'Emelkedő'), 'de': ('Unter 5 %', 'Bergauf'),
+    'es': ('Menos del 5 %', 'Subida'), 'fr': ('Moins de 5 %', 'Montée'), 'it': ('Sotto il 5%', 'Salita'),
+    'ja': ('5%未満', '上り'), 'pt-BR': ('Menos de 5%', 'Subida'), 'pt-PT': ('Menos de 5%', 'Subida'),
+    'zh-Hant': ('低於 5%', '上坡'),
 }
 
 
-def render(lang, controls):
+SAMPLE_PACE = {
+    'en': 'Default pace', 'hu': 'Alaptempó', 'de': 'Standardtempo', 'es': 'Ritmo estándar',
+    'fr': 'Allure par défaut', 'it': 'Ritmo predefinito', 'ja': '標準ペース', 'pt-BR': 'Ritmo padrão',
+    'pt-PT': 'Ritmo padrão', 'zh-Hant': '預設配速',
+}
+
+
+def render(lang):
     t = kit(lang)
+    labels = {en: values[lang] for en, values in APP.items()} if lang != 'en' else {}
     urls = FILES['plan']
     url = urls[lang]
     path = ROOT / url[1:] / 'index.html'
     path.parent.mkdir(parents=True,exist_ok=True)
     rel = '' if lang=='en' else '../'
-    code = lang.lower()
     _,nav,_,install,_,theme = shell(lang,urls,url)
     nav = nav[nav.index('<header'):].replace('/get/nav/', '/get/planner/')
-    if lang != 'en':
-        controls = localise_markup(controls,messages(lang,'kit'))
-        controls = controls.replace('../privacy.html#planner',rel+'..'+FILES['privacy'][lang]+'#planner')
-        controls = controls.replace(store('en'),store(lang)).replace('ct=page-plan&',f'ct=site-planner-{code}&')
-    title = t('Route planner: plan a run, walk, hike or ride on real paths, free')
-    desc = t('Plan a route on the map that keeps to real roads and trails. Send it to your iPhone with a QR code, or download it as a GPX file. Free, no sign-up.')
-    features = t(('Plan a run, walk, hike or ride', 'Check the distance', 'Open a route on iPhone', 'Download a GPX file'))
+    title = t('Routes in Aera')
+    desc = t('Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.')
     schema = {
-        '@context':'https://schema.org', '@type':'WebApplication', '@id':BASE+url, 'url':BASE+url,
-        'name':t('Aera route planner'), 'description':desc, 'applicationCategory':'SportsApplication',
-        'browserRequirements':t('JavaScript is required to draw the map.'), 'inLanguage':lang,
-        'isAccessibleForFree':True, 'featureList':features, 'publisher':{'@id':BASE+'/#org','@type':'Organization','name':'Aera'},
+        '@context':'https://schema.org', '@type':'CollectionPage', '@id':BASE+url, 'url':BASE+url,
+        'name':title, 'description':desc, 'inLanguage':lang,
         'isPartOf':{'@id':BASE+'/#site'}, 'image':cover('plan',lang)[0]
     }
-    words = {key:t(value) for key,value in STATES.items()}
-    words['map'] = {key:t(value) for key,value in CONTROLS.items()}
+    words = {name: labels.get(name, name) for name in (
+        'Distance', 'Time', 'Elevation', 'Surface', 'Grade', 'Way', 'Map', 'Satellite', 'Whole route',
+        'Hike', 'Run', 'Play', 'Pause', 'Replay', 'Next', 'Previous', 'Water stop', 'Sights', 'Loop', 'One way',
+        'Steepest', 'Other', 'Downhill', 'Dirt', 'Paved', 'Gravel', 'Footpath', 'Quiet street', 'Busy road',
+        'Road', 'Cycle path', 'Track', 'Steps', 'Your own trail', 'Across fields', 'Across grass', 'Through woods',
+        'Routes', 'Start', 'Finish', 'Unavailable',
+    )}
+    words['flat'], words['up'] = GRADE[lang]
+    words['pace'] = SAMPLE_PACE[lang]
     doc = f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -72,8 +57,8 @@ def render(lang, controls):
 <meta name="apple-itunes-app" content="app-id=6762456252">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta property="og:title" content="{escape(t('Plan a route'))}">
-<meta property="og:description" content="{escape(t('A route on real roads and trails, sent to your iPhone with a QR code. Free, no sign-up.'))}">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aera">
 {image_tags('plan',lang)}
@@ -87,18 +72,25 @@ def render(lang, controls):
 <script type="application/ld+json">{data(schema)}</script>
 {theme}
 <link rel="stylesheet" href="assets/home/shell.css">
-<link rel="stylesheet" href="{rel}maplibre/maplibre-gl.css">
-<link rel="stylesheet" href="{rel}plan.css">
-<!-- The route lives in the URL fragment. Keep analytics off this page. -->
+<link rel="stylesheet" href="{rel}courses.css">
 <script defer src="assets/home/shell.js"></script>
 </head>
 <body>
 <button type="button" class="skip">{t('Skip to route controls')}</button>
 {nav}
-{controls}
+<main class="courses">
+  <div class="course-toolbar">
+    <h1>{escape(title)}</h1>
+    <div class="towns" role="group" aria-label="{escape(words['Routes'])}"></div>
+  </div>
+  <div class="examples"><noscript>{escape(desc)}</noscript></div>
+  <p class="course-note">{t('On iPhone, Aera estimates your time from your recent runs and hikes.')}</p>
+  <div class="course-credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · AWS Terrain Tiles<br>
+    <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+</main>
 {install}
-<script id="planner-copy" type="application/json">{data(words)}</script>
-<script type="module" src="{rel}app.mjs"></script>
+<script id="course-copy" type="application/json">{data(words)}</script>
+<script type="module" src="{rel}courses.mjs"></script>
 </body>
 </html>
 '''
@@ -106,7 +98,5 @@ def render(lang, controls):
 
 
 if __name__ == '__main__':
-    source = (ROOT / 'plan/index.html').read_text()
-    controls = re.search(r'<main class="planner">.*?</noscript>',source,re.S)[0]
     for lang in LANGUAGES:
-        render(lang,controls)
+        render(lang)

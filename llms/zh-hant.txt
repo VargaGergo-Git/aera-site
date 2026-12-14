@@ -108,9 +108,9 @@ App Store 購買項目的退款申請由 Apple 處理。請登入 reportaproblem
 
 在 Aera 打開「設定」›「隱私權」›「你的隱私紀錄」›「申請刪除資料」。Aera 會備好一封含有查詢碼的電子郵件。確認內容後寄出，就能提出申請。不必附上任何健康資料。
 
-## [Aera 路線規劃工具](https://aerahealth.app/plan/zh-hant/)
+## [Aera 的路線](https://aerahealth.app/plan/zh-hant/)
 
-在地圖上沿著實際道路和步道規劃路線。用 QR 碼傳到 iPhone，或下載 GPX 檔案。免費使用，不必註冊。
+在 Aera 探索策馬特、紐約和布達佩斯的三條路線，查看沿途的上坡路段、路面和景點。
 
 [隱私權](https://aerahealth.app/privacy-zh-hant.html#planner)
 
@@ -136,35 +136,35 @@ App Store 購買項目的退款申請由 Apple 處理。請登入 reportaproblem
 
 畫面使用範例資料。
 
-### [睡得一樣久，恢復程度卻不同。](https://aerahealth.app/film/zh-hant/#mornings)
+### [為什麼還是好累？](https://aerahealth.app/film/zh-hant/#night)
 
-兩晚都睡了 7 小時 46 分鐘。週六的恢復分數是 82 分，週一則是 44 分。Aera 也會把睡眠期間的心跳和呼吸納入考量。
+你睡了將近八小時。靜止心率比平常高。
 
-### [71 毫秒算正常嗎？](https://aerahealth.app/film/zh-hant/#range)
+### [睡得一樣久，早上恢復得不一樣。](https://aerahealth.app/film/zh-hant/#mornings)
 
-對這個人來說很平常。從過去的夜間紀錄來看，平常範圍是 58 到 71 毫秒，71 毫秒正好是上限。
+你的恢復分數從週六的 82 降到週一的 44。
 
-### [比平常的週三走得更多。](https://aerahealth.app/film/zh-hant/#steps)
+### [對我來說，52 毫秒算低嗎？](https://aerahealth.app/film/zh-hant/#range)
 
-今天到目前為止走了 4,622 步。Aera 會把今天的步數和以往週三同一時間的累計步數相比。
+算低。你的 HRV 通常介於 58 到 71 毫秒。靜止心率從每分鐘 50 下升至 57 下。
 
-### [登上 Seceda](https://aerahealth.app/film/zh-hant/#climb)
+### [我今天的活動量夠嗎？](https://aerahealth.app/film/zh-hant/#steps)
 
-沿著多洛米蒂山脈的環狀步道走一圈，全長 10.23 公里。看看沿途哪裡上坡、哪裡下坡。
+你週一休息了一天。到了週三下午，你已經比平常這個時間走得更多。
 
-### [從空中重溫這條路](https://aerahealth.app/film/zh-hant/#flyover)
+### [可以去哪裡？](https://aerahealth.app/film/zh-hant/#climb)
 
-Flyover 會沿著你記錄的路線飛行。順著步道前進，還能看到你當時停下來拍照的地方。
+選擇時間或距離，Aera 就會找出一條環狀路線，讓你在出發前先看看哪些路段要爬坡。
 
-### [快了 1 分 39 秒](https://aerahealth.app/film/zh-hant/#record)
+### [這條山徑帶我走過哪些地方？](https://aerahealth.app/film/zh-hant/#flyover)
 
-你花了 23 分 40 秒跑完 5 公里。Aera 比對過去的跑步紀錄，發現這次比原本的個人最佳紀錄快了 1 分 39 秒。
+Flyover 以 3D 重現記錄的健行路線。跟著橘點，沿著 Seceda 山脊前進。
 
-### [相差 4 分鐘](https://aerahealth.app/film/zh-hant/#night)
+### [我有跑得更快嗎？](https://aerahealth.app/film/zh-hant/#record)
 
-Aera 估計週一需要睡 7 小時 50 分鐘，手錶記錄到的睡眠時間是 7 小時 46 分鐘。
+你的 5 公里最佳成績從 25 分 19 秒進步到 23 分 40 秒。
 
-### [有愛心圖示的花瓣](https://aerahealth.app/film/zh-hant/#heart)
+### [身體年齡怎麼算？](https://aerahealth.app/film/zh-hant/#heart)
 
 在這個例子中，靜止心率讓推算出的身體年齡年輕了 4 個月。點開花朵，看看還有哪些因素會影響估算結果。
 

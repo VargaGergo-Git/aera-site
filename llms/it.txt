@@ -108,9 +108,9 @@ In Aera, l’opzione Impostazioni › Privacy › Elimina tutti i dati rimuove c
 
 Apri Aera › Impostazioni › Privacy › Il tuo registro privacy › Richiedi cancellazione dati. Aera prepara un’email con i codici necessari per trovare i dati. Controllala e inviala per fare la richiesta. Non serve includere dati sulla salute.
 
-## [Pianificatore di percorsi di Aera](https://aerahealth.app/plan/it/)
+## [Percorsi in Aera](https://aerahealth.app/plan/it/)
 
-Traccia sulla mappa un percorso che segue strade e sentieri esistenti. Invialo al tuo iPhone con un codice QR oppure scaricalo come file GPX. Gratis, senza registrazione.
+Esplora tre percorsi in Aera. Scopri le salite, i tipi di terreno e i punti di interesse a Zermatt, New York e Budapest.
 
 [Privacy](https://aerahealth.app/privacy-it.html#planner)
 
@@ -136,35 +136,35 @@ Sì. Apri l’allenamento, scegli Condividi e poi Video Flyover. La riproduzione
 
 Dati di esempio.
 
-### [Stesse ore di sonno. Recupero diverso.](https://aerahealth.app/film/it/#mornings)
+### [Perché mi sento ancora senza energie?](https://aerahealth.app/film/it/#night)
 
-In entrambe le notti il sonno è durato 7 h e 46 min. Il recupero era a 82 sabato e a 44 lunedì. Aera tiene conto anche del battito e del respiro durante la notte.
+Hai dormito quasi otto ore. La frequenza a riposo era più alta del solito.
 
-### [71 ms sono normali?](https://aerahealth.app/film/it/#range)
+### [Stesse ore di sonno. Risvegli diversi.](https://aerahealth.app/film/it/#mornings)
 
-In questo caso sì. In base alle notti precedenti, 71 ms è il valore più alto dell’intervallo abituale di questa persona (58–71 ms).
+Il punteggio di recupero è sceso da 82 sabato a 44 lunedì.
 
-### [Più passi del solito per un mercoledì.](https://aerahealth.app/film/it/#steps)
+### [52 ms sono pochi per me?](https://aerahealth.app/film/it/#range)
 
-Finora hai fatto 4.622 passi. Aera li confronta con quelli che avevi fatto alla stessa ora negli altri mercoledì.
+Sì. La tua HRV è di solito tra 58 e 71 ms. La frequenza a riposo è salita da 50 a 57 bpm.
 
-### [In cima al Seceda.](https://aerahealth.app/film/it/#climb)
+### [Mi sono mosso abbastanza oggi?](https://aerahealth.app/film/it/#steps)
 
-Un giro ad anello sulle Dolomiti. Segui le salite e le discese lungo tutti i 10,23 km del percorso.
+Lunedì hai riposato. Mercoledì pomeriggio hai già camminato più del solito a quest’ora.
 
-### [Il sentiero visto dall’alto.](https://aerahealth.app/film/it/#flyover)
+### [Dove potrei andare?](https://aerahealth.app/film/it/#climb)
 
-Flyover segue il percorso che hai registrato. Ripercorrilo per vedere dove hai fatto una pausa per scattare una foto.
+Scegli una durata o una distanza. Aera trova un percorso ad anello e ti mostra le salite prima della partenza.
 
-### [1:39 in meno.](https://aerahealth.app/film/it/#record)
+### [Dove mi ha portato il sentiero?](https://aerahealth.app/film/it/#flyover)
 
-Hai corso 5 km in 23:40. Aera ha confrontato il tempo con quelli delle tue corse precedenti. Hai migliorato il tuo record di 1 minuto e 39 secondi.
+Flyover ripercorre in 3D un’escursione registrata. Segui il punto arancione lungo la cresta del Seceda.
 
-### [Quattro minuti di differenza.](https://aerahealth.app/film/it/#night)
+### [Sto diventando più veloce?](https://aerahealth.app/film/it/#record)
 
-Per lunedì Aera ha stimato un fabbisogno di sonno di 7 h e 50 min. L’orologio ha registrato 7 h e 46 min di sonno.
+Il tuo record sui 5 km è passato da 25:19 a 23:40.
 
-### [Il petalo del cuore.](https://aerahealth.app/film/it/#heart)
+### [Cosa incide sull’età corporea?](https://aerahealth.app/film/it/#heart)
 
 In questo esempio, la frequenza cardiaca a riposo riduce di quattro mesi l’età biologica stimata. Apri il fiore per scoprire cos’altro incide sulla stima.
 

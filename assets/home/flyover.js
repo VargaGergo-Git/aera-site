@@ -65,12 +65,23 @@
   gl.useProgram(program);
   const x = seceda.x, z = x;
   const w = x.length, h = z.length;
-  const bytes = Uint8Array.from(atob(seceda.terrain), c => c.charCodeAt(0));
-  const raw = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const loadTexture = async (data, name, index) => {
+  const loadTerrain = async () => {
+    const response = await fetch(seceda.terrain);
+    if (!response.ok) return null;
+    const raw = response.body.pipeThrough(new DecompressionStream('gzip'));
+    return new Response(raw).arrayBuffer();
+  };
+  const loadTexture = async url => {
     const photo = new Image();
-    photo.src = 'data:image/webp;base64,' + data;
+    photo.src = url;
     await photo.decode();
+    return photo;
+  };
+  const [values, far, close] = await Promise.all([
+    loadTerrain(), loadTexture(seceda.far), loadTexture(seceda.close)
+  ]).catch(() => []);
+  if (values?.byteLength !== w*h*2) return;
+  function texture(photo, name, index) {
     gl.activeTexture(gl.TEXTURE0 + index);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,photo);
@@ -81,17 +92,14 @@
     const filter = gl.getExtension('EXT_texture_filter_anisotropic');
     if (filter) gl.texParameterf(gl.TEXTURE_2D,filter.TEXTURE_MAX_ANISOTROPY_EXT,4);
     gl.uniform1i(gl.getUniformLocation(program,name),index);
-  };
-  const [values] = await Promise.all([
-    new Response(raw).arrayBuffer(),
-    loadTexture(seceda.far,'wholeArea',0),
-    loadTexture(seceda.close,'closeRange',1)
-  ]);
+  }
+  texture(far,'wholeArea',0);
+  texture(close,'closeRange',1);
   const heights = new Int16Array(values);
   for (let i=1;i<heights.length;i++) heights[i] += heights[i%w ? i-1 : i-w];
   const coords = new Float32Array(w*h*6);
-  const faces = new Uint32Array((w-1)*(h-1)*6);
-  let k = 0;
+  const strips = new Uint32Array((w*2+1)*(h-1));
+  let k = 0, v = 0;
   for (let j = 0; j < h; j++) {
     for (let i = 0; i < w; i++) {
       const n = j*w + i;
@@ -99,17 +107,23 @@
       const u = Math.max(j-1,0), b = Math.min(j+1,h-1);
       const dx = (heights[j*w+l] - heights[j*w+r]) / (x[r]-x[l]);
       const dz = (heights[u*w+i] - heights[b*w+i]) / (z[b]-z[u]);
-      coords.set([x[i],heights[n],z[j],dx,1,dz],6*n);
-      if (i !== w-1 && j !== h-1) {
-        faces.set([n,n+w,n+1,n+1,n+w,n+w+1],k);
-        k += 6;
+      coords[v++] = x[i];
+      coords[v++] = heights[n];
+      coords[v++] = z[j];
+      coords[v++] = dx;
+      coords[v++] = 1;
+      coords[v++] = dz;
+      if (j < h-1) {
+        strips[k++] = n;
+        strips[k++] = n+w;
       }
     }
+    if (j < h-1) strips[k++] = 0xffffffff;
   }
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER,coords,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,faces,gl.STATIC_DRAW);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,strips,gl.STATIC_DRAW);
   for (let attr = 0; attr < 2; attr++) {
     gl.enableVertexAttribArray(attr);
     gl.vertexAttribPointer(attr,3,gl.FLOAT,false,24,attr*12);
@@ -140,10 +154,6 @@
   const distance = view.querySelector('.distance');
   const locale = document.documentElement.lang;
   const km = new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2});
-  const profile = view.querySelector('.profile path');
-  const units = seceda.route.map((v,i) => i + ',' + (2600-v[1]));
-  profile.setAttribute('d','M0 700L'+units.join(' ')+'V700Z');
-  profile.parentNode.setAttribute('viewBox','0 0 '+(route.length-1)+' 700');
 
   function paint(progress) {
     const width = view.clientWidth, height = view.clientHeight;
@@ -177,7 +187,7 @@
     gl.uniform3fv(eye,pos);
     gl.uniform1f(night,document.documentElement.dataset.theme === 'dark' ? 1 : 0);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.drawElements(gl.TRIANGLES,faces.length,gl.UNSIGNED_INT,0);
+    gl.drawElements(gl.TRIANGLE_STRIP,strips.length,gl.UNSIGNED_INT,0);
 
     function project([x,y,z]) {
       const dx = x-pos[0], dy = y-pos[1], dz = z-pos[2];
@@ -221,7 +231,7 @@
     distance.textContent = readout;
     control.value = progress * control.max;
     control.setAttribute('aria-valuetext',readout + ', ' + elevation);
-    view.style.setProperty('--along',progress*100+'%');
+    control.parentElement.style.setProperty('--position',progress*100+'%');
   }
 
   let progress = 0, frame = 0, last;
@@ -253,6 +263,7 @@
     paint(progress);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  document.addEventListener('click', () => { if (frame && document.querySelector('dialog[open]')) pause(); });
   new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause(); }).observe(view);
   terrain.addEventListener('webglcontextlost', () => {
     pause();

@@ -21,7 +21,6 @@ TEXT = {
     'permalink': ('Link to Aera', 'Közvetlen link · Aera', 'Link zu Aera'),
     'next': ('What would you like to see next?', 'Te minek örülnél legközelebb?', 'Was wünschst du dir als Nächstes?'),
     'more': ('Also in this update', 'További változások', 'Außerdem in diesem Update'),
-    'plan': ('Plan a route', 'Útvonaltervezés', 'Route planen'),
     'results': ('Matching updates', 'Találatok', 'Gefundene Updates'),
     'sleepLink': ('How sleep need works', 'Az alvásigényről', 'So entsteht dein Schlafbedarf'),
     'age': ('Explore body age', 'Fedezd fel a testkort', 'Körperalter entdecken'),
@@ -106,7 +105,7 @@ def story(row, entries, lang, t):
     if version == '4.2':
         section, sky, art, action = 'night', dawn(), sleep(lang), ''
     elif version == '4.1':
-        section, sky, art, action = 'trail', '', route(lang), link(FILES['plan'][lang],t['plan'])
+        section, sky, art, action = 'trail', '', route(lang), link(FILES['plan'][lang],translate('Explore routes in Aera',lang,'home'))
     elif version == '4.0':
         section, sky, art, action = 'fly', '', replay(lang), play_button(lang)
     else:

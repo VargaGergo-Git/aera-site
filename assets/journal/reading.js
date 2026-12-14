@@ -12,7 +12,10 @@
   const notes = [...document.querySelectorAll('#field-notes>div a')];
   const key = 'aera-reading-' + (guides ? 'guides' : 'learn');
   const normalize = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss');
-  const noteText = notes.map(a => normalize(a.textContent+' '+a.getAttribute('href').replace(/-/g,' ')));
+  const noteText = notes.map(a => {
+    const time = a.parentElement.previousElementSibling;
+    return normalize([a.textContent,time.dateTime,time.textContent,a.getAttribute('href').replace(/-/g,' ')].join(' '));
+  });
   const findText = links.map(a => normalize([
     a.closest('.books').querySelector('h3').textContent,
     a.closest('.subject').querySelector('h4')?.textContent || '',
@@ -40,15 +43,21 @@
         if (!a.hidden) matches++;
       });
       archive.hidden = !matches;
-      archive.open = searching || location.hash==='#field-notes';
+      archive.open = searching || location.hash==='#field-notes' || !!history.state?.notesOpen;
       archive.querySelector('small').textContent = matches;
     }
     document.getElementById('no-results').hidden = count + matches !== 0;
     heading.textContent = searching ? heading.dataset.results : title;
     document.getElementById('total').textContent = searching ? count + matches : count;
   }
+  archive?.addEventListener('toggle', () => {
+    if (box.value.trim()) return;
+    const url = new URL(location.href);
+    if (!archive.open && url.hash === '#field-notes') url.hash = '';
+    history.replaceState({...history.state, notesOpen:archive.open},'',url);
+  });
   box.addEventListener('input', filter);
-  window.addEventListener('pageshow', filter);
+  window.addEventListener('pageshow', event => { if (!event.persisted) filter(); });
   document.querySelector('.vista-actions .action').addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

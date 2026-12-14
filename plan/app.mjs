@@ -1,311 +1,615 @@
-// The route planner page: the map, the points, and sending the route to Aera.
-import * as maplibregl from './maplibre/maplibre-gl.mjs';
-import { Tiles, routeLeg, joinLegs, gpx, encodeLink, decodeLink, linkPoint, MAX_POINTS, MAX_METRES } from './planner.mjs';
+import { editor } from './map.mjs';
+import { GROUND_VERSION } from './ground.mjs';
+import { along, pace, reversedPoints, routeMinutes, separation } from './profile.mjs';
+import { encodeLink, decodeLink, gpx, joinLegs, linkPoint, MAX_POINTS } from './planner.mjs';
 import { qrSvg } from './qr.mjs';
 
 const $ = id => document.getElementById(id);
-const touch = matchMedia('(pointer: coarse)').matches;
+const words = JSON.parse($('planner-copy').textContent);
+const lang = document.documentElement.lang;
+const touch = matchMedia('(pointer:coarse)').matches;
 const phone = touch && (() => {
-  try {
-    return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'route.gpx', { type: 'application/gpx+xml' })] });
-  } catch { return false; }
+  try { return navigator.canShare?.({ files: [new File(['x'], 'route.gpx', { type:'application/gpx+xml' })] }); }
+  catch { return false; }
 })();
-const MESSAGES = JSON.parse($('planner-copy').textContent);
-const language = document.documentElement.lang;
-if (touch) {
-  for (const key of ['start', 'next', 'ready']) MESSAGES[key] = MESSAGES[key + 'Touch'];
-}
-let zone = '';
-try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* no zone */ }
-// Miles only for a US English browser in an American time zone; everyone else gets kilometres.
-const miles = language === 'en' && (navigator.language || '').toLowerCase() === 'en-us' && zone.startsWith('America/');
-const number = new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const distance = m => number.format(m / (miles ? 1609.344 : 1000)) + (miles ? ' mi' : ' km');
-
-// Where the map opens: the city of the browser's time zone, read on this device only.
-const TIME_ZONE_CITIES = {
-  'Europe/Budapest': [19.0402, 47.4979], 'Europe/Vienna': [16.3738, 48.2082], 'Europe/Berlin': [13.405, 52.52],
-  'Europe/Zurich': [8.5417, 47.3769], 'Europe/Prague': [14.4378, 50.0755], 'Europe/Warsaw': [21.0122, 52.2297],
-  'Europe/London': [-0.1276, 51.5072], 'Europe/Dublin': [-6.2603, 53.3498], 'Europe/Paris': [2.3522, 48.8566],
-  'Europe/Amsterdam': [4.9041, 52.3676], 'America/New_York': [-73.9712, 40.7831], 'America/Chicago': [-87.6298, 41.8781],
-  'America/Denver': [-104.9903, 39.7392], 'America/Los_Angeles': [-118.2437, 34.0522], 'Australia/Sydney': [151.2093, -33.8688],
-};
-
-let sport = 'run';
-const points = []; // where each point was placed, [lng, lat]
-const legs = []; // legs[i] runs from points[i] to points[i + 1]
-const markers = [];
-let version = ''; // the week of map tiles the route was found on
-
-// ---------- tiles ----------
-
 const link = decodeLink(location.hash);
-let tilesPromise = null;
-let wanted = link ? link.version : '';
-function tiles() {
-  if (!tilesPromise) {
-    tilesPromise = Tiles.open(wanted).then(t => { version = t.version; return t; });
-    tilesPromise.catch(() => { tilesPromise = null; });
-  }
-  return tilesPromise;
+for (const a of document.querySelectorAll('.language a')) {
+  if (location.hash === '#suggest') a.hash = 'suggest';
+  else if (!link) a.search = '?draw=1';
+}
+const blank = sport => ({ sport, shape:'one', laps:1, ground:'any', bike:'road', suggested:false, points:[], version:'' });
+let plan = blank(link?.sport || 'run'), line, profile, panel = '', selection = null, action = '';
+let pencil = false, moving = false, pending = null, id = 0, messageTimer, worker, angle = 0;
+const past = [], future = [];
+const placeNames = new WeakMap();
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+$('units').value = lang === 'en' && navigator.language === 'en-US' && zone.startsWith('America/') ? 'mi' : 'km';
+const imperial = () => $('units').value === 'mi';
+const number = (n, decimals = 0) => n.toLocaleString(lang, { useGrouping:false, minimumFractionDigits:decimals, maximumFractionDigits:decimals });
+const metres = m => number(imperial() ? m / .3048 : m) + (imperial() ? ' ft' : ' m');
+const distance = m => m < (imperial() ? 160.9344 : 1000) ? metres(Math.round(m / 10) * 10) :
+  number(m / (imperial() ? 1609.344 : 1000), 1) + (imperial() ? ' mi' : ' km');
+function duration(minutes) {
+  const m = Math.round(minutes), h = Math.floor(m / 60);
+  const unit = (value, name) => value.toLocaleString(lang, { style:'unit', unit:name, unitDisplay:'short' });
+  if (lang !== 'en') return [h && unit(h, 'hour'), (m % 60 || !h) && unit(m % 60, 'minute')].filter(Boolean).join(' ');
+  return [h && number(h) + ' h', (m % 60 || !h) && number(m % 60) + ' min'].filter(Boolean).join(' ');
+}
+const laps = () => plan.shape === 'loop' ? plan.laps : 1;
+const total = () => line.rounded * laps();
+const text = (element, value) => { if (element.textContent !== value) element.textContent = value; };
+const show = (name, visible) => { $(name).hidden = !visible; };
+const expanded = (name, active) => $(name).setAttribute('aria-expanded', String(active));
+
+function notice(message = '', error = false, busy = false) {
+  clearTimeout(messageTimer);
+  const el = $('status');
+  el.textContent = message;
+  el.className = busy ? 'busy' : error ? 'error' : '';
+  el.hidden = !message;
+  if (message && !busy) messageTimer = setTimeout(() => { el.hidden = true; }, error ? 5100 : 3000);
 }
 
-async function leg(from, to, kind) {
-  try {
-    return await routeLeg(await tiles(), from, to, kind);
-  } catch (e) {
-    if (e.code !== 'offline' || !wanted) throw e;
-    wanted = ''; // that week's tiles are gone: use this week's
-    tilesPromise = null;
-    return routeLeg(await tiles(), from, to, kind);
+const map = editor(link?.points[0], words, {
+  error: message => notice(message, true), select,
+  place: (p, insert) => place([p], insert),
+  move: (i, p) => {
+    const points = plan.points.slice();
+    points[i] = p;
+    edit(points);
+  },
+  stroke: points => {
+    const last = plan.points.at(-1), first = points[0];
+    if (last && separation(first, last) <= 30) points.shift();
+    if (points.length) place(points);
+  },
+  located: () => notice(words.you),
+});
+
+function address() {
+  const hash = plan.points.length ? '#' + encodeLink({ ...plan, name:$('name').value.trim() }) : '';
+  history.replaceState(null, '', location.pathname + location.search + hash);
+  for (const a of document.querySelectorAll('.language a')) {
+    a.search = hash ? '' : '?draw=1';
+    a.hash = hash;
   }
 }
+function pinned() { return line ? plan.points.map((_, i) => along(line, line.stops[i])) : plan.points; }
+function popover(key) {
+  for (const [button, menu] of [['sport','sports'], ['layers','layers-list']]) {
+    const open = button === key && $(menu).hidden;
+    show(menu, open);
+    expanded(button, open);
+    if (open) $(menu).querySelector('input:checked,select,input')?.focus({ preventScroll:true });
+  }
+}
+function select(index) {
+  if (pending) return;
+  selection = selection === index ? null : index;
+  action = '';
+  panel = '';
+  moving = false;
+  render();
+}
+function resetPanel() {
+  panel = '';
+  action = '';
+  moving = false;
+  selection = null;
+  $('query').value = '';
+  $('query').blur();
+  closeMatches();
+}
+function changePanel(next) {
+  const open = panel !== next;
+  resetPanel();
+  panel = open ? next : '';
+  render();
+  if (open && next === 'search') $('query').focus();
+}
 
-// One change at a time, in the order they were asked for.
-let queue = Promise.resolve();
-const enqueue = task => { queue = queue.then(task).catch(e => { console.error(e); update('offline', true); }); };
+function render() {
+  const chosen = selection !== null, valid = !!line, before = !valid && !chosen;
+  const asking = panel === 'ask', options = panel === 'options', editing = !chosen && !panel;
+  const sports = $('s-' + plan.sport);
+  sports.checked = true;
+  $('sport').firstElementChild.replaceChildren(sports.labels[0].querySelector('svg').cloneNode(true));
+  $('sport').title = sports.labels[0].textContent.trim();
+  $('undo').disabled = !past.length || !!pending;
+  $('redo').disabled = !future.length || !!pending;
+  $('draw').setAttribute('aria-pressed', String(pencil));
+  $('deck').setAttribute('aria-busy', String(!!pending));
+  show('fit', valid);
+  show('find', valid);
+  show('origin', before && !asking);
+  const start = plan.points[0];
+  let name = start ? words.startingAt.replace(/%(1\$)?@/, () => placeNames.get(start) || words.customStart) : words.from;
+  $('from').title = start ? start.slice().reverse().map(v => number(v, 4)).join(', ') : '';
+  if (moving) name = words.setStart;
+  if (pencil) name = words.pencil;
+  text($('from'), name);
+  show('change', !moving);
+  show('lookup', (!valid && !asking && !chosen) || panel === 'search' || moving);
+  show('pull', valid && !chosen);
+  expanded('pull', panel === 'grown');
+  show('figures', valid && !chosen && !asking);
+  show('chosen', chosen);
+  if (chosen) text($('point-name'), selection ? words.point + ' ' + selection : words.startLabel);
+  show('profile', valid && !chosen && (editing || panel === 'grown'));
+  $('profile').classList.toggle('grown', panel === 'grown');
+  show('departure', panel === 'time');
+  expanded('time', panel === 'time');
+  show('options', options || asking);
+  show('request', asking);
+  show('shape', !asking);
+  show('rounds', !asking && plan.shape === 'loop');
+  show('ground', plan.sport !== 'ride');
+  show('bike', plan.sport === 'ride');
+  show('edits', !asking);
+  $('name').parentElement.hidden = asking;
+  for (const field of ['ground','bike','laps','shape']) {
+    for (const button of $(field).children) button.setAttribute('aria-pressed', String(button.dataset.value === String(plan[field])));
+  }
+  show('more', valid && !chosen && !asking);
+  expanded('more', options);
+  show('send', valid && !asking && !chosen);
+  show('download', valid && !asking && !chosen);
+  show('suggest', asking || (!valid && !chosen));
+  show('close', asking || !valid || panel === 'search' || !!pending);
+  show('foot', !chosen || !!pending);
+  for (const key of ['send','download','suggest','more','shorter','clear']) $(key).disabled = !!pending;
+  $('reverse').disabled = !options || !valid || !!pending || !reversedPoints(plan, line);
+  map.select(selection);
+  map.scrub();
+  if (valid) { figures(); chart(); }
+}
 
-// ---------- the map ----------
+function restore() {
+  map.update(pinned(), line, profile?.profile);
+  render();
+}
+function commit(next, result, mode) {
+  if (mode === 'undo') { future.push(plan); past.pop(); }
+  else if (mode === 'redo') { past.push(plan); future.pop(); }
+  else if (mode !== 'load') {
+    if (plan.points.length || next.points.length) {
+      past.push(plan);
+      if (past.length > 100) past.shift();
+    }
+    future.length = 0;
+  }
+  plan = { ...next, points: result?.points || next.points, version:result?.version || next.version };
+  line = result?.line;
+  profile = result?.profile;
+  pending = null;
+  notice();
+  if (mode !== 'option' || (selection !== null && line)) resetPanel();
+  restore();
+  address();
+  if (['load','suggest','shorter','fit'].includes(mode) && line) map.fit();
+  if (mode === 'load' && phone && line) notice(words.fromLink);
+  if (line && plan.version !== GROUND_VERSION) notice('OpenFreeMap');
+  if (plan.points.length === 1 && !panel && mode !== 'undo') notice(words[touch ? 'nextTouch' : 'next']);
+}
+function cancel() {
+  worker?.terminate();
+  worker = null;
+  id++;
+  pending = null;
+  resetPanel();
+  notice();
+  restore();
+}
+function request(next, mode, ask) {
+  if (pending) return;
+  if (next.points.length > MAX_POINTS) return notice(words.full, true);
+  id++;
+  if (next.points.length < 2 && !ask) return commit(next, null, mode);
+  pending = next;
+  notice(ask ? words.suggesting : words.finding, false, true);
+  render();
+  if (!line && !ask) map.update(next.points, null);
+  const sequence = id;
+  worker ||= new Worker(new URL('./solve.mjs', import.meta.url), { type:'module' });
+  worker.onmessage = ({ data }) => {
+    if (data.id !== sequence || sequence !== id) return;
+    if (data.error) {
+      pending = null;
+      restore();
+      notice(words[data.error] || words.offline, true);
+    } else if (data.result) commit(next, data.result, mode);
+    else {
+      profile = data.profile;
+      map.update(pinned(), line, profile?.profile);
+      render();
+    }
+  };
+  worker.onerror = () => { cancel(); notice(words.offline, true); };
+  worker.postMessage({ id, plan: next, ask, previous:mode === 'shorter' ? line : undefined });
+}
+function edit(points) {
+  const next = { ...plan, points, legacy:false, suggested:false };
+  if (points.length < 2) { next.shape = 'one'; next.laps = 1; }
+  if (!points.length) next.version = '';
+  request(next);
+}
+function place(newPoints, insert = null) {
+  if (pending) return;
+  const points = plan.points.slice();
+  if (moving || action === 'move') points.splice(moving ? 0 : selection, 1, ...newPoints);
+  else if (action === 'after') points.splice(selection + 1, 0, ...newPoints);
+  else if (insert > 0) points.splice(plan.shape === 'back' && insert >= points.length ? 2 * points.length - 1 - insert : insert, 0, ...newPoints);
+  else points.push(...newPoints);
+  edit(points);
+}
 
-const start = link ? { center: link.points[0], zoom: 13 }
-  : TIME_ZONE_CITIES[zone] ? { center: TIME_ZONE_CITIES[zone], zoom: 12 } : { center: [10, 50], zoom: 3.6 };
-
-const mapStyle = () => new URL(document.documentElement.dataset.theme === 'dark' ? 'aera-map-dark.json' : 'aera-map-light.json', import.meta.url).href;
-let style = mapStyle();
-const map = new maplibregl.Map({
-  container: 'map',
-  locale: MESSAGES.map,
-  style,
-  center: start.center,
-  zoom: start.zoom,
-  attributionControl: { compact: true },
-  dragRotate: false,
-  pitchWithRotate: false,
-  touchPitch: false,
-});
-map.touchZoomRotate.disableRotation();
-map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-map.addControl(new maplibregl.GeolocateControl({ fitBoundsOptions: { maxZoom: 14 } }), 'top-right');
-
-map.on('style.load', () => {
-  const colors = getComputedStyle($('map'));
-  map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  const layout = { 'line-join': 'round', 'line-cap': 'round' };
-  map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout, paint: { 'line-color': colors.getPropertyValue('--casing').trim(), 'line-width': 7 } });
-  map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout, paint: { 'line-color': colors.getPropertyValue('--route').trim(), 'line-width': 5 } });
-  drawRoute();
-});
-
-new MutationObserver(() => {
-  if (style === mapStyle()) return;
-  style = mapStyle();
-  map.setStyle(style, { diff: false });
-}).observe(document.documentElement, { attributeFilter: ['data-theme'] });
-
-document.querySelector('.skip').addEventListener('click', () => document.querySelector('.sports input:checked').focus());
-
-map.on('click', e => {
-  if (e.originalEvent.target.closest && e.originalEvent.target.closest('.pin')) return;
-  if (map.getZoom() < 11) {
-    map.easeTo({ center: e.lngLat, zoom: Math.min(13, map.getZoom() + 3) });
-    say('zoom');
+const lengths = {
+  run:{distance:[3,5,8,10,15,21.1,30,42.2], time:[20,30,40,50,60,90,120]},
+  ride:{distance:[10,20,30,50,80,100], time:[30,60,90,120,180]},
+  walk:{time:[15,20,30,45,60,90,120]},
+  hike:{time:[60,90,120,180,240,360]},
+};
+function lengthPicker(reset) {
+  const table = lengths[plan.sport], unit = $('unit'), select = $('length');
+  const previous = Number(select.value);
+  if (reset) unit.value = table.distance ? 'distance' : 'time';
+  unit.querySelector('[value=distance]').disabled = !table.distance;
+  const byTime = unit.value === 'time';
+  const wanted = reset ? ({run:5,ride:20,walk:45,hike:90})[plan.sport] :
+    previous * (byTime ? pace[plan.sport] : 1 / pace[plan.sport]);
+  const values = table[unit.value];
+  select.replaceChildren(...values.map(v => new Option(byTime ? duration(v) : distance(v * 1000), v)));
+  select.value = values.reduce((a, b) => Math.abs(a - wanted) < Math.abs(b - wanted) ? a : b);
+}
+$('unit').onchange = () => lengthPicker(false);
+$('suggest').onclick = () => {
+  if (panel !== 'ask') {
+    lengthPicker(true);
+    changePanel('ask');
     return;
   }
-  addPoint(linkPoint([e.lngLat.lng, e.lngLat.lat]));
+  const points = [plan.points[0] || map.centre()];
+  request({ ...plan, points, shape:'loop', laps:1, suggested:true, legacy:false }, 'suggest',
+    { unit:$('unit').value, target:Number($('length').value), angle });
+  angle += Math.PI / 4;
+};
+$('undo').onclick = () => { if (past.length) request(past.at(-1), 'undo'); };
+$('redo').onclick = () => { if (future.length) request(future.at(-1), 'redo'); };
+$('clear').onclick = () => { $('name').value = ''; $('leave').value = ''; request(blank(plan.sport)); };
+$('close').onclick = () => {
+  if (pending) cancel();
+  else if (panel || selection !== null || moving) { resetPanel(); render(); }
+  else if (plan.points.length) $('clear').click();
+  else location.assign(document.querySelector('.brand').href);
+};
+$('sport').onclick = () => popover('sport');
+$('layers').onclick = () => popover('layers');
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('.tools')) popover();
+  if (!e.target.closest('#lookup')) closeMatches();
+});
+document.querySelector('.skip').onclick = () => { popover('sport'); $('s-' + plan.sport).focus(); };
+document.querySelectorAll('input[name=sport]').forEach(input => input.onchange = () => {
+  popover();
+  if (pending) return restore();
+  request({ ...plan, sport:input.value, ground:'any', bike:'road', suggested:false }, 'option');
+  if (panel === 'ask') lengthPicker(true);
+});
+$('draw').onclick = () => {
+  pencil = !pencil;
+  resetPanel();
+  map.draw(pencil);
+  render();
+  notice(pencil ? words.pencil : '');
+};
+$('find').onclick = () => changePanel('search');
+$('change').onclick = () => { moving = true; render(); notice(words.setStart); };
+$('done').onclick = () => { resetPanel(); render(); notice(); };
+$('move').onclick = () => { action = 'move'; notice(words.move); };
+$('after').onclick = () => { action = 'after'; notice(words.add); };
+$('remove').onclick = () => edit(plan.points.filter((_, i) => i !== selection));
+$('more').onclick = () => changePanel('options');
+$('reverse').onclick = () => {
+  const points = reversedPoints(plan, line);
+  if (points) request({ ...plan, points }, 'option');
+};
+$('shorter').onclick = () => request({ ...plan, suggested:false }, 'shorter');
+for (const field of ['ground','bike','shape','laps']) {
+  for (const button of $(field).children) button.onclick = () => {
+    const value = field === 'laps' ? Number(button.dataset.value) : button.dataset.value;
+    if (value === plan[field]) return;
+    const next = { ...plan, [field]:value };
+    if (next.shape !== 'loop') next.laps = 1;
+    request(next, 'option');
+  };
+}
+$('units').onchange = () => {
+  if (panel === 'ask' && $('unit').value === 'distance') {
+    for (const option of $('length').options) option.text = distance(Number(option.value) * 1000);
+  }
+  render();
+};
+
+const viewport = window.visualViewport;
+if (viewport) {
+  const fitKeyboard = () => {
+    const mapBox = $('map').getBoundingClientRect();
+    const bottom = viewport.offsetTop + viewport.height;
+    const overlap = mapBox.bottom - bottom;
+    const deck = $('deck');
+    const raised = viewport.scale === 1 && overlap > 90;
+    deck.classList.toggle('keyboard', raised);
+    if (raised) {
+      const top = Math.max(viewport.offsetTop, mapBox.top);
+      deck.style.setProperty('--inset', top - mapBox.top + 12 + 'px');
+      deck.style.setProperty('--lift', overlap + 12 + 'px');
+      deck.style.setProperty('--room', bottom - top - 24 + 'px');
+    }
+  };
+  viewport.addEventListener('resize', fitKeyboard);
+  viewport.addEventListener('scroll', fitKeyboard);
+}
+
+const field = $('query');
+function closeMatches() {
+  show('results', false);
+  field.setAttribute('aria-expanded', 'false');
+  field.removeAttribute('aria-activedescendant');
+}
+function highlight(button) {
+  $('results').querySelector('[aria-selected=true]')?.setAttribute('aria-selected', 'false');
+  button.setAttribute('aria-selected', 'true');
+  field.setAttribute('aria-activedescendant', button.id);
+  button.scrollIntoView({ block:'nearest' });
+}
+function showMatches(query, matches, searching = false) {
+  const results = $('results');
+  const active = $(field.getAttribute('aria-activedescendant'))?.dataset.point;
+  results.replaceChildren();
+  if (!query) return closeMatches();
+  field.removeAttribute('aria-activedescendant');
+  field.setAttribute('aria-expanded', 'true');
+  show('results', true);
+  if (!matches.length) {
+    const p = document.createElement('p');
+    if (searching) p.className = 'busy';
+    else p.textContent = words.emptySearch.replace(/%(1\$)?@/, () => query);
+    results.appendChild(p);
+  }
+  for (const [name, position, area] of matches) {
+    const button = document.createElement('button');
+    button.textContent = name;
+    button.id = 'place-' + results.childElementCount;
+    button.tabIndex = -1;
+    button.setAttribute('role', 'option');
+    button.setAttribute('aria-selected', 'false');
+    button.dataset.point = position.join(',');
+    button.onmousedown = e => e.preventDefault();
+    button.onclick = () => {
+      map.focus(position);
+      field.value = '';
+      field.blur();
+      closeMatches();
+      if (area) return notice(words[touch ? 'startTouch' : 'start']);
+      const point = linkPoint(position);
+      placeNames.set(point, name);
+      place([point]);
+    };
+    results.appendChild(button);
+    if (active === button.dataset.point) highlight(button);
+  }
+}
+let sights;
+function search() {
+  const query = $('query').value.trim();
+  const local = map.search(query);
+  const lookUp = /\p{L}/u.test(query) && local.length < 8;
+  showMatches(query, local, lookUp);
+  if (!lookUp) return;
+  if (!sights) {
+    sights = new Worker(new URL('./sights.mjs', import.meta.url), { type:'module' });
+    sights.onmessage = ({ data }) => {
+      if (data.query !== $('query').value.trim() || $('results').hidden) return;
+      const current = map.search(data.query);
+      const extra = data.matches.filter(([name]) => !current.some(([label]) => name === label));
+      showMatches(data.query, [...current, ...extra].slice(0, 8));
+    };
+  }
+  sights.postMessage(query);
+}
+field.oninput = () => {
+  field.removeAttribute('aria-activedescendant');
+  search();
+};
+field.onfocus = search;
+field.onkeydown = e => {
+  if (e.isComposing || $('results').hidden) return;
+  if (e.key === 'Escape' || e.key === 'Tab') {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    return closeMatches();
+  }
+  const choices = [...$('results').querySelectorAll('button')];
+  if (!choices.length) return;
+  const selected = choices.findIndex(button => button.getAttribute('aria-selected') === 'true');
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    choices[Math.max(0, selected)].click();
+  }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const next = e.key === 'ArrowDown' ? selected + 1 : selected < 0 ? -1 : selected - 1;
+    highlight(choices[(next + choices.length) % choices.length]);
+  }
+};
+document.addEventListener('keydown', e => {
+  if (e.isComposing || document.querySelector('dialog[open]')) return;
+  if (e.key === 'Escape') {
+    popover();
+    if (pencil) $('draw').click();
+    if (pending) cancel();
+    else { resetPanel(); notice(); render(); }
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.matches('input,select')) {
+    e.preventDefault();
+    $(e.shiftKey ? 'redo' : 'undo').click();
+  }
 });
 
-function makeMarker(p) {
-  const el = document.createElement('div');
-  el.className = 'pin';
-  const marker = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(p).addTo(map);
-  marker.on('dragend', () => moved(marker));
-  return marker;
+function clock(minutes) {
+  const d = new Date();
+  const leave = $('leave').value;
+  if (leave) {
+    const [h,m] = leave.split(':').map(Number);
+    d.setHours(h, m, 0, 0);
+  }
+  d.setTime(d.getTime() + minutes * 60000);
+  return d.toLocaleTimeString(lang, {hour:'numeric',minute:'2-digit'});
 }
-
-// A point shows where its leg starts or ends: on the path, not where it was placed.
-function shownAt(i) {
-  if (legs[i]) return legs[i].coords[0];
-  if (i > 0 && legs[i - 1]) return legs[i - 1].coords[legs[i - 1].coords.length - 1];
-  return points[i];
+function interpolated(row, d) {
+  const p = Math.min(row.length - 1, d / 25), i = Math.floor(p);
+  return row[i] + ((row[i + 1] ?? row[i]) - row[i]) * (p - i);
 }
-
-function drawRoute() {
-  const source = map.getSource('route');
-  if (source) {
-    source.setData({ type: 'FeatureCollection', features: legs.map(l => ({
-      type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: l.coords },
-    })) });
+function figures(fraction = null) {
+  const minutes = routeMinutes(line, plan.sport, profile, laps(), fraction ?? 1);
+  const height = profile?.gain;
+  const dominant = line.trail >= line.metres * .7 ? [line.trail, words.trails] : line.paved >= line.metres * .7 ? [line.paved, words.paved] : null;
+  const label = laps() > 1 ? laps() + ' · ' + words.laps : dominant ? number(100 * dominant[0] / line.metres) + '% ' + dominant[1] : words.distance;
+  function figure(key, value, caption) {
+    text($(key).querySelector('b'), value);
+    text($(key).querySelector('span'), caption);
+  }
+  if (fraction === null) {
+    figure('distance', distance(total()), label);
+    figure('time', (profile ? '' : '≈ ') + duration(minutes), $('leave').value ? clock(0) : words.time);
+    figure('elevation', height != null ? metres(height * laps()) : '—', profile === null ? words.none : words.elevation);
+  } else {
+    const round = Math.min(laps() - 1, Math.floor(fraction * laps()));
+    const m = (fraction * laps() - round) * line.metres;
+    figure('distance', distance(total() * fraction), words.in);
+    figure('time', clock(minutes), words.there);
+    figure('elevation', profile ? metres(interpolated(profile.profile, m)) : '—', words.elevation);
+    map.scrub(along(line, m));
+    $('scrub').setAttribute('aria-valuetext', [$('dist'), $('time').firstElementChild, $('elevation').firstElementChild].map(el => el.textContent).join(', '));
   }
 }
-
-// ---------- state on screen ----------
-
-function say(key, error = false) {
-  const status = $('status');
-  status.textContent = MESSAGES[key];
-  status.classList.toggle('error', error);
-}
-
-const metres = () => legs.reduce((sum, l) => sum + l.metres, 0);
-const routeName = () => $('name').value.trim() || `${$('s-' + sport).labels[0].textContent.trim()} ${distance(metres())}`;
-
-function linkHash() {
-  return encodeLink({ sport, points, name: $('name').value.trim(), version });
-}
-
-function update(key, error = false) {
-  markers.forEach((m, i) => {
-    m.setLngLat(shownAt(i));
-    const el = m.getElement();
-    el.classList.toggle('start', i === 0);
-    el.classList.toggle('end', i > 0 && i === markers.length - 1);
-  });
-  drawRoute();
-  const total = metres(), tooLong = total > MAX_METRES;
-  $('dist').textContent = distance(total);
-  $('send').disabled = $('download').disabled = !legs.length || tooLong;
-  $('undo').disabled = $('clear').disabled = !points.length;
-  if (!key) key = tooLong ? 'long' : ['start', 'next'][points.length] || 'ready';
-  say(key, error || tooLong);
-  const hash = points.length ? '#' + linkHash() : '';
-  history.replaceState(null, '', location.pathname + location.search + hash);
-  for (const link of document.querySelectorAll('.language a')) link.hash = hash;
-}
-
-function fail(e) {
-  update(e && MESSAGES[e.code] ? e.code : 'offline', true);
-}
-
-// ---------- editing ----------
-
-function addPoint(p) {
-  enqueue(async () => {
-    if (points.length >= MAX_POINTS) return update('full', true);
-    points.push(p);
-    markers.push(makeMarker(p));
-    if (points.length === 1) return update();
-    say('finding');
-    try {
-      legs.push(await leg(points[points.length - 2], p, sport));
-    } catch (e) {
-      points.pop();
-      markers.pop().remove();
-      return fail(e);
-    }
-    update();
-  });
-}
-
-function moved(marker) {
-  enqueue(async () => {
-    const i = markers.indexOf(marker);
-    if (i < 0) return;
-    const old = points[i], ll = marker.getLngLat();
-    points[i] = linkPoint([ll.lng, ll.lat]);
-    say('finding');
-    try {
-      const before = i > 0 ? await leg(points[i - 1], points[i], sport) : null;
-      const after = i < points.length - 1 ? await leg(points[i], points[i + 1], sport) : null;
-      if (before) legs[i - 1] = before;
-      if (after) legs[i] = after;
-    } catch (e) {
-      points[i] = old;
-      return fail(e);
-    }
-    update();
-  });
-}
-
-$('undo').addEventListener('click', () => enqueue(() => {
-  if (!points.length) return;
-  points.pop();
-  markers.pop().remove();
-  legs.length = Math.max(0, points.length - 1);
-  update();
-}));
-
-$('clear').addEventListener('click', () => enqueue(() => {
-  points.length = 0;
-  legs.length = 0;
-  markers.splice(0).forEach(m => m.remove());
-  update();
-}));
-
-document.querySelectorAll('input[name="sport"]').forEach(input => input.addEventListener('change', () => enqueue(async () => {
-  const next = input.value;
-  if (next === sport) return;
-  if (points.length < 2) { sport = next; return update(); }
-  say('finding');
-  try {
-    const fresh = [];
-    for (let i = 0; i + 1 < points.length; i++) fresh.push(await leg(points[i], points[i + 1], next));
-    legs.splice(0, legs.length, ...fresh);
-    sport = next;
-  } catch (e) {
-    $('s-' + sport).checked = true;
-    return fail(e.code === 'nopath' ? { code: 'sport' } : e);
+function chart(fraction = null) {
+  if ($('profile').hidden) return;
+  const svg = $('chart'), row = profile?.profile;
+  const low = row ? Math.min(...row) : 0, high = row ? Math.max(...row) : 0;
+  const gentle = !row || profile.gain < 10 || high - low < 15;
+  $('profile').classList.toggle('gentle', gentle);
+  const width = svg.clientWidth, height = svg.clientHeight;
+  if (!width || !height) return;
+  svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+  if (!row) {
+    svg.replaceChildren();
+    show('key', false);
+    show('scrub', false);
+    show('profile', profile !== null);
+    return;
   }
-  update();
-})));
+  show('scrub', true);
+  const span = Math.max(1, high - low, gentle ? 35 : 0);
+  const y = h => height / 2 - (h - (high + low) / 2) / span * (height - 15);
+  const dy = m => y(interpolated(row, m));
+  const x = (n, m) => (n + m / line.metres) / laps() * width;
+  const shape = [];
+  for (let n = 0; n < laps(); n++) {
+    for (let j = 0; j < row.length; j++) shape.push(x(n, j * 25).toFixed(2) + ',' + y(row[j]).toFixed(2));
+    shape.push(x(n, line.metres).toFixed(2) + ',' + y(row.at(-1)).toFixed(2));
+  }
+  let drawing = '<defs><linearGradient id="hill-fill" x2="0" y2="1"><stop stop-color="var(--marker)" stop-opacity=".28"/><stop offset="1" stop-color="var(--marker)" stop-opacity="0"/></linearGradient></defs>';
+  drawing += '<path d="M0 ' + height + ' L' + shape.join(' ') + ' L' + width + ' ' + height + 'Z" fill="url(#hill-fill)" stroke="none"/>';
+  drawing += '<polyline points="' + shape.join(' ') + '" stroke="var(--marker)" stroke-width="2.8"/>';
+  for (let n = 0; n < laps(); n++) {
+    for (let j = 0; j < plan.points.length; j++) {
+      const m = line.stops[j], left = x(n, m);
+      if (j === 0 && n > 0) continue;
+      drawing += '<circle cx="' + left + '" cy="' + dy(m) + '" r="4" fill="' + (j ? 'var(--glass)' : '#168642') + '" stroke="' + (j ? 'var(--casing)' : 'white') + '" stroke-width="1.6"/>';
+    }
+  }
+  if (fraction !== null) {
+    const section = fraction * laps();
+    drawing += '<path d="M' + (width * fraction) + ' 0v' + height + '" stroke="currentColor" stroke-width="1.2"/>';
+    drawing += '<circle cx="' + (fraction * width) + '" cy="' + dy((section === laps() ? 1 : section % 1) * line.metres) + '" r="5" fill="var(--marker)" stroke="white"/>';
+  }
+  svg.innerHTML = drawing;
+  const open = panel === 'grown';
+  show('key', open);
+  if (open) $('key').replaceChildren(...[metres(low), distance(total()), metres(high)].map(value => {
+    const label = document.createElement('span'); label.textContent = value; return label;
+  }));
+}
+new ResizeObserver(() => { if (line) chart(); }).observe($('chart'));
+const grow = () => changePanel(panel === 'options' || panel === 'time' ? '' : 'grown');
+$('distance').onclick = $('elevation').onclick = grow;
+$('time').onclick = () => changePanel('time');
+$('leave').oninput = () => figures();
+$('now').onclick = () => { $('leave').value = ''; changePanel('time'); };
+let pullAt = 0, pulled = false;
+$('pull').onpointerdown = e => { pullAt = e.clientY; pulled = false; $('pull').setPointerCapture(e.pointerId); };
+$('pull').onpointerup = e => {
+  pulled = Math.abs(e.clientY - pullAt) > 15;
+  if (pulled) {
+    resetPanel();
+    if (e.clientY < pullAt) panel = 'grown';
+    render();
+  }
+};
+$('pull').onclick = e => { if (!pulled || !e.detail) grow(); };
+$('scrub').oninput = () => {
+  const f = $('scrub').valueAsNumber / 1000;
+  chart(f);
+  figures(f);
+};
+$('scrub').onpointermove = e => {
+  if (e.pointerType === 'mouse' && !e.buttons) {
+    $('scrub').value = 1000 * e.offsetX / $('scrub').clientWidth;
+    $('scrub').oninput();
+  }
+};
+$('scrub').onpointerleave = $('scrub').onblur = $('scrub').onpointerup = () => {
+  if (!line) return;
+  chart(); figures(); map.scrub();
+};
 
-$('name').addEventListener('input', () => { if (points.length) update(); });
-
-// ---------- sending ----------
-
-const fileName = () => routeName().replace(/[\\/:*?"<>|]+/g, '-') + '.gpx';
-const gpxText = () => gpx(routeName(), sport, joinLegs(legs));
-
-function download() {
-  const url = URL.createObjectURL(new Blob([gpxText()], { type: 'application/gpx+xml' }));
+function course() {
+  const name = $('name').value.trim() || $('s-' + plan.sport).labels[0].textContent.trim() + ' ' + distance(total());
+  const coords = joinLegs(Array.from({ length:laps() }, () => line));
+  return new File([gpx(name, plan.sport, coords)], name.replace(/[\\/:*?"<>|]+/g,'-') + '.gpx', {type:'application/gpx+xml'});
+}
+function download(file) {
   const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName();
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
-
-async function share() {
-  const file = new File([gpxText()], fileName(), { type: 'application/gpx+xml' });
-  try {
-    await navigator.share({ files: [file] });
-  } catch (e) {
-    if (e.name !== 'AbortError') download();
+if (phone) $('send').querySelector('span').textContent = words.open;
+$('send').onclick = async () => {
+  if (phone) {
+    const file = course();
+    try { await navigator.share({ files:[file] }); }
+    catch (e) { if (e.name !== 'AbortError') download(file); }
+  } else {
+    $('qr-code').innerHTML = qrSvg(location.origin + location.pathname + location.hash);
+    $('qr').showModal();
   }
-}
-
-function showCode() {
-  $('qr-code').innerHTML = qrSvg(location.origin + location.pathname + '#' + linkHash());
-  $('qr').showModal();
-}
-
-if (phone) $('send').querySelector('span').textContent = MESSAGES.open;
-$('send').addEventListener('click', () => (phone ? share() : showCode()));
-$('download').addEventListener('click', download);
-
-// ---------- a route that came in a link ----------
-
+};
+$('download').onclick = () => download(course());
+$('name').oninput = address;
+for (const el of document.querySelectorAll('.planner button[aria-label]')) el.title = el.getAttribute('aria-label');
 if (link) {
-  sport = link.sport;
-  $('s-' + sport).checked = true;
   $('name').value = link.name;
-  enqueue(async () => {
-    link.points.forEach(p => { points.push(p); markers.push(makeMarker(p)); });
-    say('finding');
-    let failure = null;
-    try {
-      for (let i = 0; i + 1 < points.length; i++) legs.push(await leg(points[i], points[i + 1], sport));
-    } catch (e) {
-      failure = e;
-      points.splice(legs.length + 1).forEach(() => markers.pop().remove());
-    }
-    const box = new maplibregl.LngLatBounds();
-    (legs.length ? legs.flatMap(l => l.coords) : points).forEach(p => box.extend(p));
-    const wide = matchMedia('(min-width: 721px)').matches;
-    map.fitBounds(box, { padding: wide ? { top: 48, bottom: 48, left: 400, right: 72 } : 36, maxZoom: 16, duration: 0 });
-    if (failure) fail(failure); else update(phone && legs.length ? 'fromLink' : undefined);
-  });
-} else {
-  update();
-}
+  request(link, 'load');
+} else if (location.hash === '#suggest') {
+  $('unit').value = 'time';
+  lengthPicker(false);
+  $('length').value = '30';
+  changePanel('ask');
+} else render();

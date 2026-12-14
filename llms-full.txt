@@ -108,9 +108,9 @@ In Aera, Settings › Privacy › Delete all data removes what Aera stores on yo
 
 Open Aera › Settings › Privacy › Your privacy record › Request data erasure. Aera prepares an email with lookup codes. Review it and send it to make your request. You don’t need to include any health readings.
 
-## [Aera route planner](https://aerahealth.app/plan/)
+## [Routes in Aera](https://aerahealth.app/plan/)
 
-Plan a route on the map that keeps to real roads and trails. Send it to your iPhone with a QR code, or download it as a GPX file. Free, no sign-up.
+Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.
 
 [Privacy](https://aerahealth.app/privacy.html#planner)
 
@@ -136,37 +136,37 @@ Yes. Open the workout, choose Share, then Flyover video. A free replay includes 
 
 Shown with sample data.
 
-### [Same sleep. Different recovery.](https://aerahealth.app/film/#mornings)
+### [Why am I still tired?](https://aerahealth.app/film/#night)
 
-Both nights show 7 h 46 m of sleep. Recovery was 82 on Saturday and 44 on Monday. Aera also looks at what your heart and breathing did overnight.
+You slept almost eight hours. Your resting pulse was higher than usual.
 
-### [Is 71 ms normal?](https://aerahealth.app/film/#range)
+### [Same sleep. Different morning.](https://aerahealth.app/film/#mornings)
 
-It is here. Earlier nights put 71 ms at the top of this person’s normal range of 58–71 ms.
+Your Recovery score fell from 82 on Saturday to 44 on Monday.
 
-### [Ahead of your usual Wednesday.](https://aerahealth.app/film/#steps)
+### [Is 52 ms low for me?](https://aerahealth.app/film/#range)
 
-4,622 steps so far. Aera looks back at other Wednesdays at this hour to put today’s walk in context.
+Yes. Your HRV is usually 58–71 ms. Your resting pulse rose from 50 to 57 bpm.
 
-### [Up to Seceda.](https://aerahealth.app/film/#climb)
+### [Did I move enough today?](https://aerahealth.app/film/#steps)
 
-A loop through the Dolomites. Trace the climbs and descents along all 10.23 km of the route.
+You took Monday off. By Wednesday afternoon, you’ve walked more than you usually do by this time.
 
-### [Back over the trail.](https://aerahealth.app/film/#flyover)
+### [Where could I go?](https://aerahealth.app/film/#climb)
 
-Flyover follows the route you recorded. Move along the trail and see where you stopped for a photo.
+Choose a time or distance. Aera finds a loop and shows you the climbs before you leave.
 
-### [1:39 faster.](https://aerahealth.app/film/#record)
+### [Where did the trail take me?](https://aerahealth.app/film/#flyover)
 
-You ran 5 km in 23:40. Aera checked your past runs and found you’d beaten your best by 1 minute and 39 seconds.
+Flyover retraces a recorded hike in 3D. Follow the orange dot along the ridge at Seceda.
 
-### [Four minutes apart.](https://aerahealth.app/film/#night)
+### [Am I getting faster?](https://aerahealth.app/film/#record)
 
-On Monday, Aera estimated a sleep need of 7 h 50 m. The watch recorded 7 h 46 m of sleep.
+Your fastest 5 km went from 25:19 to 23:40.
 
-### [The heart petal.](https://aerahealth.app/film/#heart)
+### [What goes into body age?](https://aerahealth.app/film/#heart)
 
-Resting heart rate brings this Body age estimate down by four months. Open the flower to see what else counts.
+Resting heart rate brings this body age estimate down by four months. Open the flower to see what else counts.
 
 ### [Aera knows your normal. And shows its work.](https://aerahealth.app/film/#aera)
 

@@ -107,6 +107,9 @@
   "Where will you run next?": "Merre futsz legközelebb?",
   "Plan a loop, take it with you on your iPhone or Apple Watch, then see how the run unfolded.": "Tervezz egy kört, vidd magaddal az iPhone-odon vagy az Apple Watchodon, majd nézd vissza, hogyan alakult a futásod.",
   "Get Aera": "Letöltés",
+  "Routes in Aera": "Útvonalak az Aerában",
+  "On iPhone, Aera estimates your time from your recent runs and hikes.": "Az iPhone-on az Aera a legutóbbi futásaid és túráid alapján becsüli meg, mennyi időre lesz szükséged.",
+  "Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.": "Járj be három útvonalat az Aerával. Nézd meg az emelkedőket, a burkolatot és a látnivalókat Zermattban, New Yorkban és Budapesten.",
   "Plan a route": "Útvonaltervezés",
   "Route planner: plan a run, walk, hike or ride on real paths, free": "Tervezz futó-, séta-, túra- vagy kerékpáros útvonalat valódi utakon, ingyen",
   "Plan a route on the map that keeps to real roads and trails. Send it to your iPhone with a QR code, or download it as a GPX file. Free, no sign-up.": "Tervezz útvonalat a térképen valódi utakon és ösvényeken. Küldd át az iPhone-odra QR-kóddal, vagy töltsd le GPX-fájlként. Ingyen, regisztráció nélkül.",
@@ -138,7 +141,7 @@
   "Open it on your iPhone": "Nyisd meg az iPhone-odon",
   "Point your iPhone camera at the code to open this route.": "Az útvonal megnyitásához irányítsd az iPhone kameráját a kódra.",
   "QR code for your route": "Az útvonalad QR-kódja",
-  "Your points travel in the link, after the #. Browsers don’t send that part when they open it.": "Az útvonal pontjai a hivatkozásban, a # jel után szerepelnek. Megnyitáskor a böngésző ezt a részt nem küldi el.",
+  "Anyone with the link can see your route. Aera doesn’t upload it.": "A link birtokában bárki megnézheti az útvonaladat. Az Aera nem tölti fel sehova.",
   "No Aera yet?": "Még nincs meg az Aera?",
   "Get it on the App Store": "Letöltés az App Store-ból",
   "The planner needs JavaScript to draw the map.": "A tervezőnek JavaScriptre van szüksége a térkép megjelenítéséhez.",
@@ -176,5 +179,6 @@
   "This page has moved or the link is incomplete.": "Az oldal máshová került, vagy a hivatkozás hiányos.",
   "Go to Aera": "Az Aera főoldala",
   "Get help": "Segítségkérés",
-  "Other places to look": "Itt is kereshetsz"
+  "Other places to look": "Itt is kereshetsz",
+  "This route’s original map is unavailable. Ask the sender for the GPX file.": "Az útvonal eredeti térképe nem érhető el. Kérd el a GPX-fájlt a küldőtől."
 }

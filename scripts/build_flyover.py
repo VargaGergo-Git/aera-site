@@ -1,7 +1,7 @@
 """The original in-app Flyover examples, with a choice of routes and plain terms."""
 from html import escape
 from journal.layout import BASE, FILES, HOME, draw, icon, link
-from journal.languages import LANGUAGES, kit, paths
+from journal.languages import LANGUAGES, kit, paths, translate
 
 PLACES = (
     ('braies', 'Braies', 'Lago di Braies, Italy', 'Aera follows a runner along the wooded shore of Lago di Braies.'),
@@ -83,7 +83,7 @@ def render(lang):
           <span class="kicker">{icon("pin")}{t('Tamarama, Sydney · Apple Maps')}</span>
           <h2>{t('Where will you run next?')}</h2>
           <p>{t('Plan a loop, take it with you on your iPhone or Apple Watch, then see how the run unfolded.')}</p>
-          <div class="row-actions"><a class="action" href="/get/flyover/{lang.lower()}/">{t('Get Aera')}{icon("download",18)}</a>{link(FILES['plan'][lang],t('Plan a route'))}</div>
+          <div class="row-actions"><a class="action" href="/get/flyover/{lang.lower()}/">{t('Get Aera')}{icon("download",18)}</a>{link(FILES['plan'][lang],translate('Explore routes in Aera',lang,'home'))}</div>
         </div>
       </section>
     </div>

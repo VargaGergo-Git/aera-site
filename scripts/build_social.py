@@ -16,8 +16,8 @@ CARD = """
 .intro h1 { width: 100%; white-space: nowrap; text-wrap: nowrap; max-width: none }
 .intro h1 span { margin-top: .35em }
 .first-look { display:block; position:absolute; top:33px; width:462px; right:84px; margin:0 }
-.first-look .handset:first-child { margin:0 }
-.intro :is(.lead,.start,.works,.fine),.detail-links,.age-view { display:none !important }
+.first-look [data-peek=age] { width:68%; margin-inline:auto }
+.first-look > :not([data-peek=age]),.intro :is(.start,.fine) { display:none }
 """
 
 
@@ -57,8 +57,9 @@ def card(browser,lang):
 EDITORIAL = """
 html { scroll-padding:0; --round: Nunito, sans-serif }
 body.film { --frame:720px; --radius:0px; --art-width:810px; background:white }
-.moment { margin:0 }
-.art { width:100%; margin:0 }
+.moment:not([hidden]) { display:block; margin:0 }
+.moment[hidden],.narration { display:none }
+.moment .art { width:100%; height:720px; margin:0 }
 .art .brand { position:absolute; top:54px; left:63px; font-size:42px; letter-spacing:-.05em; font-weight:860; gap:12px; color:#153c2e }
 .art .brand img { width:58px; height:auto }
 .seceda-land .brand, .night-land .brand, #moon .brand { color:white }

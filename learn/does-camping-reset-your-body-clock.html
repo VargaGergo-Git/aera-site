@@ -45,7 +45,7 @@
 <script>
   try {
     const look = localStorage.getItem('aera-look');
-    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+    if (look === 'light' || look === 'dark') document.documentElement.dataset.look = look;
   } catch {}
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
@@ -59,10 +59,10 @@
 <header class="mast">
   <div class="wrap bar">
     <a class="brand" href="/"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
-    <nav id="menu" aria-label="Main"><a href="/#body">Inside Aera</a><a href="/learn/" aria-current="page">Learn</a><a href="/whats-new.html">What’s new</a><a href="/requests.html">Feature requests</a><a href="/support.html">Help</a><div class="sky" role="group" aria-label="Appearance"><button type="button" aria-label="Dawn" title="Dawn" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Day" title="Day" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Night" title="Night" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <nav id="menu" aria-label="Main"><a href="/#body">Inside Aera</a><a href="/plan/">Routes</a><a href="/learn/" aria-current="page">Learn</a><a href="/whats-new.html">What’s new</a><a href="/requests.html">Feature requests</a><a href="/support.html">Help</a><div class="sky" role="group" aria-label="Appearance"><button type="button" aria-label="Light" title="Light" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Dark" title="Dark" data-look="dark"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11.1 11.1Z"/></svg></button></div></nav>
     <div class="actions">
-      <details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/learn/hu/does-camping-reset-your-body-clock.html">Magyar</a><a lang="de" hreflang="de" href="/learn/de/does-camping-reset-your-body-clock.html">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/does-camping-reset-your-body-clock.html">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/does-camping-reset-your-body-clock.html">Français</a><a lang="it" hreflang="it" href="/learn/it/does-camping-reset-your-body-clock.html">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/does-camping-reset-your-body-clock.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/does-camping-reset-your-body-clock.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/does-camping-reset-your-body-clock.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/does-camping-reset-your-body-clock.html">繁體中文</a></div></details>
-      <a class="get" href="/get/nav/en/">Get Aera <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/learn/hu/does-camping-reset-your-body-clock.html">Magyar</a><a lang="de" hreflang="de" href="/learn/de/does-camping-reset-your-body-clock.html">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/does-camping-reset-your-body-clock.html">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/does-camping-reset-your-body-clock.html">Français</a><a lang="it" hreflang="it" href="/learn/it/does-camping-reset-your-body-clock.html">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/does-camping-reset-your-body-clock.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/does-camping-reset-your-body-clock.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/does-camping-reset-your-body-clock.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/does-camping-reset-your-body-clock.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/en/">Get Aera <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
       <button class="menu-key" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -88,14 +88,14 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="/"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
-      <div><h3>The app</h3><a href="/#body">Inside Aera</a><a href="/flyover.html">Flyover</a><a href="/film/">Aera in a minute</a><a href="/plan/">Plan a route</a><a id="new" href="/whats-new.html">What’s new</a></div>
+      <div><h3>The app</h3><a href="/#body">Inside Aera</a><a href="/flyover.html">Flyover</a><a href="/film/">Aera in a minute</a><a href="/plan/">Routes</a><a id="new" href="/whats-new.html">What’s new</a></div>
       <div><h3>More</h3><a href="/learn/">Learn</a><a href="/guides/">Guides</a><a href="/press/">Press</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
       <div><h3>Help</h3><a href="/support.html">Help</a><a href="/requests.html">Feature requests</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
-      <div><h3>Language</h3><details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/learn/hu/does-camping-reset-your-body-clock.html">Magyar</a><a lang="de" hreflang="de" href="/learn/de/does-camping-reset-your-body-clock.html">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/does-camping-reset-your-body-clock.html">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/does-camping-reset-your-body-clock.html">Français</a><a lang="it" hreflang="it" href="/learn/it/does-camping-reset-your-body-clock.html">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/does-camping-reset-your-body-clock.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/does-camping-reset-your-body-clock.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/does-camping-reset-your-body-clock.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/does-camping-reset-your-body-clock.html">繁體中文</a></div></details></div>
+      <div><h3>Language</h3><details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/learn/hu/does-camping-reset-your-body-clock.html">Magyar</a><a lang="de" hreflang="de" href="/learn/de/does-camping-reset-your-body-clock.html">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/does-camping-reset-your-body-clock.html">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/does-camping-reset-your-body-clock.html">Français</a><a lang="it" hreflang="it" href="/learn/it/does-camping-reset-your-body-clock.html">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/does-camping-reset-your-body-clock.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/does-camping-reset-your-body-clock.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/does-camping-reset-your-body-clock.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/does-camping-reset-your-body-clock.html">繁體中文</a></div></details></div>
     </div>
     <div class="base">
       <p>© 2026 Aera. Apple Health and Apple Watch are trademarks of Apple Inc.</p>
-      <div class="themes" role="group" aria-label="Appearance"><button data-look="auto" type="button">Auto</button><button data-look="dawn" type="button">Dawn</button><button data-look="light" type="button">Light</button><button data-look="dark" type="button">Dark</button></div>
+      <div class="themes" role="group" aria-label="Appearance"><button data-look="light" type="button">Light</button><button data-look="dark" type="button">Dark</button></div>
     </div>
   </div>
 </footer>
@@ -104,9 +104,9 @@
   <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
   <h2 id="install-title">Get Aera on iPhone</h2>
   <p id="scan-help">Scan with your iPhone camera to open Aera in the App Store.</p>
-  <img class="qr" src="../assets/qr-en.svg" width="222" height="222" alt="Download on the App Store">
+  <img class="qr" src="../assets/qr-en.svg" loading="lazy" width="222" height="222" alt="Download on the App Store">
   <a class="get" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-hero-en&amp;mt=8">Open the App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-  <p class="fine">Free to start. No account.</p>
+  <p class="fine"><a href="/#free">Free to start. No account.</a></p>
 </dialog>
 <template id="share-link">
   <span class="share-link">

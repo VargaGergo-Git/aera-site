@@ -108,9 +108,9 @@ Aeraで「設定」›「プライバシー」›「すべてのデータを削�
 
 Aeraで「設定」›「プライバシー」›「プライバシー記録」›「データの削除を依頼」を開きます。照会用のコードが入ったメールをAeraが作成します。内容を確認して送信すると、削除を依頼できます。健康に関する数値を記載する必要はありません。
 
-## [Aeraルートプランナー](https://aerahealth.app/plan/ja/)
+## [Aeraのルート](https://aerahealth.app/plan/ja/)
 
-地図上で実際の道路や山道に沿ってルートを作成。QRコードでiPhoneに送るか、GPXファイルでダウンロードできます。無料で登録も不要です。
+Aeraでツェルマット、ニューヨーク、ブダペストの3つのルートをたどり、上り坂や路面、見どころを確認できます。
 
 [プライバシー](https://aerahealth.app/privacy-ja.html#planner)
 
@@ -136,35 +136,35 @@ GPSルートが記録されたウォーキング、ラン、ハイキング、�
 
 サンプルデータを使用しています。
 
-### [同じ睡眠時間でも、回復には差が。](https://aerahealth.app/film/ja/#mornings)
+### [まだ疲れているのはなぜ？](https://aerahealth.app/film/ja/#night)
 
-睡眠時間はどちらも7時間46分。回復スコアは土曜日が82、月曜日が44でした。Aeraは眠っている間の心拍や呼吸も考慮します。
+8時間近く眠りました。安静時の心拍数はいつもより高めでした。
 
-### [71 msは普段どおり？](https://aerahealth.app/film/ja/#range)
+### [同じだけ眠っても、朝の回復は違う。](https://aerahealth.app/film/ja/#mornings)
 
-この人にとっては普段の範囲内です。これまでの睡眠中の記録から求めた範囲は58〜71 msで、71 msはちょうどその上限です。
+回復スコアは土曜日の82から月曜日には44に下がりました。
 
-### [いつもの水曜より歩数が多め。](https://aerahealth.app/film/ja/#steps)
+### [52ミリ秒は私には低い？](https://aerahealth.app/film/ja/#range)
 
-ここまでの歩数は4,622歩。Aeraは、これまでの水曜日に同じ時刻までに歩いた歩数と比べます。
+はい。いつものHRVは58〜71ミリ秒です。安静時の心拍数は毎分50回から57回に上がりました。
 
-### [セチェーダを目指して](https://aerahealth.app/film/ja/#climb)
+### [今日は十分に動いた？](https://aerahealth.app/film/ja/#steps)
 
-ドロミーティを巡る全長10.23 kmの周回コース。どこで上り、どこで下ったのかをたどれます。
+月曜はお休み。水曜の午後には、もう普段のこの時間より多く歩いています。
 
-### [空からたどる登山道](https://aerahealth.app/film/ja/#flyover)
+### [どこへ行こう？](https://aerahealth.app/film/ja/#climb)
 
-記録したルートをFlyoverでたどると、写真を撮るために立ち止まった場所もわかります。
+時間か距離を選ぶと、Aeraが周回ルートを探します。出発前に上り坂も確認できます。
 
-### [自己ベストを1分39秒更新](https://aerahealth.app/film/ja/#record)
+### [どんな道を歩いた？](https://aerahealth.app/film/ja/#flyover)
 
-5 kmを23分40秒で走りました。Aeraが過去のランと比べたところ、自己ベストを1分39秒更新していました。
+Flyoverで記録したハイキングを3Dで振り返れます。オレンジの点を追ってセチェーダの尾根をたどってみましょう。
 
-### [その差は4分](https://aerahealth.app/film/ja/#night)
+### [速くなったかな？](https://aerahealth.app/film/ja/#record)
 
-月曜日に必要な睡眠時間を、Aeraは7時間50分と推定しました。腕時計が記録した睡眠時間は7時間46分です。
+5 kmの自己ベストが25分19秒から23分40秒に縮まりました。
 
-### [ハートの花びら](https://aerahealth.app/film/ja/#heart)
+### [体の年齢は何で決まる？](https://aerahealth.app/film/ja/#heart)
 
 この例では、安静時心拍数を考慮すると、体の年齢が4か月若く見積もられます。花を開くと、ほかに何が影響しているかもわかります。
 

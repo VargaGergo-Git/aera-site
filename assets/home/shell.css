@@ -56,7 +56,6 @@ img,svg { display: block }
 .get { border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; padding: 11px 20px 11px 22px; gap: 9px; font-size: 16px }
 .get svg { stroke-width: 2 }
 .menu-key { display: none }
-:root[data-theme="dawn"] { --sky: #fbf2e3; --green: #317b5a }
 h1,h2,h3 { font-family: var(--round); text-wrap: balance }
 .fine { font-size: 15px; color: var(--muted); margin-top: 14px; letter-spacing: -.01em }
 :root[data-theme="dark"] {
@@ -85,13 +84,21 @@ html:has(dialog[open]) { overflow: hidden }
 .mast.scrolled .bar { height: 70px }
 @media (max-width: 1160px) {
   #menu { display: none }
+  html:has(.mast.open) { overflow: hidden }
+  .mast.open::before { content: ""; position: absolute; inset: 100% 0 auto; height: 100dvh; background: #051c2099; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px) }
+  .mast.open { background:var(--paper); backdrop-filter:none }
   .menu-key { display: grid; gap: 6px }
   .menu-key span { width: 20px; height: 2px; background: currentColor; border-radius: 5px }
-  .mast.open #menu { display: grid; overflow: auto; max-height: calc(100dvh - var(--nav)); position: absolute; left: 0; top: 100%; gap: 0; width: 100%; padding: 6px 6% 20px; background: var(--paper); box-shadow: 0 20px 30px #13282418; border-radius: 0 0 22px 22px }
+  .mast.open #menu { display: grid; overflow: auto; overscroll-behavior: contain; max-height: calc(100dvh - var(--nav)); position: absolute; left: 0; top: 100%; gap: 0; width: 100%; padding: 6px 6% max(20px,env(safe-area-inset-bottom)); background: var(--paper); box-shadow: 0 20px 30px #13282418; border-radius: 0 0 22px 22px }
   .mast.open #menu a { border-top: 1px solid var(--rule); padding: 15px 0 }
   .mast.open .menu-key span:first-child { transform: translateY(4px) rotate(45deg) }
   .mast.open .menu-key span:last-child { transform: translateY(-4px) rotate(-45deg) }
   #menu .sky { margin-top: 12px; width: fit-content }
+  #menu .sky button { width: 48px; height: 44px }
+}
+@media (min-width:560px) and (max-width:1160px) and (max-height:540px) {
+  .mast.open #menu { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:6% }
+  .mast.open #menu a { padding-block:10px }
 }
 @media (max-width: 1050px) {
   .wrap { width: 89% }
@@ -100,21 +107,17 @@ html:has(dialog[open]) { overflow: hidden }
   .brand { font-size: 27px; gap: 7px }
   .brand img { width: 36px; height: 36px }
   .get { padding: 8px 15px; font-size: 15px }
-  .sky button { width: 34px; height: 35px }
-  .sky button svg { width: 18px; height: 18px }
   .actions { margin-right: -10px }
   .fine { margin-top: 10px; font-size: 14px }
 }
 @media (min-width: 801px) and (max-width: 1090px) {
   .brand { font-size: 29px }
   .actions { gap: 11px }
-  .sky button { width: 35px; height: 35px }
 }
 @media (max-width: 448px) {
   .mast .get svg { display: none }
   .mast .get { padding-inline: 13px }
   .sky { padding: 2px }
-  .sky button { width: 31px; height: 31px }
 }
 @media (max-width: 480px) {
   dialog .get { font-size: 14px; padding: 10px 13px }
@@ -126,7 +129,6 @@ html:has(dialog[open]) { overflow: hidden }
 }
 @media (max-width: 380px) {
   :lang(hu) .mast .get,:lang(de) .mast .get { padding-inline: 8px; font-size: 13px }
-  :lang(hu) .sky button,:lang(de) .sky button { width: 27px; height: 29px }
 }
 @media (max-width: 360px) {
   .get { padding-inline: 12px }
@@ -134,8 +136,6 @@ html:has(dialog[open]) { overflow: hidden }
 @media (max-width: 355px) {
   .mast .brand { font-size: 23px; gap: 5px }
   .mast .brand img { width: 29px; height: 29px }
-  .sky button { width: 28px; height: 29px }
-  .sky button svg { width: 16px; height: 16px }
 }
 .themes { display: flex; width: fit-content; padding: 4px; border-radius: 100px; background: color-mix(in srgb,var(--ink) 7%,transparent) }
 .themes button { font: 700 15px/1.2 var(--round); min-height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 99px; position: relative; color: var(--muted); padding: 7px 20px; cursor: pointer }
@@ -146,7 +146,6 @@ html:has(dialog[open]) { overflow: hidden }
   --scenery:url(day.webp);
 }
 [data-theme=dark] #install { --scenery:url(night.webp) }
-[data-theme=dawn] #install { --scenery:url(morning.webp) }
 #install button { top:13px; right:13px; z-index:1; background:var(--panel) }
 .install-top { margin-inline:calc(-1 * clamp(20px,4.4vw,36px)); height:clamp(87px,14svh,129px); background:var(--scenery) center 50% / cover; display:grid; place-items:end center }
 .install-top img { border-radius:24%; width:clamp(55px,9svh,79px); height:auto; transform:translateY(25%); box-shadow:0 4px 13px #12272226 }
@@ -155,6 +154,31 @@ html:has(dialog[open]) { overflow: hidden }
 #install .qr { background:#fff; margin:18px auto; width:clamp(164px,28svh,228px); height:auto; padding:11px; border-radius:24px; box-shadow:0 4px 18px #1227220e }
 #install .get { display:inline-flex; background:var(--ink); color:var(--paper); min-height:46px; white-space:normal }
 #install .fine { margin-top:11px }
+@media (max-height:680px) {
+  #install { --copy:16px; padding-bottom:12px; border-radius:27px }
+  #install :is(#scan-help,.fine,.get) { font-size:16px }
+  #install .install-top { height:64px }
+  #install .install-top img { width:46px }
+  #install button { top:10px; right:10px }
+  #install h2 { font-size:24px; margin-block:24px 8px }
+  #install .qr { margin-block:12px; width:clamp(144px,26svh,170px); padding:8px; border-radius:18px }
+  #install .fine { margin-top:6px; line-height:1.26 }
+}
+@media (min-width:540px) and (max-height:590px) {
+  #install[open] {
+    display:grid; grid-template-columns:37% minmax(0,1fr); grid-template-rows:auto auto auto auto;
+    align-items:center; justify-items:center; gap:0 20px; padding:0 20px 0 0; width:min(660px,94vw)
+  }
+  #install form { position:absolute; inset:0 0 auto }
+  #install .install-top,#install .qr { grid-area:1/1/-1 }
+  #install .install-top { margin:0; width:100%; height:100%; background-position:65% bottom }
+  #install .install-top img { display:none }
+  #install .qr { width:min(83%,190px); position:relative }
+  #install h2 { margin:24px 38px 10px 0; justify-self:start; text-align:left }
+  #install #scan-help { text-align:left; text-wrap:pretty; margin-bottom:16px }
+  #install .get,#install .fine { justify-self:start }
+  #install .fine { text-align:left; margin-bottom:14px }
+}
 footer { background: var(--panel); font-size: 15px }
 .foot,.base { display: flex; justify-content: space-between; gap: 24px; padding-block: 26px; align-items: center }
 .foot { padding-block: 68px; align-items: start }
@@ -165,6 +189,9 @@ footer { background: var(--panel); font-size: 15px }
 @media (max-width: 800px) {
   .foot { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding-block: 43px 37px; gap: 27px 20px }
   .foot .brand { grid-column: 1 / -1 }
+  .foot>div>a { display:flex; align-items:center; min-height:44px; line-height:1.3 }
+  .foot h3 { margin-bottom:6px }
+  .themes button { min-height:44px }
   .base { flex-direction: column-reverse; text-align: center; gap: 20px }
 }
 @media (max-width: 369px) {
@@ -179,15 +206,17 @@ footer { background: var(--panel); font-size: 15px }
 .language summary::after,.language summary::-webkit-details-marker { display:none }
 .language[open] summary { color:var(--green) }
 .language>div {
-  display:grid; border-radius:21px; padding:8px; position:absolute; top:calc(100% + 6px); right:-12px;
-  max-height:calc(100dvh - var(--nav) - 24px); overflow:auto;
+  display:grid; border-radius:21px; padding:8px; position:absolute; top:calc(50% + var(--nav)/2 + 6px); right:-12px;
+  max-height:calc(100dvh - var(--nav) - 24px); overflow:auto; overscroll-behavior:contain;
   width:max-content; z-index:2; color:var(--ink); background:var(--panel);
   border:1px solid var(--rule); box-shadow:0 12px 48px -12px #112c2540
 }
 .language a,.foot .language a { display:flex; width:100%; align-items:center; min-height:42px; border-radius:14px; padding:8px 18px; color:inherit; font:650 16px/1.25 var(--round) }
 .language a:hover,.language a:focus-visible { background:var(--paper) }
+.mast.scrolled .language>div { top:calc(50% + 41px) }
 .foot .language summary { color:var(--muted); justify-content:flex-start; font:inherit; gap:8px }
 .foot .language>div { top:auto; bottom:100%; right:0 }
+.foot .language.below>div { top:100%; bottom:auto }
 .foot .language { width:fit-content; max-width:100% }
 .foot .language summary svg { flex:none }
 @media (min-width:1161px) {
@@ -204,9 +233,8 @@ footer { background: var(--panel); font-size: 15px }
   .mast .actions { gap:8px }
   .mast .language summary span { display:none }
   .mast.scrolled .bar { height:62px }
-  .mast .language>div { position:fixed; top:var(--nav); right:5.5%; left:auto }
-  .foot>div:last-child { position:relative }
-  .foot .language { position:static }
+  .mast .language>div,.mast.scrolled .language>div { position:fixed; top:var(--nav); right:5.5%; left:auto }
+  .foot .language { width:100% }
   .foot .language>div { right:0; max-width:90vw }
   .foot .language summary { font-size:15px }
 }

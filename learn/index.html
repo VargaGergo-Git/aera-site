@@ -42,7 +42,7 @@
 <script>
   try {
     const look = localStorage.getItem('aera-look');
-    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+    if (look === 'light' || look === 'dark') document.documentElement.dataset.look = look;
   } catch {}
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
@@ -57,10 +57,10 @@
 <header class="mast">
   <div class="wrap bar">
     <a class="brand" href="/"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
-    <nav id="menu" aria-label="Main"><a href="/#body">Inside Aera</a><a href="/learn/" aria-current="page">Learn</a><a href="/whats-new.html">What’s new</a><a href="/requests.html">Feature requests</a><a href="/support.html">Help</a><div class="sky" role="group" aria-label="Appearance"><button type="button" aria-label="Dawn" title="Dawn" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Day" title="Day" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Night" title="Night" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <nav id="menu" aria-label="Main"><a href="/#body">Inside Aera</a><a href="/plan/">Routes</a><a href="/learn/" aria-current="page">Learn</a><a href="/whats-new.html">What’s new</a><a href="/requests.html">Feature requests</a><a href="/support.html">Help</a><div class="sky" role="group" aria-label="Appearance"><button type="button" aria-label="Light" title="Light" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Dark" title="Dark" data-look="dark"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11.1 11.1Z"/></svg></button></div></nav>
     <div class="actions">
-      <details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/learn/hu/">Magyar</a><a lang="de" hreflang="de" href="/learn/de/">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/">Français</a><a lang="it" hreflang="it" href="/learn/it/">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/">繁體中文</a></div></details>
-      <a class="get" href="/get/nav/en/">Get Aera <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/learn/hu/">Magyar</a><a lang="de" hreflang="de" href="/learn/de/">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/">Français</a><a lang="it" hreflang="it" href="/learn/it/">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/en/">Get Aera <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
       <button class="menu-key" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -69,7 +69,6 @@
   <div class="vista">
     <picture class="panorama" aria-hidden="true">
       <source data-night media="(prefers-color-scheme: dark)" srcset="../assets/home/night.webp">
-      <source data-morning media="not all" srcset="../assets/home/morning.webp">
       <img src="../assets/journal/sketchbook.webp" width="1774" height="887" fetchpriority="high" alt="">
     </picture>
     <svg class="swifts" viewBox="0 0 148 76" aria-hidden="true">
@@ -165,66 +164,87 @@
 </div></div></section>
         <details id="field-notes">
           <summary><span>Field notes <small>59</small></span></summary>
-          <div><a href="/notes/what-are-running-segments.html"><span>The stretches you keep running</span><time datetime="2026-10-01">2026-10-01</time></a>
-<a href="/notes/what-is-a-repeated-running-route.html"><span>Named ground you keep coming back to</span><time datetime="2026-10-01">2026-10-01</time></a>
-<a href="/notes/how-long-will-this-climb-take-me.html"><span>Minutes left, not metres left</span><time datetime="2026-10-01">2026-10-01</time></a>
-<a href="/notes/how-long-will-this-route-take-me.html"><span>Your history, not a map&#x27;s travel time</span><time datetime="2026-09-30">2026-09-30</time></a>
-<a href="/notes/when-should-i-start-a-training-plan.html"><span>When your week already has a rhythm</span><time datetime="2026-09-30">2026-09-30</time></a>
-<a href="/notes/should-i-sometimes-push-harder-on-an-easy-day.html"><span>An optional stretch, not a daily push</span><time datetime="2026-09-30">2026-09-30</time></a>
-<a href="/notes/why-should-a-watch-compare-me-to-myself.html"><span>Your own usual is the meaningful band</span><time datetime="2026-09-29">2026-09-29</time></a>
-<a href="/notes/what-can-a-consumer-watch-not-measure.html"><span>Where the wrist read stops</span><time datetime="2026-09-29">2026-09-29</time></a>
-<a href="/notes/should-i-make-up-a-missed-workout.html"><span>Leave the miss alone</span><time datetime="2026-09-29">2026-09-29</time></a>
-<a href="/notes/what-is-biological-age.html"><span>Years on paper versus how they land</span><time datetime="2026-09-28">2026-09-28</time></a>
-<a href="/notes/why-does-biological-age-move-slowly.html"><span>Slow on purpose</span><time datetime="2026-09-28">2026-09-28</time></a>
-<a href="/notes/how-should-i-read-heart-rate-recovery.html"><span>Reading the drop</span><time datetime="2026-09-28">2026-09-28</time></a>
-<a href="/notes/how-will-training-affect-tomorrows-recovery.html"><span>Tomorrow after you train</span><time datetime="2026-09-27">2026-09-27</time></a>
-<a href="/notes/what-does-a-training-streak-mean.html"><span>Showing up</span><time datetime="2026-09-27">2026-09-27</time></a>
-<a href="/notes/why-does-heat-raise-my-heart-rate.html"><span>Heat, humidity, and heart rate</span><time datetime="2026-09-27">2026-09-27</time></a>
-<a href="/notes/what-are-record-distances.html"><span>Your record distances</span><time datetime="2026-09-26">2026-09-26</time></a>
-<a href="/notes/what-is-a-recent-best-vs-a-record.html"><span>Recent best versus record</span><time datetime="2026-09-26">2026-09-26</time></a>
-<a href="/notes/does-exercise-help-you-sleep-deeper.html"><span>Deeper sleep after you train</span><time datetime="2026-09-26">2026-09-26</time></a>
-<a href="/notes/what-are-splits.html"><span>Your splits</span><time datetime="2026-09-25">2026-09-25</time></a>
-<a href="/notes/what-is-running-form.html"><span>Running form</span><time datetime="2026-09-25">2026-09-25</time></a>
-<a href="/notes/what-is-grade-adjusted-pace.html"><span>Grade-adjusted pace</span><time datetime="2026-09-25">2026-09-25</time></a>
-<a href="/notes/what-is-pacing.html"><span>Your pacing</span><time datetime="2026-09-24">2026-09-24</time></a>
-<a href="/notes/what-are-intervals.html"><span>Your intervals</span><time datetime="2026-09-24">2026-09-24</time></a>
-<a href="/notes/what-is-work-and-rest.html"><span>Work and rest</span><time datetime="2026-09-24">2026-09-24</time></a>
-<a href="/notes/what-is-movement-rhythm.html"><span>Your movement rhythm</span><time datetime="2026-09-23">2026-09-23</time></a>
-<a href="/notes/what-is-effort-mix.html"><span>Your effort mix</span><time datetime="2026-09-23">2026-09-23</time></a>
-<a href="/notes/what-is-durability.html"><span>Durability</span><time datetime="2026-09-23">2026-09-23</time></a>
-<a href="/notes/what-does-walking-pace-say-about-fitness.html"><span>Your walking pace</span><time datetime="2026-09-22">2026-09-22</time></a>
-<a href="/notes/what-is-workout-effort.html"><span>Workout effort</span><time datetime="2026-09-22">2026-09-22</time></a>
-<a href="/notes/what-is-cardio-load.html"><span>Cardio load</span><time datetime="2026-09-22">2026-09-22</time></a>
-<a href="/notes/what-does-wrist-skin-temperature-mean.html"><span>Wrist skin temperature</span><time datetime="2026-09-21">2026-09-21</time></a>
-<a href="/notes/how-much-daily-movement-matters.html"><span>Why daily movement adds up</span><time datetime="2026-09-21">2026-09-21</time></a>
-<a href="/notes/what-does-blood-oxygen-on-a-watch-mean.html"><span>Blood oxygen on a watch</span><time datetime="2026-09-21">2026-09-21</time></a>
-<a href="/notes/what-is-overnight-breathing-rate.html"><span>Your breathing rate at night</span><time datetime="2026-09-20">2026-09-20</time></a>
-<a href="/notes/what-are-heart-rate-zones.html"><span>Heart rate zones</span><time datetime="2026-09-20">2026-09-20</time></a>
-<a href="/notes/what-is-zone-2-training.html"><span>Building your aerobic base</span><time datetime="2026-09-20">2026-09-20</time></a>
-<a href="/notes/what-does-all-day-heart-rate-tell-me.html"><span>Your heart rate, all day</span><time datetime="2026-09-19">2026-09-19</time></a>
-<a href="/notes/why-does-the-week-matter-for-stress.html"><span>Why the week matters</span><time datetime="2026-09-19">2026-09-19</time></a>
-<a href="/notes/what-moved-my-recovery.html"><span>What moved with your recovery</span><time datetime="2026-09-19">2026-09-19</time></a>
-<a href="/notes/what-does-a-hard-day-cost-me.html"><span>What a hard day usually costs you</span><time datetime="2026-09-18">2026-09-18</time></a>
-<a href="/notes/what-is-sleep-architecture.html"><span>More than its hours</span><time datetime="2026-09-18">2026-09-18</time></a>
-<a href="/notes/how-do-i-balance-push-and-rest.html"><span>Balancing push and rest</span><time datetime="2026-09-18">2026-09-18</time></a>
-<a href="/notes/what-is-vo2max-on-a-watch.html"><span>VO2max on a watch</span><time datetime="2026-09-17">2026-09-17</time></a>
-<a href="/notes/how-much-time-asleep-vs-time-in-bed.html"><span>Time asleep versus time in bed</span><time datetime="2026-09-17">2026-09-17</time></a>
-<a href="/notes/how-fast-should-my-heart-settle-after-exercise.html"><span>How fast your heart settles</span><time datetime="2026-09-17">2026-09-17</time></a>
-<a href="/notes/what-is-a-bedtime-window.html"><span>Your bedtime window</span><time datetime="2026-09-15">2026-09-15</time></a>
-<a href="/notes/what-is-training-strain.html"><span>Training strain and load</span><time datetime="2026-09-15">2026-09-15</time></a>
-<a href="/notes/what-does-stress-mean-on-a-watch.html"><span>Stress as a signal</span><time datetime="2026-09-15">2026-09-15</time></a>
-<a href="/notes/what-is-sleeping-heart-rate.html"><span>Your sleeping heart rate</span><time datetime="2026-09-14">2026-09-14</time></a>
-<a href="/notes/what-is-my-body-clock.html"><span>Your body clock</span><time datetime="2026-09-14">2026-09-14</time></a>
-<a href="/notes/what-does-recovery-actually-measure.html"><span>What recovery actually measures</span><time datetime="2026-09-14">2026-09-14</time></a>
-<a href="/notes/does-sleep-regularity-matter-more-than-duration.html"><span>Why sleep timing may matter more than hours</span><time datetime="2026-09-12">2026-09-12</time></a>
-<a href="/notes/what-does-a-sleep-score-mean.html"><span>What a sleep score actually means</span><time datetime="2026-09-12">2026-09-12</time></a>
-<a href="/notes/what-is-sleep-debt.html"><span>Sleep debt and the reserve</span><time datetime="2026-09-12">2026-09-12</time></a>
-<a href="/notes/why-is-my-resting-heart-rate-up.html"><span>Why resting heart rate rises</span><time datetime="2026-09-11">2026-09-11</time></a>
-<a href="/notes/what-is-hrv.html"><span>What heart rate variability actually is</span><time datetime="2026-09-11">2026-09-11</time></a>
-<a href="/notes/what-does-a-readiness-score-mean.html"><span>What a readiness score actually means</span><time datetime="2026-09-11">2026-09-11</time></a>
-<a href="/notes/how-much-sleep-you-actually-need.html"><span>How much sleep you actually need</span><time datetime="2026-09-10">2026-09-10</time></a>
-<a href="/notes/watch-sleep-stages-are-an-estimate.html"><span>Your watch&#x27;s sleep stages are an estimate</span><time datetime="2026-09-09">2026-09-09</time></a>
-</div><a class="read" href="/notes/feed.xml">RSS<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <div><time datetime="2026-10-01">October 1, 2026</time><div><a href="/notes/what-are-running-segments.html"><span>The stretches you keep running</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-a-repeated-running-route.html"><span>Named ground you keep coming back to</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-long-will-this-climb-take-me.html"><span>Minutes left, not metres left</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-30">September 30, 2026</time><div><a href="/notes/how-long-will-this-route-take-me.html"><span>Your history, not a map&#x27;s travel time</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/when-should-i-start-a-training-plan.html"><span>When your week already has a rhythm</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/should-i-sometimes-push-harder-on-an-easy-day.html"><span>An optional stretch, not a daily push</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-29">September 29, 2026</time><div><a href="/notes/why-should-a-watch-compare-me-to-myself.html"><span>Your own usual is the meaningful band</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-can-a-consumer-watch-not-measure.html"><span>Where the wrist read stops</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/should-i-make-up-a-missed-workout.html"><span>Leave the miss alone</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-28">September 28, 2026</time><div><a href="/notes/what-is-biological-age.html"><span>Years on paper versus how they land</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/why-does-biological-age-move-slowly.html"><span>Slow on purpose</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-should-i-read-heart-rate-recovery.html"><span>Reading the drop</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-27">September 27, 2026</time><div><a href="/notes/how-will-training-affect-tomorrows-recovery.html"><span>Tomorrow after you train</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-a-training-streak-mean.html"><span>Showing up</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/why-does-heat-raise-my-heart-rate.html"><span>Heat, humidity, and heart rate</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-26">September 26, 2026</time><div><a href="/notes/what-are-record-distances.html"><span>Your record distances</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-a-recent-best-vs-a-record.html"><span>Recent best versus record</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/does-exercise-help-you-sleep-deeper.html"><span>Deeper sleep after you train</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-25">September 25, 2026</time><div><a href="/notes/what-are-splits.html"><span>Your splits</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-running-form.html"><span>Running form</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-grade-adjusted-pace.html"><span>Grade-adjusted pace</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-24">September 24, 2026</time><div><a href="/notes/what-is-pacing.html"><span>Your pacing</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-are-intervals.html"><span>Your intervals</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-work-and-rest.html"><span>Work and rest</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-23">September 23, 2026</time><div><a href="/notes/what-is-movement-rhythm.html"><span>Your movement rhythm</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-effort-mix.html"><span>Your effort mix</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-durability.html"><span>Durability</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-22">September 22, 2026</time><div><a href="/notes/what-does-walking-pace-say-about-fitness.html"><span>Your walking pace</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-workout-effort.html"><span>Workout effort</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-cardio-load.html"><span>Cardio load</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-21">September 21, 2026</time><div><a href="/notes/what-does-wrist-skin-temperature-mean.html"><span>Wrist skin temperature</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-much-daily-movement-matters.html"><span>Why daily movement adds up</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-blood-oxygen-on-a-watch-mean.html"><span>Blood oxygen on a watch</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-20">September 20, 2026</time><div><a href="/notes/what-is-overnight-breathing-rate.html"><span>Your breathing rate at night</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-are-heart-rate-zones.html"><span>Heart rate zones</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-zone-2-training.html"><span>Building your aerobic base</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-19">September 19, 2026</time><div><a href="/notes/what-does-all-day-heart-rate-tell-me.html"><span>Your heart rate, all day</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/why-does-the-week-matter-for-stress.html"><span>Why the week matters</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-moved-my-recovery.html"><span>What moved with your recovery</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-18">September 18, 2026</time><div><a href="/notes/what-does-a-hard-day-cost-me.html"><span>What a hard day usually costs you</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-sleep-architecture.html"><span>More than its hours</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-do-i-balance-push-and-rest.html"><span>Balancing push and rest</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-17">September 17, 2026</time><div><a href="/notes/what-is-vo2max-on-a-watch.html"><span>VO2max on a watch</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-much-time-asleep-vs-time-in-bed.html"><span>Time asleep versus time in bed</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-fast-should-my-heart-settle-after-exercise.html"><span>How fast your heart settles</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-15">September 15, 2026</time><div><a href="/notes/what-is-a-bedtime-window.html"><span>Your bedtime window</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-training-strain.html"><span>Training strain and load</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-stress-mean-on-a-watch.html"><span>Stress as a signal</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-14">September 14, 2026</time><div><a href="/notes/what-is-sleeping-heart-rate.html"><span>Your sleeping heart rate</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-my-body-clock.html"><span>Your body clock</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-recovery-actually-measure.html"><span>What recovery actually measures</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-12">September 12, 2026</time><div><a href="/notes/does-sleep-regularity-matter-more-than-duration.html"><span>Why sleep timing may matter more than hours</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-a-sleep-score-mean.html"><span>What a sleep score actually means</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-sleep-debt.html"><span>Sleep debt and the reserve</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-11">September 11, 2026</time><div><a href="/notes/why-is-my-resting-heart-rate-up.html"><span>Why resting heart rate rises</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-hrv.html"><span>What heart rate variability actually is</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-a-readiness-score-mean.html"><span>What a readiness score actually means</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-10">September 10, 2026</time><div><a href="/notes/how-much-sleep-you-actually-need.html"><span>How much sleep you actually need</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-09">September 9, 2026</time><div><a href="/notes/watch-sleep-stages-are-an-estimate.html"><span>Your watch&#x27;s sleep stages are an estimate</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<a class="read" href="/notes/feed.xml">RSS<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </details>
         <p id="no-results" role="status" hidden>No matches. Try a shorter word.</p>
       </section>
@@ -238,14 +258,14 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="/"><img alt="" src="../assets/icon-180.png" width="43" height="43">Aera</a>
-      <div><h3>The app</h3><a href="/#body">Inside Aera</a><a href="/flyover.html">Flyover</a><a href="/film/">Aera in a minute</a><a href="/plan/">Plan a route</a><a id="new" href="/whats-new.html">What’s new</a></div>
+      <div><h3>The app</h3><a href="/#body">Inside Aera</a><a href="/flyover.html">Flyover</a><a href="/film/">Aera in a minute</a><a href="/plan/">Routes</a><a id="new" href="/whats-new.html">What’s new</a></div>
       <div><h3>More</h3><a href="/learn/">Learn</a><a href="/guides/">Guides</a><a href="/press/">Press</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
       <div><h3>Help</h3><a href="/support.html">Help</a><a href="/requests.html">Feature requests</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
-      <div><h3>Language</h3><details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/learn/hu/">Magyar</a><a lang="de" hreflang="de" href="/learn/de/">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/">Français</a><a lang="it" hreflang="it" href="/learn/it/">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/">繁體中文</a></div></details></div>
+      <div><h3>Language</h3><details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/learn/hu/">Magyar</a><a lang="de" hreflang="de" href="/learn/de/">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/">Français</a><a lang="it" hreflang="it" href="/learn/it/">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/">繁體中文</a></div></details></div>
     </div>
     <div class="base">
       <p>© 2026 Aera. Apple Health and Apple Watch are trademarks of Apple Inc.</p>
-      <div class="themes" role="group" aria-label="Appearance"><button data-look="auto" type="button">Auto</button><button data-look="dawn" type="button">Dawn</button><button data-look="light" type="button">Light</button><button data-look="dark" type="button">Dark</button></div>
+      <div class="themes" role="group" aria-label="Appearance"><button data-look="light" type="button">Light</button><button data-look="dark" type="button">Dark</button></div>
     </div>
   </div>
 </footer>
@@ -254,9 +274,9 @@
   <div class="install-top"><img src="../assets/icon-180.png" width="79" height="79" alt=""></div>
   <h2 id="install-title">Get Aera on iPhone</h2>
   <p id="scan-help">Scan with your iPhone camera to open Aera in the App Store.</p>
-  <img class="qr" src="../assets/qr-en.svg" width="222" height="222" alt="Download on the App Store">
+  <img class="qr" src="../assets/qr-en.svg" loading="lazy" width="222" height="222" alt="Download on the App Store">
   <a class="get" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-hero-en&amp;mt=8">Open the App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-  <p class="fine">Free to start. No account.</p>
+  <p class="fine"><a href="/#free">Free to start. No account.</a></p>
 </dialog>
 </body>
 </html>

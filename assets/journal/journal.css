@@ -7,7 +7,6 @@
 .panorama { z-index: -3 }
 .panorama img { object-fit: cover; object-position: 64% 59% }
 .vista::before { content: ''; z-index: -2; background: radial-gradient(ellipse 52% 64% at 15% 47%,#eff8fe 0%,#e0f1fc90 53%,transparent 100%) }
-:root[data-theme=dawn] .vista::before { background: radial-gradient(ellipse 55% 56% at 20% 47%,#fff5def7,#fff5de7a 50%,transparent) }
 :root[data-theme=dark] .vista::before { background: radial-gradient(ellipse 45% 65% at 22% 55%,#072730cc,transparent) }
 :root .journal .vista .swifts { width: clamp(75px,8.5vw,142px); left: 53%; top: 29%; opacity: .8 }
 .vista-copy { z-index: 1 }
@@ -77,7 +76,6 @@ html:not(.enhanced) .journal :is(.needs-js,.sky,.themes,.menu-key) { display:non
   .panorama { top: auto; height: clamp(325px,80vw,560px); mask-image: linear-gradient(transparent,black 43%) }
   .panorama img { object-position: 74% bottom }
   :root[data-theme=light] .vista { background: linear-gradient(#b1d5f6,#dcf0ff 47%,#ecf9ef) }
-  :root[data-theme=dawn] .vista { background: linear-gradient(#faf1de,#fcf0dc 50%,#fff4e0) }
   :root[data-theme=dark] .vista { background: linear-gradient(#062431,#052333 80%) }
   :root .journal .vista::before { background: linear-gradient(var(--sky) 0%,transparent 44%); opacity: .45 }
   .vista h1 { font-size: clamp(41px,10.9vw,67px); margin: auto; max-width: 11em; text-wrap: balance }

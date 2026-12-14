@@ -45,7 +45,7 @@
 <script>
   try {
     const look = localStorage.getItem('aera-look');
-    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+    if (look === 'light' || look === 'dark') document.documentElement.dataset.look = look;
   } catch {}
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
@@ -59,10 +59,10 @@
 <header class="mast">
   <div class="wrap bar">
     <a class="brand" href="/hu.html"><img alt="" src="../../assets/icon-180.png" width="43" height="43">Aera</a>
-    <nav id="menu" aria-label="Főmenü"><a href="/hu.html#body">Az appban</a><a href="/learn/hu/" aria-current="page">Tudástár</a><a href="/ujdonsagok.html">Újdonságok</a><a href="/otletek.html">Ötletek</a><a href="/sugo.html">Súgó</a><div class="sky" role="group" aria-label="Megjelenés"><button type="button" aria-label="Hajnal" title="Hajnal" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Nappal" title="Nappal" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Éjjel" title="Éjjel" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <nav id="menu" aria-label="Főmenü"><a href="/hu.html#body">Az appban</a><a href="/plan/hu/">Útvonalak</a><a href="/learn/hu/" aria-current="page">Tudástár</a><a href="/ujdonsagok.html">Újdonságok</a><a href="/otletek.html">Ötletek</a><a href="/sugo.html">Súgó</a><div class="sky" role="group" aria-label="Megjelenés"><button type="button" aria-label="Világos" title="Világos" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Sötét" title="Sötét" data-look="dark"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11.1 11.1Z"/></svg></button></div></nav>
     <div class="actions">
-      <details class="language"><summary aria-label="Nyelv · HU"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>HU</span></summary><div><a lang="en" hreflang="en" href="/learn/blood-pressure-two-numbers.html">English</a><a lang="de" hreflang="de" href="/learn/de/blood-pressure-two-numbers.html">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/blood-pressure-two-numbers.html">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/blood-pressure-two-numbers.html">Français</a><a lang="it" hreflang="it" href="/learn/it/blood-pressure-two-numbers.html">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/blood-pressure-two-numbers.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/blood-pressure-two-numbers.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/blood-pressure-two-numbers.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/blood-pressure-two-numbers.html">繁體中文</a></div></details>
-      <a class="get" href="/get/nav/hu/">Letöltés <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <details class="language"><summary aria-label="Nyelv · HU"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>HU</span></summary><div><a lang="en" hreflang="en" href="/learn/blood-pressure-two-numbers.html">English</a><a lang="de" hreflang="de" href="/learn/de/blood-pressure-two-numbers.html">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/blood-pressure-two-numbers.html">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/blood-pressure-two-numbers.html">Français</a><a lang="it" hreflang="it" href="/learn/it/blood-pressure-two-numbers.html">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/blood-pressure-two-numbers.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/blood-pressure-two-numbers.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/blood-pressure-two-numbers.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/blood-pressure-two-numbers.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/hu/">Letöltés <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
       <button class="menu-key" type="button" aria-expanded="false" aria-label="Menü" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -88,14 +88,14 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="/hu.html"><img alt="" src="../../assets/icon-180.png" width="43" height="43">Aera</a>
-      <div><h3>Az app</h3><a href="/hu.html#body">Az appban</a><a href="/flyover-hu.html">Flyover</a><a href="/film/hu/">Az Aera egy percben</a><a href="/plan/hu/">Útvonaltervezés</a><a id="new" href="/ujdonsagok.html">Újdonságok</a></div>
+      <div><h3>Az app</h3><a href="/hu.html#body">Az appban</a><a href="/flyover-hu.html">Flyover</a><a href="/film/hu/">Az Aera egy percben</a><a href="/plan/hu/">Útvonalak</a><a id="new" href="/ujdonsagok.html">Újdonságok</a></div>
       <div><h3>Továbbiak</h3><a href="/learn/hu/">Tudástár</a><a href="/guides/hu/">Útmutatók</a><a href="/press/hu/">Sajtó</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
       <div><h3>Súgó</h3><a href="/sugo.html">Súgó</a><a href="/otletek.html">Ötletek</a><a href="/adatvedelem.html">Adatvédelem</a><a href="/felhasznalasi-feltetelek.html">Feltételek</a></div>
-      <div><h3>Nyelv</h3><details class="language"><summary aria-label="Nyelv · HU"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>HU</span></summary><div><a lang="en" hreflang="en" href="/learn/blood-pressure-two-numbers.html">English</a><a lang="de" hreflang="de" href="/learn/de/blood-pressure-two-numbers.html">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/blood-pressure-two-numbers.html">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/blood-pressure-two-numbers.html">Français</a><a lang="it" hreflang="it" href="/learn/it/blood-pressure-two-numbers.html">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/blood-pressure-two-numbers.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/blood-pressure-two-numbers.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/blood-pressure-two-numbers.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/blood-pressure-two-numbers.html">繁體中文</a></div></details></div>
+      <div><h3>Nyelv</h3><details class="language"><summary aria-label="Nyelv · HU"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>HU</span></summary><div><a lang="en" hreflang="en" href="/learn/blood-pressure-two-numbers.html">English</a><a lang="de" hreflang="de" href="/learn/de/blood-pressure-two-numbers.html">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/blood-pressure-two-numbers.html">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/blood-pressure-two-numbers.html">Français</a><a lang="it" hreflang="it" href="/learn/it/blood-pressure-two-numbers.html">Italiano</a><a lang="ja" hreflang="ja" href="/learn/ja/blood-pressure-two-numbers.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/blood-pressure-two-numbers.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/blood-pressure-two-numbers.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/blood-pressure-two-numbers.html">繁體中文</a></div></details></div>
     </div>
     <div class="base">
       <p>© 2026 Aera. Az Apple Health és az Apple Watch az Apple Inc. védjegye.</p>
-      <div class="themes" role="group" aria-label="Megjelenés"><button data-look="auto" type="button">Automatikus</button><button data-look="dawn" type="button">Hajnal</button><button data-look="light" type="button">Nappal</button><button data-look="dark" type="button">Éjjel</button></div>
+      <div class="themes" role="group" aria-label="Megjelenés"><button data-look="light" type="button">Világos</button><button data-look="dark" type="button">Sötét</button></div>
     </div>
   </div>
 </footer>
@@ -104,9 +104,9 @@
   <div class="install-top"><img src="../../assets/icon-180.png" width="79" height="79" alt=""></div>
   <h2 id="install-title">Aera iPhone-ra</h2>
   <p id="scan-help">Olvasd be a kódot az iPhone kamerájával, és megnyílik az Aera az App Store-ban.</p>
-  <img class="qr" src="../../assets/qr-hu.svg" width="222" height="222" alt="Letölthető az App Store-ból">
+  <img class="qr" src="../../assets/qr-hu.svg" loading="lazy" width="222" height="222" alt="Letölthető az App Store-ból">
   <a class="get" href="https://apps.apple.com/hu/app/id6762456252?pt=128795793&amp;ct=site-hero-hu&amp;mt=8">Megnyitás az App Store-ban<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-  <p class="fine">Ingyen elkezdheted. Fiók nélkül.</p>
+  <p class="fine"><a href="/hu.html#free">Ingyen elkezdheted. Fiók nélkül.</a></p>
 </dialog>
 <template id="share-link">
   <span class="share-link">

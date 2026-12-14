@@ -130,7 +130,7 @@ def summary():
             ('Sleep need and sleep debt','/learn/how-sleep-need-and-debt-work.html'),
             ('How Aera works out Recovery','/learn/how-aera-works-out-your-recovery-score.html'),
             ('Movement and personal bests','/#motion'), ('3D Flyover and video sharing','/flyover.html'),
-            ('Plan a route','/plan/'), ('What goes into a body age estimate','/learn/how-body-age-works.html'),
+            ('Routes in Aera','/plan/'), ('What goes into a body age estimate','/learn/how-body-age-works.html'),
             ('HRV calculator',HRV['en']), ('Running distance calculator',DISTANCE['en']),
             ('Field notes','/learn/#field-notes'), ('Field notes RSS','/notes/feed.xml')):
         lines.append('- '+link(label,path))
@@ -191,7 +191,8 @@ def full_text(pages, lang):
             out.append('- '+link(item['name'],item['url']))
         out.append('')
     out.extend(['## '+link(pick(TEXT['notes'],lang),urls['learn']+'#field-notes'),''])
-    for url,title,day in re.findall(r'<a href="(/notes/[^"]+)"><span>(.*?)</span><time datetime="([^"]+)">',pages[urls['learn']]):
+    for url,title in re.findall(r'<a href="(/notes/[^"]+)"><span>(.*?)</span>',pages[urls['learn']]):
+        day = metadata(url)['datePublished'][:10]
         out.append('- '+link(unescape(title),url)+' · '+day)
     return '\n'.join(out)+'\n'
 

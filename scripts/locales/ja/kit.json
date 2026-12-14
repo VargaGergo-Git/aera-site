@@ -107,6 +107,9 @@
   "Where will you run next?": "次はどこを走りますか？",
   "Plan a loop, take it with you on your iPhone or Apple Watch, then see how the run unfolded.": "周回コースを計画して、iPhoneやApple Watchと一緒に出発。走り終えたら、ランを振り返ってみましょう。",
   "Get Aera": "入手",
+  "Routes in Aera": "Aeraのルート",
+  "On iPhone, Aera estimates your time from your recent runs and hikes.": "iPhoneでは、最近のランニングやハイキングの記録からAeraが所要時間を予測します。",
+  "Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.": "Aeraでツェルマット、ニューヨーク、ブダペストの3つのルートをたどり、上り坂や路面、見どころを確認できます。",
   "Plan a route": "ルートを計画",
   "Route planner: plan a run, walk, hike or ride on real paths, free": "無料のルートプランナー | 実際の道に沿ってラン、ウォーキング、ハイキング、サイクリングを計画",
   "Plan a route on the map that keeps to real roads and trails. Send it to your iPhone with a QR code, or download it as a GPX file. Free, no sign-up.": "地図上で実際の道路や山道に沿ってルートを作成。QRコードでiPhoneに送るか、GPXファイルでダウンロードできます。無料で登録も不要です。",
@@ -138,7 +141,7 @@
   "Open it on your iPhone": "iPhoneで開く",
   "Point your iPhone camera at the code to open this route.": "iPhoneのカメラをコードに向けると、このルートを開けます。",
   "QR code for your route": "ルートのQRコード",
-  "Your points travel in the link, after the #. Browsers don’t send that part when they open it.": "各地点の情報はリンクの「#」の後ろに入ります。リンクを開いたとき、ブラウザはこの部分をサーバーに送りません。",
+  "Anyone with the link can see your route. Aera doesn’t upload it.": "リンクを知っている人は誰でもルートを見られます。Aeraがルートをアップロードすることはありません。",
   "No Aera yet?": "Aeraをまだお持ちでない方へ",
   "Get it on the App Store": "App Storeで入手",
   "The planner needs JavaScript to draw the map.": "ルートプランナーで地図を表示するにはJavaScriptが必要です。",
@@ -176,5 +179,6 @@
   "This page has moved or the link is incomplete.": "ページが移動したか、リンクの一部が欠けています。",
   "Go to Aera": "Aeraのトップへ",
   "Get help": "ヘルプを見る",
-  "Other places to look": "こちらもご覧ください"
+  "Other places to look": "こちらもご覧ください",
+  "This route’s original map is unavailable. Ask the sender for the GPX file.": "このルートの元の地図は利用できません。送信者にGPXファイルを依頼してください。"
 }

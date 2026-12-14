@@ -1,0 +1,6 @@
+name = "aera-planner-tiles"
+main = "planner-tiles.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "aerahealth.app/plan/tiles/*", zone_name = "aerahealth.app" }]

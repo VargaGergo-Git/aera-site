@@ -42,7 +42,7 @@
 <script>
   try {
     const look = localStorage.getItem('aera-look');
-    if (look === 'light' || look === 'dawn' || look === 'dark') document.documentElement.dataset.look = look;
+    if (look === 'light' || look === 'dark') document.documentElement.dataset.look = look;
   } catch {}
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
@@ -57,10 +57,10 @@
 <header class="mast">
   <div class="wrap bar">
     <a class="brand" href="/it.html"><img alt="" src="../../assets/icon-180.png" width="43" height="43">Aera</a>
-    <nav id="menu" aria-label="Navigazione principale"><a href="/it.html#body">Dentro Aera</a><a href="/learn/it/" aria-current="page">Impara</a><a href="/whats-new-it.html">Novità</a><a href="/requests-it.html">Proponi una funzione</a><a href="/support-it.html">Aiuto</a><div class="sky" role="group" aria-label="Aspetto"><button type="button" aria-label="Alba" title="Alba" data-look="dawn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 17h20M6 21h12M6.5 17a5.5 5.5 0 0 1 11 0M2 12.5l1.9.9M5 7.6l1.5 1.8M12 5V2m6.8 5.6-1.6 1.8M22 12.5l-1.9.9"/></svg></button><button type="button" aria-label="Giorno" title="Giorno" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Notte" title="Notte" data-look="dark"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.6 14.93A9.1 9.1 0 0 1 9.07 3.4a9.08 9.08 0 1 0 11.53 11.53Z"/></svg></button></div></nav>
+    <nav id="menu" aria-label="Navigazione principale"><a href="/it.html#body">Dentro Aera</a><a href="/plan/it/">Percorsi</a><a href="/learn/it/" aria-current="page">Impara</a><a href="/whats-new-it.html">Novità</a><a href="/requests-it.html">Proponi una funzione</a><a href="/support-it.html">Aiuto</a><div class="sky" role="group" aria-label="Aspetto"><button type="button" aria-label="Chiaro" title="Chiaro" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Scuro" title="Scuro" data-look="dark"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11.1 11.1Z"/></svg></button></div></nav>
     <div class="actions">
-      <details class="language"><summary aria-label="Lingua · IT"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>IT</span></summary><div><a lang="en" hreflang="en" href="/learn/">English</a><a lang="hu" hreflang="hu" href="/learn/hu/">Magyar</a><a lang="de" hreflang="de" href="/learn/de/">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/">Français</a><a lang="ja" hreflang="ja" href="/learn/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/">繁體中文</a></div></details>
-      <a class="get" href="/get/nav/it/">Scarica <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></a>
+      <details class="language"><summary aria-label="Lingua · IT"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>IT</span></summary><div><a lang="en" hreflang="en" href="/learn/">English</a><a lang="hu" hreflang="hu" href="/learn/hu/">Magyar</a><a lang="de" hreflang="de" href="/learn/de/">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/">Français</a><a lang="ja" hreflang="ja" href="/learn/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/it/">Scarica <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
       <button class="menu-key" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -69,7 +69,6 @@
   <div class="vista">
     <picture class="panorama" aria-hidden="true">
       <source data-night media="(prefers-color-scheme: dark)" srcset="../../assets/home/night.webp">
-      <source data-morning media="not all" srcset="../../assets/home/morning.webp">
       <img src="../../assets/journal/sketchbook.webp" width="1774" height="887" fetchpriority="high" alt="">
     </picture>
     <svg class="swifts" viewBox="0 0 148 76" aria-hidden="true">
@@ -165,66 +164,87 @@
 </div></div></section>
         <details id="field-notes">
           <summary><span>Appunti sul campo <small>59</small></span></summary>
-          <div><a href="/notes/how-long-will-this-climb-take-me-it.html"><span>Tempo alla cima</span><time datetime="2026-10-01">2026-10-01</time></a>
-<a href="/notes/what-are-running-segments-it.html"><span>I tuoi segmenti</span><time datetime="2026-10-01">2026-10-01</time></a>
-<a href="/notes/what-is-a-repeated-running-route-it.html"><span>I tuoi percorsi</span><time datetime="2026-10-01">2026-10-01</time></a>
-<a href="/notes/how-long-will-this-route-take-me-it.html"><span>Pianificare un percorso</span><time datetime="2026-09-30">2026-09-30</time></a>
-<a href="/notes/when-should-i-start-a-training-plan-it.html"><span>Perché un piano, perché adesso</span><time datetime="2026-09-30">2026-09-30</time></a>
-<a href="/notes/should-i-sometimes-push-harder-on-an-easy-day-it.html"><span>La sfida facoltativa</span><time datetime="2026-09-30">2026-09-30</time></a>
-<a href="/notes/should-i-make-up-a-missed-workout-it.html"><span>Il tuo piano di allenamento</span><time datetime="2026-09-29">2026-09-29</time></a>
-<a href="/notes/what-can-a-consumer-watch-not-measure-it.html"><span>Cosa può dirti e cosa no</span><time datetime="2026-09-29">2026-09-29</time></a>
-<a href="/notes/why-should-a-watch-compare-me-to-myself-it.html"><span>Come Aera ti conosce</span><time datetime="2026-09-29">2026-09-29</time></a>
-<a href="/notes/why-does-biological-age-move-slowly-it.html"><span>Perché il tuo numero si muove lentamente</span><time datetime="2026-09-28">2026-09-28</time></a>
-<a href="/notes/what-is-biological-age-it.html"><span>Come si stima la tua età</span><time datetime="2026-09-28">2026-09-28</time></a>
-<a href="/notes/how-should-i-read-heart-rate-recovery-it.html"><span>Come leggere il recupero cardiaco</span><time datetime="2026-09-28">2026-09-28</time></a>
-<a href="/notes/what-does-a-training-streak-mean-it.html"><span>Esserci</span><time datetime="2026-09-27">2026-09-27</time></a>
-<a href="/notes/why-does-heat-raise-my-heart-rate-it.html"><span>Condizioni</span><time datetime="2026-09-27">2026-09-27</time></a>
-<a href="/notes/how-will-training-affect-tomorrows-recovery-it.html"><span>Come ti sentirai domani</span><time datetime="2026-09-27">2026-09-27</time></a>
-<a href="/notes/does-exercise-help-you-sleep-deeper-it.html"><span>Sonno più profondo stanotte</span><time datetime="2026-09-26">2026-09-26</time></a>
-<a href="/notes/what-are-record-distances-it.html"><span>Le distanze dei record</span><time datetime="2026-09-26">2026-09-26</time></a>
-<a href="/notes/what-is-a-recent-best-vs-a-record-it.html"><span>Il tuo record, e il tuo miglior tempo recente</span><time datetime="2026-09-26">2026-09-26</time></a>
-<a href="/notes/what-is-running-form-it.html"><span>Tecnica di corsa</span><time datetime="2026-09-25">2026-09-25</time></a>
-<a href="/notes/what-is-grade-adjusted-pace-it.html"><span>Passo equivalente</span><time datetime="2026-09-25">2026-09-25</time></a>
-<a href="/notes/what-are-splits-it.html"><span>Parziali e andatura</span><time datetime="2026-09-25">2026-09-25</time></a>
-<a href="/notes/what-is-work-and-rest-it.html"><span>Sforzi e pause</span><time datetime="2026-09-24">2026-09-24</time></a>
-<a href="/notes/what-are-intervals-it.html"><span>Le tue ripetute</span><time datetime="2026-09-24">2026-09-24</time></a>
-<a href="/notes/what-is-pacing-it.html"><span>Andatura</span><time datetime="2026-09-24">2026-09-24</time></a>
-<a href="/notes/what-is-durability-it.html"><span>Resistenza alla fatica</span><time datetime="2026-09-23">2026-09-23</time></a>
-<a href="/notes/what-is-movement-rhythm-it.html"><span>Il tuo ritmo di movimento</span><time datetime="2026-09-23">2026-09-23</time></a>
-<a href="/notes/what-is-effort-mix-it.html"><span>Il tuo mix di intensità</span><time datetime="2026-09-23">2026-09-23</time></a>
-<a href="/notes/what-does-walking-pace-say-about-fitness-it.html"><span>Il tuo passo a piedi</span><time datetime="2026-09-22">2026-09-22</time></a>
-<a href="/notes/what-is-workout-effort-it.html"><span>Che differenza c’è tra intensità percepita e carico di allenamento?</span><time datetime="2026-09-22">2026-09-22</time></a>
-<a href="/notes/what-is-cardio-load-it.html"><span>Che cosa misura il carico cardio?</span><time datetime="2026-09-22">2026-09-22</time></a>
-<a href="/notes/what-does-wrist-skin-temperature-mean-it.html"><span>Temperatura cutanea del polso</span><time datetime="2026-09-21">2026-09-21</time></a>
-<a href="/notes/what-does-blood-oxygen-on-a-watch-mean-it.html"><span>Ossigenazione</span><time datetime="2026-09-21">2026-09-21</time></a>
-<a href="/notes/how-much-daily-movement-matters-it.html"><span>Movimento quotidiano</span><time datetime="2026-09-21">2026-09-21</time></a>
-<a href="/notes/what-is-overnight-breathing-rate-it.html"><span>La tua frequenza respiratoria di notte</span><time datetime="2026-09-20">2026-09-20</time></a>
-<a href="/notes/what-is-zone-2-training-it.html"><span>Costruire la base aerobica</span><time datetime="2026-09-20">2026-09-20</time></a>
-<a href="/notes/what-are-heart-rate-zones-it.html"><span>A cosa servono le zone di frequenza cardiaca?</span><time datetime="2026-09-20">2026-09-20</time></a>
-<a href="/notes/why-does-the-week-matter-for-stress-it.html"><span>Perché la settimana conta</span><time datetime="2026-09-19">2026-09-19</time></a>
-<a href="/notes/what-does-all-day-heart-rate-tell-me-it.html"><span>La frequenza cardiaca, tutto il giorno</span><time datetime="2026-09-19">2026-09-19</time></a>
-<a href="/notes/what-moved-my-recovery-it.html"><span>Cosa si è mosso insieme al recupero</span><time datetime="2026-09-19">2026-09-19</time></a>
-<a href="/notes/what-does-a-hard-day-cost-me-it.html"><span>Quanto ti costa di solito una giornata dura</span><time datetime="2026-09-18">2026-09-18</time></a>
-<a href="/notes/what-is-sleep-architecture-it.html"><span>Non solo ore</span><time datetime="2026-09-18">2026-09-18</time></a>
-<a href="/notes/how-do-i-balance-push-and-rest-it.html"><span>Equilibrio tra spinta e riposo</span><time datetime="2026-09-18">2026-09-18</time></a>
-<a href="/notes/what-is-vo2max-on-a-watch-it.html"><span>VO₂max</span><time datetime="2026-09-17">2026-09-17</time></a>
-<a href="/notes/how-much-time-asleep-vs-time-in-bed-it.html"><span>Tempo di sonno</span><time datetime="2026-09-17">2026-09-17</time></a>
-<a href="/notes/how-fast-should-my-heart-settle-after-exercise-it.html"><span>Quanto in fretta si calma il cuore</span><time datetime="2026-09-17">2026-09-17</time></a>
-<a href="/notes/what-is-training-strain-it.html"><span>Sforzo e carico di allenamento</span><time datetime="2026-09-15">2026-09-15</time></a>
-<a href="/notes/what-does-stress-mean-on-a-watch-it.html"><span>Lo stress come segnale</span><time datetime="2026-09-15">2026-09-15</time></a>
-<a href="/notes/what-is-a-bedtime-window-it.html"><span>La finestra del sonno</span><time datetime="2026-09-15">2026-09-15</time></a>
-<a href="/notes/what-is-my-body-clock-it.html"><span>Orologio biologico</span><time datetime="2026-09-14">2026-09-14</time></a>
-<a href="/notes/what-is-sleeping-heart-rate-it.html"><span>Il tuo battito nel sonno</span><time datetime="2026-09-14">2026-09-14</time></a>
-<a href="/notes/what-does-recovery-actually-measure-it.html"><span>Cosa misura il recupero</span><time datetime="2026-09-14">2026-09-14</time></a>
-<a href="/notes/does-sleep-regularity-matter-more-than-duration-it.html"><span>Regolarità del sonno</span><time datetime="2026-09-12">2026-09-12</time></a>
-<a href="/notes/what-is-sleep-debt-it.html"><span>Debito di sonno e riserva</span><time datetime="2026-09-12">2026-09-12</time></a>
-<a href="/notes/what-does-a-sleep-score-mean-it.html"><span>Che cosa indica il punteggio del sonno?</span><time datetime="2026-09-12">2026-09-12</time></a>
-<a href="/notes/what-does-a-readiness-score-mean-it.html"><span>Prontezza allenamento</span><time datetime="2026-09-11">2026-09-11</time></a>
-<a href="/notes/why-is-my-resting-heart-rate-up-it.html"><span>Perché aumenta la frequenza cardiaca a riposo?</span><time datetime="2026-09-11">2026-09-11</time></a>
-<a href="/notes/what-is-hrv-it.html"><span>Che cos’è la variabilità della frequenza cardiaca?</span><time datetime="2026-09-11">2026-09-11</time></a>
-<a href="/notes/how-much-sleep-you-actually-need-it.html"><span>Di quanto sonno hai davvero bisogno</span><time datetime="2026-09-10">2026-09-10</time></a>
-<a href="/notes/watch-sleep-stages-are-an-estimate-it.html"><span>Sonno profondo, REM e leggero</span><time datetime="2026-09-09">2026-09-09</time></a>
-</div>
+          <div><time datetime="2026-10-01">1 ottobre 2026</time><div><a href="/notes/how-long-will-this-climb-take-me-it.html"><span>Tempo alla cima</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-are-running-segments-it.html"><span>I tuoi segmenti</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-a-repeated-running-route-it.html"><span>I tuoi percorsi</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-30">30 settembre 2026</time><div><a href="/notes/how-long-will-this-route-take-me-it.html"><span>Pianificare un percorso</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/when-should-i-start-a-training-plan-it.html"><span>Perché un piano, perché adesso</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/should-i-sometimes-push-harder-on-an-easy-day-it.html"><span>La sfida facoltativa</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-29">29 settembre 2026</time><div><a href="/notes/should-i-make-up-a-missed-workout-it.html"><span>Il tuo piano di allenamento</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-can-a-consumer-watch-not-measure-it.html"><span>Cosa può dirti e cosa no</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/why-should-a-watch-compare-me-to-myself-it.html"><span>Come Aera ti conosce</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-28">28 settembre 2026</time><div><a href="/notes/why-does-biological-age-move-slowly-it.html"><span>Perché il tuo numero si muove lentamente</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-biological-age-it.html"><span>Come si stima la tua età</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-should-i-read-heart-rate-recovery-it.html"><span>Come leggere il recupero cardiaco</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-27">27 settembre 2026</time><div><a href="/notes/what-does-a-training-streak-mean-it.html"><span>Esserci</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/why-does-heat-raise-my-heart-rate-it.html"><span>Condizioni</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-will-training-affect-tomorrows-recovery-it.html"><span>Come ti sentirai domani</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-26">26 settembre 2026</time><div><a href="/notes/does-exercise-help-you-sleep-deeper-it.html"><span>Sonno più profondo stanotte</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-are-record-distances-it.html"><span>Le distanze dei record</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-a-recent-best-vs-a-record-it.html"><span>Il tuo record, e il tuo miglior tempo recente</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-25">25 settembre 2026</time><div><a href="/notes/what-is-running-form-it.html"><span>Tecnica di corsa</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-grade-adjusted-pace-it.html"><span>Passo equivalente</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-are-splits-it.html"><span>Parziali e andatura</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-24">24 settembre 2026</time><div><a href="/notes/what-is-work-and-rest-it.html"><span>Sforzi e pause</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-are-intervals-it.html"><span>Le tue ripetute</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-pacing-it.html"><span>Andatura</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-23">23 settembre 2026</time><div><a href="/notes/what-is-durability-it.html"><span>Resistenza alla fatica</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-movement-rhythm-it.html"><span>Il tuo ritmo di movimento</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-effort-mix-it.html"><span>Il tuo mix di intensità</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-22">22 settembre 2026</time><div><a href="/notes/what-does-walking-pace-say-about-fitness-it.html"><span>Il tuo passo a piedi</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-workout-effort-it.html"><span>Che differenza c’è tra intensità percepita e carico di allenamento?</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-cardio-load-it.html"><span>Che cosa misura il carico cardio?</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-21">21 settembre 2026</time><div><a href="/notes/what-does-wrist-skin-temperature-mean-it.html"><span>Temperatura cutanea del polso</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-blood-oxygen-on-a-watch-mean-it.html"><span>Ossigenazione</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-much-daily-movement-matters-it.html"><span>Movimento quotidiano</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-20">20 settembre 2026</time><div><a href="/notes/what-is-overnight-breathing-rate-it.html"><span>La tua frequenza respiratoria di notte</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-zone-2-training-it.html"><span>Costruire la base aerobica</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-are-heart-rate-zones-it.html"><span>A cosa servono le zone di frequenza cardiaca?</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-19">19 settembre 2026</time><div><a href="/notes/why-does-the-week-matter-for-stress-it.html"><span>Perché la settimana conta</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-all-day-heart-rate-tell-me-it.html"><span>La frequenza cardiaca, tutto il giorno</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-moved-my-recovery-it.html"><span>Cosa si è mosso insieme al recupero</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-18">18 settembre 2026</time><div><a href="/notes/what-does-a-hard-day-cost-me-it.html"><span>Quanto ti costa di solito una giornata dura</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-sleep-architecture-it.html"><span>Non solo ore</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-do-i-balance-push-and-rest-it.html"><span>Equilibrio tra spinta e riposo</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-17">17 settembre 2026</time><div><a href="/notes/what-is-vo2max-on-a-watch-it.html"><span>VO₂max</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-much-time-asleep-vs-time-in-bed-it.html"><span>Tempo di sonno</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/how-fast-should-my-heart-settle-after-exercise-it.html"><span>Quanto in fretta si calma il cuore</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-15">15 settembre 2026</time><div><a href="/notes/what-is-training-strain-it.html"><span>Sforzo e carico di allenamento</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-stress-mean-on-a-watch-it.html"><span>Lo stress come segnale</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-a-bedtime-window-it.html"><span>La finestra del sonno</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-14">14 settembre 2026</time><div><a href="/notes/what-is-my-body-clock-it.html"><span>Orologio biologico</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-sleeping-heart-rate-it.html"><span>Il tuo battito nel sonno</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-recovery-actually-measure-it.html"><span>Cosa misura il recupero</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-12">12 settembre 2026</time><div><a href="/notes/does-sleep-regularity-matter-more-than-duration-it.html"><span>Regolarità del sonno</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-sleep-debt-it.html"><span>Debito di sonno e riserva</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-does-a-sleep-score-mean-it.html"><span>Che cosa indica il punteggio del sonno?</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-11">11 settembre 2026</time><div><a href="/notes/what-does-a-readiness-score-mean-it.html"><span>Prontezza allenamento</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/why-is-my-resting-heart-rate-up-it.html"><span>Perché aumenta la frequenza cardiaca a riposo?</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="/notes/what-is-hrv-it.html"><span>Che cos’è la variabilità della frequenza cardiaca?</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-10">10 settembre 2026</time><div><a href="/notes/how-much-sleep-you-actually-need-it.html"><span>Di quanto sonno hai davvero bisogno</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<div><time datetime="2026-09-09">9 settembre 2026</time><div><a href="/notes/watch-sleep-stages-are-an-estimate-it.html"><span>Sonno profondo, REM e leggero</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+
         </details>
         <p id="no-results" role="status" hidden>Nessun risultato. Prova con una parola più corta.</p>
       </section>
@@ -238,14 +258,14 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="/it.html"><img alt="" src="../../assets/icon-180.png" width="43" height="43">Aera</a>
-      <div><h3>L’app</h3><a href="/it.html#body">Dentro Aera</a><a href="/flyover-it.html">Flyover</a><a href="/film/it/">Aera in un minuto</a><a href="/plan/it/">Pianifica un percorso</a><a id="new" href="/whats-new-it.html">Novità</a></div>
+      <div><h3>L’app</h3><a href="/it.html#body">Dentro Aera</a><a href="/flyover-it.html">Flyover</a><a href="/film/it/">Aera in un minuto</a><a href="/plan/it/">Percorsi</a><a id="new" href="/whats-new-it.html">Novità</a></div>
       <div><h3>Altro</h3><a href="/learn/it/">Impara</a><a href="/guides/it/">Guide</a><a href="/press/it/">Stampa</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
       <div><h3>Aiuto</h3><a href="/support-it.html">Aiuto</a><a href="/requests-it.html">Proponi una funzione</a><a href="/privacy-it.html">Privacy</a><a href="/terms-it.html">Termini d’uso</a></div>
-      <div><h3>Lingua</h3><details class="language"><summary aria-label="Lingua · IT"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span>IT</span></summary><div><a lang="en" hreflang="en" href="/learn/">English</a><a lang="hu" hreflang="hu" href="/learn/hu/">Magyar</a><a lang="de" hreflang="de" href="/learn/de/">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/">Français</a><a lang="ja" hreflang="ja" href="/learn/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/">繁體中文</a></div></details></div>
+      <div><h3>Lingua</h3><details class="language"><summary aria-label="Lingua · IT"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>IT</span></summary><div><a lang="en" hreflang="en" href="/learn/">English</a><a lang="hu" hreflang="hu" href="/learn/hu/">Magyar</a><a lang="de" hreflang="de" href="/learn/de/">Deutsch</a><a lang="es" hreflang="es" href="/learn/es/">Español</a><a lang="fr" hreflang="fr" href="/learn/fr/">Français</a><a lang="ja" hreflang="ja" href="/learn/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/learn/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/learn/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/learn/zh-hant/">繁體中文</a></div></details></div>
     </div>
     <div class="base">
       <p>© 2026 Aera. Apple Health e Apple Watch sono marchi di Apple Inc.</p>
-      <div class="themes" role="group" aria-label="Aspetto"><button data-look="auto" type="button">Auto</button><button data-look="dawn" type="button">Alba</button><button data-look="light" type="button">Chiaro</button><button data-look="dark" type="button">Scuro</button></div>
+      <div class="themes" role="group" aria-label="Aspetto"><button data-look="light" type="button">Chiaro</button><button data-look="dark" type="button">Scuro</button></div>
     </div>
   </div>
 </footer>
@@ -254,9 +274,9 @@
   <div class="install-top"><img src="../../assets/icon-180.png" width="79" height="79" alt=""></div>
   <h2 id="install-title">Scarica Aera su iPhone</h2>
   <p id="scan-help">Inquadra il codice con la fotocamera dell’iPhone per aprire la pagina di Aera su App Store.</p>
-  <img class="qr" src="../../assets/qr-it.svg" width="222" height="222" alt="Scarica su App Store">
+  <img class="qr" src="../../assets/qr-it.svg" loading="lazy" width="222" height="222" alt="Scarica su App Store">
   <a class="get" href="https://apps.apple.com/it/app/id6762456252?pt=128795793&amp;ct=site-hero-it&amp;mt=8">Apri l’App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-  <p class="fine">Inizia gratis, senza account.</p>
+  <p class="fine"><a href="/it.html#free">Inizia gratis, senza account.</a></p>
 </dialog>
 </body>
 </html>
