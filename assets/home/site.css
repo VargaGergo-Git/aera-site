@@ -846,7 +846,7 @@ html:not(.enhanced) .contribution[hidden] { display:block; margin-top: 20px }
 
 .watch,:is(.pages,.milestones) .expand::after {
   position:absolute; width:44px; height:44px; border-radius:50%;
-  background:#232b2ced url(enlarge.svg) center/20px no-repeat;
+  background:#232b2ced url(enlarge.svg?v=5-27) center/20px no-repeat;
   box-shadow:0 2px 6px #0002,inset 0 0 0 1px #ffffff38
 }
 .watch { top:11%; right:-10px }
