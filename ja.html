@@ -67,9 +67,9 @@
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <script defer src="assets/home/shell.js?v=5-21"></script>
-<script defer src="assets/home/site.js?v=5-21"></script>
+<script defer src="assets/home/site.js?v=5-26"></script>
 <link rel="stylesheet" href="assets/home/shell.css?v=5-21">
-<link rel="stylesheet" href="assets/home/site.css?v=5-21">
+<link rel="stylesheet" href="assets/home/site.css?v=5-26">
 </head>
 <body id="top">
 <a class="skip" href="#body">本文へ移動</a>
@@ -131,7 +131,7 @@
 
 <nav class="chapters" id="body" aria-label="Aeraの機能">
   <div class="wrap" data-motion>
-    <a href="#inside">
+    <a href="#inside" aria-description="同じだけ眠っても、目覚めが違うのはなぜ？">
       <svg class="dream" viewBox="0 0 130 106" aria-hidden="true">
         <defs>
           <linearGradient id="lunar" x2=".35" y2="1"><stop stop-color="#484d8b"/><stop offset="1" stop-color="#aaabea"/></linearGradient>
@@ -147,10 +147,9 @@
           <path fill="#404782" d="M0 93C62 101 94 58 130 87V106H0Z"/>
         </g>
       </svg>
-      <span>朝起きたら<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>同じだけ眠っても、目覚めが違うのはなぜ？</p>
+      <span>睡眠<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a href="#routes">
+    <a href="#routes" aria-description="時間や距離から周回コースを探せます。">
       <svg class="fold" viewBox="0 0 130 106" aria-hidden="true">
         <defs><clipPath id="paper-map"><path d="M9 22 47 9 83 21 121 8V83L83 97 47 85 9 98Z"/></clipPath></defs>
         <g clip-path="url(#paper-map)">
@@ -166,10 +165,9 @@
         <use href="#loop-route" stroke="#fa641d" stroke-width="4"/>
         <circle cx="36" cy="72" r="7" fill="#fb6019" stroke="#fff" stroke-width="3"/>
       </svg>
-      <span>走る前に<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>時間や距離から周回コースを探せます。</p>
+      <span>ルート<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a href="#workout">
+    <a href="#workout" aria-description="上り坂がペースに与えた影響がわかります。">
       <svg class="medals" viewBox="0 0 130 106" aria-hidden="true">
         <defs>
           <linearGradient id="winner" x2=".5" y2="1"><stop stop-color="#ffe39b"/><stop offset="1" stop-color="#ffb632"/></linearGradient>
@@ -179,12 +177,10 @@
         <g transform="translate(105 66) rotate(11) scale(.73)"><use href="#coin" fill="#d89a6d"/><text y="11">3</text></g>
         <g transform="translate(65 43) scale(1.06)"><use href="#coin" fill="url(#winner)"/><text y="11">1</text></g>
       </svg>
-      <span>走った後に<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>上り坂がペースに与えた影響がわかります。</p>
+      <span>ペース<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a class="petal-link" href="#age">
-      <span>長い目で<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>体年齢が変わる理由を確認できます。</p>
+    <a class="petal-link" href="#age" aria-description="体年齢が変わる理由を確認できます。">
+      <span>体の年齢<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
   </div>
 </nav>
@@ -194,12 +190,12 @@
   <div class="wrap pair night-story">
     <div class="story" id="sleep">
       <h2>同じだけ眠っても、朝の回復は違う。</h2>
-      <p>Aeraは「ヘルスケア」アプリの過去の記録から、あなたの普段の値を把握します。月曜は安静時心拍数が高く、HRVは低めでした。</p>
+      <p>どちらの夜も睡眠は7時間46分。月曜は安静時の心拍数が高めでした。</p>
     </div>
     <div class="mornings" id="recovery" data-motion>
       <div class="compare">
         <div class="morning primed">
-          <h3 id="saturday">土曜日</h3>
+          <h3>土曜日</h3>
           <div class="score" role="group" aria-label="回復"><strong>82</strong><b>好調</b></div>
           <svg class="wave" viewBox="0 0 390 68" preserveAspectRatio="none" aria-hidden="true">
             <g id="ridge">
@@ -210,34 +206,44 @@
           </svg>
         </div>
         <div class="morning tired">
-          <h3 id="monday">月曜日</h3>
+          <h3>月曜日</h3>
           <div class="score" role="group" aria-label="回復"><strong>44</strong><b>疲れ気味</b></div>
           <svg class="wave" viewBox="0 0 390 68" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge"/></svg>
         </div>
-        <div class="readings">
-          <div class="duration">
-            <span>両日の睡眠時間 <b>7時間46分</b></span>
-            <span>いつもの回復スコア <b>50–66</b></span>
-          </div>
-          <button type="button" class="hrv" aria-labelledby="hrv-name saturday sat-hrv monday mon-hrv" aria-pressed="true" aria-describedby="hrv-note">
-              <span class="signal"><b id="sat-hrv">69 <span>ms</span></b><i></i></span>
-              <span class="vital" id="hrv-name">HRV</span>
-              <span class="signal"><b id="mon-hrv">52 <span>ms</span></b><i></i></span>
-            </button>
-          <p id="hrv-note">いつもの範囲は58〜71ミリ秒。月曜は下限を6ミリ秒下回りました。</p>
-          <button type="button" class="pulse" aria-labelledby="pulse-name saturday sat-pulse monday mon-pulse" aria-pressed="false" aria-describedby="pulse-note">
-              <span class="signal"><b id="sat-pulse">50 <span>bpm</span></b><i></i></span>
-              <span class="vital" id="pulse-name">安静時</span>
-              <span class="signal"><b id="mon-pulse">57 <span>bpm</span></b><i></i></span>
-            </button>
-          <p id="pulse-note">月曜の安静時心拍数は毎分7拍高くなりました。Aeraは通常、3晩の平均を使います。</p>
-          <button type="button" class="breath" aria-labelledby="breath-name saturday sat-breath monday mon-breath" aria-pressed="false" aria-describedby="breath-note">
-              <span class="signal"><b id="sat-breath">15.0 <span>回/分</span></b><i></i></span>
-              <span class="vital" id="breath-name">呼吸</span>
-              <span class="signal"><b id="mon-breath">15.0 <span>回/分</span></b><i></i></span>
-            </button>
-          <p id="breath-note">両日とも呼吸数は毎分15回で、いつもの範囲内でした。</p>
-        </div>
+      </div>
+      <button type="button" class="detail-open" aria-haspopup="dialog" aria-controls="overnight-detail" hidden>
+        <span class="usual-score">回復 <small>普段 <b>50–66</b></small></span>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <p class="sample-note">サンプルデータを使用しています。</p>
+    </div>
+    <div class="night-notes" id="overnight-detail">
+      <h3>回復</h3>
+      <p>夜間の心拍数とHRVを、ヘルスケアにある過去の自分のデータと比べます。</p>
+      <div class="duration">
+        <span>両日の睡眠時間 <b>7時間46分</b></span>
+        <span>いつもの回復スコア <b>50–66</b></span>
+      </div>
+      <div class="readings">
+        <div class="reading-days"><span id="saturday">土曜日</span><span id="monday">月曜日</span></div>
+        <button type="button" class="hrv" aria-labelledby="hrv-name saturday sat-hrv monday mon-hrv" aria-pressed="true" aria-describedby="hrv-note">
+          <span class="signal"><b id="sat-hrv">69 <span>ms</span></b><i></i></span>
+          <span class="vital" id="hrv-name">HRV</span>
+          <span class="signal"><b id="mon-hrv">52 <span>ms</span></b><i></i></span>
+        </button>
+        <p id="hrv-note">月曜のHRVはいつもの範囲（58〜71ミリ秒）を下回りました。</p>
+        <button type="button" class="pulse" aria-labelledby="pulse-name saturday sat-pulse monday mon-pulse" aria-pressed="false" aria-describedby="pulse-note">
+          <span class="signal"><b id="sat-pulse">50 <span>bpm</span></b><i></i></span>
+          <span class="vital" id="pulse-name">安静時</span>
+          <span class="signal"><b id="mon-pulse">57 <span>bpm</span></b><i></i></span>
+        </button>
+        <p id="pulse-note">月曜の安静時心拍数は毎分7拍高くなりました。</p>
+        <button type="button" class="breath" aria-labelledby="breath-name saturday sat-breath monday mon-breath" aria-pressed="false" aria-describedby="breath-note">
+          <span class="signal"><b id="sat-breath">15.0 <span>回/分</span></b><i></i></span>
+          <span class="vital" id="breath-name">呼吸</span>
+          <span class="signal"><b id="mon-breath">15.0 <span>回/分</span></b><i></i></span>
+        </button>
+        <p id="breath-note">どちらの夜も呼吸数はいつもどおりでした。</p>
       </div>
       <div class="night-looks">
         <button type="button" class="expand" data-screen="sleep-room" aria-haspopup="dialog" aria-controls="viewer" aria-label="「睡眠」の画面を見る">
@@ -255,21 +261,18 @@
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21C10.6 20.1 2 14.7 2 8.8 2 2.9 8.8 1.2 12 6.2 15.2 1.2 22 2.9 22 8.8 22 14.7 13.4 20.1 12 21Z"/><path stroke-width="1.55" d="M15.2 12.7a3.2 3.2 0 1 1-3.2-3.2h1.4M12 8.2l1.5 1.3-1.5 1.4"/></svg><span>回復</span>
         </button>
       </div>
-      <p class="sample-note">サンプルデータを使用しています。</p>
-    </div>
-    <div class="night-notes">
       <div class="daily-reads">
-        <a href="/learn/ja/how-aera-works-out-your-recovery-score.html">
+        <a href="/learn/ja/how-aera-works-out-your-recovery-score.html" aria-description="一晩でどれくらい回復した？">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C10.6 20.1 2 14.7 2 8.8 2 2.9 8.8 1.2 12 6.2 15.2 1.2 22 2.9 22 8.8 22 14.7 13.4 20.1 12 21Z"/><path d="m8 11 3 3 5-6"/></svg>
-          <span><strong>回復</strong>一晩でどれくらい回復した？</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>回復</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
-        <a href="/learn/ja/how-strain-score-works.html">
+        <a href="/learn/ja/how-strain-score-works.html" aria-description="歩数と運動の負荷を、今日の目安と比べられます。">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2c1 6-6 8-6 13a8 8 0 0 0 16 0c0-5-3-7-3-7 0 2-1 3-2 3 0-5-5-9-5-9Z"/><path d="M12 21c-4-1-4-4-1-8 1 4 5 5 1 8Z"/></svg>
-          <span><strong>負荷</strong>歩数と運動の負荷を、今日の目安と比べられます。</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>負荷</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
-        <a href="/learn/ja/how-stress-score-works.html">
+        <a href="/learn/ja/how-stress-score-works.html" aria-description="じっとしていても心拍数が高い時間を確認。ランニングとクールダウンは除きます。">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11c0-7 9-6 17-9 2 15-6 20-14 15M2 22q3-8 13-13"/></svg>
-          <span><strong>ストレス</strong>じっとしていても心拍数が高い時間を確認。ランニングとクールダウンは除きます。</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>ストレス</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
       </div>
       <details class="tonight">
@@ -283,19 +286,18 @@
 <section id="routes" class="routes">
   <div class="wrap pair trail-copy">
     <div class="story">
-      <p class="room">ルートを計画 · ブダペスト</p>
-      <h2>30分で走れるコースは？</h2>
+      <h2>ブダペストで30分ラン。</h2>
+      <div class="loop-why" aria-live="polite">
+        <p data-run="sat" inert>回復スコアはいつもより高め。今日はブダの坂を走ります。</p>
+        <p data-run="mon">回復スコアはいつもより低め。Aeraは高低差の少ないペストの周回コースを提案します。</p>
+      </div>
+      <a class="read" href="/plan/ja/">ほかのルート<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div id="river-loop" data-motion>
       <div class="loop-choice" role="group" aria-label="回復">
         <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat">土曜日 <b>82</b></button>
         <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon">月曜日 <b>44</b></button>
       </div>
-      <div class="loop-why" aria-live="polite">
-        <p data-run="sat" inert>土曜のスコアは82。普段の50〜66を上回っています。今日は坂を上りたいので、ブダの丘を走るコースを選びます。</p>
-        <p data-run="mon">月曜の回復スコアは44。あなたにとっては低めです。走りたいときは、iPhoneのAeraが坂の少ないコースを優先して提案することがあります。</p>
-      </div>
-      <a class="read" href="/plan/ja/">Aeraのルートを見る<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-    </div>
-    <div id="river-loop" data-motion>
       <div class="budapest">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/budapest-night.webp?v=5-21"><img src="assets/home/budapest.webp?v=5-21" width="1360" height="828" loading="lazy" alt=""></picture>
         <svg viewBox="0 0 680 414" aria-hidden="true">
@@ -310,17 +312,39 @@
         </svg>
         <span class="west">Buda</span><span class="east">Pest</span>
       </div>
-      <div class="loop-summary" aria-live="polite">
-        <div data-run="sat" inert>
-          <span class="loop-title">ブダの周回コース</span>
-          <span class="loop-stats"><span>4.1 km</span><span>↑ 131 <span>m</span></span><span>28 <span>分</span></span></span>
+      <div class="loop-sheet">
+        <div class="loop-summary" aria-live="polite">
+          <div data-run="sat" inert>
+            <span class="loop-title">ブダの周回コース</span>
+            <span class="loop-stats"><span>4.1 km</span><span><span class="sr">上り </span><span aria-hidden="true">↑</span> 131 <span>m</span></span><span>28 <span>分</span></span></span>
+          </div>
+          <div data-run="mon">
+            <span class="loop-title">ペストの周回コース</span>
+            <span class="loop-stats"><span>4.9 km</span><span><span class="sr">上り </span><span aria-hidden="true">↑</span> 49 <span>m</span></span><span>31 <span>分</span></span></span>
+          </div>
         </div>
-        <div data-run="mon">
-          <span class="loop-title">ペストの周回コース</span>
-          <span class="loop-stats"><span>4.9 km</span><span>↑ 49 <span>m</span></span><span>31 <span>分</span></span></span>
+        <div class="gain">
+          <svg class="hills" viewBox="0 0 400 126" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="earth" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
+              <path vector-effect="non-scaling-stroke" id="gradient-run" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2"/>
+              <path vector-effect="non-scaling-stroke" id="gradient-hill" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2"/>
+            </defs>
+            <g class="bank-west">
+              <path fill="url(#earth)" stroke="none" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2 V126H0Z"/>
+              <use href="#gradient-hill" stroke-width="1.8"/>
+            </g>
+            <g class="bank-east">
+              <path fill="url(#earth)" stroke="none" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2 V126H0Z"/>
+              <use href="#gradient-run" stroke-width="1.8"/>
+            </g>
+          </svg>
         </div>
       </div>
-      <div class="route-source"><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapの貢献者</a> · <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a></div>
+      <div class="route-source">
+        <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© <span>OpenStreetMap</span></a>
+        <button type="button" aria-controls="credits" aria-haspopup="dialog" aria-label="地図のクレジット"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1M12 7.6v.2"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -328,59 +352,44 @@
 <section id="workout" class="workout">
   <div class="wrap pair">
     <div class="story">
-      <p class="room">ワークアウトの詳細</p>
-      <h2>坂道でどれくらい遅くなった？</h2>
-      <div class="loop-choice" role="group" aria-label="ワークアウトの詳細">
-        <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat"><span>Buda</span> <b>↑ 131 <span>m</span></b></button>
-        <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon"><span>Pest</span> <b>↑ 49 <span>m</span></b></button>
-      </div>
-      <p class="pace-answer"><strong class="by-day" aria-live="polite"><span data-run="sat" inert>1kmあたり約52秒です。</span><span data-run="mon">1kmあたり約11秒です。</span></strong> Aeraは同じ力で平地を走った場合のペースを推定します。</p>
+      <h2>平地だったら？</h2>
+      <p class="pace-answer"><strong class="by-day" aria-live="polite"><span data-run="sat" inert>同じ負荷なら、1 kmあたり約52秒速く走れた計算です。</span><span data-run="mon">同じ負荷なら、1 kmあたり約11秒速く走れた計算です。</span></strong></p>
     </div>
     <div class="outing">
       <div class="work-sheet">
-        <h3><span class="by-day"><span data-run="sat" inert>土曜の朝</span><span data-run="mon">月曜の朝</span></span></h3>
-        <p class="run-distance"><span class="by-day"><span data-run="sat" inert><span>4.05 km</span> · 26:45 · <span>Buda</span></span><span data-run="mon"><span>4.92 km</span> · 29:51 · <span>Pest</span></span></span></p>
-        <div class="gain" data-motion>
-          <svg class="hills" viewBox="0 0 400 126" aria-hidden="true">
-          <defs>
-            <linearGradient id="earth" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
-            <path id="gradient-run" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2"/>
-            <path id="gradient-hill" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2"/>
-          </defs>
-          <g class="bank-west">
-            <path fill="url(#earth)" stroke="none" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2 V126H0Z"/>
-            <use href="#gradient-hill" stroke-width="2.7"/>
-          </g>
-          <g class="bank-east">
-            <path fill="url(#earth)" stroke="none" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2 V126H0Z"/>
-            <use href="#gradient-run" stroke-width="2.7"/>
-          </g>
-          <path class="flat-line" d="M0 60H400" stroke-width="2.7"/>
-          </svg>
-          <span class="delta" aria-hidden="true"><span class="by-day"><span data-run="sat" inert>−0:52</span><span data-run="mon">−0:11</span></span><small>/<span>km</span></small></span>
+        <div class="pace-pair" role="group" aria-label="ペース" data-motion>
+          <dl class="paces">
+            <div><dt>ペース</dt><dd><span class="by-day"><span data-run="sat" inert>6:37</span><span data-run="mon">6:04</span></span><small>/<span>km</span></small></dd></div>
+            <div><dt>平坦な道でのペース</dt><dd><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></dd></div>
+          </dl>
         </div>
-        <div class="paces" role="group" aria-label="ペース">
-          <div><span>ペース</span><strong><span class="by-day"><span data-run="sat" inert>6:37</span><span data-run="mon">6:04</span></span><small>/<span>km</span></small></strong></div>
-          <div><span>坂補正ペース (GAP)</span><strong><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></strong></div>
-        </div>
-        <h3>詳細指標</h3>
-        <div class="metrics">
-          <div><span>心拍ドリフト</span><strong><span class="by-day"><span data-run="sat" inert>+3.1%</span><span data-run="mon">+2.4%</span></span></strong><p>後半は心拍1回あたりの距離が短くなりました。</p></div>
-          <div><span>心拍数回復</span><strong><span class="by-day"><span data-run="sat" inert>37</span><span data-run="mon">34</span></span> <small>bpm</small></strong><p><span class="by-day"><span data-run="sat" inert>停止後の1分間で162から125 bpmに低下。</span><span data-run="mon">停止後の1分間で156から122 bpmに低下。</span></span></p></div>
+        <button type="button" class="detail-open" aria-haspopup="dialog" aria-controls="run-detail" hidden>ワークアウトの詳細<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="advanced" id="run-detail">
+          <h3>ワークアウトの詳細</h3>
+          <div class="loop-choice" role="group" aria-label="ワークアウトの詳細">
+            <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat"><span>Buda</span> <b>↑ 131 <span>m</span></b></button>
+            <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon"><span>Pest</span> <b>↑ 49 <span>m</span></b></button>
+          </div>
+          <h3><span class="by-day"><span data-run="sat" inert>土曜の朝</span><span data-run="mon">月曜の朝</span></span></h3>
+          <p class="run-distance"><span class="by-day"><span data-run="sat" inert><span>4.05 km</span> · 26:45 · <span>Buda</span></span><span data-run="mon"><span>4.92 km</span> · 29:51 · <span>Pest</span></span></span></p>
+          <div class="adjustment"><span>坂補正ペース (GAP)</span><span class="delta"><span><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></span><small><span class="by-day"><span data-run="sat" inert>−0:52</span><span data-run="mon">−0:11</span></span>/<span>km</span></small></span></div>
+          <p>Aeraは同じ力で平地を走った場合のペースを推定します。</p>
+          <h3>詳細指標</h3>
+          <div class="metrics">
+            <div><span>心拍ドリフト</span><strong><span class="by-day"><span data-run="sat" inert>+3.1%</span><span data-run="mon">+2.4%</span></span></strong><p>後半は心拍1回あたりの距離が短くなりました。</p></div>
+            <div><span>心拍数回復</span><strong><span class="by-day"><span data-run="sat" inert>37</span><span data-run="mon">34</span></span> <small>bpm</small></strong><p><span class="by-day"><span data-run="sat" inert>停止後の1分間で162から125 bpmに低下。</span><span data-run="mon">停止後の1分間で156から122 bpmに低下。</span></span></p></div>
+          </div>
+          <a class="read record" href="#mile">自己ベストを見る<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <p class="sample-note">サンプルデータを使用しています。</p>
         </div>
       </div>
-      <p class="sample-note">サンプルデータを使用しています。</p>
     </div>
-    <div class="next-day">
-      <div class="following">
-        <h3><span class="by-day"><span data-run="sat" inert>日曜の朝</span><span data-run="mon">火曜の朝</span></span></h3>
-        <p>回復スコアが普段の範囲の50〜66に戻りました。</p>
-        <a class="read record" href="#mile">自己ベストを見る<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-      </div>
-      <div class="tomorrow">
-        <span>回復</span>
-        <strong><span class="by-day"><span data-run="sat" inert>82</span><span data-run="mon">44</span></span><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span class="by-day"><span data-run="sat" inert>56</span><span data-run="mon">61</span></span></strong>
-      </div>
+  </div>
+  <div class="next-day">
+    <div class="wrap following">
+      <h3><span class="by-day"><span data-run="sat" inert>日曜の朝</span><span data-run="mon">火曜の朝</span></span></h3>
+      <div class="tomorrow"><strong><span class="by-day"><span data-run="sat" inert>56</span><span data-run="mon">61</span></span></strong> <span>回復</span></div>
+      <p>いつもの範囲（50〜66）に戻りました。</p>
     </div>
   </div>
 </section>
@@ -392,7 +401,7 @@
   <div class="wrap day">
     <div class="story chapter">
       <h2>そっと背中を押す。指図はしない。</h2>
-      <p>散歩も立派な一歩。休んだ日も、マイナスにはなりません。次に出かけたら、何が変わったか見てみましょう。</p>
+      <p>休んだ日も、スコアは減点されません。</p>
     </div>
     <div class="stage-pick" role="group" aria-label="一日の動きを振り返る">
       <button type="button" aria-controls="movement" aria-pressed="true">歩数</button>
@@ -411,7 +420,6 @@
         <div class="story">
           <strong class="highlight">4,622歩</strong>
           <h3>いつもの水曜より歩数が多め。</h3>
-          <p>記録が十分にたまると、Aeraが今日ここまでの歩数を、過去の水曜の同じ時刻までの歩数と比べます。</p>
           <a class="read" href="/learn/ja/how-many-steps-are-enough.html">歩数の数え方<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -431,9 +439,9 @@
               <li><time datetime="PT25M19S">25:19</time><span><b>2</b></span></li>
               <li><time datetime="PT25M25S">25:25</time><span><b>3</b></span></li>
             </ol>
-            <button type="button" class="read" hidden><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg>トップ3でレース</button>
+            <button type="button" class="read" hidden aria-label="トップ3でレース"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg><span>トップ3でレース</span></button>
           </div>
-          <p>長いランの途中でも、Aeraは最速の5kmを見つけます。今回は自己ベストを1分39秒更新しました。</p>
+          <p>1分39秒の短縮。もっと長いランの中からも最速の5kmを見つけます。</p>
           <a class="read" href="/learn/ja/how-fitness-trends-work.html">フィットネスの傾向を見る<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -448,7 +456,7 @@
         <div class="story">
           <strong class="highlight"><svg width=".8em" height=".8em" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.8" d="M12 3v18m-8-8 8 8 8-8"/></svg>39 <span>bpm</span></strong>
           <h3>運動直後の1分間。</h3>
-          <p>運動後の最初の1分間に心拍数が下がる幅は、通常39 bpmでした。8月は37 bpmでした。</p>
+          <p>8月の心拍数の低下は通常37拍/分でした。</p>
           <a class="read" href="/learn/ja/heart-rate-recovery-after-exercise.html">心拍数回復について<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -462,8 +470,8 @@
       <h2>ドロミーティ、セチェーダ</h2>
     </div>
     <div class="trail-notes">
-      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 9h10a3 3 0 1 0-3-3M1 13h18a3 3 0 1 0-3-3M4 17h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>帰りが追い風になるよう、逆回りを提案することもあります。</p>
-      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="5" width="15" height="14" rx="4"/><path d="M7 5l1-4h7l1 4M7 19l1 4h7l1-4M21.5 9v3M9 15v-4h6m-2.5-2.5L15 11l-2.5 2.5"/></svg>Apple Watch で経路を確認。Premium なら左右の曲がり角を異なる振動で知らせます。</p>
+      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 9h10a3 3 0 1 0-3-3M1 13h18a3 3 0 1 0-3-3M4 17h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>帰りが追い風になるように、逆回りを提案することもあります。</p>
+      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="5" width="15" height="14" rx="4"/><path d="M7 5l1-4h7l1 4M7 19l1 4h7l1-4M21.5 9v3M9 15v-4h6m-2.5-2.5L15 11l-2.5 2.5"/></svg>Premiumでは、左右の曲がり角をApple Watchが異なる振動で知らせます。</p>
     </div>
   </div>
   <div class="relief" role="group" aria-label="ドロミーティを巡る全長10.23 km、獲得標高664 mの周回コース。">
@@ -489,6 +497,7 @@
   <dialog id="credits" aria-label="地図のクレジット">
     <form method="dialog"><button aria-label="閉じる"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
     <h3>地図のクレジット</h3>
+    <p><b>ブダペスト</b> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapの貢献者</a> · <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a></p>
     <p>ルート © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapの貢献者</a> · ライセンス <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · 標高データ提供 <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a>。</p>
     <p><a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AOrthoimagery%3AAerial-2023-RGB">2023年撮影の航空写真</a> © Provincia Autonoma di Bolzano, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。切り抜きと色調補正を行い、<a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AElevation%3ADigitalTerrainModel-2.5m">同県の解像度2.5 mの標高モデルに投影</a>。</p>
     <p lang="en">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
@@ -502,7 +511,7 @@
       <div class="story">
         <div class="route-label">Flyover</div>
         <h2>シーウォールをもう一度。</h2>
-        <p>ウォーキングも、ランも、サイクリングも3Dで再生。 <span class="run-help">オレンジの点をドラッグすると、シーウォールを走る間のペースと心拍数の変化を追えます。</span></p>
+        <p>ウォーキングも、ランも、サイクリングも3Dで再生。</p>
       </div>
       <div class="run-control" hidden data-samples="[[0,39,148],[2,38,148],[3,38,149],[6,37,149],[11,36,149],[15,35,149],[16,35,150],[20,34,150],[26,33,150],[31,32,150],[37,31,150],[41,31,151],[43,30,151],[49,29,151],[57,28,151],[60,27,151],[64,26,151],[70,25,151],[73,25,152],[75,24,152],[80,23,152],[85,22,152],[90,21,152],[96,20,152],[99,20,153],[103,19,153],[111,18,153],[122,18,154],[123,17,154],[133,18,154],[138,18,155],[144,19,155],[152,20,155],[158,21,155],[160,22,155],[162,22,154],[165,23,154],[170,24,154],[173,25,154],[177,26,154],[182,27,154],[187,28,154],[191,29,154],[196,30,154],[198,30,153],[202,31,153],[207,32,153],[215,33,153],[220,33,152],[226,34,152],[254,33,152]]">
         <div class="run-stats">
@@ -512,15 +521,12 @@
         <div class="run-track">
           <button id="seawall-play" type="button" aria-controls="seawall-run" aria-label="ランを再生" data-play="ランを再生" data-pause="ランを一時停止"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 1.8 8 3L20 10.5Q22 12 20 13.5L8 21Q6 22 6 20Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/><path d="M4 4v6h6M4 10a8.25 8.25 0 1 1 .6 6"/></svg></button>
           <label class="run-pace">
-            <input type="range" min="0" max="269" step="1" value="147" aria-label="ランの再生位置" aria-controls="seawall-run">
+            <input type="range" min="0" max="269" step="1" value="147" aria-label="ランの再生位置" aria-description="オレンジの点をドラッグすると、シーウォールを走る間のペースと心拍数の変化を追えます。" aria-controls="seawall-run">
           </label>
           <button class="run-rate" type="button" aria-controls="seawall-run" aria-label="再生速度">1×</button>
         </div>
       </div>
-      <div class="links">
-        <a class="watch" data-film href="/media/web/seawall-ja-dcb43e5404.mp4"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M13 10.9q0-1.6 1.4-.7l7.35 4.78q1.5 1 0 2l-7.35 4.78q-1.4.9-1.4-.7Z" stroke="none" fill="currentColor"/></svg>ランを再生</a>
-        <a class="read" id="out" href="/plan/ja/">Aeraのルートを見る<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-      </div>
+      <a class="read" id="out" href="/flyover-ja.html">Flyoverを見る<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       <figure class="voice">
         <blockquote>「ランニングの地図を作ってくれるなど、ほかにもすごくいい機能があります。」</blockquote>
         <figcaption><span class="stars" role="img" aria-label="App Store、5つ星のうち5つ">★★★★★</span><span data-original="en">英語から翻訳</span></figcaption>
@@ -530,6 +536,7 @@
       <div class="handset" data-caption="ランを3Dで振り返りながら、ペースと心拍数の変化をたどれます。">
         <video id="seawall-run" class="screen" loading="lazy" width="672" height="1460" preload="none" muted playsinline disablepictureinpicture aria-label="iPhoneのAeraで、バンクーバーのシーウォール沿いにマリーナを回るランを再生。オレンジの線はすでに走った区間です。" poster="assets/screens/ja/seawall.webp" src="/media/web/seawall-ja-dcb43e5404.mp4"></video>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+        <a class="watch" data-film href="/media/web/seawall-ja-dcb43e5404.mp4" title="ランを再生" aria-haspopup="dialog"><span class="sr">ランを再生</span></a>
       </div>
     </div>
   </div>
@@ -538,8 +545,7 @@
 <section class="proof" id="usual">
   <div class="wrap section pair">
     <div class="story">
-      <h2>71 msは普段どおり？</h2>
-      <p>この人にとっては、はい。3か月の心拍変動をたどってみましょう。緑の帯がこの人のいつもの範囲です。</p>
+      <h2>いつもの心拍変動は？</h2>
       <a class="read" href="/learn/ja/how-aera-works-out-your-usual.html">普段の範囲の求め方<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       <a class="read" href="/tools/hrv-baseline-ja.html">自分のHRVの範囲を知る<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
@@ -569,7 +575,7 @@
     <div class="story">
       <p class="room">体の年齢</p>
       <h2>38歳が35歳になるのはなぜ？</h2>
-      <p>実年齢は38歳5か月。Aeraが推定した体の年齢は35歳11か月です。花びらをタップして、差が生まれた理由を確かめましょう。</p>
+      <p>実年齢は38歳5か月。花びらをタップして内訳を確認できます。</p>
     </div>
     <div class="garden" data-motion>
       <svg class="bloom" viewBox="0 0 600 610" role="group" aria-label="体の年齢">
@@ -653,19 +659,18 @@
       <div><div class="handset learn-view" data-caption="Aeraの推定の根拠となる研究を読めます。">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/ja/learn-night.webp"><img class="screen" src="assets/screens/ja/learn.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Aeraの「学ぶ」。心拍ゾーンのガイドや、各数値の科学的な根拠を紹介しています。"></picture>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div><button type="button" class="expand" data-screen="learn" aria-haspopup="dialog" aria-controls="viewer" aria-label="「学ぶ」の画面を見る"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 6C9 3 4 3 2 5.7v14c2.7-2.2 7.1-2.3 10 .3 2.9-2.6 7.3-2.5 10-.3v-14C20 3 15 3 12 6v14"/></svg><span>学ぶ</span></button></div>
+      </div><button type="button" class="expand" data-screen="learn" aria-haspopup="dialog" aria-controls="viewer" aria-label="「学ぶ」の画面を見る"><span class="sr">学ぶ</span></button></div>
       <div><div class="handset sleep-view" data-caption="睡眠不足の積み重ねが、今夜の睡眠にどう影響するかがわかります。">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/ja/sleep-night.webp"><img class="screen" src="assets/screens/ja/sleep.webp" width="828" height="1800" loading="lazy" decoding="async" alt="「睡眠の必要量と負債」の記事では、毎晩の記録からAeraが必要な睡眠時間をどう求めるかを解説しています。"></picture>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div><button type="button" class="expand" data-screen="sleep" aria-haspopup="dialog" aria-controls="viewer" aria-label="「睡眠の必要量と負債」の画面を見る"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h8l-8 9h8m2-15h6l-6 7h6M4 3h4L4 8h4"/></svg><span>睡眠の必要量と負債</span></button></div>
+      </div><button type="button" class="expand" data-screen="sleep" aria-haspopup="dialog" aria-controls="viewer" aria-label="「睡眠の必要量と負債」の画面を見る"><span class="sr">睡眠の必要量と負債</span></button></div>
     </div>
     <div class="story">
       <h2>数字の根拠を確かめる。</h2>
-      <p>「学ぶ」では、計算方法や参考にした研究、推定値の限界を確認できます。</p>
       <div class="shelf">
         <a href="/learn/ja/what-is-heart-rate-variability.html">HRVとは？<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-        <a href="/learn/ja/how-aera-works-out-your-recovery-score.html">よく眠れたのに疲れが残るのはなぜ？<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-        <a href="/learn/ja/how-sleep-score-works.html">ウォッチで睡眠の何がわかる？<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/ja/how-aera-works-out-your-recovery-score.html">眠ったのに疲れているのはなぜ？<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/ja/how-sleep-score-works.html">腕時計で睡眠を測る仕組み<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       </div>
       <a class="read" href="/learn/ja/">すべての記事<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
@@ -738,24 +743,22 @@
       <details id="free"><summary>無料で使える機能は？</summary><p>直近30日分のスコアと現在の体の年齢を無料で確認でき、ルートは5本まで保存できます。初めてAeraをインストールした方は、ルートの記録がある最新のワークアウトをFlyoverで無料再生できます。これまで直近7日分のFlyoverを無料で利用できた方は、引き続き同じ条件で利用できます。Premiumでは、すべての履歴、過去のFlyover、体の年齢の推移を確認できます。</p></details>
       <details id="recovery-score"><summary>回復スコアは何をもとにしていますか？</summary><p>Aeraは睡眠中の心拍変動（HRV）や安静時心拍数などを過去の記録と比べます。睡眠スコアはその夜の眠りを評価するので、回復スコアとは違う値になることがあります。</p></details>
       <details id="body-age"><summary>体の年齢はどうやって推定しますか？</summary><p>心肺機能、活動量、安静時心拍数、睡眠などを公表されている集団の統計データと比べます。各項目が推定値にどれだけ影響したかもわかります。体の年齢は日々の健康状態を知るための目安です。医学的な評価ではありません。</p></details>
-      <details id="health-data"><summary>データはどう扱われますか？</summary><p>スコアはiPhoneの中で計算されます。「ヘルスケア」アプリからAeraが読み込む項目も、書き出したり共有したりする内容も、自分で選べます。アカウントを作らずに使えます。</p></details>
+      <details id="health-data"><summary>データはどう扱われますか？</summary><p>スコアはiPhoneの中で計算されます。「ヘルスケア」アプリからAeraが読み込む項目も、書き出したり共有したりする内容も、自分で選べます。アカウントを作らずに使えます。</p>
+        <button type="button" class="expand" data-screen="export" aria-haspopup="dialog" aria-controls="viewer" aria-label="「バイタルの書き出し」の画面を見る">
+          <span hidden class="handset export-view" data-caption="共有したい測定値だけを選べます。">
+            <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/ja/export-night.webp"><img class="screen" src="assets/screens/ja/export.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Aeraの書き出し画面では、共有するバイタルの項目を個別に選べます。"></picture>
+            <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+          </span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2M12 14V1.5M8.8 4.7 12 1.5l3.2 3.2"/></svg><span>バイタルの書き出し</span>
+        </button>
+      </details>
   </div>
 </section>
 <section class="close" data-motion>
-  <div class="wrap pair">
-    <div class="demonstration">
-      <div class="handset export-view" data-caption="共有したい測定値だけを選べます。">
-        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/ja/export-night.webp"><img class="screen" src="assets/screens/ja/export.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Aeraの書き出し画面では、共有するバイタルの項目を個別に選べます。"></picture>
-        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div>
-      <button type="button" class="expand" data-screen="export" aria-haspopup="dialog" aria-controls="viewer" aria-label="「バイタルの書き出し」の画面を見る"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2M12 14V1.5M8.8 4.7 12 1.5l3.2 3.2"/></svg><span>バイタルの書き出し</span></button>
-    </div>
-    <div class="story">
-      <svg class="emblem" aria-hidden="true" viewBox="0 0 1024 1024"><defs><linearGradient id="pine-wing" x1="198.12" y1="172.34" x2="643.97" y2="740.49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#348663"/><stop offset="1" stop-color="#154B36"/></linearGradient></defs><path d="M 233.23 835.89 C 186.08 814.89 148.04 776.26 124.99 724.75 C 101.94 673.24 93.87 608.87 106.64 536.40 C 122.47 446.63 171.46 330.37 241.50 240.08 C 311.55 149.78 402.65 85.44 502.70 99.50 C 668.01 122.73 773.96 175.15 794.51 271.83 C 806.83 329.84 776.10 343.74 726.56 361.76 C 619.24 400.82 552.35 407.86 474.00 478.42 C 389.13 554.84 401.34 666.37 345.64 771.10 C 316.77 825.39 295.43 863.59 233.23 835.89 Z" fill="url(#pine-wing)"/><defs><linearGradient id="ember-seed" x1="514.71" y1="470.61" x2="838.05" y2="851.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F18C59"/><stop offset="1" stop-color="#C9552D"/></linearGradient></defs><path d="M 454.69 774.91 C 433.58 693.29 486.21 627.77 556.54 563.32 C 635.05 491.39 728.98 379.16 806.43 438.59 C 882.11 496.66 938.25 603.01 899.22 702.08 C 878.08 755.75 846.38 810.48 804.22 850.28 C 783.15 870.18 759.46 886.35 733.17 896.78 C 706.88 907.22 678.00 911.92 646.53 908.88 C 531.71 897.83 475.25 854.38 454.69 774.91 Z" fill="url(#ember-seed)"/><defs><linearGradient id="mist-veil" x1="335.30" y1="339.67" x2="715.42" y2="673.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4F8F0"/><stop offset="1" stop-color="#92D4BA"/></linearGradient></defs><path d="M 273.72 606.04 C 274.19 504.79 349.27 375.73 480.50 325.46 C 598.11 280.83 732.07 285.80 775.38 359.29 C 804.87 409.79 778.21 476.18 713.80 515.71 C 649.38 555.24 581.96 574.75 508.32 620.24 C 432.34 667.77 392.68 731.06 329.29 724.42 C 285.62 719.17 273.96 665.50 273.72 606.04 Z" fill="url(#mist-veil)"/></svg>
-      <h2>健康データはiPhoneの中に。<span> アカウントは不要です。</span></h2>
-      <p>「ヘルスケア」アプリからAeraが読み込む項目も、共有する内容も、自分で選べます。</p>
-      <a href="/get/closing/ja/" class="badge"><img src="assets/home/store-ja.svg" width="153" height="51" alt="App Storeからダウンロード"></a>
-    </div>
+  <div class="wrap story">
+    <svg class="emblem" aria-hidden="true" viewBox="0 0 1024 1024"><defs><linearGradient id="pine-wing" x1="198.12" y1="172.34" x2="643.97" y2="740.49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#348663"/><stop offset="1" stop-color="#154B36"/></linearGradient></defs><path d="M 233.23 835.89 C 186.08 814.89 148.04 776.26 124.99 724.75 C 101.94 673.24 93.87 608.87 106.64 536.40 C 122.47 446.63 171.46 330.37 241.50 240.08 C 311.55 149.78 402.65 85.44 502.70 99.50 C 668.01 122.73 773.96 175.15 794.51 271.83 C 806.83 329.84 776.10 343.74 726.56 361.76 C 619.24 400.82 552.35 407.86 474.00 478.42 C 389.13 554.84 401.34 666.37 345.64 771.10 C 316.77 825.39 295.43 863.59 233.23 835.89 Z" fill="url(#pine-wing)"/><defs><linearGradient id="ember-seed" x1="514.71" y1="470.61" x2="838.05" y2="851.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F18C59"/><stop offset="1" stop-color="#C9552D"/></linearGradient></defs><path d="M 454.69 774.91 C 433.58 693.29 486.21 627.77 556.54 563.32 C 635.05 491.39 728.98 379.16 806.43 438.59 C 882.11 496.66 938.25 603.01 899.22 702.08 C 878.08 755.75 846.38 810.48 804.22 850.28 C 783.15 870.18 759.46 886.35 733.17 896.78 C 706.88 907.22 678.00 911.92 646.53 908.88 C 531.71 897.83 475.25 854.38 454.69 774.91 Z" fill="url(#ember-seed)"/><defs><linearGradient id="mist-veil" x1="335.30" y1="339.67" x2="715.42" y2="673.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4F8F0"/><stop offset="1" stop-color="#92D4BA"/></linearGradient></defs><path d="M 273.72 606.04 C 274.19 504.79 349.27 375.73 480.50 325.46 C 598.11 280.83 732.07 285.80 775.38 359.29 C 804.87 409.79 778.21 476.18 713.80 515.71 C 649.38 555.24 581.96 574.75 508.32 620.24 C 432.34 667.77 392.68 731.06 329.29 724.42 C 285.62 719.17 273.96 665.50 273.72 606.04 Z" fill="url(#mist-veil)"/></svg>
+    <h2>健康データはiPhoneの中に。<span> アカウントは不要です。</span></h2>
+    <a href="/get/closing/ja/" class="badge"><img src="assets/home/store-ja.svg" width="153" height="51" alt="App Storeからダウンロード"></a>
   </div>
 </section>
 </main>

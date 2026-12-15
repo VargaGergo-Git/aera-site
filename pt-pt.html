@@ -67,9 +67,9 @@
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <script defer src="assets/home/shell.js?v=5-21"></script>
-<script defer src="assets/home/site.js?v=5-21"></script>
+<script defer src="assets/home/site.js?v=5-26"></script>
 <link rel="stylesheet" href="assets/home/shell.css?v=5-21">
-<link rel="stylesheet" href="assets/home/site.css?v=5-21">
+<link rel="stylesheet" href="assets/home/site.css?v=5-26">
 </head>
 <body id="top">
 <a class="skip" href="#body">Saltar para o conteúdo</a>
@@ -131,7 +131,7 @@
 
 <nav class="chapters" id="body" aria-label="Conhece a Aera">
   <div class="wrap" data-motion>
-    <a href="#inside">
+    <a href="#inside" aria-description="Porque acordas com menos energia se dormiste o mesmo tempo?">
       <svg class="dream" viewBox="0 0 130 106" aria-hidden="true">
         <defs>
           <linearGradient id="lunar" x2=".35" y2="1"><stop stop-color="#484d8b"/><stop offset="1" stop-color="#aaabea"/></linearGradient>
@@ -147,10 +147,9 @@
           <path fill="#404782" d="M0 93C62 101 94 58 130 87V106H0Z"/>
         </g>
       </svg>
-      <span>Ao acordar<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>Porque acordas com menos energia se dormiste o mesmo tempo?</p>
+      <span>Sono<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a href="#routes">
+    <a href="#routes" aria-description="Encontra um percurso circular por tempo ou distância.">
       <svg class="fold" viewBox="0 0 130 106" aria-hidden="true">
         <defs><clipPath id="paper-map"><path d="M9 22 47 9 83 21 121 8V83L83 97 47 85 9 98Z"/></clipPath></defs>
         <g clip-path="url(#paper-map)">
@@ -166,10 +165,9 @@
         <use href="#loop-route" stroke="#fa641d" stroke-width="4"/>
         <circle cx="36" cy="72" r="7" fill="#fb6019" stroke="#fff" stroke-width="3"/>
       </svg>
-      <span>Antes de correr<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>Encontra um percurso circular por tempo ou distância.</p>
+      <span>Percursos<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a href="#workout">
+    <a href="#workout" aria-description="Vê como as subidas afetaram o teu ritmo.">
       <svg class="medals" viewBox="0 0 130 106" aria-hidden="true">
         <defs>
           <linearGradient id="winner" x2=".5" y2="1"><stop stop-color="#ffe39b"/><stop offset="1" stop-color="#ffb632"/></linearGradient>
@@ -179,12 +177,10 @@
         <g transform="translate(105 66) rotate(11) scale(.73)"><use href="#coin" fill="#d89a6d"/><text y="11">3</text></g>
         <g transform="translate(65 43) scale(1.06)"><use href="#coin" fill="url(#winner)"/><text y="11">1</text></g>
       </svg>
-      <span>Após a corrida<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>Vê como as subidas afetaram o teu ritmo.</p>
+      <span>Ritmo<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a class="petal-link" href="#age">
-      <span>Com o tempo<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>Vê o que altera a tua idade corporal.</p>
+    <a class="petal-link" href="#age" aria-description="Vê o que altera a tua idade corporal.">
+      <span>Idade do corpo<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
   </div>
 </nav>
@@ -194,12 +190,12 @@
   <div class="wrap pair night-story">
     <div class="story" id="sleep">
       <h2>As mesmas horas de sono. Outra manhã.</h2>
-      <p>A Aera usa o teu histórico na app Saúde para perceber o que é habitual para ti. Na segunda-feira, a frequência cardíaca em repouso estava mais alta e a VFC mais baixa.</p>
+      <p>Dormiste 7 h e 46 min nas duas noites. Na segunda-feira, a tua pulsação em repouso estava mais alta.</p>
     </div>
     <div class="mornings" id="recovery" data-motion>
       <div class="compare">
         <div class="morning primed">
-          <h3 id="saturday">Sábado</h3>
+          <h3>Sábado</h3>
           <div class="score" role="group" aria-label="Recuperação"><strong>82</strong><b>No ponto</b></div>
           <svg class="wave" viewBox="0 0 390 68" preserveAspectRatio="none" aria-hidden="true">
             <g id="ridge">
@@ -210,34 +206,44 @@
           </svg>
         </div>
         <div class="morning tired">
-          <h3 id="monday">Segunda-feira</h3>
+          <h3>Segunda-feira</h3>
           <div class="score" role="group" aria-label="Recuperação"><strong>44</strong><b>Cansaço</b></div>
           <svg class="wave" viewBox="0 0 390 68" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge"/></svg>
         </div>
-        <div class="readings">
-          <div class="duration">
-            <span>Sono por noite <b>7 h 46 min</b></span>
-            <span>Recuperação habitual <b>50–66</b></span>
-          </div>
-          <button type="button" class="hrv" aria-labelledby="hrv-name saturday sat-hrv monday mon-hrv" aria-pressed="true" aria-describedby="hrv-note">
-              <span class="signal"><b id="sat-hrv">69 <span>ms</span></b><i></i></span>
-              <span class="vital" id="hrv-name">VFC</span>
-              <span class="signal"><b id="mon-hrv">52 <span>ms</span></b><i></i></span>
-            </button>
-          <p id="hrv-note">O teu intervalo habitual vai de 58 a 71 ms. Na segunda, o valor ficou 6 ms abaixo do limite inferior.</p>
-          <button type="button" class="pulse" aria-labelledby="pulse-name saturday sat-pulse monday mon-pulse" aria-pressed="false" aria-describedby="pulse-note">
-              <span class="signal"><b id="sat-pulse">50 <span>bpm</span></b><i></i></span>
-              <span class="vital" id="pulse-name">Em repouso</span>
-              <span class="signal"><b id="mon-pulse">57 <span>bpm</span></b><i></i></span>
-            </button>
-          <p id="pulse-note">Na segunda, a tua frequência cardíaca em repouso subiu 7 bpm. A Aera costuma usar a média de três noites.</p>
-          <button type="button" class="breath" aria-labelledby="breath-name saturday sat-breath monday mon-breath" aria-pressed="false" aria-describedby="breath-note">
-              <span class="signal"><b id="sat-breath">15,0 <span>/min</span></b><i></i></span>
-              <span class="vital" id="breath-name">Resp.</span>
-              <span class="signal"><b id="mon-breath">15,0 <span>/min</span></b><i></i></span>
-            </button>
-          <p id="breath-note">Nas duas noites, respiraste 15 vezes por minuto, dentro do teu intervalo habitual.</p>
-        </div>
+      </div>
+      <button type="button" class="detail-open" aria-haspopup="dialog" aria-controls="overnight-detail" hidden>
+        <span class="usual-score">Recuperação <small>Habitual <b>50–66</b></small></span>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <p class="sample-note">Dados de exemplo.</p>
+    </div>
+    <div class="night-notes" id="overnight-detail">
+      <h3>Recuperação</h3>
+      <p>A Aera compara a tua pulsação e a VFC com o teu histórico na app Saúde.</p>
+      <div class="duration">
+        <span>Sono por noite <b>7 h 46 min</b></span>
+        <span>Recuperação habitual <b>50–66</b></span>
+      </div>
+      <div class="readings">
+        <div class="reading-days"><span id="saturday">Sábado</span><span id="monday">Segunda-feira</span></div>
+        <button type="button" class="hrv" aria-labelledby="hrv-name saturday sat-hrv monday mon-hrv" aria-pressed="true" aria-describedby="hrv-note">
+          <span class="signal"><b id="sat-hrv">69 <span>ms</span></b><i></i></span>
+          <span class="vital" id="hrv-name">VFC</span>
+          <span class="signal"><b id="mon-hrv">52 <span>ms</span></b><i></i></span>
+        </button>
+        <p id="hrv-note">Na segunda-feira, a tua VFC ficou abaixo do intervalo habitual de 58 a 71 ms.</p>
+        <button type="button" class="pulse" aria-labelledby="pulse-name saturday sat-pulse monday mon-pulse" aria-pressed="false" aria-describedby="pulse-note">
+          <span class="signal"><b id="sat-pulse">50 <span>bpm</span></b><i></i></span>
+          <span class="vital" id="pulse-name">Em repouso</span>
+          <span class="signal"><b id="mon-pulse">57 <span>bpm</span></b><i></i></span>
+        </button>
+        <p id="pulse-note">Na segunda-feira, a tua frequência cardíaca em repouso subiu 7 bpm.</p>
+        <button type="button" class="breath" aria-labelledby="breath-name saturday sat-breath monday mon-breath" aria-pressed="false" aria-describedby="breath-note">
+          <span class="signal"><b id="sat-breath">15,0 <span>/min</span></b><i></i></span>
+          <span class="vital" id="breath-name">Resp.</span>
+          <span class="signal"><b id="mon-breath">15,0 <span>/min</span></b><i></i></span>
+        </button>
+        <p id="breath-note">Nas duas noites respiraste ao teu ritmo habitual.</p>
       </div>
       <div class="night-looks">
         <button type="button" class="expand" data-screen="sleep-room" aria-haspopup="dialog" aria-controls="viewer" aria-label="Ver ecrã · Sono">
@@ -255,21 +261,18 @@
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21C10.6 20.1 2 14.7 2 8.8 2 2.9 8.8 1.2 12 6.2 15.2 1.2 22 2.9 22 8.8 22 14.7 13.4 20.1 12 21Z"/><path stroke-width="1.55" d="M15.2 12.7a3.2 3.2 0 1 1-3.2-3.2h1.4M12 8.2l1.5 1.3-1.5 1.4"/></svg><span>Recuperação</span>
         </button>
       </div>
-      <p class="sample-note">Dados de exemplo.</p>
-    </div>
-    <div class="night-notes">
       <div class="daily-reads">
-        <a href="/learn/pt-pt/how-aera-works-out-your-recovery-score.html">
+        <a href="/learn/pt-pt/how-aera-works-out-your-recovery-score.html" aria-description="Como recuperaste durante a noite?">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C10.6 20.1 2 14.7 2 8.8 2 2.9 8.8 1.2 12 6.2 15.2 1.2 22 2.9 22 8.8 22 14.7 13.4 20.1 12 21Z"/><path d="m8 11 3 3 5-6"/></svg>
-          <span><strong>Recuperação</strong>Como recuperaste durante a noite?</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>Recuperação</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
-        <a href="/learn/pt-pt/how-strain-score-works.html">
+        <a href="/learn/pt-pt/how-strain-score-works.html" aria-description="Compara a carga dos passos e dos treinos com o intervalo de hoje.">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2c1 6-6 8-6 13a8 8 0 0 0 16 0c0-5-3-7-3-7 0 2-1 3-2 3 0-5-5-9-5-9Z"/><path d="M12 21c-4-1-4-4-1-8 1 4 5 5 1 8Z"/></svg>
-          <span><strong>Esforço</strong>Compara a carga dos passos e dos treinos com o intervalo de hoje.</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>Esforço</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
-        <a href="/learn/pt-pt/how-stress-score-works.html">
+        <a href="/learn/pt-pt/how-stress-score-works.html" aria-description="A pulsação subiu em repouso? A Aera exclui a corrida e o regresso à calma.">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11c0-7 9-6 17-9 2 15-6 20-14 15M2 22q3-8 13-13"/></svg>
-          <span><strong>Stress</strong>A pulsação subiu em repouso? A Aera exclui a corrida e o regresso à calma.</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>Stress</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
       </div>
       <details class="tonight">
@@ -283,19 +286,18 @@
 <section id="routes" class="routes">
   <div class="wrap pair trail-copy">
     <div class="story">
-      <p class="room">Planear um percurso · Budapeste</p>
-      <h2>Por onde corro se tenho meia hora?</h2>
+      <h2>Meia hora a correr em Budapeste.</h2>
+      <div class="loop-why" aria-live="polite">
+        <p data-run="sat" inert>Recuperaste melhor do que o habitual. Escolhes as subidas de Buda.</p>
+        <p data-run="mon">Recuperaste menos do que o habitual. A Aera sugere a volta mais plana, em Pest.</p>
+      </div>
+      <a class="read" href="/plan/pt-pt/">Mais percursos<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div id="river-loop" data-motion>
       <div class="loop-choice" role="group" aria-label="Recuperação">
         <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat">Sábado <b>82</b></button>
         <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon">Segunda-feira <b>44</b></button>
       </div>
-      <div class="loop-why" aria-live="polite">
-        <p data-run="sat" inert>No sábado tens 82 pontos, acima dos habituais 50 a 66. Apetece-te uma subida e escolhes as colinas de Buda.</p>
-        <p data-run="mon">Os 44 pontos de recuperação de segunda-feira ficam abaixo do teu habitual. Se te apetecer correr, a Aera no iPhone pode sugerir primeiro um percurso mais plano.</p>
-      </div>
-      <a class="read" href="/plan/pt-pt/">Explora os percursos na Aera<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-    </div>
-    <div id="river-loop" data-motion>
       <div class="budapest">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/budapest-night.webp?v=5-21"><img src="assets/home/budapest.webp?v=5-21" width="1360" height="828" loading="lazy" alt=""></picture>
         <svg viewBox="0 0 680 414" aria-hidden="true">
@@ -310,17 +312,39 @@
         </svg>
         <span class="west">Buda</span><span class="east">Pest</span>
       </div>
-      <div class="loop-summary" aria-live="polite">
-        <div data-run="sat" inert>
-          <span class="loop-title">Volta por Buda</span>
-          <span class="loop-stats"><span>4,1 km</span><span>↑ 131 <span>m</span></span><span>28 <span>min</span></span></span>
+      <div class="loop-sheet">
+        <div class="loop-summary" aria-live="polite">
+          <div data-run="sat" inert>
+            <span class="loop-title">Volta por Buda</span>
+            <span class="loop-stats"><span>4,1 km</span><span><span class="sr">Subida </span><span aria-hidden="true">↑</span> 131 <span>m</span></span><span>28 <span>min</span></span></span>
+          </div>
+          <div data-run="mon">
+            <span class="loop-title">Volta por Peste</span>
+            <span class="loop-stats"><span>4,9 km</span><span><span class="sr">Subida </span><span aria-hidden="true">↑</span> 49 <span>m</span></span><span>31 <span>min</span></span></span>
+          </div>
         </div>
-        <div data-run="mon">
-          <span class="loop-title">Volta por Peste</span>
-          <span class="loop-stats"><span>4,9 km</span><span>↑ 49 <span>m</span></span><span>31 <span>min</span></span></span>
+        <div class="gain">
+          <svg class="hills" viewBox="0 0 400 126" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="earth" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
+              <path vector-effect="non-scaling-stroke" id="gradient-run" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2"/>
+              <path vector-effect="non-scaling-stroke" id="gradient-hill" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2"/>
+            </defs>
+            <g class="bank-west">
+              <path fill="url(#earth)" stroke="none" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2 V126H0Z"/>
+              <use href="#gradient-hill" stroke-width="1.8"/>
+            </g>
+            <g class="bank-east">
+              <path fill="url(#earth)" stroke="none" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2 V126H0Z"/>
+              <use href="#gradient-run" stroke-width="1.8"/>
+            </g>
+          </svg>
         </div>
       </div>
-      <div class="route-source"><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a> · <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a></div>
+      <div class="route-source">
+        <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© <span>OpenStreetMap</span></a>
+        <button type="button" aria-controls="credits" aria-haspopup="dialog" aria-label="Créditos do mapa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1M12 7.6v.2"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -328,59 +352,44 @@
 <section id="workout" class="workout">
   <div class="wrap pair">
     <div class="story">
-      <p class="room">Detalhes do treino</p>
-      <h2>Quanto me atrasaram as subidas?</h2>
-      <div class="loop-choice" role="group" aria-label="Detalhes do treino">
-        <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat"><span>Buda</span> <b>↑ 131 <span>m</span></b></button>
-        <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon"><span>Pest</span> <b>↑ 49 <span>m</span></b></button>
-      </div>
-      <p class="pace-answer"><strong class="by-day" aria-live="polite"><span data-run="sat" inert>Cerca de 52 segundos por km.</span><span data-run="mon">Cerca de 11 segundos por km.</span></strong> A Aera estima o teu ritmo em terreno plano com o mesmo esforço.</p>
+      <h2>E em terreno plano?</h2>
+      <p class="pace-answer"><strong class="by-day" aria-live="polite"><span data-run="sat" inert>Com o mesmo esforço, ganharias cerca de 52 segundos por quilómetro.</span><span data-run="mon">Com o mesmo esforço, ganharias cerca de 11 segundos por quilómetro.</span></strong></p>
     </div>
     <div class="outing">
       <div class="work-sheet">
-        <h3><span class="by-day"><span data-run="sat" inert>Sábado de manhã</span><span data-run="mon">Segunda-feira de manhã</span></span></h3>
-        <p class="run-distance"><span class="by-day"><span data-run="sat" inert><span>4,05 km</span> · 26:45 · <span>Buda</span></span><span data-run="mon"><span>4,92 km</span> · 29:51 · <span>Pest</span></span></span></p>
-        <div class="gain" data-motion>
-          <svg class="hills" viewBox="0 0 400 126" aria-hidden="true">
-          <defs>
-            <linearGradient id="earth" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
-            <path id="gradient-run" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2"/>
-            <path id="gradient-hill" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2"/>
-          </defs>
-          <g class="bank-west">
-            <path fill="url(#earth)" stroke="none" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2 V126H0Z"/>
-            <use href="#gradient-hill" stroke-width="2.7"/>
-          </g>
-          <g class="bank-east">
-            <path fill="url(#earth)" stroke="none" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2 V126H0Z"/>
-            <use href="#gradient-run" stroke-width="2.7"/>
-          </g>
-          <path class="flat-line" d="M0 60H400" stroke-width="2.7"/>
-          </svg>
-          <span class="delta" aria-hidden="true"><span class="by-day"><span data-run="sat" inert>−0:52</span><span data-run="mon">−0:11</span></span><small>/<span>km</span></small></span>
+        <div class="pace-pair" role="group" aria-label="Ritmo" data-motion>
+          <dl class="paces">
+            <div><dt>Ritmo</dt><dd><span class="by-day"><span data-run="sat" inert>6:37</span><span data-run="mon">6:04</span></span><small>/<span>km</span></small></dd></div>
+            <div><dt>Ritmo em terreno plano</dt><dd><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></dd></div>
+          </dl>
         </div>
-        <div class="paces" role="group" aria-label="Ritmo">
-          <div><span>Ritmo</span><strong><span class="by-day"><span data-run="sat" inert>6:37</span><span data-run="mon">6:04</span></span><small>/<span>km</span></small></strong></div>
-          <div><span>Ritmo ajustado (GAP)</span><strong><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></strong></div>
-        </div>
-        <h3>Métricas avançadas</h3>
-        <div class="metrics">
-          <div><span>Deriva cardíaca</span><strong><span class="by-day"><span data-run="sat" inert>+3,1%</span><span data-run="mon">+2,4%</span></span></strong><p>Na segunda metade, avançaste menos por batimento.</p></div>
-          <div><span>Recuperação da FC</span><strong><span class="by-day"><span data-run="sat" inert>37</span><span data-run="mon">34</span></span> <small>bpm</small></strong><p><span class="by-day"><span data-run="sat" inert>De 162 para 125 bpm no primeiro minuto depois de parares.</span><span data-run="mon">De 156 para 122 bpm no primeiro minuto depois de parares.</span></span></p></div>
+        <button type="button" class="detail-open" aria-haspopup="dialog" aria-controls="run-detail" hidden>Detalhes do treino<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="advanced" id="run-detail">
+          <h3>Detalhes do treino</h3>
+          <div class="loop-choice" role="group" aria-label="Detalhes do treino">
+            <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat"><span>Buda</span> <b>↑ 131 <span>m</span></b></button>
+            <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon"><span>Pest</span> <b>↑ 49 <span>m</span></b></button>
+          </div>
+          <h3><span class="by-day"><span data-run="sat" inert>Sábado de manhã</span><span data-run="mon">Segunda-feira de manhã</span></span></h3>
+          <p class="run-distance"><span class="by-day"><span data-run="sat" inert><span>4,05 km</span> · 26:45 · <span>Buda</span></span><span data-run="mon"><span>4,92 km</span> · 29:51 · <span>Pest</span></span></span></p>
+          <div class="adjustment"><span>Ritmo ajustado (GAP)</span><span class="delta"><span><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></span><small><span class="by-day"><span data-run="sat" inert>−0:52</span><span data-run="mon">−0:11</span></span>/<span>km</span></small></span></div>
+          <p>A Aera estima o teu ritmo em terreno plano com o mesmo esforço.</p>
+          <h3>Métricas avançadas</h3>
+          <div class="metrics">
+            <div><span>Deriva cardíaca</span><strong><span class="by-day"><span data-run="sat" inert>+3,1%</span><span data-run="mon">+2,4%</span></span></strong><p>Na segunda metade, avançaste menos por batimento.</p></div>
+            <div><span>Recuperação da FC</span><strong><span class="by-day"><span data-run="sat" inert>37</span><span data-run="mon">34</span></span> <small>bpm</small></strong><p><span class="by-day"><span data-run="sat" inert>De 162 para 125 bpm no primeiro minuto depois de parares.</span><span data-run="mon">De 156 para 122 bpm no primeiro minuto depois de parares.</span></span></p></div>
+          </div>
+          <a class="read record" href="#mile">Ver recordes pessoais<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <p class="sample-note">Dados de exemplo.</p>
         </div>
       </div>
-      <p class="sample-note">Dados de exemplo.</p>
     </div>
-    <div class="next-day">
-      <div class="following">
-        <h3><span class="by-day"><span data-run="sat" inert>Domingo de manhã</span><span data-run="mon">Terça-feira de manhã</span></span></h3>
-        <p>A tua recuperação voltou ao intervalo habitual de 50 a 66.</p>
-        <a class="read record" href="#mile">Ver recordes pessoais<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-      </div>
-      <div class="tomorrow">
-        <span>Recuperação</span>
-        <strong><span class="by-day"><span data-run="sat" inert>82</span><span data-run="mon">44</span></span><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span class="by-day"><span data-run="sat" inert>56</span><span data-run="mon">61</span></span></strong>
-      </div>
+  </div>
+  <div class="next-day">
+    <div class="wrap following">
+      <h3><span class="by-day"><span data-run="sat" inert>Domingo de manhã</span><span data-run="mon">Terça-feira de manhã</span></span></h3>
+      <div class="tomorrow"><strong><span class="by-day"><span data-run="sat" inert>56</span><span data-run="mon">61</span></span></strong> <span>Recuperação</span></div>
+      <p>De volta ao teu intervalo habitual de 50 a 66.</p>
     </div>
   </div>
 </section>
@@ -392,7 +401,7 @@
   <div class="wrap day">
     <div class="story chapter">
       <h2>Uma sugestão, nunca uma ordem.</h2>
-      <p>Um passeio conta. Um dia de descanso nunca te penaliza. Na próxima saída, vê o que mudou.</p>
+      <p>Não perdes pontos por descansar.</p>
     </div>
     <div class="stage-pick" role="group" aria-label="Um dia em movimento">
       <button type="button" aria-controls="movement" aria-pressed="true">Passos</button>
@@ -411,7 +420,6 @@
         <div class="story">
           <strong class="highlight">4622 passos</strong>
           <h3>Mais passos do que é habitual à quarta-feira.</h3>
-          <p>Com dados suficientes, a Aera compara os passos que deste até agora com os que costumas dar até esta hora às quartas-feiras.</p>
           <a class="read" href="/learn/pt-pt/how-many-steps-are-enough.html">Como se contam os passos<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -431,9 +439,9 @@
               <li><time datetime="PT25M19S">25:19</time><span><b>2</b></span></li>
               <li><time datetime="PT25M25S">25:25</time><span><b>3</b></span></li>
             </ol>
-            <button type="button" class="read" hidden><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg>Compara os teus três melhores tempos</button>
+            <button type="button" class="read" hidden aria-label="Compara os teus três melhores tempos"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg><span>Compara os teus três melhores tempos</span></button>
           </div>
-          <p>O Aera encontra os teus 5 km mais rápidos mesmo numa corrida mais longa. Aqui bateste o teu recorde por 1 min 39 s.</p>
+          <p>Melhoraste 1 min e 39 s. A Aera também analisa corridas mais longas.</p>
           <a class="read" href="/learn/pt-pt/how-fitness-trends-work.html">Ver tendências da forma física<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -448,7 +456,7 @@
         <div class="story">
           <strong class="highlight"><svg width=".8em" height=".8em" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.8" d="M12 3v18m-8-8 8 8 8-8"/></svg>39 <span>bpm</span></strong>
           <h3>O minuto depois de parares.</h3>
-          <p>No primeiro minuto após os treinos, a frequência cardíaca baixava habitualmente 39 bpm. Em agosto, a descida era de 37 bpm.</p>
+          <p>Em agosto, a tua frequência cardíaca costumava baixar 37 bpm.</p>
           <a class="read" href="/learn/pt-pt/heart-rate-recovery-after-exercise.html">Como recupera a frequência cardíaca<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -462,8 +470,8 @@
       <h2>Seceda, Dolomitas</h2>
     </div>
     <div class="trail-notes">
-      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 9h10a3 3 0 1 0-3-3M1 13h18a3 3 0 1 0-3-3M4 17h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>A Aera pode sugerir o sentido inverso para voltares com o vento a favor.</p>
-      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="5" width="15" height="14" rx="4"/><path d="M7 5l1-4h7l1 4M7 19l1 4h7l1-4M21.5 9v3M9 15v-4h6m-2.5-2.5L15 11l-2.5 2.5"/></svg>Segue o traçado no Apple Watch. Com Premium, os toques no pulso distinguem a esquerda da direita.</p>
+      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 9h10a3 3 0 1 0-3-3M1 13h18a3 3 0 1 0-3-3M4 17h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>A Aera pode sugerir o sentido inverso para regressar com vento a favor.</p>
+      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="5" width="15" height="14" rx="4"/><path d="M7 5l1-4h7l1 4M7 19l1 4h7l1-4M21.5 9v3M9 15v-4h6m-2.5-2.5L15 11l-2.5 2.5"/></svg>Com o Premium, o Apple Watch usa toques diferentes para indicar esquerda e direita.</p>
     </div>
   </div>
   <div class="relief" role="group" aria-label="Percurso circular de 10,23 km nas Dolomitas, com 664 m de subida.">
@@ -489,6 +497,7 @@
   <dialog id="credits" aria-label="Créditos do mapa">
     <form method="dialog"><button aria-label="Fechar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
     <h3>Créditos do mapa</h3>
+    <p><b>Budapeste</b> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a> · <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a></p>
     <p>Percurso © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a> ao abrigo da licença <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. Perfil de elevação via <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a>.</p>
     <p><a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AOrthoimagery%3AAerial-2023-RGB">Fotografias aéreas de 2023</a> © Provincia Autonoma di Bolzano, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Após o recorte e a correção de cor, as imagens foram projetadas sobre o <a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AElevation%3ADigitalTerrainModel-2.5m">modelo de elevação da província com resolução de 2,5 m</a>.</p>
     <p lang="en">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
@@ -502,7 +511,7 @@
       <div class="story">
         <div class="route-label">Flyover</div>
         <h2>Volta a correr no Seawall.</h2>
-        <p>Revê uma caminhada, uma corrida ou uma volta de bicicleta em 3D. <span class="run-help">Arrasta o ponto laranja para acompanhar o ritmo e a frequência cardíaca ao longo do Seawall.</span></p>
+        <p>Revê uma caminhada, uma corrida ou uma volta de bicicleta em 3D.</p>
       </div>
       <div class="run-control" hidden data-samples="[[0,39,148],[4,38,149],[8,37,149],[12,36,149],[16,35,149],[17,35,150],[21,34,150],[27,33,150],[33,32,150],[38,31,150],[42,31,151],[45,30,151],[50,29,151],[57,28,151],[62,27,151],[67,26,151],[73,25,151],[76,25,152],[77,24,152],[83,23,152],[88,22,152],[93,21,152],[99,20,152],[103,20,153],[106,19,153],[114,18,153],[125,18,154],[126,17,154],[136,18,154],[143,18,155],[149,19,155],[156,20,155],[163,21,155],[167,22,155],[169,22,154],[171,23,154],[177,24,154],[180,25,154],[184,26,154],[189,27,154],[194,28,154],[198,29,154],[203,30,154],[205,30,153],[209,31,153],[215,32,153],[222,33,153],[228,33,152],[233,34,152],[263,33,152]]">
         <div class="run-stats">
@@ -512,15 +521,12 @@
         <div class="run-track">
           <button id="seawall-play" type="button" aria-controls="seawall-run" aria-label="Reproduzir a corrida" data-play="Reproduzir a corrida" data-pause="Pausar a corrida"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 1.8 8 3L20 10.5Q22 12 20 13.5L8 21Q6 22 6 20Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/><path d="M4 4v6h6M4 10a8.25 8.25 0 1 1 .6 6"/></svg></button>
           <label class="run-pace">
-            <input type="range" min="0" max="269" step="1" value="147" aria-label="Posição na corrida" aria-controls="seawall-run">
+            <input type="range" min="0" max="269" step="1" value="147" aria-label="Posição na corrida" aria-description="Arrasta o ponto laranja para acompanhar o ritmo e a frequência cardíaca ao longo do Seawall." aria-controls="seawall-run">
           </label>
           <button class="run-rate" type="button" aria-controls="seawall-run" aria-label="Velocidade de reprodução">1×</button>
         </div>
       </div>
-      <div class="links">
-        <a class="watch" data-film href="/media/web/seawall-pt-pt-c0de7c8984.mp4"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M13 10.9q0-1.6 1.4-.7l7.35 4.78q1.5 1 0 2l-7.35 4.78q-1.4.9-1.4-.7Z" stroke="none" fill="currentColor"/></svg>Ver a corrida</a>
-        <a class="read" id="out" href="/plan/pt-pt/">Explora os percursos na Aera<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-      </div>
+      <a class="read" id="out" href="/flyover-pt-pt.html">Explorar o Flyover<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       <figure class="voice">
         <blockquote>«Também tem extras muito giros, como os mapas que gera das minhas corridas.»</blockquote>
         <figcaption><span class="stars" role="img" aria-label="App Store, 5 em 5 estrelas">★★★★★</span><span data-original="en">Tradução do inglês</span></figcaption>
@@ -530,6 +536,7 @@
       <div class="handset" data-caption="Revê a tua corrida em 3D e acompanha o ritmo e a frequência cardíaca.">
         <video id="seawall-run" class="screen" loading="lazy" width="672" height="1460" preload="none" muted playsinline disablepictureinpicture aria-label="No iPhone, a Aera acompanha uma corrida à volta da marina, no Seawall de Vancouver. A linha laranja assinala o caminho já percorrido." poster="assets/screens/pt-pt/seawall.webp" src="/media/web/seawall-pt-pt-c0de7c8984.mp4"></video>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+        <a class="watch" data-film href="/media/web/seawall-pt-pt-c0de7c8984.mp4" title="Ver a corrida" aria-haspopup="dialog"><span class="sr">Ver a corrida</span></a>
       </div>
     </div>
   </div>
@@ -538,8 +545,7 @@
 <section class="proof" id="usual">
   <div class="wrap section pair">
     <div class="story">
-      <h2>Uma VFC de 71 ms é normal?</h2>
-      <p>Para esta pessoa, sim. Percorre três meses de variabilidade da frequência cardíaca. A faixa verde mostra o seu intervalo habitual.</p>
+      <h2>Qual é a tua VFC habitual?</h2>
       <a class="read" href="/learn/pt-pt/how-aera-works-out-your-usual.html">Como a Aera calcula o teu intervalo<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       <a class="read" href="/tools/hrv-baseline-pt-pt.html">Calcula o teu intervalo de VFC<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
@@ -569,7 +575,7 @@
     <div class="story">
       <p class="room">Idade do corpo</p>
       <h2>Como se passa dos 38 aos 35 anos?</h2>
-      <p>Pelo calendário, 38 anos e 5 meses. A Aera estima 35 anos e 11 meses. Toca numa pétala para veres de onde vem a diferença.</p>
+      <p>A idade real é 38 anos e 5 meses. Toca numa pétala para ver a diferença.</p>
     </div>
     <div class="garden" data-motion>
       <svg class="bloom" viewBox="0 0 600 610" role="group" aria-label="Idade do corpo">
@@ -653,19 +659,18 @@
       <div><div class="handset learn-view" data-caption="Lê os estudos em que se baseiam as estimativas da Aera.">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/pt-pt/learn-night.webp"><img class="screen" src="assets/screens/pt-pt/learn.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Na secção Aprender da Aera, encontras um guia sobre as zonas de frequência cardíaca e a ciência por trás das medições."></picture>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div><button type="button" class="expand" data-screen="learn" aria-haspopup="dialog" aria-controls="viewer" aria-label="Ver ecrã · Aprender"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 6C9 3 4 3 2 5.7v14c2.7-2.2 7.1-2.3 10 .3 2.9-2.6 7.3-2.5 10-.3v-14C20 3 15 3 12 6v14"/></svg><span>Aprender</span></button></div>
+      </div><button type="button" class="expand" data-screen="learn" aria-haspopup="dialog" aria-controls="viewer" aria-label="Ver ecrã · Aprender"><span class="sr">Aprender</span></button></div>
       <div><div class="handset sleep-view" data-caption="Descobre como a falta de sono se acumula e o que isso significa para esta noite.">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/pt-pt/sleep-night.webp"><img class="screen" src="assets/screens/pt-pt/sleep.webp" width="828" height="1800" loading="lazy" decoding="async" alt="O artigo «Necessidade e dívida de sono» explica como a Aera aprende com as tuas noites."></picture>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div><button type="button" class="expand" data-screen="sleep" aria-haspopup="dialog" aria-controls="viewer" aria-label="Ver ecrã · Necessidade e dívida de sono"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h8l-8 9h8m2-15h6l-6 7h6M4 3h4L4 8h4"/></svg><span>Necessidade e dívida de sono</span></button></div>
+      </div><button type="button" class="expand" data-screen="sleep" aria-haspopup="dialog" aria-controls="viewer" aria-label="Ver ecrã · Necessidade e dívida de sono"><span class="sr">Necessidade e dívida de sono</span></button></div>
     </div>
     <div class="story">
       <h2>Consulta as fontes.</h2>
-      <p>Abre a secção Aprender para veres os cálculos, leres os estudos e perceberes os limites de cada estimativa.</p>
       <div class="shelf">
         <a href="/learn/pt-pt/what-is-heart-rate-variability.html">O que significa VFC?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-        <a href="/learn/pt-pt/how-aera-works-out-your-recovery-score.html">Porque é que sinto cansaço mesmo depois de dormir bem?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-        <a href="/learn/pt-pt/how-sleep-score-works.html">O que é que o relógio me pode dizer sobre o meu sono?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/pt-pt/how-aera-works-out-your-recovery-score.html">Cansaço mesmo depois de dormir bem?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/pt-pt/how-sleep-score-works.html">Como o relógio mede o sono<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       </div>
       <a class="read" href="/learn/pt-pt/">Todos os artigos<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
@@ -738,24 +743,22 @@
       <details id="free"><summary>O que é grátis?</summary><p>Podes consultar as pontuações diárias dos últimos 30 dias e a idade atual do teu corpo. Podes também guardar até cinco percursos. Se instalares agora a Aera pela primeira vez, tens o Flyover do treino mais recente com percurso. Se já tinhas acesso gratuito aos Flyovers dos últimos sete dias, manténs esse acesso. Com o Premium, tens acesso a todo o histórico, aos Flyovers mais antigos e à evolução da idade do teu corpo.</p></details>
       <details id="recovery-score"><summary>Como se calcula a Recuperação?</summary><p>A Aera compara os dados do coração durante a noite, como a VFC e a frequência cardíaca em repouso, com o teu histórico. A pontuação do sono indica como dormiste. Por isso, as duas pontuações podem ser diferentes.</p></details>
       <details id="body-age"><summary>Como se estima a idade do corpo?</summary><p>A Aera compara a tua forma física, a atividade, a frequência cardíaca em repouso e o sono com dados publicados sobre a população. Podes ver quanto pesa cada fator no cálculo. A idade do corpo é uma estimativa de bem-estar para o dia a dia. Não é uma avaliação médica.</p></details>
-      <details id="health-data"><summary>Para onde vão os meus dados?</summary><p>A Aera calcula as tuas pontuações no iPhone. Escolhes os dados a que a Aera pode aceder na app Saúde e o que queres exportar ou partilhar. Podes usar a Aera sem criar conta.</p></details>
+      <details id="health-data"><summary>Para onde vão os meus dados?</summary><p>A Aera calcula as tuas pontuações no iPhone. Escolhes os dados a que a Aera pode aceder na app Saúde e o que queres exportar ou partilhar. Podes usar a Aera sem criar conta.</p>
+        <button type="button" class="expand" data-screen="export" aria-haspopup="dialog" aria-controls="viewer" aria-label="Ver ecrã · Exportar sinais vitais">
+          <span hidden class="handset export-view" data-caption="Escolhe as medições que queres partilhar.">
+            <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/pt-pt/export-night.webp"><img class="screen" src="assets/screens/pt-pt/export.webp" width="828" height="1800" loading="lazy" decoding="async" alt="No ecrã de exportação da Aera, podes escolher os sinais vitais que queres partilhar."></picture>
+            <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+          </span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2M12 14V1.5M8.8 4.7 12 1.5l3.2 3.2"/></svg><span>Exportar sinais vitais</span>
+        </button>
+      </details>
   </div>
 </section>
 <section class="close" data-motion>
-  <div class="wrap pair">
-    <div class="demonstration">
-      <div class="handset export-view" data-caption="Escolhe as medições que queres partilhar.">
-        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/pt-pt/export-night.webp"><img class="screen" src="assets/screens/pt-pt/export.webp" width="828" height="1800" loading="lazy" decoding="async" alt="No ecrã de exportação da Aera, podes escolher os sinais vitais que queres partilhar."></picture>
-        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div>
-      <button type="button" class="expand" data-screen="export" aria-haspopup="dialog" aria-controls="viewer" aria-label="Ver ecrã · Exportar sinais vitais"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2M12 14V1.5M8.8 4.7 12 1.5l3.2 3.2"/></svg><span>Exportar sinais vitais</span></button>
-    </div>
-    <div class="story">
-      <svg class="emblem" aria-hidden="true" viewBox="0 0 1024 1024"><defs><linearGradient id="pine-wing" x1="198.12" y1="172.34" x2="643.97" y2="740.49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#348663"/><stop offset="1" stop-color="#154B36"/></linearGradient></defs><path d="M 233.23 835.89 C 186.08 814.89 148.04 776.26 124.99 724.75 C 101.94 673.24 93.87 608.87 106.64 536.40 C 122.47 446.63 171.46 330.37 241.50 240.08 C 311.55 149.78 402.65 85.44 502.70 99.50 C 668.01 122.73 773.96 175.15 794.51 271.83 C 806.83 329.84 776.10 343.74 726.56 361.76 C 619.24 400.82 552.35 407.86 474.00 478.42 C 389.13 554.84 401.34 666.37 345.64 771.10 C 316.77 825.39 295.43 863.59 233.23 835.89 Z" fill="url(#pine-wing)"/><defs><linearGradient id="ember-seed" x1="514.71" y1="470.61" x2="838.05" y2="851.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F18C59"/><stop offset="1" stop-color="#C9552D"/></linearGradient></defs><path d="M 454.69 774.91 C 433.58 693.29 486.21 627.77 556.54 563.32 C 635.05 491.39 728.98 379.16 806.43 438.59 C 882.11 496.66 938.25 603.01 899.22 702.08 C 878.08 755.75 846.38 810.48 804.22 850.28 C 783.15 870.18 759.46 886.35 733.17 896.78 C 706.88 907.22 678.00 911.92 646.53 908.88 C 531.71 897.83 475.25 854.38 454.69 774.91 Z" fill="url(#ember-seed)"/><defs><linearGradient id="mist-veil" x1="335.30" y1="339.67" x2="715.42" y2="673.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4F8F0"/><stop offset="1" stop-color="#92D4BA"/></linearGradient></defs><path d="M 273.72 606.04 C 274.19 504.79 349.27 375.73 480.50 325.46 C 598.11 280.83 732.07 285.80 775.38 359.29 C 804.87 409.79 778.21 476.18 713.80 515.71 C 649.38 555.24 581.96 574.75 508.32 620.24 C 432.34 667.77 392.68 731.06 329.29 724.42 C 285.62 719.17 273.96 665.50 273.72 606.04 Z" fill="url(#mist-veil)"/></svg>
-      <h2>Os teus dados de saúde ficam no teu iPhone.<span> Sem conta.</span></h2>
-      <p>Escolhe os dados a que a Aera pode aceder na app Saúde e o que queres incluir quando os partilhas.</p>
-      <a href="/get/closing/pt-pt/" class="badge"><img src="assets/home/store-pt-pt.svg" width="153" height="51" alt="Descarregar na App Store"></a>
-    </div>
+  <div class="wrap story">
+    <svg class="emblem" aria-hidden="true" viewBox="0 0 1024 1024"><defs><linearGradient id="pine-wing" x1="198.12" y1="172.34" x2="643.97" y2="740.49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#348663"/><stop offset="1" stop-color="#154B36"/></linearGradient></defs><path d="M 233.23 835.89 C 186.08 814.89 148.04 776.26 124.99 724.75 C 101.94 673.24 93.87 608.87 106.64 536.40 C 122.47 446.63 171.46 330.37 241.50 240.08 C 311.55 149.78 402.65 85.44 502.70 99.50 C 668.01 122.73 773.96 175.15 794.51 271.83 C 806.83 329.84 776.10 343.74 726.56 361.76 C 619.24 400.82 552.35 407.86 474.00 478.42 C 389.13 554.84 401.34 666.37 345.64 771.10 C 316.77 825.39 295.43 863.59 233.23 835.89 Z" fill="url(#pine-wing)"/><defs><linearGradient id="ember-seed" x1="514.71" y1="470.61" x2="838.05" y2="851.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F18C59"/><stop offset="1" stop-color="#C9552D"/></linearGradient></defs><path d="M 454.69 774.91 C 433.58 693.29 486.21 627.77 556.54 563.32 C 635.05 491.39 728.98 379.16 806.43 438.59 C 882.11 496.66 938.25 603.01 899.22 702.08 C 878.08 755.75 846.38 810.48 804.22 850.28 C 783.15 870.18 759.46 886.35 733.17 896.78 C 706.88 907.22 678.00 911.92 646.53 908.88 C 531.71 897.83 475.25 854.38 454.69 774.91 Z" fill="url(#ember-seed)"/><defs><linearGradient id="mist-veil" x1="335.30" y1="339.67" x2="715.42" y2="673.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4F8F0"/><stop offset="1" stop-color="#92D4BA"/></linearGradient></defs><path d="M 273.72 606.04 C 274.19 504.79 349.27 375.73 480.50 325.46 C 598.11 280.83 732.07 285.80 775.38 359.29 C 804.87 409.79 778.21 476.18 713.80 515.71 C 649.38 555.24 581.96 574.75 508.32 620.24 C 432.34 667.77 392.68 731.06 329.29 724.42 C 285.62 719.17 273.96 665.50 273.72 606.04 Z" fill="url(#mist-veil)"/></svg>
+    <h2>Os teus dados de saúde ficam no teu iPhone.<span> Sem conta.</span></h2>
+    <a href="/get/closing/pt-pt/" class="badge"><img src="assets/home/store-pt-pt.svg" width="153" height="51" alt="Descarregar na App Store"></a>
   </div>
 </section>
 </main>

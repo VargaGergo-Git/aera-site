@@ -67,9 +67,9 @@
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <script defer src="assets/home/shell.js?v=5-21"></script>
-<script defer src="assets/home/site.js?v=5-21"></script>
+<script defer src="assets/home/site.js?v=5-26"></script>
 <link rel="stylesheet" href="assets/home/shell.css?v=5-21">
-<link rel="stylesheet" href="assets/home/site.css?v=5-21">
+<link rel="stylesheet" href="assets/home/site.css?v=5-26">
 </head>
 <body id="top">
 <a class="skip" href="#body">Ugrás a tartalomra</a>
@@ -131,7 +131,7 @@
 
 <nav class="chapters" id="body" aria-label="Az appban">
   <div class="wrap" data-motion>
-    <a href="#inside">
+    <a href="#inside" aria-description="Miért ébredsz fáradtan, ha ugyanannyit aludtál?">
       <svg class="dream" viewBox="0 0 130 106" aria-hidden="true">
         <defs>
           <linearGradient id="lunar" x2=".35" y2="1"><stop stop-color="#484d8b"/><stop offset="1" stop-color="#aaabea"/></linearGradient>
@@ -147,10 +147,9 @@
           <path fill="#404782" d="M0 93C62 101 94 58 130 87V106H0Z"/>
         </g>
       </svg>
-      <span>Ébredéskor<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>Miért ébredsz fáradtan, ha ugyanannyit aludtál?</p>
+      <span>Alvás<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a href="#routes">
+    <a href="#routes" aria-description="Keress futókört idő vagy táv alapján.">
       <svg class="fold" viewBox="0 0 130 106" aria-hidden="true">
         <defs><clipPath id="paper-map"><path d="M9 22 47 9 83 21 121 8V83L83 97 47 85 9 98Z"/></clipPath></defs>
         <g clip-path="url(#paper-map)">
@@ -166,10 +165,9 @@
         <use href="#loop-route" stroke="#fa641d" stroke-width="4"/>
         <circle cx="36" cy="72" r="7" fill="#fb6019" stroke="#fff" stroke-width="3"/>
       </svg>
-      <span>Futás előtt<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>Keress futókört idő vagy táv alapján.</p>
+      <span>Útvonalak<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a href="#workout">
+    <a href="#workout" aria-description="Nézd meg, mennyit lassítottak az emelkedők.">
       <svg class="medals" viewBox="0 0 130 106" aria-hidden="true">
         <defs>
           <linearGradient id="winner" x2=".5" y2="1"><stop stop-color="#ffe39b"/><stop offset="1" stop-color="#ffb632"/></linearGradient>
@@ -179,12 +177,10 @@
         <g transform="translate(105 66) rotate(11) scale(.73)"><use href="#coin" fill="#d89a6d"/><text y="11">3</text></g>
         <g transform="translate(65 43) scale(1.06)"><use href="#coin" fill="url(#winner)"/><text y="11">1</text></g>
       </svg>
-      <span>Futás után<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>Nézd meg, mennyit lassítottak az emelkedők.</p>
+      <span>Tempó<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
-    <a class="petal-link" href="#age">
-      <span>Hosszú távon<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
-      <p>Mi befolyásolja a testkorodat?</p>
+    <a class="petal-link" href="#age" aria-description="Mi befolyásolja a testkorodat?">
+      <span>Testkor<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
     </a>
   </div>
 </nav>
@@ -194,12 +190,12 @@
   <div class="wrap pair night-story">
     <div class="story" id="sleep">
       <h2>Ugyanannyi alvás. Más közérzet.</h2>
-      <p>Az Aera az Egészség app korábbi adataiból látja, mi a megszokott nálad. Hétfőn magasabb volt a nyugalmi pulzusod, a HRV-d pedig alacsonyabb.</p>
+      <p>Mindkét éjjel 7 óra 46 percet aludtál. Hétfőn magasabb volt a nyugalmi pulzusod.</p>
     </div>
     <div class="mornings" id="recovery" data-motion>
       <div class="compare">
         <div class="morning primed">
-          <h3 id="saturday">Szombat</h3>
+          <h3>Szombat</h3>
           <div class="score" role="group" aria-label="Regenerálódás"><strong>82</strong><b>Topformában</b></div>
           <svg class="wave" viewBox="0 0 390 68" preserveAspectRatio="none" aria-hidden="true">
             <g id="ridge">
@@ -210,34 +206,44 @@
           </svg>
         </div>
         <div class="morning tired">
-          <h3 id="monday">Hétfő</h3>
+          <h3>Hétfő</h3>
           <div class="score" role="group" aria-label="Regenerálódás"><strong>44</strong><b>Fáradt</b></div>
           <svg class="wave" viewBox="0 0 390 68" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge"/></svg>
         </div>
-        <div class="readings">
-          <div class="duration">
-            <span>Mindkét éjjel <b>7 ó 46 p</b></span>
-            <span>Szokásos érték <b>50–66</b></span>
-          </div>
-          <button type="button" class="hrv" aria-labelledby="hrv-name saturday sat-hrv monday mon-hrv" aria-pressed="true" aria-describedby="hrv-note">
-              <span class="signal"><b id="sat-hrv">69 <span>ms</span></b><i></i></span>
-              <span class="vital" id="hrv-name">HRV</span>
-              <span class="signal"><b id="mon-hrv">52 <span>ms</span></b><i></i></span>
-            </button>
-          <p id="hrv-note">Hétfőn a HRV-d 6 ms-mal a nálad megszokott 58–71 ms alá esett.</p>
-          <button type="button" class="pulse" aria-labelledby="pulse-name saturday sat-pulse monday mon-pulse" aria-pressed="false" aria-describedby="pulse-note">
-              <span class="signal"><b id="sat-pulse">50 <span>bpm</span></b><i></i></span>
-              <span class="vital" id="pulse-name">Nyugalmi</span>
-              <span class="signal"><b id="mon-pulse">57 <span>bpm</span></b><i></i></span>
-            </button>
-          <p id="pulse-note">Hétfőn percenként 7-tel többet vert a szíved nyugalomban. Az Aera általában három éjszaka átlagával számol.</p>
-          <button type="button" class="breath" aria-labelledby="breath-name saturday sat-breath monday mon-breath" aria-pressed="false" aria-describedby="breath-note">
-              <span class="signal"><b id="sat-breath">15,0 <span>/min</span></b><i></i></span>
-              <span class="vital" id="breath-name">Légzés</span>
-              <span class="signal"><b id="mon-breath">15,0 <span>/min</span></b><i></i></span>
-            </button>
-          <p id="breath-note">Mindkét éjjel percenként 15-ször vettél levegőt. Ez nálad megszokott.</p>
-        </div>
+      </div>
+      <button type="button" class="detail-open" aria-haspopup="dialog" aria-controls="overnight-detail" hidden>
+        <span class="usual-score">Regenerálódás <small>Szokásos <b>50–66</b></small></span>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <p class="sample-note">A példában mintaadatok szerepelnek.</p>
+    </div>
+    <div class="night-notes" id="overnight-detail">
+      <h3>Regenerálódás</h3>
+      <p>Az Aera az Egészség appból ismeri a megszokott értékeidet.</p>
+      <div class="duration">
+        <span>Mindkét éjjel <b>7 ó 46 p</b></span>
+        <span>Szokásos érték <b>50–66</b></span>
+      </div>
+      <div class="readings">
+        <div class="reading-days"><span id="saturday">Szombat</span><span id="monday">Hétfő</span></div>
+        <button type="button" class="hrv" aria-labelledby="hrv-name saturday sat-hrv monday mon-hrv" aria-pressed="true" aria-describedby="hrv-note">
+          <span class="signal"><b id="sat-hrv">69 <span>ms</span></b><i></i></span>
+          <span class="vital" id="hrv-name">HRV</span>
+          <span class="signal"><b id="mon-hrv">52 <span>ms</span></b><i></i></span>
+        </button>
+        <p id="hrv-note">Hétfőn a HRV-d a megszokott 58–71 ms alá esett.</p>
+        <button type="button" class="pulse" aria-labelledby="pulse-name saturday sat-pulse monday mon-pulse" aria-pressed="false" aria-describedby="pulse-note">
+          <span class="signal"><b id="sat-pulse">50 <span>bpm</span></b><i></i></span>
+          <span class="vital" id="pulse-name">Nyugalmi</span>
+          <span class="signal"><b id="mon-pulse">57 <span>bpm</span></b><i></i></span>
+        </button>
+        <p id="pulse-note">Hétfőn nyugalomban percenként 7-tel többet vert a szíved.</p>
+        <button type="button" class="breath" aria-labelledby="breath-name saturday sat-breath monday mon-breath" aria-pressed="false" aria-describedby="breath-note">
+          <span class="signal"><b id="sat-breath">15,0 <span>/min</span></b><i></i></span>
+          <span class="vital" id="breath-name">Légzés</span>
+          <span class="signal"><b id="mon-breath">15,0 <span>/min</span></b><i></i></span>
+        </button>
+        <p id="breath-note">Mindkét éjjel a megszokott ütemben lélegeztél.</p>
       </div>
       <div class="night-looks">
         <button type="button" class="expand" data-screen="sleep-room" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Alvás">
@@ -255,21 +261,18 @@
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21C10.6 20.1 2 14.7 2 8.8 2 2.9 8.8 1.2 12 6.2 15.2 1.2 22 2.9 22 8.8 22 14.7 13.4 20.1 12 21Z"/><path stroke-width="1.55" d="M15.2 12.7a3.2 3.2 0 1 1-3.2-3.2h1.4M12 8.2l1.5 1.3-1.5 1.4"/></svg><span>Regenerálódás</span>
         </button>
       </div>
-      <p class="sample-note">A példában mintaadatok szerepelnek.</p>
-    </div>
-    <div class="night-notes">
       <div class="daily-reads">
-        <a href="/learn/hu/how-aera-works-out-your-recovery-score.html">
+        <a href="/learn/hu/how-aera-works-out-your-recovery-score.html" aria-description="Mennyire pihented ki magad éjszaka?">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C10.6 20.1 2 14.7 2 8.8 2 2.9 8.8 1.2 12 6.2 15.2 1.2 22 2.9 22 8.8 22 14.7 13.4 20.1 12 21Z"/><path d="m8 11 3 3 5-6"/></svg>
-          <span><strong>Regenerálódás</strong>Mennyire pihented ki magad éjszaka?</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>Regenerálódás</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
-        <a href="/learn/hu/how-strain-score-works.html">
+        <a href="/learn/hu/how-strain-score-works.html" aria-description="Hogyan alakul a mai terhelésed a lépéseid és az edzéseid alapján?">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2c1 6-6 8-6 13a8 8 0 0 0 16 0c0-5-3-7-3-7 0 2-1 3-2 3 0-5-5-9-5-9Z"/><path d="M12 21c-4-1-4-4-1-8 1 4 5 5 1 8Z"/></svg>
-          <span><strong>Terhelés</strong>Hogyan alakul a mai terhelésed a lépéseid és az edzéseid alapján?</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>Terhelés</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
-        <a href="/learn/hu/how-stress-score-works.html">
+        <a href="/learn/hu/how-stress-score-works.html" aria-description="Nyugalomban is magasabb a pulzusod? A futást és a levezetést az Aera kihagyja.">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11c0-7 9-6 17-9 2 15-6 20-14 15M2 22q3-8 13-13"/></svg>
-          <span><strong>Stressz</strong>Nyugalomban is magasabb a pulzusod? A futást és a levezetést az Aera kihagyja.</span><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          <strong>Stressz</strong><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
       </div>
       <details class="tonight">
@@ -283,19 +286,18 @@
 <section id="routes" class="routes">
   <div class="wrap pair trail-copy">
     <div class="story">
-      <p class="room">Útvonaltervezés · Budapest</p>
-      <h2>Merre fussak, ha fél órám van?</h2>
+      <h2>Fél óra futás Budapesten.</h2>
+      <div class="loop-why" aria-live="polite">
+        <p data-run="sat" inert>Ma magasabb a pontszámod. Belevágsz a budai emelkedőkbe.</p>
+        <p data-run="mon">Ma alacsonyabb a pontszámod, így az Aera a síkabb pesti kört ajánlja.</p>
+      </div>
+      <a class="read" href="/plan/hu/">További útvonalak<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div id="river-loop" data-motion>
       <div class="loop-choice" role="group" aria-label="Regenerálódás">
         <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat">Szombat <b>82</b></button>
         <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon">Hétfő <b>44</b></button>
       </div>
-      <div class="loop-why" aria-live="polite">
-        <p data-run="sat" inert>A szombati 82 pont magasabb a nálad megszokottnál. Ma jólesne egy kis emelkedő, így a budai kört választod.</p>
-        <p data-run="mon">A hétfői 44 pont nálad alacsonynak számít. Ha van kedved futni, az Aera az iPhone-on először egy síkabb kört ajánlhat.</p>
-      </div>
-      <a class="read" href="/plan/hu/">Nézd meg az Aera útvonalait<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-    </div>
-    <div id="river-loop" data-motion>
       <div class="budapest">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/budapest-night.webp?v=5-21"><img src="assets/home/budapest.webp?v=5-21" width="1360" height="828" loading="lazy" alt=""></picture>
         <svg viewBox="0 0 680 414" aria-hidden="true">
@@ -310,17 +312,39 @@
         </svg>
         <span class="west">Buda</span><span class="east">Pest</span>
       </div>
-      <div class="loop-summary" aria-live="polite">
-        <div data-run="sat" inert>
-          <span class="loop-title">Budai kör</span>
-          <span class="loop-stats"><span>4,1 km</span><span>↑ 131 <span>m</span></span><span>28 <span>perc</span></span></span>
+      <div class="loop-sheet">
+        <div class="loop-summary" aria-live="polite">
+          <div data-run="sat" inert>
+            <span class="loop-title">Budai kör</span>
+            <span class="loop-stats"><span>4,1 km</span><span><span class="sr">Emelkedés </span><span aria-hidden="true">↑</span> 131 <span>m</span></span><span>28 <span>perc</span></span></span>
+          </div>
+          <div data-run="mon">
+            <span class="loop-title">Pesti kör</span>
+            <span class="loop-stats"><span>4,9 km</span><span><span class="sr">Emelkedés </span><span aria-hidden="true">↑</span> 49 <span>m</span></span><span>31 <span>perc</span></span></span>
+          </div>
         </div>
-        <div data-run="mon">
-          <span class="loop-title">Pesti kör</span>
-          <span class="loop-stats"><span>4,9 km</span><span>↑ 49 <span>m</span></span><span>31 <span>perc</span></span></span>
+        <div class="gain">
+          <svg class="hills" viewBox="0 0 400 126" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="earth" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
+              <path vector-effect="non-scaling-stroke" id="gradient-run" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2"/>
+              <path vector-effect="non-scaling-stroke" id="gradient-hill" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2"/>
+            </defs>
+            <g class="bank-west">
+              <path fill="url(#earth)" stroke="none" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2 V126H0Z"/>
+              <use href="#gradient-hill" stroke-width="1.8"/>
+            </g>
+            <g class="bank-east">
+              <path fill="url(#earth)" stroke="none" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2 V126H0Z"/>
+              <use href="#gradient-run" stroke-width="1.8"/>
+            </g>
+          </svg>
         </div>
       </div>
-      <div class="route-source"><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">az OpenStreetMap közreműködői</a> · <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a></div>
+      <div class="route-source">
+        <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© <span>OpenStreetMap</span></a>
+        <button type="button" aria-controls="credits" aria-haspopup="dialog" aria-label="A térkép forrásai"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1M12 7.6v.2"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -328,59 +352,44 @@
 <section id="workout" class="workout">
   <div class="wrap pair">
     <div class="story">
-      <p class="room">Edzés részletei</p>
-      <h2>Mennyit lassítottak az emelkedők?</h2>
-      <div class="loop-choice" role="group" aria-label="Edzés részletei">
-        <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat"><span>Buda</span> <b>↑ 131 <span>m</span></b></button>
-        <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon"><span>Pest</span> <b>↑ 49 <span>m</span></b></button>
-      </div>
-      <p class="pace-answer"><strong class="by-day" aria-live="polite"><span data-run="sat" inert>Kb. 52 mp kilométerenként.</span><span data-run="mon">Kb. 11 mp kilométerenként.</span></strong> Az Aera megbecsüli, milyen tempóban futnál síkon ugyanennyi erővel.</p>
+      <h2>És sík terepen?</h2>
+      <p class="pace-answer"><strong class="by-day" aria-live="polite"><span data-run="sat" inert>Ugyanannyi erővel kilométerenként kb. 52 másodpercet nyernél.</span><span data-run="mon">Ugyanannyi erővel kilométerenként kb. 11 másodpercet nyernél.</span></strong></p>
     </div>
     <div class="outing">
       <div class="work-sheet">
-        <h3><span class="by-day"><span data-run="sat" inert>Szombat reggel</span><span data-run="mon">Hétfő reggel</span></span></h3>
-        <p class="run-distance"><span class="by-day"><span data-run="sat" inert><span>4,05 km</span> · 26:45 · <span>Buda</span></span><span data-run="mon"><span>4,92 km</span> · 29:51 · <span>Pest</span></span></span></p>
-        <div class="gain" data-motion>
-          <svg class="hills" viewBox="0 0 400 126" aria-hidden="true">
-          <defs>
-            <linearGradient id="earth" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
-            <path id="gradient-run" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2"/>
-            <path id="gradient-hill" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2"/>
-          </defs>
-          <g class="bank-west">
-            <path fill="url(#earth)" stroke="none" d="M0,104 5,97.7 14.9,77.4 34.8,45.7 42.2,36.2 67.1,19.3 74.5,16.5 84.5,15.1 114.3,15.3 121.7,18.9 129.2,31.4 146.6,83 154,93.1 166.5,101 173.9,101.2 188.8,95.2 206.2,94.7 233.5,86.6 270.8,57.4 283.2,45.7 290.7,42.2 295.7,42.7 300.6,46.9 305.6,58.1 315.5,89.6 320.5,97 325.5,99 337.9,100.7 347.8,97.8 355.3,89.1 375.2,53.6 380.1,48.4 382.6,49.3 385.1,53.2 395,87.8 400,97.2 V126H0Z"/>
-            <use href="#gradient-hill" stroke-width="2.7"/>
-          </g>
-          <g class="bank-east">
-            <path fill="url(#earth)" stroke="none" d="M0,94.5 4.1,96.5 10.2,101.9 14.3,103.6 26.5,104 34.7,103.3 38.8,101.6 42.9,98.4 59.2,82.1 65.3,79.6 73.5,79.2 79.6,80.1 91.8,84 120.4,97.2 124.5,98 128.6,97.9 134.7,95.7 142.9,90.8 159.2,77.5 165.3,74.6 175.5,73.7 179.6,73.9 183.7,74.9 193.9,79.1 200,80.2 218.4,80.5 228.6,80 234.7,79 238.8,77.5 261.2,64 269.4,62.6 291.8,63 308.2,64.6 314.3,66.5 334.7,78.7 359.2,99.7 365.3,103 371.4,103.9 387.8,103.5 400,96.2 V126H0Z"/>
-            <use href="#gradient-run" stroke-width="2.7"/>
-          </g>
-          <path class="flat-line" d="M0 60H400" stroke-width="2.7"/>
-          </svg>
-          <span class="delta" aria-hidden="true"><span class="by-day"><span data-run="sat" inert>−0:52</span><span data-run="mon">−0:11</span></span><small>/<span>km</span></small></span>
+        <div class="pace-pair" role="group" aria-label="Tempó" data-motion>
+          <dl class="paces">
+            <div><dt>Tempó</dt><dd><span class="by-day"><span data-run="sat" inert>6:37</span><span data-run="mon">6:04</span></span><small>/<span>km</span></small></dd></div>
+            <div><dt>Tempó sík terepen</dt><dd><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></dd></div>
+          </dl>
         </div>
-        <div class="paces" role="group" aria-label="Tempó">
-          <div><span>Tempó</span><strong><span class="by-day"><span data-run="sat" inert>6:37</span><span data-run="mon">6:04</span></span><small>/<span>km</span></small></strong></div>
-          <div><span>Tempó síkon (GAP)</span><strong><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></strong></div>
-        </div>
-        <h3>Részletes mutatók</h3>
-        <div class="metrics">
-          <div><span>Pulzuscsúszás</span><strong><span class="by-day"><span data-run="sat" inert>+3,1%</span><span data-run="mon">+2,4%</span></span></strong><p>A második felében egy szívveréssel rövidebb távot tettél meg.</p></div>
-          <div><span>Pulzusmegnyugvás</span><strong><span class="by-day"><span data-run="sat" inert>37</span><span data-run="mon">34</span></span> <small>bpm</small></strong><p><span class="by-day"><span data-run="sat" inert>Megállás után egy perc alatt 162‑ról 125‑re csökkent a pulzusod.</span><span data-run="mon">Megállás után egy perc alatt 156-ról 122-re csökkent a pulzusod.</span></span></p></div>
+        <button type="button" class="detail-open" aria-haspopup="dialog" aria-controls="run-detail" hidden>Edzés részletei<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="advanced" id="run-detail">
+          <h3>Edzés részletei</h3>
+          <div class="loop-choice" role="group" aria-label="Edzés részletei">
+            <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat"><span>Buda</span> <b>↑ 131 <span>m</span></b></button>
+            <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon"><span>Pest</span> <b>↑ 49 <span>m</span></b></button>
+          </div>
+          <h3><span class="by-day"><span data-run="sat" inert>Szombat reggel</span><span data-run="mon">Hétfő reggel</span></span></h3>
+          <p class="run-distance"><span class="by-day"><span data-run="sat" inert><span>4,05 km</span> · 26:45 · <span>Buda</span></span><span data-run="mon"><span>4,92 km</span> · 29:51 · <span>Pest</span></span></span></p>
+          <div class="adjustment"><span>Tempó síkon (GAP)</span><span class="delta"><span><span class="by-day"><span data-run="sat" inert>5:45</span><span data-run="mon">5:53</span></span><small>/<span>km</span></small></span><small><span class="by-day"><span data-run="sat" inert>−0:52</span><span data-run="mon">−0:11</span></span>/<span>km</span></small></span></div>
+          <p>Az Aera megbecsüli, milyen tempóban futnál síkon ugyanennyi erővel.</p>
+          <h3>Részletes mutatók</h3>
+          <div class="metrics">
+            <div><span>Pulzuscsúszás</span><strong><span class="by-day"><span data-run="sat" inert>+3,1%</span><span data-run="mon">+2,4%</span></span></strong><p>A második felében egy szívveréssel rövidebb távot tettél meg.</p></div>
+            <div><span>Pulzusmegnyugvás</span><strong><span class="by-day"><span data-run="sat" inert>37</span><span data-run="mon">34</span></span> <small>bpm</small></strong><p><span class="by-day"><span data-run="sat" inert>Megállás után egy perc alatt 162‑ról 125‑re csökkent a pulzusod.</span><span data-run="mon">Megállás után egy perc alatt 156-ról 122-re csökkent a pulzusod.</span></span></p></div>
+          </div>
+          <a class="read record" href="#mile">Egyéni csúcsok<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <p class="sample-note">A példában mintaadatok szerepelnek.</p>
         </div>
       </div>
-      <p class="sample-note">A példában mintaadatok szerepelnek.</p>
     </div>
-    <div class="next-day">
-      <div class="following">
-        <h3><span class="by-day"><span data-run="sat" inert>Vasárnap reggel</span><span data-run="mon">Kedd reggel</span></span></h3>
-        <p>A regenerálódási pontszámod ismét a szokásos 50 és 66 között van.</p>
-        <a class="read record" href="#mile">Egyéni csúcsok<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-      </div>
-      <div class="tomorrow">
-        <span>Regenerálódás</span>
-        <strong><span class="by-day"><span data-run="sat" inert>82</span><span data-run="mon">44</span></span><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span class="by-day"><span data-run="sat" inert>56</span><span data-run="mon">61</span></span></strong>
-      </div>
+  </div>
+  <div class="next-day">
+    <div class="wrap following">
+      <h3><span class="by-day"><span data-run="sat" inert>Vasárnap reggel</span><span data-run="mon">Kedd reggel</span></span></h3>
+      <div class="tomorrow"><strong><span class="by-day"><span data-run="sat" inert>56</span><span data-run="mon">61</span></span></strong> <span>Regenerálódás</span></div>
+      <p>Újra a megszokott tartományban (50–66).</p>
     </div>
   </div>
 </section>
@@ -392,7 +401,7 @@
   <div class="wrap day">
     <div class="story chapter">
       <h2>Javaslatot kapsz, sosem utasítást.</h2>
-      <p>Egy séta is számít. A pihenőnapért nem jár mínuszpont. Amikor újra elindulsz, látod, mi változott.</p>
+      <p>A pihenőnapért nem jár mínuszpont.</p>
     </div>
     <div class="stage-pick" role="group" aria-label="Egy nap mozgásban">
       <button type="button" aria-controls="movement" aria-pressed="true">Lépések</button>
@@ -411,7 +420,6 @@
         <div class="story">
           <strong class="highlight">4 622 lépés</strong>
           <h3>Több lépés, mint más szerdákon ilyenkor.</h3>
-          <p>Ha már van elég adat, az Aera megmutatja, mennyit szoktál lépni szerdánként eddig az időpontig.</p>
           <a class="read" href="/learn/hu/how-many-steps-are-enough.html">Mit mutat a lépésszám?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -431,9 +439,9 @@
               <li><time datetime="PT25M19S">25:19</time><span><b>2</b></span></li>
               <li><time datetime="PT25M25S">25:25</time><span><b>3</b></span></li>
             </ol>
-            <button type="button" class="read" hidden><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg>Versenyeztetem a legjobb hármat</button>
+            <button type="button" class="read" hidden aria-label="Versenyeztetem a legjobb hármat"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg><span>Versenyeztetem a legjobb hármat</span></button>
           </div>
-          <p>Az Aera hosszabb futásokban is megtalálja a leggyorsabb 5 kilométeredet. Most 1 perc 39 másodpercet javítottál.</p>
+          <p>1 perc 39 másodpercet javítottál. Az Aera a hosszabb futásaidat is átnézi.</p>
           <a class="read" href="/learn/hu/how-fitness-trends-work.html">Hogyan változik az erőnléted?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -448,7 +456,7 @@
         <div class="story">
           <strong class="highlight"><svg width=".8em" height=".8em" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.8" d="M12 3v18m-8-8 8 8 8-8"/></svg>39 <span>bpm</span></strong>
           <h3>Az első perc megállás után.</h3>
-          <p>Az edzések utáni első percben a pulzus jellemzően 39 ütéssel csökkent. Augusztusban 37-tel.</p>
+          <p>Augusztusban ilyenkor általában 37-tel csökkent a pulzusod.</p>
           <a class="read" href="/learn/hu/heart-rate-recovery-after-exercise.html">A pulzusmegnyugvásról<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -462,8 +470,8 @@
       <h2>Seceda, Dolomitok</h2>
     </div>
     <div class="trail-notes">
-      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 9h10a3 3 0 1 0-3-3M1 13h18a3 3 0 1 0-3-3M4 17h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>Ha szembeszélben érnél haza, az Aera javasolhatja, hogy fordítva fuss a körön.</p>
-      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="5" width="15" height="14" rx="4"/><path d="M7 5l1-4h7l1 4M7 19l1 4h7l1-4M21.5 9v3M9 15v-4h6m-2.5-2.5L15 11l-2.5 2.5"/></svg>Kövesd az útvonalat az Apple Watchon. A Premiummal más koppintás jelzi a bal és a jobb kanyart.</p>
+      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 9h10a3 3 0 1 0-3-3M1 13h18a3 3 0 1 0-3-3M4 17h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>Az Aera fordított kört javasolhat, hogy hátszélben érj haza.</p>
+      <p><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="5" width="15" height="14" rx="4"/><path d="M7 5l1-4h7l1 4M7 19l1 4h7l1-4M21.5 9v3M9 15v-4h6m-2.5-2.5L15 11l-2.5 2.5"/></svg>A Premiummal más koppintás jelzi a bal és a jobb kanyart az Apple Watchon.</p>
     </div>
   </div>
   <div class="relief" role="group" aria-label="10,23 km-es körtúra a Dolomitokban, 664 m emelkedéssel.">
@@ -489,6 +497,7 @@
   <dialog id="credits" aria-label="A térkép forrásai">
     <form method="dialog"><button aria-label="Bezárás"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
     <h3>A térkép forrásai</h3>
+    <p><b>Budapest</b> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">az OpenStreetMap közreműködői</a> · <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a></p>
     <p>Útvonal © <a href="https://www.openstreetmap.org/copyright">az OpenStreetMap közreműködői</a> · Licenc <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. A szintprofil forrása az <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a>.</p>
     <p><a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AOrthoimagery%3AAerial-2023-RGB">2023-as légifelvételek</a> © Provincia Autonoma di Bolzano, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. A képeket megvágtuk, a színeket kiigazítottuk, majd rávetítettük őket a tartomány <a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AElevation%3ADigitalTerrainModel-2.5m">2,5 méteres felbontású domborzatmodelljére</a>.</p>
     <p lang="en">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
@@ -502,7 +511,7 @@
       <div class="story">
         <div class="route-label">Flyover</div>
         <h2>Fusd újra a Seawallt.</h2>
-        <p>Nézd vissza 3D-ben, merre sétáltál, futottál vagy bringáztál. <span class="run-help">Húzd a narancssárga pontot, és figyeld, hogyan változik a tempó és a pulzus a Seawallon.</span></p>
+        <p>Nézd vissza 3D-ben, merre sétáltál, futottál vagy bringáztál.</p>
       </div>
       <div class="run-control" hidden data-samples="[[0,39,148],[5,38,149],[8,37,149],[12,36,149],[17,35,150],[22,34,150],[27,33,150],[33,32,150],[38,31,150],[42,31,151],[45,30,151],[51,29,151],[57,28,151],[62,27,151],[68,26,151],[74,25,151],[78,25,152],[79,24,152],[84,23,152],[89,22,152],[95,21,152],[101,20,152],[104,20,153],[107,19,153],[115,18,153],[127,18,154],[128,17,154],[138,18,154],[144,18,155],[150,19,155],[158,20,155],[165,21,155],[168,22,155],[171,22,154],[174,23,154],[178,24,154],[182,25,154],[186,26,154],[190,27,154],[195,28,154],[200,29,154],[204,30,154],[206,30,153],[210,31,153],[216,32,153],[225,33,153],[229,33,152],[235,34,152],[264,33,152]]">
         <div class="run-stats">
@@ -512,15 +521,12 @@
         <div class="run-track">
           <button id="seawall-play" type="button" aria-controls="seawall-run" aria-label="Futás lejátszása" data-play="Futás lejátszása" data-pause="Lejátszás szüneteltetése"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 1.8 8 3L20 10.5Q22 12 20 13.5L8 21Q6 22 6 20Z"/><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/><path d="M4 4v6h6M4 10a8.25 8.25 0 1 1 .6 6"/></svg></button>
           <label class="run-pace">
-            <input type="range" min="0" max="269" step="1" value="147" aria-label="Hely a futásban" aria-controls="seawall-run">
+            <input type="range" min="0" max="269" step="1" value="147" aria-label="Hely a futásban" aria-description="Húzd a narancssárga pontot, és figyeld, hogyan változik a tempó és a pulzus a Seawallon." aria-controls="seawall-run">
           </label>
           <button class="run-rate" type="button" aria-controls="seawall-run" aria-label="Lejátszási sebesség">1×</button>
         </div>
       </div>
-      <div class="links">
-        <a class="watch" data-film href="/media/web/seawall-hu-cef64b0bb2.mp4"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="M13 10.9q0-1.6 1.4-.7l7.35 4.78q1.5 1 0 2l-7.35 4.78q-1.4.9-1.4-.7Z" stroke="none" fill="currentColor"/></svg>Megnézem a futást</a>
-        <a class="read" id="out" href="/plan/hu/">Nézd meg az Aera útvonalait<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-      </div>
+      <a class="read" id="out" href="/flyover-hu.html">A Flyover bemutatása<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       <figure class="voice">
         <blockquote>„Szuper extrák is vannak benne, például a futásaimról készült térképek.”</blockquote>
         <figcaption><span class="stars" role="img" aria-label="App Store, 5 csillag az 5-ből">★★★★★</span><span data-original="en">Angolból fordítva</span></figcaption>
@@ -530,6 +536,7 @@
       <div class="handset" data-caption="Nézd vissza a futásod 3D-ben, és közben figyeld a tempód és a pulzusod.">
         <video id="seawall-run" class="screen" loading="lazy" width="672" height="1460" preload="none" muted playsinline disablepictureinpicture aria-label="Az Aerában egy futás útvonala látszik a vancouveri Seawallon, a kikötő mentén. A narancssárga vonal a már megtett utat jelzi." poster="assets/screens/hu/seawall.webp" src="/media/web/seawall-hu-cef64b0bb2.mp4"></video>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+        <a class="watch" data-film href="/media/web/seawall-hu-cef64b0bb2.mp4" title="Megnézem a futást" aria-haspopup="dialog"><span class="sr">Megnézem a futást</span></a>
       </div>
     </div>
   </div>
@@ -538,8 +545,7 @@
 <section class="proof" id="usual">
   <div class="wrap section pair">
     <div class="story">
-      <h2>Normális a 71 ms?</h2>
-      <p>Nála igen. Kövesd végig, hogyan változott a HRV-je három hónap alatt. A zöld sáv a megszokott tartományát mutatja.</p>
+      <h2>Milyen HRV jellemző rád?</h2>
       <a class="read" href="/learn/hu/how-aera-works-out-your-usual.html">Így határozza meg az Aera a tartományodat<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       <a class="read" href="/tools/hrv-kalkulator.html">Számold ki a saját HRV-tartományodat<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
@@ -569,7 +575,7 @@
     <div class="story">
       <p class="room">Testkor</p>
       <h2>Hogy lesz 38-ból 35?</h2>
-      <p>A naptár szerint 38 év és 5 hónap, az Aera becslése szerint 35 év és 11 hónap. Koppints egy sziromra, és nézd meg, mi adja a különbséget.</p>
+      <p>A naptár szerint 38 év és 5 hónap. Koppints egy sziromra.</p>
     </div>
     <div class="garden" data-motion>
       <svg class="bloom" viewBox="0 0 600 610" role="group" aria-label="Testkor">
@@ -653,19 +659,18 @@
       <div><div class="handset learn-view" data-caption="Olvasd el az Aera becsléseinek alapjául szolgáló kutatásokat.">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/learn-night.webp"><img class="screen" src="assets/screens/hu/learn.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Az Aera Tudástára a pulzuszónákról és a számítások hátteréről."></picture>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div><button type="button" class="expand" data-screen="learn" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Tudástár"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 6C9 3 4 3 2 5.7v14c2.7-2.2 7.1-2.3 10 .3 2.9-2.6 7.3-2.5 10-.3v-14C20 3 15 3 12 6v14"/></svg><span>Tudástár</span></button></div>
+      </div><button type="button" class="expand" data-screen="learn" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Tudástár"><span class="sr">Tudástár</span></button></div>
       <div><div class="handset sleep-view" data-caption="Hogyan adódik össze az alváshiány, és mit jelent ez ma estére?">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/sleep-night.webp"><img class="screen" src="assets/screens/hu/sleep.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Az „Alvásigény és adósság” című cikk bemutatja, hogyan becsüli meg az Aera a korábbi éjszakáid alapján, mennyi alvásra van szükséged."></picture>
         <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div><button type="button" class="expand" data-screen="sleep" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Alvásigény és adósság"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h8l-8 9h8m2-15h6l-6 7h6M4 3h4L4 8h4"/></svg><span>Alvásigény és adósság</span></button></div>
+      </div><button type="button" class="expand" data-screen="sleep" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Alvásigény és adósság"><span class="sr">Alvásigény és adósság</span></button></div>
     </div>
     <div class="story">
       <h2>Nézz utána a számoknak.</h2>
-      <p>A Tudástárban megtalálod a számítás menetét, a kutatásokat és azt is, hol lehet pontatlan a becslés.</p>
       <div class="shelf">
         <a href="/learn/hu/what-is-heart-rate-variability.html">Mit jelent a HRV?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-        <a href="/learn/hu/how-aera-works-out-your-recovery-score.html">Jól aludtam. Miért vagyok mégis fáradt?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-        <a href="/learn/hu/how-sleep-score-works.html">Mit tud az órám az alvásomról?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/hu/how-aera-works-out-your-recovery-score.html">Miért ébredsz fáradtan?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/learn/hu/how-sleep-score-works.html">Mit mér az órád alvás közben?<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       </div>
       <a class="read" href="/learn/hu/">Minden cikk<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
@@ -738,24 +743,22 @@
       <details id="free"><summary>Mi ingyenes?</summary><p>Ingyen láthatod az elmúlt 30 nap pontszámait és a mostani testkorodat, és öt útvonalat menthetsz. Ha most telepíted az Aerát, a Flyoverben a legutóbbi útvonalas edzésedet nézheted vissza. Ha eddig az utolsó hét nap Flyovereihez fértél hozzá, ez így is marad. A Premiummal eléred a teljes előzményedet, a régebbi Flyovereket és a testkorod alakulását is.</p></details>
       <details id="recovery-score"><summary>Mi alapján méri az Aera a regenerálódást?</summary><p>Az Aera az éjszakai szívadataidat, köztük a HRV-t és a nyugalmi pulzust, a korábbi értékeidhez hasonlítja. Az alváspontszám azt mutatja, hogyan telt az éjszakád. Ezért a két pontszám eltérhet.</p></details>
       <details id="body-age"><summary>Hogyan becsüli meg az Aera a testkoromat?</summary><p>Az Aera az erőnlétedet, az aktivitásodat, a nyugalmi pulzusodat és az alvásodat kutatásokban közzétett népességi adatokhoz hasonlítja. Látod, melyik tényező mennyit számít. A testkor tájékoztató becslés, orvosi vizsgálatot nem helyettesít.</p></details>
-      <details id="health-data"><summary>Hová kerülnek az adataim?</summary><p>Az Aera a pontszámokat az iPhone-odon számolja ki. Te döntöd el, mit olvashat az Egészség appból, és mit exportálsz vagy osztasz meg. Fiók nélkül használhatod.</p></details>
+      <details id="health-data"><summary>Hová kerülnek az adataim?</summary><p>Az Aera a pontszámokat az iPhone-odon számolja ki. Te döntöd el, mit olvashat az Egészség appból, és mit exportálsz vagy osztasz meg. Fiók nélkül használhatod.</p>
+        <button type="button" class="expand" data-screen="export" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Életjelek exportálása">
+          <span hidden class="handset export-view" data-caption="Te választod ki, mely értékeket osztod meg.">
+            <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/export-night.webp"><img class="screen" src="assets/screens/hu/export.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Exportálás előtt kiválaszthatod a megosztandó értékeket."></picture>
+            <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
+          </span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2M12 14V1.5M8.8 4.7 12 1.5l3.2 3.2"/></svg><span>Életjelek exportálása</span>
+        </button>
+      </details>
   </div>
 </section>
 <section class="close" data-motion>
-  <div class="wrap pair">
-    <div class="demonstration">
-      <div class="handset export-view" data-caption="Te választod ki, mely értékeket osztod meg.">
-        <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/screens/hu/export-night.webp"><img class="screen" src="assets/screens/hu/export.webp" width="828" height="1800" loading="lazy" decoding="async" alt="Exportálás előtt kiválaszthatod a megosztandó értékeket."></picture>
-        <img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy" decoding="async">
-      </div>
-      <button type="button" class="expand" data-screen="export" aria-haspopup="dialog" aria-controls="viewer" aria-label="Képernyő megnyitása · Életjelek exportálása"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2M12 14V1.5M8.8 4.7 12 1.5l3.2 3.2"/></svg><span>Életjelek exportálása</span></button>
-    </div>
-    <div class="story">
-      <svg class="emblem" aria-hidden="true" viewBox="0 0 1024 1024"><defs><linearGradient id="pine-wing" x1="198.12" y1="172.34" x2="643.97" y2="740.49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#348663"/><stop offset="1" stop-color="#154B36"/></linearGradient></defs><path d="M 233.23 835.89 C 186.08 814.89 148.04 776.26 124.99 724.75 C 101.94 673.24 93.87 608.87 106.64 536.40 C 122.47 446.63 171.46 330.37 241.50 240.08 C 311.55 149.78 402.65 85.44 502.70 99.50 C 668.01 122.73 773.96 175.15 794.51 271.83 C 806.83 329.84 776.10 343.74 726.56 361.76 C 619.24 400.82 552.35 407.86 474.00 478.42 C 389.13 554.84 401.34 666.37 345.64 771.10 C 316.77 825.39 295.43 863.59 233.23 835.89 Z" fill="url(#pine-wing)"/><defs><linearGradient id="ember-seed" x1="514.71" y1="470.61" x2="838.05" y2="851.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F18C59"/><stop offset="1" stop-color="#C9552D"/></linearGradient></defs><path d="M 454.69 774.91 C 433.58 693.29 486.21 627.77 556.54 563.32 C 635.05 491.39 728.98 379.16 806.43 438.59 C 882.11 496.66 938.25 603.01 899.22 702.08 C 878.08 755.75 846.38 810.48 804.22 850.28 C 783.15 870.18 759.46 886.35 733.17 896.78 C 706.88 907.22 678.00 911.92 646.53 908.88 C 531.71 897.83 475.25 854.38 454.69 774.91 Z" fill="url(#ember-seed)"/><defs><linearGradient id="mist-veil" x1="335.30" y1="339.67" x2="715.42" y2="673.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4F8F0"/><stop offset="1" stop-color="#92D4BA"/></linearGradient></defs><path d="M 273.72 606.04 C 274.19 504.79 349.27 375.73 480.50 325.46 C 598.11 280.83 732.07 285.80 775.38 359.29 C 804.87 409.79 778.21 476.18 713.80 515.71 C 649.38 555.24 581.96 574.75 508.32 620.24 C 432.34 667.77 392.68 731.06 329.29 724.42 C 285.62 719.17 273.96 665.50 273.72 606.04 Z" fill="url(#mist-veil)"/></svg>
-      <h2>Az egészségadataid az iPhone-odon maradnak.<span> Fiók nélkül.</span></h2>
-      <p>Te döntöd el, mit olvashat az Aera az Egészség appból, és mely értékeket osztod meg.</p>
-      <a href="/get/closing/hu/" class="badge"><img src="assets/home/store-hu.svg" width="153" height="51" alt="Letölthető az App Store-ból"></a>
-    </div>
+  <div class="wrap story">
+    <svg class="emblem" aria-hidden="true" viewBox="0 0 1024 1024"><defs><linearGradient id="pine-wing" x1="198.12" y1="172.34" x2="643.97" y2="740.49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#348663"/><stop offset="1" stop-color="#154B36"/></linearGradient></defs><path d="M 233.23 835.89 C 186.08 814.89 148.04 776.26 124.99 724.75 C 101.94 673.24 93.87 608.87 106.64 536.40 C 122.47 446.63 171.46 330.37 241.50 240.08 C 311.55 149.78 402.65 85.44 502.70 99.50 C 668.01 122.73 773.96 175.15 794.51 271.83 C 806.83 329.84 776.10 343.74 726.56 361.76 C 619.24 400.82 552.35 407.86 474.00 478.42 C 389.13 554.84 401.34 666.37 345.64 771.10 C 316.77 825.39 295.43 863.59 233.23 835.89 Z" fill="url(#pine-wing)"/><defs><linearGradient id="ember-seed" x1="514.71" y1="470.61" x2="838.05" y2="851.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F18C59"/><stop offset="1" stop-color="#C9552D"/></linearGradient></defs><path d="M 454.69 774.91 C 433.58 693.29 486.21 627.77 556.54 563.32 C 635.05 491.39 728.98 379.16 806.43 438.59 C 882.11 496.66 938.25 603.01 899.22 702.08 C 878.08 755.75 846.38 810.48 804.22 850.28 C 783.15 870.18 759.46 886.35 733.17 896.78 C 706.88 907.22 678.00 911.92 646.53 908.88 C 531.71 897.83 475.25 854.38 454.69 774.91 Z" fill="url(#ember-seed)"/><defs><linearGradient id="mist-veil" x1="335.30" y1="339.67" x2="715.42" y2="673.51" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4F8F0"/><stop offset="1" stop-color="#92D4BA"/></linearGradient></defs><path d="M 273.72 606.04 C 274.19 504.79 349.27 375.73 480.50 325.46 C 598.11 280.83 732.07 285.80 775.38 359.29 C 804.87 409.79 778.21 476.18 713.80 515.71 C 649.38 555.24 581.96 574.75 508.32 620.24 C 432.34 667.77 392.68 731.06 329.29 724.42 C 285.62 719.17 273.96 665.50 273.72 606.04 Z" fill="url(#mist-veil)"/></svg>
+    <h2>Az egészségadataid az iPhone-odon maradnak.<span> Fiók nélkül.</span></h2>
+    <a href="/get/closing/hu/" class="badge"><img src="assets/home/store-hu.svg" width="153" height="51" alt="Letölthető az App Store-ból"></a>
   </div>
 </section>
 </main>

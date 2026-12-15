@@ -13,7 +13,7 @@ from journal.press import APP_STORE, CONTACT
 from journal.languages import HRV, DISTANCE, LANGUAGES, pick, translate
 
 DISCOVER = ('learn', 'guides', 'film', 'notes', 'tools', 'press', 'plan')
-FAQ = re.compile(r'<details id="([^"]+)"><summary>(.*?)</summary><p>(.*?)</p></details>',re.S)
+FAQ = re.compile(r'<details id="([^"]+)"><summary>(.*?)</summary><p>(.*?)</p>',re.S)
 GRAPH = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)',re.S)
 
 

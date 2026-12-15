@@ -473,8 +473,6 @@ function exploreWeeks() {
   const input = panel.querySelector('#week');
   const label = panel.querySelector('.week-date');
   const result = panel.querySelector('output');
-  const question = document.querySelector('.proof h2');
-  const prompt = question.textContent;
   const last = panel.querySelector('.dates span');
   const trace = panel.querySelector('.trace');
   const dates = new Intl.DateTimeFormat(document.documentElement.lang, {month:'short', day:'numeric'});
@@ -498,7 +496,6 @@ function exploreWeeks() {
     trace.style.setProperty('--x', i*100/12 + '%');
     trace.style.setProperty('--y', top + '%');
     result.value = ms;
-    question.textContent = prompt.replace('71',ms);
     label.textContent = current ? '' : day;
     input.setAttribute('aria-valuetext', day + ', ' + ms + ' ms');
     last.classList.toggle('earlier', !current);
@@ -514,6 +511,26 @@ function exploreWeeks() {
   });
 }
 exploreWeeks();
+
+for (const opener of document.querySelectorAll('.detail-open')) {
+  const panel = document.getElementById(opener.getAttribute('aria-controls'));
+  const dialog = document.createElement('dialog');
+  if (!dialog.showModal) continue;
+  dialog.className = 'story-detail';
+  dialog.setAttribute('aria-label', panel.querySelector('h3').textContent);
+  dialog.id = panel.id;
+  panel.removeAttribute('id');
+  panel.before(dialog);
+  dialog.append(credits.querySelector('form').cloneNode(true), panel);
+  opener.hidden = false;
+  opener.addEventListener('click', () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
 
 const readings = document.querySelectorAll('.readings button');
 for (const reading of readings) {
@@ -640,7 +657,9 @@ swipe(document.querySelector('.milestones'),direction => {
   chooseStep((steps.findIndex(s => !s.inert)+steps.length+direction)%steps.length,true);
 });
 preview.addEventListener('click', event => {
-  if (location.hash === preview.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  preview.closest('dialog')?.close();
+  if (location.hash === preview.hash) {
     event.preventDefault();
     currentStep();
   }

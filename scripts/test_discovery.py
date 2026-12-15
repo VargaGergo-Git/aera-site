@@ -347,18 +347,33 @@ class DiscoveryTests(unittest.TestCase):
                 link = doc.split(f'data-peek="{name}"',1)[1].split('</a>',1)[0]
                 self.assertIn(f'src="assets/screens/{lang.lower()}/{name}.webp"',link,path)
 
+    def test_optional_details(self):
+        for path in HOME.values():
+            doc = self.docs[path]
+            pairs = re.findall(r'class="detail-open" aria-haspopup="dialog" aria-controls="([^"]+)" hidden',doc)
+            self.assertEqual(pairs,['overnight-detail','run-detail'],path)
+            for name in pairs:
+                self.assertEqual(self.pages[path].ids.count(name),1,path)
+            self.assertLess(doc.index('class="score"'),doc.index('id="overnight-detail"'),path)
+            self.assertLess(doc.index('class="paces"'),doc.index('id="run-detail"'),path)
+
     def test_workout_comparison(self):
         for path in HOME.values():
             workout = self.docs[path].split('<section id="workout"',1)[1].split('</section>',1)[0]
-            paces = workout.split('class="paces"',1)[1].split('<h3>',1)[0]
+            paces = workout.split('<dl class="paces">',1)[1].split('</dl>',1)[0]
             answer = workout.split('class="pace-answer"',1)[1].split('</p>',1)[0]
+            routes = self.docs[path].split('<section id="routes"',1)[1].split('</section>',1)[0]
+            self.assertIn('class="hills"',routes,path)
+            self.assertNotIn('class="hills"',workout,path)
+            adjustment = workout.split('class="adjustment"',1)[1].split('</div>',1)[0]
             self.assertNotIn('<button',paces,path)
             for day in ('sat','mon'):
                 tag = rf'<span data-run="{day}"(?: inert)?>'
                 values = re.findall(tag+r'(\d+):(\d+)</span>',paces)
                 pace, flat = [int(m)*60+int(s) for m,s in values]
                 difference = pace-flat
-                self.assertRegex(workout,tag+rf'−0:{difference:02}</span>',path)
+                self.assertEqual(re.findall(tag+r'(\d+):(\d+)</span>',adjustment),[values[1]],path)
+                self.assertRegex(adjustment,tag+rf'−0:{difference:02}</span>',path)
                 self.assertRegex(answer,tag+rf'[^<]*(?<!\d){difference}(?!\d)',path)
 
     def test_local_screens(self):
