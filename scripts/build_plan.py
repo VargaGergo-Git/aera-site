@@ -71,9 +71,9 @@ def render(lang):
 <meta property="og:url" content="{BASE}{url}">
 <script type="application/ld+json">{data(schema)}</script>
 {theme}
-<link rel="stylesheet" href="assets/home/shell.css">
-<link rel="stylesheet" href="{rel}courses.css">
-<script defer src="assets/home/shell.js"></script>
+<link rel="stylesheet" href="assets/home/shell.css?v=5-21">
+<link rel="stylesheet" href="{rel}courses.css?v=5-21">
+<script defer src="assets/home/shell.js?v=5-21"></script>
 </head>
 <body>
 <button type="button" class="skip">{t('Skip to route controls')}</button>
@@ -90,7 +90,7 @@ def render(lang):
 </main>
 {install}
 <script id="course-copy" type="application/json">{data(words)}</script>
-<script type="module" src="{rel}courses.mjs"></script>
+<script type="module" src="{rel}courses.mjs?v=5-21"></script>
 </body>
 </html>
 '''

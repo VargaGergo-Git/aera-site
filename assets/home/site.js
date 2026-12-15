@@ -1,3 +1,5 @@
+const assetVersion = new URL(document.currentScript.src).search;
+
 function recall(key) {
   try { return localStorage.getItem('aera-demo-' + key); } catch { return null; }
 }
@@ -74,7 +76,7 @@ const loadFlight = new IntersectionObserver(([entry]) => {
   loadFlight.disconnect();
   for (const name of ['seceda','flyover']) {
     const script = document.createElement('script');
-    script.src = 'assets/home/' + name + '.js?v=2';
+    script.src = 'assets/home/' + name + '.js' + assetVersion;
     script.async = false;
     document.head.appendChild(script);
   }
@@ -269,7 +271,7 @@ function openingRun() {
     if (clip.ended || !clip.paused) return;
     if (!clip.src) {
       still.after(clip);
-      clip.src = still.dataset.preview;
+      clip.src = still.dataset.preview + assetVersion;
     }
     clip.play().catch(() => {});
   }

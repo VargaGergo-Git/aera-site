@@ -17,7 +17,8 @@ const root = document.documentElement;
 const requested = new URLSearchParams(location.search).get('route');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const dark = () => root.dataset.theme==='dark';
-const file = name => new URL('./'+name,import.meta.url);
+const version = new URL(import.meta.url).search;
+const file = name => new URL('./'+name+version,import.meta.url);
 const icon = path => '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="'+path+'"/></svg>';
 const left = icon('M15 5l-7 7 7 7'), right = icon('M9 5l7 7-7 7');
 const wave = icon('M3 8q2 2 4.5 0t4.5 0 4.5 0 4.5 0M3 13q2 2 4.5 0t4.5 0 4.5 0 4.5 0M3 18q2 2 4.5 0t4.5 0 4.5 0 4.5 0');
@@ -95,7 +96,7 @@ function showMap(src) {
   const source=$('.source');
   const [credit,url]=!satellite
     ? ['© OpenStreetMap','https://www.openstreetmap.org/copyright']
-    : src.endsWith('zermatt-five-lakes-satellite.webp')
+    : new URL(src).pathname.endsWith('zermatt-five-lakes-satellite.webp')
       ? ['©swisstopo','https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices']
       : ['EOxCloudless','https://cloudless.eox.at/'];
   source.textContent=credit;
@@ -111,7 +112,7 @@ async function layers() {
     paint();
   } catch {
     if(request===shot) {
-      satellite=img.src.endsWith('-satellite.webp');
+      satellite=new URL(img.src).pathname.endsWith('-satellite.webp');
       $('.unavailable').hidden=false;
     }
   }

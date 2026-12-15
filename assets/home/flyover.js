@@ -1,4 +1,5 @@
 (async () => {
+  const version = new URL(document.currentScript.src).search;
   const view = document.querySelector('.relief');
   const terrain = view.querySelector('.terrain');
   const track = view.querySelector('.track');
@@ -66,14 +67,14 @@
   const x = seceda.x, z = x;
   const w = x.length, h = z.length;
   const loadTerrain = async () => {
-    const response = await fetch(seceda.terrain);
+    const response = await fetch(seceda.terrain + version);
     if (!response.ok) return null;
     const raw = response.body.pipeThrough(new DecompressionStream('gzip'));
     return new Response(raw).arrayBuffer();
   };
   const loadTexture = async url => {
     const photo = new Image();
-    photo.src = url;
+    photo.src = url + version;
     await photo.decode();
     return photo;
   };

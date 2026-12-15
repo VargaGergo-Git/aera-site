@@ -20,7 +20,7 @@ test('all ten route pages only load the showcase', () => {
   assert.doesNotMatch(ui, /\?draw|#suggest|app\.mjs|decodeLink|location\.hash|Plan a route/);
   for (const prefix of ['', 'de/', 'es/', 'fr/', 'hu/', 'it/', 'ja/', 'pt-br/', 'pt-pt/', 'zh-hant/']) {
     const doc = read('plan/' + prefix + 'index.html');
-    assert.match(doc, /<script type="module" src="(?:\.\.\/)?courses\.mjs"><\/script>/);
+    assert.match(doc, /<script type="module" src="(?:\.\.\/)?courses\.mjs\?v=[\d-]+"><\/script>/);
     assert.doesNotMatch(doc, /[?&]draw|#suggest|app\.mjs|plan\.css|maplibre|location\.hash|class="planner"|Plan a route/);
     const demo = JSON.parse(doc.match(/<script id="course-copy" type="application\/json">(.*?)<\/script>/)[1]);
     for (const [,key] of ui.matchAll(/\bt\('([^']+)'\)/g)) assert.ok(demo[key],key);
