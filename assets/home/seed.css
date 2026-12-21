@@ -51,10 +51,10 @@
 .mark-age .wick { stroke:var(--climb) }
 
 /* tile tones keep each token's hue at a set lightness and strength, so the tint never greys them */
-[id^=seed-tile-] { --a:oklch(from var(--room) .95 .05 h); --b:oklch(from var(--room) .86 .1 h) }
+[id^=seed-tile-] { --a:oklch(from var(--room) .955 .035 h); --b:oklch(from var(--room) .88 .075 h) }
 #seed-tile-sleep { --room:var(--sleep) }
-#seed-tile-routes { --room:var(--map) }
-#seed-tile-pace { --room:var(--movement); --a:oklch(from var(--room) .95 .08 h); --b:oklch(from var(--room) .86 .14 h) }
+#seed-tile-routes { --room:color-mix(in srgb,var(--map) 55%,var(--recovery)) }
+#seed-tile-pace { --room:var(--movement); --a:oklch(from var(--room) .955 .06 h); --b:oklch(from var(--room) .88 .11 h) }
 #seed-tile-age { --room:color-mix(in srgb,var(--ember) 75%,var(--vitals)) }
 #seed-moon { --a:color-mix(in srgb,var(--sleep) 70%,white); --b:color-mix(in srgb,var(--sleep) 80%,var(--ink)) }
 #seed-gauge { --a:oklch(from var(--movement) .8 .16 h); --b:color-mix(in srgb,var(--movement) 80%,var(--climb)) }
@@ -64,6 +64,7 @@
 
 /* Night: each tile steps down to a deep tone of its own hue, and the drawings light up */
 [data-theme=dark] [id^=seed-tile-] { --a:oklch(from var(--room) .52 .14 h); --b:oklch(from var(--room) .4 .12 h) }
+[data-theme=dark] #seed-tile-sleep { --a:oklch(from var(--room) .44 .14 h); --b:oklch(from var(--room) .34 .12 h) }
 [data-theme=dark] #seed-tile-routes { --a:oklch(from var(--room) .56 .095 h); --b:oklch(from var(--room) .43 .08 h) }
 [data-theme=dark] #seed-tile-pace { --room:color-mix(in srgb,var(--movement) 72%,var(--ember)); --a:oklch(from var(--room) .74 .15 h); --b:oklch(from var(--room) .6 .14 h) }
 [data-theme=dark] #seed-tile-age { --a:oklch(from var(--room) .64 .15 h); --b:oklch(from var(--room) .5 .13 h) }
