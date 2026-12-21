@@ -125,6 +125,7 @@ html[data-theme=dark]:not(.live) .night,html[data-theme=dark]:not(.live) .mornin
 .lane input:active{cursor:grabbing}
 .lane:has(input:focus-visible) .bar{outline:3px solid var(--ember);outline-offset:4px}
 .needle{position:absolute;left:0;top:0;width:3px;margin-left:-1.5px;border-radius:9px;background:var(--cream);transform-origin:0 0}
+.clock[data-sky=day]{--ink:var(--pine)}
 .clock{position:absolute;left:0;top:0;font:800 100px/1 var(--figures);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;transition:color .35s;transform-origin:0 0;pointer-events:none}
 .pearl,.dot{position:absolute;left:0;top:0;border-radius:50%;z-index:4;pointer-events:none;background:var(--rose);box-shadow:0 0 0 3px #fff,0 2px 7px rgba(20,40,40,.28)}
 .pearl[data-k=breath]{background:var(--sky)}
@@ -158,7 +159,7 @@ html[data-theme=dark]:not(.live) .night,html[data-theme=dark]:not(.live) .mornin
 
 /* ───── after the morning: the rest of the day, on flat paper hills ───── */
 :root{--forest:#0e2f2a;--sand:#f6dcab;--sand2:#eec583;--blush:#f7d2cd;--blush2:#eeb4b0;--mist:#cfe4ea;--mist2:#a9cfd9;--page:#fdf6e9;--page2:#f0e3cb;--paint:var(--forest)}
-[data-theme=dark]{--sand:#4d3011;--sand2:#75491a;--blush:#4c1d37;--blush2:#732d4e;--mist:#103a52;--mist2:#1f5a78;--page:#0b1f27;--page2:#16323c}
+[data-theme=dark]{--sand:#552a12;--sand2:#7d431d;--blush:#4c1d37;--blush2:#732d4e;--mist:#103a52;--mist2:#1f5a78;--page:#0b1f27;--page2:#16323c}
 section:not(.story){position:relative;background:var(--paint);color:var(--ink);padding:0 var(--edge)}
 [data-theme=dark] section:not(.story),[data-ink=cream]{--ink:var(--cream);--soft:var(--dew)}
 .bests{--paint:var(--sand);--far:var(--sand2)}.age{--paint:var(--blush);--far:var(--blush2)}.ask{--paint:var(--mist);--far:var(--mist2)}.year{--paint:var(--page);--far:var(--page2)}.five{--paint:var(--page)}
@@ -180,7 +181,7 @@ section.out,section.age{display:grid;grid-template-columns:minmax(0,1fr) auto;al
 .out .pair .phone.draw{--h:min(70vh,750px);margin-top:min(24vh,230px)}
 .out .pair .phone.fly{margin-left:calc(var(--w)*-.16)}
 section.out{grid-template-rows:auto auto;row-gap:clamp(34px,6vh,64px)}
-.out .words{align-self:end}.out .aside{align-self:start}.out .pair{grid-column:2;grid-row:1/3}
+.out .words,.out .aside{align-self:start}.out .pair{grid-column:2;grid-row:1/3}
 .aside{position:relative;z-index:2}
 .wrist{display:grid;grid-template-columns:clamp(120px,11vw,176px) minmax(0,1fr);gap:clamp(18px,2.2vw,36px);align-items:center;max-width:36em}
 .wrist p{color:var(--soft);font-size:clamp(20px,1.45vw,23px);line-height:1.4;max-width:21em}
@@ -193,9 +194,9 @@ section.out{grid-template-rows:auto auto;row-gap:clamp(34px,6vh,64px)}
 .trail .casing{stroke:var(--cream);stroke-width:14}
 .trail .line{stroke:var(--ember);stroke-width:8}
 
-section.bests{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(40px,6vw,110px);align-content:start;padding-top:clamp(50px,8vh,100px);overflow-x:clip;--w:clamp(250px,24vw,380px)}
+section.bests{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(40px,6vw,110px);align-content:start;padding-top:clamp(50px,8vh,100px);overflow-x:clip;--w:clamp(250px,26vw,410px)}
 .bests>:not(.seam){grid-column:1}
-section.bests>.phone{grid-column:2;grid-row:1/5;margin-bottom:calc(var(--w)*-.35);align-self:end}
+section.bests>.phone{grid-column:2;grid-row:1/5;margin-bottom:calc(var(--w)*-.35);align-self:start}
 .race{position:relative;margin-top:clamp(30px,5vh,60px);display:grid;gap:clamp(22px,3.4vh,38px)}
 .time{font:800 clamp(64px,8vw,132px)/.9 var(--figures);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .run p{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;color:var(--soft)}
@@ -209,6 +210,8 @@ section.bests>.phone{grid-column:2;grid-row:1/5;margin-bottom:calc(var(--w)*-.35
 .bests .more{margin-top:18px;padding-bottom:clamp(120px,20vh,230px)}
 .again,.try button{font:650 19px/1 var(--words);color:var(--ink);background:none;border:2px solid currentColor;border-radius:99px;padding:11px 18px;cursor:pointer}
 
+section.age{align-items:start}
+.age .words{margin-top:5vh}
 .age .pair{--h:min(78vh,820px)}
 .age .pair .phone:first-child{--h:min(66vh,700px);margin-top:min(26vh,250px)}
 .age .pair .phone+.phone{margin-left:calc(var(--w)*-.2)}
@@ -240,21 +243,35 @@ section.five{padding-block:clamp(40px,7vh,90px) clamp(80px,13vh,140px)}
 .five small{display:block;margin-top:.55em;font-size:clamp(20px,1.5vw,24px);font-weight:450;line-height:1.35;letter-spacing:0;color:var(--soft);max-width:21em}
 .five dd b{color:var(--ink);font-weight:750}
 .five dl{margin:clamp(40px,7vh,80px) 0 0}
-.five dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px clamp(30px,5vw,90px);padding:clamp(22px,3.4vh,36px) 0;border-top:2px solid color-mix(in oklab,var(--ink) 16%,transparent)}
+.five dl div{display:grid;gap:16px;padding:clamp(24px,5vh,52px) 0;border-top:2px solid color-mix(in oklab,var(--ink) 16%,transparent)}
 .five dt{font-size:clamp(27px,2.7vw,44px);line-height:1.1;font-weight:750;letter-spacing:-.025em}
 .five dd{margin:0;font-size:clamp(21px,1.6vw,25px);line-height:1.42;color:var(--soft);max-width:29em}
 .five a,.fine a{color:var(--ink);font-weight:600;text-underline-offset:4px}
-.heard{display:flex;flex-wrap:wrap;gap:0 clamp(40px,7vw,120px);margin-top:clamp(20px,5vh,60px)}
-.heard blockquote{flex:1 1 18em}
+/* the phone beside the five answers shows the proof for the one you are reading */
+.qa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,8vw,150px);--h:min(74vh,800px,96vw)}
+main>.five .phone.proof{--w:calc(var(--h)*.489);position:sticky;top:15vh;align-self:start;margin:clamp(40px,7vh,80px) 0 0}
+.shot{position:absolute;inset:0;transition:clip-path .7s cubic-bezier(.3,.8,.3,1);clip-path:inset(0)}
+.shot:not(.up){clip-path:inset(100% 0 0 0)}
+.shot:first-child{clip-path:none}
+.heard{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:end;gap:clamp(40px,7vw,120px);margin-top:clamp(20px,5vh,60px)}
+.heard blockquote:first-child{font-size:clamp(28px,3.1vw,50px);line-height:1.16;letter-spacing:-.025em}
 
-/* the day ends where it began: night in the same valley */
-section.close{--paint:#071e26;background:#071e26 url(art/night.webp) 40% 100%/cover;min-height:100vh;min-height:100svh;padding-block:24vh 34vh;text-align:center;display:grid;justify-items:center;align-content:start;gap:40px}
-.close .seam{top:-1px;bottom:auto;transform:scaleY(-1);fill:var(--page)}
+/* the day ends where it began: night under the last hill, then the morning comes and Home rises with it */
+section.close{--paint:#fef2e3;min-height:100vh;min-height:100svh;padding-block:22vh 0;text-align:center;display:grid;justify-items:center;align-content:start;overflow:hidden;transition:background-color 1.6s}
+[data-theme=dark] section.close,section.close.asleep{--paint:#03212e;--ink:var(--cream)}
+.close::before,.close::after{content:"";position:absolute;inset:0;background:url(art/night.webp) 40% 100%/cover}
+.close::after{background-image:url(art/morning.webp);transition:opacity 1.6s}
+[data-theme=dark] .close::after{opacity:.17}
+main .close.asleep::after{opacity:0}
+.close .seam{top:-1px;bottom:auto;transform:scaleY(-1);fill:var(--page);z-index:1}
 .close .seam .far{fill:var(--page2)}
-.close h2{max-width:15em}
-.close img{border-radius:12px}
+.close h2{max-width:15em;position:relative;z-index:2;transition:color .9s .3s}
+.close .buy{position:relative;z-index:2;display:flex;align-items:center;gap:22px;margin:34px 0 0;font-weight:600;font-size:21px;color:var(--ink);transition:color .9s .3s}
+.close .buy img{display:block;border-radius:12px}
+main>section.close .phone{--w:clamp(240px,25vw,390px);z-index:2;margin:clamp(30px,6vh,64px) 0 calc(var(--w)*-.95);transition:translate 1.5s cubic-bezier(.2,.9,.25,1) .25s}
+.close.asleep .phone{translate:0 62%}
 .out::before,footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(104px,12.5vw,200px);background:url(art/ferns.svg) 50% 100%/auto 100% repeat-x;pointer-events:none}
-footer{position:relative;background:var(--forest);color:var(--dew);padding:20px var(--edge) 60px;font-size:19px}
+footer{position:relative;z-index:3;background:var(--forest);color:var(--dew);padding:20px var(--edge) 60px;font-size:19px}
 footer nav{display:grid;grid-template-columns:repeat(3,1fr) 2fr;gap:30px}
 footer nav p{display:flex;flex-direction:column;gap:4px}
 footer nav p:last-child{flex-direction:row;flex-wrap:wrap;gap:4px 22px;align-content:start}
@@ -290,8 +307,11 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .live .story{height:440vh;height:440lvh}
   section.out,section.age{padding-block:72px 130px}
   .wide{display:none}
+  .age .words{margin-top:0}
   section.five{padding-block:28px 72px}
-  section.close{min-height:82vh;min-height:82svh;padding-block:19vh 26vh}
+  section.close{min-height:88vh;min-height:88svh;padding-top:17vh}
+  .qa{display:block}
+  .heard{display:block}.heard blockquote:first-child{font-size:28px}
   .top{padding:14px 20px;gap:8px}
   .top nav{display:none}
   .look{margin-left:auto}
@@ -317,7 +337,6 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .mark b{font-size:25px}
   .live .mark{font-size:17px}
   .less b,.more b{font-size:19px}
-  .live .middle{font-size:0}
   .lane label,.lane output{top:-21px}
   .lane label{font-size:20px}
   .lane output{font-size:17px}.lane output b{font-size:27px}

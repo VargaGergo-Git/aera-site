@@ -15,7 +15,7 @@ function header() {
   const past = scrollY > story.offsetTop + story.offsetHeight - 34; top.classList.toggle('solid', past); top.classList.toggle('away', !past && scrollY > story.offsetTop + story.offsetHeight - innerHeight + 40);
   if (!past) { top.dataset.sky = stage.dataset.sky || ''; return; }
   const s = $$('main>section,.ride>section,footer').filter(e => e.getBoundingClientRect().top - (e.querySelector(':scope>.seam')?.clientHeight || 0) / 2 < 35).at(-1); if (!s) return;
-  top.style.setProperty('--bar', getComputedStyle(s).backgroundColor); top.dataset.sky = s.dataset.ink || root.dataset.theme === 'dark' ? 'night' : 'day';
+  top.style.setProperty('--bar', getComputedStyle(s).backgroundColor); top.dataset.sky = s.dataset.ink || s.classList.contains('asleep') || root.dataset.theme === 'dark' ? 'night' : 'day';
 }
 
 /* 3. the trail leaves the flight, follows the hill and straightens into the winning lane */
@@ -56,6 +56,12 @@ const roll = $('.roll'); if (!calm.matches) { roll.classList.add('reel'); roll.s
 const shelf = $('.shelf'), items = $$('.phone,.watch', shelf);
 function rise() { const r = shelf.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; const k = calm.matches ? 1 : (innerHeight * .92 - r.top) / (innerHeight * .5); items.forEach((e, i) => e.style.setProperty('--up', (1 - out(clamp(k * 1.5 - i * .09))).toFixed(3))); }
 
+/* 6b. the phone beside the five answers follows the one you are reading */
+const rows = $$('.five dl>div'), shots = $$('.proof .shot');
+function prove() { let k = 0; rows.forEach((r, i) => { if (r.getBoundingClientRect().top < innerHeight * .55) k = i; }); shots.forEach((e, i) => e.classList.toggle('up', i <= k)); }
+/* 6c. the last hill: night, then the morning you started from */
+const end = $('.close'); if (!calm.matches) { end.classList.add('asleep'); watchFor([end], (e, on) => { if (!on) return; e.classList.remove('asleep'); for (const t of [60, 900, 1700]) setTimeout(header, t); }, { threshold: .42 }); }
+
 /* 7. the Year film spills its own colours across the page */
 const film = $('.film video'), cv = $('.film canvas'), g = cv.getContext('2d', { willReadFrequently: true });
 function spill(src, w, h) {
@@ -75,8 +81,8 @@ const poster = new Image(); poster.onload = () => { if (film.paused) spill(poste
 const follow = () => { if (film.videoWidth) spill(film, film.videoWidth, film.videoHeight); if (!film.paused) film.requestVideoFrameCallback ? film.requestVideoFrameCallback(follow) : requestAnimationFrame(follow); };
 film.addEventListener('play', follow); film.addEventListener('seeked', follow);
 
-function size() { trail(); drawTrail(); rise(); header(); }
-let busy = false; const tick = () => { busy = false; header(); drawTrail(); rise(); if (Math.abs(shown - +(shown > .998)) > .002 && shown > .002) ask(); };
+function size() { trail(); drawTrail(); rise(); prove(); header(); }
+let busy = false; const tick = () => { busy = false; header(); drawTrail(); rise(); prove(); if (Math.abs(shown - +(shown > .998)) > .002 && shown > .002) ask(); };
 const ask = () => { if (!busy) { busy = true; requestAnimationFrame(tick); } };
 root.classList.add('on'); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', size); new ResizeObserver(size).observe(ride); document.fonts?.ready.then(size); $('.look').addEventListener('click', () => setTimeout(header, 30)); size();
 window.__rest = { setRace, size, shown: () => shown, jump: () => { for (let i = 0; i < 60; i++) drawTrail(); } };

@@ -173,10 +173,10 @@ async function start() {
     /* 3. the clock runs back to bedtime, then rides the night */
     const run = clamp(seg(p, 1.62, 3.68)), back1 = io(seg(p, .30, 1.28)), dock = io(seg(p, 1.22, 1.58)), N0 = G.night[0], N3 = G.night[3];
     const nx = N0.x + G.pad + run * (N0.w - G.pad - N0.h / 2), mins = p < 1.6 ? mix(MORNING, BED + 0, back1) : mix(BED, WAKE, run);
-    const cOp = Math.min(seg(p, .16, .40), 1 - seg(p, 3.9, 4.1));
+    const cOp = Math.min(seg(p, .16, .40), 1 - seg(run, .90, .96));
     clock.style.opacity = cOp; clock.style.visibility = cOp > .01 ? 'visible' : 'hidden';
     if (cOp > .01) {
-      clock.style.zIndex = p < 1.2 ? 1 : 4; clock.textContent = hm(mins); const big = Math.min(W * .27, H * .34) / 100, sm = (small ? 22 : 27) / 100, z = mix(big, sm, dock), cw = clock.offsetWidth * z;
+      clock.style.zIndex = p < 1.2 ? 1 : 4; clock.dataset.sky = night > .5 || p > .735 ? 'night' : 'day'; clock.textContent = hm(mins); const big = Math.min(W * .27, H * .34) / 100, sm = (small ? 22 : 27) / 100, z = mix(big, sm, dock), cw = clock.offsetWidth * z;
       const tx = clamp(nx - cw / 2, G.E, W - G.E - cw), ty = N0.y - (small ? 66 : 62);
       clock.style.transform = `translate(${mix(W / 2 - cw / 2, tx, dock)}px,${mix(H * .36 - big * 50, ty, dock)}px) scale(${z})`;
     }
@@ -209,10 +209,11 @@ async function start() {
       for (let i = 1; i <= a.i; i++) seg2(X(LINE[i][0]), Y(LINE[i][1]), (LINE[i][1] + LINE[i - 1][1]) / 2);
       if (run > 0) seg2(X(run), Y(a.y), a.y);
       ink.fillStyle = LANES[0]; for (const w of WAKINGS) if (run > w) { ink.beginPath(); ink.arc(X(w), Y(0), lw * .62 * settle(clamp((run - w) * 14)), 0, 7); ink.fill(); }
+      if (run > .985) { ink.beginPath(); ink.arc(X(1), Y(0), lw * .92 * settle(clamp((run - .985) * 66)), 0, 7); ink.fill(); }
       if (sink < .02 && run > 0) { ink.fillStyle = '#fff'; ink.beginPath(); ink.arc(X(run), Y(a.y), lw * .92, 0, 7); ink.fill(); ink.fillStyle = tone(a.y); ink.beginPath(); ink.arc(X(run), Y(a.y), lw * .56, 0, 7); ink.fill(); }
     }
     show(beats.night, Math.min(seg(p, 1.45, 1.7), 1 - seg(p, 3.92, 4.12)), (1 - out(seg(p, 1.45, 1.7))) * 26);
-    sum.innerHTML = big(a.run[2] + a.run[3] + a.run[4]); score.style.opacity = seg(p, 3.62, 3.72); ends[1].style.opacity = 1 - seg(run, .88, .95); needle.style.opacity = nOp * .9 * (1 - seg(run, .97, 1));
+    sum.innerHTML = big(a.run[2] + a.run[3] + a.run[4]); score.style.opacity = seg(p, 3.62, 3.72);  needle.style.opacity = nOp * .9 * (1 - seg(run, .97, 1));
     ends[0].style.transform = `translate(${small ? N3.x + G.pad - 8 : N3.x}px,${N3.y + N3.h + 18}px)`; ends[1].style.transform = `translate(${N3.x + N3.w}px,${N3.y + N3.h + 18}px) translateX(-100%)`;
 
     /* 6. the night leaves four readings; each one flies to its row */
@@ -226,10 +227,10 @@ async function start() {
     show(beats.morning, Math.min(seg(p, 4.75, 5.0), 1 - seg(p, 6.02, 6.2)), (1 - out(seg(p, 4.75, 5.0))) * 26);
 
     /* 7. the work: fourteen nights, their middle, their swing */
-    const L = lanes[0].g, DD = small ? 15 : 27;
+    const L = lanes[0].g, DD = small ? 15 : 27, piles = small && L ? pile(L.w, DD) : null, lift2 = piles ? Math.max(...piles) * DD * .94 : 0;
     dots.forEach(({ e, v, i, x0 }) => {
       const f = seg(p, 6.45 + i * .028, 6.72 + i * .028), on = f > 0 && L; e.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
-      const x = L.x + L.w * workX(v), y = L.y + L.h / 2, drop = f < .72 ? (f / .72) ** 2 : 1 - Math.sin((f - .72) / .28 * Math.PI) * .045;
+      const x = L.x + L.w * workX(v), y = L.y + L.h / 2 - (piles ? piles[i] * DD * .94 : 0), drop = f < .72 ? (f / .72) ** 2 : 1 - Math.sin((f - .72) / .28 * Math.PI) * .045;
       const m = seg(p, 7.0, 7.2), isMid = Math.abs(v - MID) < 1, r = DD * (isMid ? 1 + .28 * settle(m) : 1 - .12 * m);
       e.style.width = e.style.height = r + 'px'; e.style.opacity = Math.min(1, f * 5) * (isMid ? 1 : 1 - .30 * m);
       e.style.background = isMid && m > .1 ? 'var(--pine)' : ''; e.style.transform = `translate(${mix(mix(x, W * (.1 + .8 * x0), .35), x, Math.min(1, drop)) - r / 2}px,${mix(H * (small ? .36 : .33) + (i % 4) * H * .025, y, drop) - r / 2}px) scale(${settle(clamp(f * 5))})`;
@@ -237,12 +238,19 @@ async function start() {
     show(beats.work, seg(p, 6.25, 6.5), (1 - out(seg(p, 6.25, 6.5))) * 26);
     [6.45, 7.0, 7.34].forEach((b, i) => { const o = seg(p, b, b + .18); steps[i].style.opacity = .22 + .78 * o; });
     const uo = seg(p, 7.55, 7.75), C = G.work; usual.style.opacity = uo;
-    usual.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + 28}px)${small ? '' : ' translateX(-50%)'}`;
-    note.style.opacity = uo; note.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? 128 : 122)}px)${small ? '' : ' translateX(-50%)'}`;
+    usual.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? 50 : 28)}px)${small ? '' : ' translateX(-50%)'}`;
+    note.style.opacity = uo; note.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? 142 : 122)}px)${small ? '' : ' translateX(-50%)'}`;
     /* the sum itself, written on the lane */
-    const at0 = C.x + C.w * workX(MID), sw = C.w * (workX(MID + SWING) - workX(MID)), up = C.y - (small ? 40 : 52), ox = [at0, at0 - sw * .62, at0 + sw * .62, C.x + C.w * workX(71)];
-    marks.forEach((e, i) => { const o = seg(p, [7.06, 7.42, 7.42, 7.86][i], [7.22, 7.58, 7.58, 8.0][i]); e.style.opacity = o; e.style.transform = `translate(${ox[i] + (i === 3 ? (small ? 0 : -14) : 0)}px,${(i === 3 ? (small ? up - 34 : up) : up) + (1 - out(o)) * 12}px) translateX(${i === 3 ? (small ? '-50%' : '0') : '-50%'})`; });
+    const at0 = C.x + C.w * workX(MID), sw = C.w * (workX(MID + SWING) - workX(MID)), up = C.y - (small ? 32 + lift2 : 52), ox = [at0, at0 - sw * .62, at0 + sw * .62, C.x + C.w * workX(71)];
+    marks.forEach((e, i) => { const o = seg(p, [7.06, 7.42, 7.42, 7.86][i], [7.22, 7.58, 7.58, 8.0][i]); e.style.opacity = o; e.style.transform = `translate(${ox[i] + (i === 3 ? (small ? 0 : -14) : 0)}px,${(!small ? up : i === 3 ? up - 32 : i ? C.y + C.h + 12 : up) + (1 - out(o)) * 12}px) translateX(${i === 3 ? (small ? '-50%' : '0') : '-50%'})`; });
     pearls[0].style.opacity = work > 0 ? Math.max(1 - seg(p, 6.1, 6.3), seg(p, 7.7, 7.9)) : 1;
+  }
+  /* on a narrow screen, nights that would touch are piled up instead of chained */
+  let pileW = 0, pileK = [];
+  function pile(w, d) {
+    if (w === pileW) return pileK; pileW = w; pileK = []; const put = [];
+    [...dots].sort((a, b) => Math.abs(a.v - MID) - Math.abs(b.v - MID)).forEach(o => { const x = w * workX(o.v); let k = 0; while (put.some(q => q.k === k && Math.abs(q.x - x) < d * 1.45)) k++; put.push({ x, k }); pileK[o.i] = k; });
+    return pileK;
   }
   const workX = v => small ? clamp((v - 53.5) / 23, .03, .97) : clamp((v - 49) / 31, .02, .98);
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), RGB = LANES.map(hex);
