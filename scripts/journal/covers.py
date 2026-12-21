@@ -11,7 +11,7 @@ ALT = {
     'climb': 'The elevation profile of a 10.23 km route across Seceda in the Dolomites.',
     'record': 'A gold medal for a 5 km personal best of 23:40.',
     'night': 'A sleep chart compares 7 h 46 m asleep with a sleep need of 7 h 50 m.',
-    'heart': 'Six petals surround a Body age estimate of 35 years and 11 months.',
+    'heart': 'Six petals surround a Body age estimate of 35 years and 10 months.',
     'sleep': 'The Sleep screen shows a score of 92 and seven nights of sleep.',
     'vitals': 'Aera shows five overnight vitals on an iPhone above a sunlit mountain trail.',
     'book': 'Aera’s guide to heart rate zones beside an open book in the mountains.',
