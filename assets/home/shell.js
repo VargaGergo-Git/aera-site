@@ -150,11 +150,12 @@ const qrLines = {
   'zh-Hant': '掃描取得 Aera',
 };
 const android = /Android/i.test(navigator.userAgent);
-const desktopQR = matchMedia('(min-width: 1024px) and (pointer: fine)');
+const desktopQR = matchMedia('(min-width: 1880px) and (pointer: fine)');
 let qrDismissed = false;
 try { qrDismissed = localStorage.getItem('aera-qr-dismissed') === '1'; } catch {}
 const qrSource = install?.querySelector('.qr');
-if (!iOS && !android && !qrDismissed && qrSource) {
+const firstScreen = document.querySelector('.hero, .vista, .plan-stage');
+if (!iOS && !android && !qrDismissed && qrSource && firstScreen) {
   if (shellScript && !document.querySelector('link[href*="qr-card.css"]')) {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
@@ -186,14 +187,14 @@ if (!iOS && !android && !qrDismissed && qrSource) {
   card.append(code, copy, dismiss);
   document.body.append(card);
 
-  const firstScreen = document.querySelector('.hero, .vista');
+  const fullWidth = [...document.querySelectorAll('.relief, .voice-list, footer')];
   const syncQR = () => {
     if (qrDismissed) return;
-    const past = firstScreen
-      ? firstScreen.getBoundingClientRect().bottom <= 120
-      : scrollY >= Math.max(innerHeight * 0.75, 520);
-    const modalOpen = !!document.querySelector('dialog[open]');
-    const show = desktopQR.matches && past && !modalOpen;
+    const show = desktopQR.matches && firstScreen.getBoundingClientRect().bottom <= 0 &&
+      !document.querySelector('dialog[open]') && fullWidth.every(section => {
+        const {top, bottom} = section.getBoundingClientRect();
+        return top > innerHeight + 32 || bottom <= 0;
+      });
     card.classList.toggle('visible', show);
     card.setAttribute('aria-hidden', String(!show));
     card.inert = !show;

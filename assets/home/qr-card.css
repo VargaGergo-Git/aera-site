@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  max-width: 300px;
+  max-width: 260px;
   padding: 12px 40px 12px 12px;
   border-radius: 22px;
   color: var(--ink);
@@ -50,7 +50,7 @@ html:has(dialog[open]) .qr-card {
   font: 740 19px/1.22 var(--round);
   letter-spacing: -.022em;
   color: var(--ink);
-  max-width: 12ch;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .qr-card-close {
@@ -79,15 +79,10 @@ html:has(dialog[open]) .qr-card {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .qr-card {
-    transition: opacity .32s var(--ease), transform .32s var(--ease), visibility .32s;
+  .qr-card.visible {
+    transition: opacity .32s var(--ease), transform .32s var(--ease);
   }
   .qr-card-close {
     transition: background-color .2s, color .2s;
-  }
-}
-@media (max-width: 1023px), (pointer: coarse) {
-  .qr-card {
-    display: none !important;
   }
 }
