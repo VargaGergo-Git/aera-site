@@ -481,7 +481,7 @@ function exploreWeeks() {
   const basePath = curve.getAttribute('d').split('H400')[0] + 'H400';
   const dayData = {
     sat: { tail: 'C436 68 450 54 480 36', top: 36 / 156 * 100, ms: 69 },
-    mon: { tail: 'C436 68 450 112 480 146', top: 146 / 156 * 100, ms: 52 }
+    mon: { tail: 'C436 68 450 112 480 146', top: 146 / 156 * 100, ms: 55 }
   };
   let activeDay = document.querySelector('main')?.dataset.day === 'sat' ? 'sat' : 'mon';
   // Sample the original curve at the 12 earlier vertical strokes, not at equal arc lengths.
