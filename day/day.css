@@ -247,6 +247,10 @@ section.five{padding-block:clamp(40px,7vh,90px) clamp(80px,13vh,140px)}
 .five dt{font-size:clamp(27px,2.7vw,44px);line-height:1.1;font-weight:750;letter-spacing:-.025em}
 .five dd{margin:0;font-size:clamp(21px,1.6vw,25px);line-height:1.42;color:var(--soft);max-width:29em}
 .five a,.fine a{color:var(--ink);font-weight:600;text-underline-offset:4px}
+/* on a phone the proof sits under the answer instead, cropped to the part that matters */
+.strip{display:none}
+.strip .d{opacity:0}[data-theme=dark] .strip .d{opacity:1}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--at)}
 /* the phone beside the five answers shows the proof for the one you are reading */
 .qa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,8vw,150px);--h:min(74vh,800px,96vw)}
 main>.five .phone.proof{--w:calc(var(--h)*.489);position:sticky;top:15vh;align-self:start;margin:clamp(40px,7vh,80px) 0 0}
@@ -265,8 +269,8 @@ section.close{--paint:#fef2e3;min-height:100vh;min-height:100svh;padding-block:2
 main .close.asleep::after{opacity:0}
 .close .seam{top:-1px;bottom:auto;transform:scaleY(-1);fill:var(--page);z-index:1}
 .close .seam .far{fill:var(--page2)}
-.close h2{max-width:15em;position:relative;z-index:2;transition:color .9s .3s}
-.close .buy{position:relative;z-index:2;display:flex;align-items:center;gap:22px;margin:34px 0 0;font-weight:600;font-size:21px;color:var(--ink);transition:color .9s .3s}
+.close h2{max-width:15em;position:relative;z-index:2;transition:color .3s .55s}
+.close .buy{position:relative;z-index:2;display:flex;align-items:center;gap:22px;margin:34px 0 0;font-weight:600;font-size:21px;color:var(--ink);transition:color .3s .55s}
 .close .buy img{display:block;border-radius:12px}
 main>section.close .phone{--w:clamp(240px,25vw,390px);z-index:2;margin:clamp(30px,6vh,64px) 0 calc(var(--w)*-.95);transition:translate 1.5s cubic-bezier(.2,.9,.25,1) .25s}
 .close.asleep .phone{translate:0 62%}
@@ -311,6 +315,8 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   section.five{padding-block:28px 72px}
   section.close{min-height:88vh;min-height:88svh;padding-top:17vh}
   .qa{display:block}
+  .proof{display:none}
+  .strip{display:block;position:relative;aspect-ratio:1.5;border-radius:26px;overflow:hidden;margin-top:6px}
   .heard{display:block}.heard blockquote:first-child{font-size:28px}
   .top{padding:14px 20px;gap:8px}
   .top nav{display:none}
