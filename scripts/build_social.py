@@ -1,56 +1,60 @@
 """Render the homepage and article previews from Aera’s real screens and web story."""
+import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+
 from playwright.sync_api import sync_playwright
 from journal.covers import ALT, SHARED, asset
 from journal.languages import FILES, HOME, ROOT
 
 CARD = """
-:root { --round: Nunito, sans-serif }
-.hero { height: 630px }
-:root[data-theme=light] .valley { height: 97%; object-position: 50% 75% }
-:root[data-theme=light] .hero::after { background: radial-gradient(ellipse 52% 34% at 25% 55%,#e0f0f9a1,transparent) }
-.opening { display: block; position: relative; width: 100%; padding: 0; min-height: 0; height: 100% }
-.intro { position: absolute; top: 76px; left: 72px; width: 518px; padding: 0; text-align:left }
-.intro .brand { display: flex; font-size: 41px; gap: 12px; margin-bottom: 36px }
-.intro .brand img { width: 57px; height: 57px }
-.intro h1 { width: 100%; white-space: nowrap; text-wrap: nowrap; max-width: none }
-.intro h1 span { margin-top: .35em }
-.first-look { display:block; position:absolute; top:33px; width:462px; right:84px; margin:0 }
-.first-look [data-peek=age] { width:68%; margin-inline:auto }
-.first-look > :not([data-peek=age]),.intro :is(.start,.fine) { display:none }
+.top :is(nav,.look,.get),.skip,.hero :is(.what,.buy,.terms),.clock { display:none!important }
+.top { padding:0!important; inset:62px auto auto 72px!important }
+.top .brand { font-size:46px; gap:16px }
+.top .brand img { width:64px; height:64px; border-radius:15px }
+.live .hero { padding:0!important; inset:178px auto auto 72px!important; width:560px!important }
+.live .hero h1, .live .hero h1 em { max-width:none!important; text-wrap:balance; overflow-wrap:normal }
+.live .hero h1 { width:var(--room) }
 """
 
 
-def card(browser,lang):
-    page = browser.new_page(viewport={'width':1200,'height':630},reduced_motion='reduce',color_scheme='light')
+def card(browser,lang,site):
+    """The opening of the front page in this language: its own headline, phones and valley, without the buttons."""
+    page = browser.new_page(viewport={'width':1200,'height':630},color_scheme='light')
     page.route('https://**/*',lambda route:route.abort())
-    page.goto((ROOT/(HOME[lang][1:] or 'index.html')).as_uri())
-    page.evaluate("""() => {
-      const hero = document.querySelector('.hero');
-      hero.querySelector('.intro').prepend(document.querySelector('.brand'));
-      document.body.replaceChildren(hero);
-      for (const img of document.images) img.loading = 'eager';
-    }""")
+    page.goto(site+HOME[lang],wait_until='load')
+    page.wait_for_function('window.__day')
     page.add_style_tag(content=CARD)
     page.evaluate('document.fonts.ready')
-    page.evaluate('Promise.all(Array.from(document.images, img=>img.decode()))')
+    page.evaluate("Promise.all(Array.from(document.querySelectorAll('.phones img'),img=>img.decode().catch(()=>{})))")
+    page.evaluate('__day.go(0)')
+    page.wait_for_timeout(1200)
     page.evaluate("""() => {
-      const title = document.querySelector('h1'), sub = title.querySelector('span');
-      function fit(el,limit,available) {
-        for (let size=limit; size>29; size--) {
-          el.style.fontSize = size+'px';
-          if (el.scrollWidth <= available) return;
-        }
-        throw new Error('Text is too long');
+      const title = document.querySelector('.hero h1'), phones = document.querySelector('.phone.left').getBoundingClientRect();
+      const room = phones.left - 72 - 28;
+      title.style.setProperty('--room',room+'px');
+      const range = document.createRange(); range.selectNodeContents(title);
+      for (let size=92; ; size--) {
+        if (size < 40) throw new Error('Headline too long');
+        title.style.fontSize = size+'px';
+        const box = range.getBoundingClientRect();
+        if (box.right <= phones.left-28 && box.bottom <= 520 && title.scrollWidth <= room+1) break;
       }
-      fit(sub,48,518);
-      fit(title,88,518);
-      const edge = el => el.getBoundingClientRect().right;
-      if (edge(title) + 32 > document.querySelector('.first-look').getBoundingClientRect().left) throw new Error('Headline too close');
-      if (title.getBoundingClientRect().bottom > 444) throw new Error('Title covers the valley');
     }""")
-    img = page.screenshot(type='jpeg',quality=94)
+    page.wait_for_timeout(200)
+    img = page.screenshot(type='jpeg',quality=92)
     page.close()
     return img
+
+
+def serve():
+    """The valley is drawn with files the page fetches, so it needs an address, not a file path."""
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self,*_): pass
+    server = ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT))
+    Thread(target=server.serve_forever,daemon=True).start()
+    return f'http://127.0.0.1:{server.server_port}'
 
 
 EDITORIAL = """
@@ -132,10 +136,13 @@ def covers(browser, lang):
 
 
 if __name__ == '__main__':
+    """build_social.py [home] : every preview, or only the ten front page cards."""
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='chrome',args=['--mute-audio'])
         (ROOT/'assets/covers').mkdir(exist_ok=True)
+        site = serve()
         for lang in HOME:
-            covers(browser,lang)
-            (ROOT/'assets'/f'og-{lang.lower()}.jpg').write_bytes(card(browser,lang))
+            if sys.argv[1:] != ['home']:
+                covers(browser,lang)
+            (ROOT/'assets'/f'og-{lang.lower()}.jpg').write_bytes(card(browser,lang,site))
         browser.close()
