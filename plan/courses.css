@@ -295,15 +295,12 @@
 
 /* Closing App Store handoff */
 .plan-handoff {
-  margin-top: clamp(28px, 3.6vw, 44px);
+  max-width: 48rem;
+  margin: clamp(28px, 3.6vw, 44px) auto 0;
   padding: clamp(28px, 3.4vw, 44px) clamp(24px, 3.4vw, 48px);
   border-radius: var(--radius);
   background: var(--panel);
   border: 1px solid var(--rule);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 40px;
   box-shadow: 0 8px 30px #142b220d;
 }
 [data-theme=dark] .plan-handoff {
@@ -311,30 +308,27 @@
   border: 0;
   box-shadow: 0 12px 32px #00000040;
 }
-.plan-handoff-copy { max-width: 38rem; min-width: 0 }
 .plan-handoff h2 {
   font: 830 clamp(28px, 2.8vw, 40px)/1.08 var(--round);
   letter-spacing: -.036em;
   color: var(--ink);
 }
-.plan-handoff-copy p {
+.plan-handoff > p {
   margin-top: 10px;
   font-size: clamp(19px, 1.4vw, 21px);
   line-height: 1.45;
   color: var(--muted);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
-.plan-cta { display: block; width: fit-content; margin-top: 22px }
+.plan-download { display: flex; align-items: center; gap: 36px; margin-top: 22px }
+.plan-cta { display: block; width: fit-content }
 .plan-cta img { height: 54px; width: auto }
-.plan-handoff .fine { font-size: var(--label) }
-.plan-qr { display: none }
+.plan-handoff .fine { margin-top: 10px; font-size: var(--label); text-wrap: balance }
+.plan-scan { display: none }
 @media (min-width: 801px) and (pointer: fine) {
-  .plan-qr {
-    display: block;
-    padding: 10px;
-    border-radius: 18px;
-    background: white;
-  }
+  .plan-scan { display: flex; align-items: center; gap: 14px; max-width: 18rem }
+  .plan-qr { flex: none; padding: 4px; background: white; border-radius: 10px }
+  [data-theme=dark] .plan-qr { filter: brightness(.68) }
 }
 
 .course-credits {
@@ -415,9 +409,8 @@
   .course-note { padding: 0 4px }
   .plan-handoff { padding: 24px 20px; border-radius: var(--radius) }
   .plan-handoff h2 { font-size: clamp(26px, 7vw, 34px) }
-  .plan-handoff-copy p { font-size: 17px }
-  .plan-cta { margin: 20px auto 0 }
-  .plan-handoff .fine { text-align: center; text-wrap: balance }
+  .plan-handoff > p { font-size: 17px }
+  .plan-download { margin-top: 20px }
   .course-credits { font-size: 13px }
 }
 

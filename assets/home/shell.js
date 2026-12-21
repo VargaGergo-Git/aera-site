@@ -149,6 +149,9 @@ const qrLines = {
   'pt-PT': 'Lê o código para obter a Aera',
   'zh-Hant': '掃描取得 Aera',
 };
+const qrLine = qrLines[root.lang] || qrLines.en;
+const qrLabel = document.querySelector('[data-qr-label]');
+if (qrLabel) qrLabel.textContent = qrLine;
 const android = /Android/i.test(navigator.userAgent);
 const desktopQR = matchMedia('(min-width: 1880px) and (pointer: fine)');
 let qrDismissed = false;
@@ -167,18 +170,17 @@ if (!iOS && !android && !qrDismissed && qrSource && firstScreen) {
   card.setAttribute('aria-hidden', 'true');
   card.inert = true;
   const closeLabel = install.querySelector('form button')?.getAttribute('aria-label') || 'Close';
-  const line = qrLines[root.lang] || qrLines.en;
-  card.setAttribute('aria-label', line);
+  card.setAttribute('aria-label', qrLine);
   const code = document.createElement('img');
   code.className = 'qr-card-code';
   code.src = qrSource.getAttribute('src');
-  code.alt = qrSource.getAttribute('alt') || line;
+  code.alt = qrSource.getAttribute('alt') || qrLine;
   code.width = 88;
   code.height = 88;
   code.loading = 'lazy';
   const copy = document.createElement('p');
   copy.className = 'qr-card-copy';
-  copy.textContent = line;
+  copy.textContent = qrLine;
   const dismiss = document.createElement('button');
   dismiss.type = 'button';
   dismiss.className = 'qr-card-close';

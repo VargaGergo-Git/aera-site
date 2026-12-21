@@ -80,8 +80,8 @@ def render(lang):
 {theme}
 <link rel="stylesheet" href="assets/home/shell.css?v=5-21">
 <link rel="stylesheet" href="assets/home/qr-card.css?v=1">
-<link rel="stylesheet" href="{rel}courses.css?v=5-24">
-<script defer src="assets/home/shell.js?v=5-22"></script>
+<link rel="stylesheet" href="{rel}courses.css?v=5-25">
+<script defer src="assets/home/shell.js?v=5-23"></script>
 </head>
 <body class="plan-page" id="top">
 <button type="button" class="skip">{t('Skip to route controls')}</button>
@@ -104,13 +104,18 @@ def render(lang):
     <div class="plan-wrap">
       <p class="course-note">{escape(t('On iPhone, Aera estimates your time from your recent runs and hikes.'))}</p>
       <section class="plan-handoff" aria-labelledby="plan-cta-title">
-        <div class="plan-handoff-copy">
-          <h2 id="plan-cta-title">{escape(cta_title)}</h2>
-          <p>{escape(cta_body)}</p>
-          <a class="plan-cta" href="/get/planner/{lang.lower()}/"><img src="assets/home/store-{lang.lower()}.svg" width="153" height="51" alt="{escape(badge)}"></a>
-          <p class="fine">{escape(free_note)}</p>
+        <h2 id="plan-cta-title">{escape(cta_title)}</h2>
+        <p>{escape(cta_body)}</p>
+        <div class="plan-download">
+          <div>
+            <a class="plan-cta" href="/get/planner/{lang.lower()}/"><img src="assets/home/store-{lang.lower()}.svg" width="153" height="51" alt="{escape(badge)}"></a>
+            <p class="fine">{escape(free_note)}</p>
+          </div>
+          <div class="plan-scan">
+            <img class="plan-qr" src="assets/qr-{lang.lower()}.svg" width="90" height="90" alt="{escape(translate('Scan with your iPhone camera to open Aera in the App Store.', lang, 'home'))}">
+            <span class="qr-card-copy" data-qr-label></span>
+          </div>
         </div>
-        <img class="plan-qr" src="assets/qr-{lang.lower()}.svg" width="143" height="143" alt="{escape(translate('Scan with your iPhone camera to open Aera in the App Store.', lang, 'home'))}">
       </section>
     </div>
   </div>
