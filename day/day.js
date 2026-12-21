@@ -70,11 +70,13 @@ async function start() {
     /* on a narrow screen the phones take the room the hero's words leave */
     const words = Math.max(...[...beats.hero.children].map(e => e.offsetTop + e.offsetHeight));
     G.side = small ? .66 : .87; G.words = words; G.pw = small ? Math.max(W * .37, Math.min(W * .435, (H * .93 - words - 16) * .489)) : upright ? Math.min(W * .40, (H * .915 - words - 28) * .489) : Math.min(H * .72 * .489, W * .225); G.ph = G.pw / .489;
-    G.pad = small ? 60 : Math.min(42, H * .046) / 2;
+    G.pad = small ? Math.max(60, 22 + Math.max(...lanes.map(l => l.n.offsetWidth))) : Math.min(42, H * .046) / 2;
     /* on a phone the four lanes share what the words above and the result below leave */
+    stage.style.setProperty('--owe', owe.offsetHeight + 'px');
     const above = $('.night>div').offsetTop + $('.night>div').offsetHeight, below = Math.min($('.sum').offsetTop, owe.offsetTop) - 88, ny = Math.min(H * .375, Math.max(above + 22, below - H * .294)), ns = Math.min(H * .098, (below - ny) / 3);
     G.night = [0, 1, 2, 3].map(i => small ? { x: E, y: ny + i * ns, w: W - 2 * E, h: Math.min(30, ns * .72) } : { x: E + 92, y: H * .37 + i * H * .078, w: W - 2 * E - 92 - 118, h: Math.min(42, H * .046) });
     G.work = small ? { x: E, y: H * .60, w: W - 2 * E, h: 40 } : { x: E, y: H * (H < 800 ? .52 : .60), w: W - 2 * E, h: 58 };
+    const t = $('h2', beats.work); beats.work.style.setProperty('--ol', t.offsetTop + t.offsetHeight + (small ? 13 : parseFloat(getComputedStyle(t).fontSize) * .33) + 'px');
     const m = $('h2', beats.morning), p1 = m.offsetTop + m.offsetHeight + 18; beats.morning.style.setProperty('--p1', p1 + 'px');
     const under = p1 + $('p', beats.morning).offsetHeight, lx = W * .50 + 120, y0 = Math.max(H * .365, under + 44), step = Math.min(H * .094, (H * (H < 700 ? .84 : .80) - y0) / 4);
     G.day = [0, 1, 2, 3].map(i => small ? { x: E, y: y0 + i * step, w: W - 2 * E, h: Math.min(30, step * (H < 700 ? .42 : .5)) } : upright ? { x: E + 110, y: H * .37 + i * H * .075, w: W - 2 * E - 250, h: 36 } : { x: lx, y: H * .215 + i * H * .108, w: W - E - 135 - lx, h: 36 });

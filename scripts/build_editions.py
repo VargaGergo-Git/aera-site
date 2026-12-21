@@ -57,6 +57,8 @@ def downloads(lang):
 
 BARE = re.compile(r'<(/?)([a-z][\w-]*)\b[^>]*?(/?)>',re.S)
 VOID = frozenset('img input meta link br source path circle ellipse use'.split())
+# A range and a name with its ending stay on one line.
+TOGETHER = re.compile(r'(?<![\w–])\d[\d.,]*–\d[\d.,]*[^\s<]*|\b(?:iPhone|km|3D|HRV)-[^\W\d]+')
 DECIMAL = re.compile(r'(?<=\d)\.(?=\d)')
 
 
@@ -111,7 +113,8 @@ def sentences(source, words, comma):
             pad = re.match(r'\s*',whole)[0], re.search(r'\s*$',whole)[0]
             key = bare(whole)
             markup = pad[0]+dress(key,words[key],whole)+pad[1]
-            markup = re.sub(r'(?<![\w–])\d[\d.,]*–\d[\d.,]*\S*',r'<span class="nb">\g<0></span>',markup) if '<b>' not in markup else markup
+            if not source.endswith('<title>',0,start):
+                markup = TOGETHER.sub(r'<span class="nb">\g<0></span>',markup)
         elif comma:
             markup = DECIMAL.sub(',',markup)
         out += [source[end:start],markup]
