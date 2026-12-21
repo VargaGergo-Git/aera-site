@@ -42,7 +42,7 @@
 .seed-mark { width:104px; height:104px; flex:none; margin-block:-14px }
 .petal-link > .bloom { display:none }
 /* the painting fades into the chapter tint instead of stopping on a hard line */
-.chapters::before { content:""; position:absolute; left:0; right:0; bottom:100%; height:clamp(40px,5vw,72px); pointer-events:none;
+.chapters::before { content:""; position:absolute; left:0; right:0; bottom:100%; height:clamp(24px,2.6vw,38px); pointer-events:none;
   background:linear-gradient(transparent,var(--wash-chapters)) }
 .mark-age text { font:900 40px var(--round); letter-spacing:-.04em; text-anchor:middle }
 .mark .hole { fill:var(--paper) }
