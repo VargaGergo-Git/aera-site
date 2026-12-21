@@ -60,7 +60,7 @@
   "Aug 26": "8月26日",
   "Oct 7": "10月7日",
   "58–71 ms": "58〜71 ms",
-  "Weekly averages": "週ごとの平均",
+  "Weekly averages, then today": "週ごとの平均、最後は今日",
   "Shown with sample data.": "サンプルデータを使用しています。",
   "Same sleep. Different morning.": "同じだけ眠っても、朝の回復は違う。",
   "How sleep need works": "必要な睡眠時間の求め方",
@@ -385,5 +385,6 @@
   "Your Recovery is higher than usual. You pick the hills of Buda.": "回復スコアはいつもより高め。今日はブダの坂を走ります。",
   "By the calendar": "実年齢",
   "38 years 5 months": "38歳5か月",
+  "35 years 10 months": "35歳10か月",
   "months": "か月"
 }

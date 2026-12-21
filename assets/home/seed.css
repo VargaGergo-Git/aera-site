@@ -13,14 +13,13 @@
 .dial { container-type:inline-size; width:min(100%,560px); margin-inline:auto }
 .wheel { display:block; width:100%; overflow:visible; text-anchor:middle; font-family:var(--round); --label:calc(600px * (var(--copy) / 100cqw)) }
 .wheel .petal { cursor:default }
-.wheel .split { display:none }
 .wheel .core circle { filter:drop-shadow(0 10px 22px color-mix(in srgb,var(--shade) 14%,transparent)) }
-.wheel .core text.years { font-size:122px; font-weight:850; letter-spacing:-.05em; fill:var(--ink) }
-.wheel .core text:is(.long,.split) { font-size:var(--label); font-weight:650; fill:var(--muted); transform:none }
+.wheel .core text.years { font-size:108px; font-weight:850; letter-spacing:-.05em; fill:var(--ink) }
+.wheel .core text:is(.long,.label) { font-size:var(--label); font-weight:650; fill:var(--muted); transform:none }
+/* on a phone the centre keeps only the number; the caption names it */
 @container (width < 560px) {
-  .wheel .long { display:none }
-  .wheel .split { display:block }
-  .wheel .core text.years { font-size:96px; translate:0 -18px }
+  .wheel .core :is(.label,.long) { display:none }
+  .wheel .core text.years { font-size:122px; translate:0 6px }
 }
 /* the months, read just past each petal's tip */
 .wheel .tips text { font-size:var(--label); font-weight:780; letter-spacing:-.02em; fill:var(--ink); stroke:none; dominant-baseline:central }
@@ -32,6 +31,10 @@
 .wheel .tip-icon:is(.tone2,.tone5) { color:color-mix(in srgb,var(--hue) 70%,var(--muted)) }
 /* the context petals keep a faint tint, so they never read as empty slots */
 .wheel .petal:is(.tone2,.tone5)>use:first-of-type { fill:color-mix(in srgb,var(--hue) 10%,transparent); stroke-width:3.5 }
+.age-dial { container:age / inline-size }
+.age-dial figcaption > span { display:block }
+.age-dial .age-line { display:none }
+@container age (width < 560px) { .age-dial .age-line { display:block } }
 .age-dial figcaption { text-align:center; margin-top:30px; font:650 var(--copy)/1.3 var(--round); color:var(--ink); letter-spacing:-.01em }
 .age-dial figcaption b { color:var(--green); font-weight:760; margin-right:.25em }
 
@@ -76,9 +79,9 @@
 [data-theme=dark] .mark-age .wick { stroke:color-mix(in srgb,var(--climb) 40%,var(--paper)) }
 
 @media (max-width:800px) and (min-height:541px), (max-width:559px) {
-  .dial { width:min(92%,340px); margin-top:44px }
+  /* narrow enough that "6 months" stays on one line inside the 16 px gutter */
+  .dial { width:min(92%,340px,calc((50vw - 92px) * 3.16)); margin-top:44px }
   .age-dial figcaption { margin-top:24px }
-  .age-dial figcaption span { display:block }
   .chapters .seed-line { padding-top:36px }
   .chapters .seed-line + .wrap { padding-top:28px }
   .seed-mark { width:56px; height:56px; margin-block:-8px }

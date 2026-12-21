@@ -60,7 +60,7 @@
   "Aug 26": "26 ago",
   "Oct 7": "7 ott",
   "58–71 ms": "58–71 ms",
-  "Weekly averages": "Medie settimanali",
+  "Weekly averages, then today": "Medie settimanali, poi oggi",
   "Shown with sample data.": "Dati di esempio.",
   "Same sleep. Different morning.": "Stesse ore di sonno. Risvegli diversi.",
   "How sleep need works": "Il tuo fabbisogno di sonno",
@@ -385,5 +385,6 @@
   "Your Recovery is higher than usual. You pick the hills of Buda.": "Hai recuperato meglio del solito. Scegli le salite di Buda.",
   "By the calendar": "Secondo il calendario",
   "38 years 5 months": "38 anni 5 mesi",
+  "35 years 10 months": "35 anni 10 mesi",
   "months": "mesi"
 }

@@ -60,7 +60,7 @@
   "Aug 26": "aug. 26.",
   "Oct 7": "okt. 7.",
   "58–71 ms": "58–71 ms",
-  "Weekly averages": "Heti átlagok",
+  "Weekly averages, then today": "Heti átlagok, majd a mai nap",
   "Shown with sample data.": "A példában mintaadatok szerepelnek.",
   "Same sleep. Different morning.": "Ugyanannyi alvás. Más közérzet.",
   "How sleep need works": "Az alvásigényről",
@@ -384,5 +384,6 @@
   "Your Recovery is higher than usual. You pick the hills of Buda.": "Ma magasabb a pontszámod. Belevágsz a budai emelkedőkbe.",
   "By the calendar": "A naptár szerint",
   "38 years 5 months": "38 év 5 hónap",
+  "35 years 10 months": "35 év 10 hónap",
   "months": "hónap"
 }

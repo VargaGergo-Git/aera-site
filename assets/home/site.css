@@ -28,7 +28,7 @@
   --hrv-low-text:color-mix(in srgb,var(--route-edge) 64%,var(--vitals));
 }
 :root[data-theme=dark] {
-  --primary:white; --secondary:rgb(255 255 255 / 72%); --thumb:#5a5a5f;
+  --primary:white; --secondary:rgb(255 255 255 / 72%); --thumb:var(--ink);
   --sleep:#5957ce; --vitals:#df4972; --movement:#d0a72e; --fitness:#d45e21;
   --band:#587368; --pearl:#ffa006; --stars:#ffc560;
   --map:#7ce1cf; --bank:#bdc9d1; --climb:#cc825a; --route-edge:#311104;
@@ -696,6 +696,9 @@ main[data-day=mon] .reading-days span:last-child { color:var(--climb) }
   padding:5px; border-radius:32px; backdrop-filter:blur(20px); border:1px solid var(--rule); font:740 var(--copy)/1.2 var(--round)
 }
 :is(.stage-pick,.loop-choice) button { padding:10px clamp(12px,1.55vw,25px); min-height:44px; border-radius:28px; position:relative }
+/* dark: the chosen side is a light pill with dark words, like the Get Aera button */
+[data-theme=dark] :is(.stage-pick,.loop-choice) [aria-pressed=true] { color:var(--paper) }
+[data-theme=dark] :is(.stage-pick,.loop-choice) [aria-pressed=true] b { color:inherit }
 .thumb { position:absolute; inset:0; z-index:-1; border-radius:inherit; background:var(--thumb); box-shadow:0 2px 6px color-mix(in srgb,var(--shade) 10%,transparent) }
 .demonstration { display:flex; flex-direction:column; align-items:center; align-self:start; width:100% }
 .milestones .handset { width:min(100%,clamp(290px,37svh,360px)) }
