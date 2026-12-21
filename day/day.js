@@ -68,18 +68,20 @@ async function start() {
     const words = Math.max(...[...beats.hero.children].map(e => e.offsetTop + e.offsetHeight));
     G.side = small ? .66 : .87; G.words = words; G.pw = small ? Math.max(W * .37, Math.min(W * .435, (H * .93 - words - 16) * .489)) : upright ? Math.min(W * .40, (H * .915 - words - 28) * .489) : Math.min(H * .72 * .489, W * .225); G.ph = G.pw / .489;
     G.pad = small ? 60 : Math.min(42, H * .046) / 2;
-    G.night = [0, 1, 2, 3].map(i => small ? { x: E, y: H * .375 + i * H * .098, w: W - 2 * E, h: 30 } : { x: E + 92, y: H * .37 + i * H * .078, w: W - 2 * E - 92 - 118, h: Math.min(42, H * .046) });
+    /* on a phone the four lanes share what the words above and the result below leave */
+    const above = $('.night>div').offsetTop + $('.night>div').offsetHeight, below = Math.min($('.sum').offsetTop, owe.offsetTop) - 88, ny = Math.min(H * .375, Math.max(above + 22, below - H * .294)), ns = Math.min(H * .098, (below - ny) / 3);
+    G.night = [0, 1, 2, 3].map(i => small ? { x: E, y: ny + i * ns, w: W - 2 * E, h: Math.min(30, ns * .72) } : { x: E + 92, y: H * .37 + i * H * .078, w: W - 2 * E - 92 - 118, h: Math.min(42, H * .046) });
     G.work = small ? { x: E, y: H * .60, w: W - 2 * E, h: 40 } : { x: E, y: H * (H < 800 ? .52 : .60), w: W - 2 * E, h: 58 };
     const m = $('h2', beats.morning), p1 = m.offsetTop + m.offsetHeight + 18; beats.morning.style.setProperty('--p1', p1 + 'px');
-    const under = p1 + $('p', beats.morning).offsetHeight, lx = W * .50 + 120, y0 = Math.max(H * .365, under + 44), step = Math.min(H * .094, (H * .80 - y0) / 4);
-    G.day = [0, 1, 2, 3].map(i => small ? { x: E, y: y0 + i * step, w: W - 2 * E, h: Math.min(30, step * .5) } : upright ? { x: E + 110, y: H * .37 + i * H * .075, w: W - 2 * E - 250, h: 36 } : { x: lx, y: H * .215 + i * H * .108, w: W - E - 135 - lx, h: 36 });
+    const under = p1 + $('p', beats.morning).offsetHeight, lx = W * .50 + 120, y0 = Math.max(H * .365, under + 44), step = Math.min(H * .094, (H * (H < 700 ? .84 : .80) - y0) / 4);
+    G.day = [0, 1, 2, 3].map(i => small ? { x: E, y: y0 + i * step, w: W - 2 * E, h: Math.min(30, step * (H < 700 ? .42 : .5)) } : upright ? { x: E + 110, y: H * .37 + i * H * .075, w: W - 2 * E - 250, h: 36 } : { x: lx, y: H * .215 + i * H * .108, w: W - E - 135 - lx, h: 36 });
     const y2 = small ? y0 + 3 * step + 54 : upright ? H * .69 : under + 34;
     beats.morning.style.setProperty('--p2', y2 + 'px'); beats.morning.style.setProperty('--p3', y2 + say.offsetHeight + (small ? 10 : 22) + 'px');
     phones.forEach(o => o.el.style.setProperty('--pw', G.pw * (o.k ? G.side : 1) + 'px'));
     dirty = true;
   }
   const scale = l => { const r = ROWS[l.key], span = r.hi - r.lo; return { a: r.lo - span, b: r.hi + span }; };
-  const PAD = .034, toX = (l, v) => { const r = ROWS[l.key], f = (v - r.lo) / (r.hi - r.lo); return f < 0 ? clamp(1 / 3 - PAD + f / 3, .03) : f > 1 ? clamp(2 / 3 + PAD + (f - 1) / 3, 0, .97) : 1 / 3 + PAD + f * (1 / 3 - 2 * PAD); };
+  const PAD = .015, toX = (l, v) => { const r = ROWS[l.key], f = (v - r.lo) / (r.hi - r.lo); return f < 0 ? clamp(1 / 3 - PAD + f / 3, .03) : f > 1 ? clamp(2 / 3 + PAD + (f - 1) / 3, 0, .97) : 1 / 3 + PAD + f * (1 / 3 - 2 * PAD); };
   lanes.forEach(l => { const s = scale(l); l.input.min = s.a.toFixed(1); l.input.max = s.b.toFixed(1); l.input.step = ROWS[l.key].hi - ROWS[l.key].lo < 3 ? .1 : 1; l.input.value = ROWS[l.key].v; });
 
   /* What the morning says, in the app's own words. */
@@ -238,10 +240,11 @@ async function start() {
     [6.45, 7.0, 7.34].forEach((b, i) => { const o = seg(p, b, b + .18); steps[i].style.opacity = .22 + .78 * o; });
     const uo = seg(p, 7.55, 7.75), C = G.work; usual.style.opacity = uo;
     usual.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? 50 : 28)}px)${small ? '' : ' translateX(-50%)'}`;
-    note.style.opacity = uo; note.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? 142 : 122)}px)${small ? '' : ' translateX(-50%)'}`;
+    note.style.opacity = uo; note.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? (H < 600 ? 112 : 142) : 122)}px)${small ? '' : ' translateX(-50%)'}`;
     /* the sum itself, written on the lane */
-    const at0 = C.x + C.w * workX(MID), sw = C.w * (workX(MID + SWING) - workX(MID)), up = C.y - (small ? 32 + lift2 : 52), ox = [at0, at0 - sw * .56, at0 + sw * .56, C.x + C.w * workX(71)], low = !small && W < 1280;
-    marks.forEach((e, i) => { const o = seg(p, [7.06, 7.42, 7.42, 7.86][i], [7.22, 7.58, 7.58, 8.0][i]); e.style.opacity = o; e.style.transform = `translate(${ox[i]}px,${(!small ? up - (low && i === 3 ? 34 : 0) : i === 3 ? up - 32 : i ? C.y + C.h + 12 : up) + (1 - out(o)) * 12}px) translateX(-50%)`; });
+    const at0 = C.x + C.w * workX(MID), sw = C.w * (workX(MID + SWING) - workX(MID)), up = C.y - (small ? 32 + lift2 : 52), ox = [at0, at0 - sw * .5, at0 + sw * .5, C.x + C.w * workX(71)], low = !small && W < 1280;
+    marks[1].style.setProperty('--sw', sw - 10 + 'px'); marks[2].style.setProperty('--sw', sw - 10 + 'px');
+    marks.forEach((e, i) => { const o = seg(p, [7.06, 7.42, 7.42, 7.86][i], [7.22, 7.58, 7.58, 8.0][i]); e.style.opacity = o; e.style.transform = `translate(${ox[i]}px,${(!small ? up - (low && i % 3 === 0 ? 34 : 0) : i === 3 ? up - 32 : i ? C.y + C.h + 12 : up) + (1 - out(o)) * 12}px) translateX(-50%)`; });
     if (p > 5.12 && p < 6 && !calm.matches) pearls[0].classList.add('nudge');
     pearls[0].style.opacity = work > 0 ? Math.max(1 - seg(p, 6.1, 6.3), seg(p, 7.7, 7.9)) : 1;
   }

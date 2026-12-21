@@ -148,6 +148,8 @@ html[data-theme=dark]:not(.live) .night,html[data-theme=dark]:not(.live) .mornin
 
 /* the work */
 .mark b{font:800 30px/1 var(--figures);letter-spacing:-.02em;color:var(--ink)}
+/* from the middle out to each edge of the band */
+.less::after,.more::after{content:"";position:absolute;left:50%;top:calc(100% + 7px);width:var(--sw);height:9px;translate:-50% 0;border:solid var(--ink);border-width:2px 2px 0;opacity:.55}
 .live .mark{position:absolute;white-space:nowrap;line-height:1;font-size:20px;font-weight:600;color:var(--ink)}
 .less b,.more b{font-size:24px}
 .live .work h2{position:absolute;left:var(--edge);top:16vh}
@@ -348,7 +350,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .live .work .usual{white-space:normal}
   .mark b{font-size:25px}
   .live .mark{font-size:17px}
-  .less b,.more b{font-size:19px}
+  .less b,.more b{font-size:19px}.less::after,.more::after{top:auto;bottom:calc(100% + 1px);height:6px;border-width:0 2px 2px}
   .lane label,.lane output{top:-21px}
   .lane label{font-size:20px}
   .lane output{font-size:17px}.lane output b{font-size:27px}
@@ -376,9 +378,10 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .run p{font-size:18px}.run b{font-size:23px}
   .run i{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:18px}
   .film{--h:min(72vh,140vw)}
-  .trail .casing{stroke-width:9}.trail .line{stroke-width:5}
+  .trail .casing{stroke-width:10}.trail .line{stroke-width:6}
   .run div{height:6px;margin-right:16px}
-  .live .night .owe{left:auto;right:20px;top:auto;bottom:calc(100lvh - 100svh + 6svh);width:calc(100% - 208px);font-size:17px;line-height:1.35;white-space:normal}
+  .live .night .owe{right:20px;left:20px;top:auto;bottom:calc(100lvh - 100svh + 5svh);font-size:17px;line-height:1.35;white-space:normal}
+  .live .night .sum{right:20px;bottom:calc(100lvh - 100svh + 5svh + 60px);display:flex;align-items:baseline;gap:8px}.live .night .sum b{white-space:nowrap}.live .night .score{margin:0 0 0 auto}
   .five dl div{grid-template-columns:minmax(0,1fr)}
   .five dd{font-size:19px}
   footer nav{grid-template-columns:1fr 1fr}
@@ -389,3 +392,4 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (min-width:1121px) and (max-height:760px){.live .hero{padding-top:13.5vh}.hero h1{font-size:min(5.7vw,10.4vh)}.beat .what{font-size:21px;margin-top:.8em}.hero .buy{margin-top:20px}.hero .terms{margin-top:12px}}
 /* question, answer and phone share their rows, so the phones stay level however long an answer runs */
 .shelf{row-gap:0!important;grid-template-rows:auto auto minmax(0,1fr)}.shelf li{display:grid;grid-row:1/span 3;grid-template-rows:subgrid}
+@media (max-width:350px){.live .night .score{display:none}.live .morning h2{font-size:28px;max-width:none;text-wrap:wrap}}
