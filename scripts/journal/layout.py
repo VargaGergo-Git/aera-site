@@ -90,10 +90,8 @@ def render(page, lang, title, description, heading, intro, content, *, art="lake
       <source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/night.webp">
       <img src="assets/{scene}.webp" width="1774" height="887" fetchpriority="high" alt="">
     </picture>'''
-    birds = re.search(r'<svg class="swifts".*?</svg>', src, re.S)[0]
     vista = f'''  <div class="vista">
     {pic}
-    {birds}
     <div class="wrap vista-copy">
       <h1>{heading}</h1>
       <p>{escape(intro)}</p>{(chr(10) + '      ' + extra) if extra else ''}

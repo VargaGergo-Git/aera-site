@@ -8,7 +8,6 @@ CARD = """
 .hero { height: 630px }
 :root[data-theme=light] .valley { height: 97%; object-position: 50% 75% }
 :root[data-theme=light] .hero::after { background: radial-gradient(ellipse 52% 34% at 25% 55%,#e0f0f9a1,transparent) }
-:root[data-theme=light] .swifts { width: 84px; top: 16%; left: 44% }
 .opening { display: block; position: relative; width: 100%; padding: 0; min-height: 0; height: 100% }
 .intro { position: absolute; top: 76px; left: 72px; width: 518px; padding: 0; text-align:left }
 .intro .brand { display: flex; font-size: 41px; gap: 12px; margin-bottom: 36px }

@@ -8,7 +8,6 @@
 .panorama img { object-fit: cover; object-position: 64% 59% }
 .vista::before { content: ''; z-index: -2; background: radial-gradient(ellipse 52% 64% at 15% 47%,#eff8fe 0%,#e0f1fc90 53%,transparent 100%) }
 :root[data-theme=dark] .vista::before { background: radial-gradient(ellipse 45% 65% at 22% 55%,#072730cc,transparent) }
-:root .journal .vista .swifts { width: clamp(75px,8.5vw,142px); left: 53%; top: 29%; opacity: .8 }
 .vista-copy { z-index: 1 }
 .vista h1 { font-size: clamp(59px,5.75vw,94px); letter-spacing: -.05em; max-width: 13em; line-height: 1.01 }
 :is(:lang(ja),:lang(zh)) .vista h1 { word-break: auto-phrase; line-height: 1.16 }
@@ -80,7 +79,6 @@ html:not(.enhanced) .journal :is(.needs-js,.sky,.themes,.menu-key) { display:non
   :root .journal .vista::before { background: linear-gradient(var(--sky) 0%,transparent 44%); opacity: .45 }
   .vista h1 { font-size: clamp(41px,10.9vw,67px); margin: auto; max-width: 11em; text-wrap: balance }
   .vista-copy>p { margin: 15px auto 0; max-width: 23em; font-size: clamp(16px,4.35vw,19px) }
-  :root .journal .vista .swifts { top: auto; bottom: clamp(115px,32vw,212px); left: 8%; width: 12vw }
   .vista-actions { margin-top: 22px; justify-content: center; gap: 5px 16px }
   .vista-actions .action { font-size: 16px; min-height: 48px; padding: 13px 20px }
   .vista-actions .read { font-size: 15px }
@@ -104,10 +102,8 @@ html:not(.enhanced) .journal :is(.needs-js,.sky,.themes,.menu-key) { display:non
 @media (prefers-reduced-motion:no-preference) {
   .action,.tag-button,.tabs label,.tabs button,.ledger a svg { transition: background-color .24s,color .24s,transform .28s var(--ease) }
   .action:not(:disabled):active,.tag-button:active { transform: scale(.97) }
-  .vista .swifts { animation: crossing 4s var(--ease) backwards }
   .vista-copy>* { animation: lift-in .62s var(--ease) backwards }
   .vista-copy>p { animation-delay: .06s }
   .vista-copy>.vista-actions { animation-delay: .12s }
-  @keyframes crossing { from { transform: translate(-60px,16px) rotate(5deg); opacity: 0 } }
   @keyframes lift-in { from { transform: translateY(14px); opacity: 0 } }
 }

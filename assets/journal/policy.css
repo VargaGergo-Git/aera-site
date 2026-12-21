@@ -45,7 +45,7 @@
   .policy-text .lead { font-size: 19px }
 }
 @media print {
-  .mast,.policy aside,footer,.vista-actions,.panorama,.swifts { display: none }
+  .mast,.policy aside,footer,.vista-actions,.panorama { display: none }
   .policy { display: block }
   :is(.privacy,.terms) .vista { min-height: auto; padding: 0 }
   .page-sheet { margin: 0 }
