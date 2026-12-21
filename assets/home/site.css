@@ -93,7 +93,7 @@ html { scrollbar-gutter:stable }
 .grade-peak { fill:var(--fitness); stroke:var(--wash-chapters); stroke-width:3 }
 .chapters .fold { filter:drop-shadow(0 5px 4px color-mix(in srgb,var(--shade) 9%,transparent)) }
 @media (max-width:900px) {
-  .chapters .wrap { width:min(94%,710px); column-gap:2%; padding-block:26px }
+  .chapters .wrap { width:min(94%,710px); column-gap:2%; padding-block:22px }
   .chapters a>svg { height:clamp(64px,15vw,80px) }
   .chapters span { font-size:clamp(var(--copy),3.8vw,20px); margin-top:10px; line-height:1.16 }
   .chapters span svg { display:none }
@@ -254,7 +254,7 @@ h2 { font-size: clamp(42px,4.4vw,70px); letter-spacing: -.046em; font-weight: 78
 .trend { stroke:var(--primary); stroke-width:var(--weight,3); stroke-dasharray:1; vector-effect:non-scaling-stroke }
 .pearl { position:absolute; z-index:1; top:var(--y,93.59%); left:var(--x,100%); transform:translate(-50%,-50%); width:clamp(12px,1.2vw,18px); aspect-ratio:1; background:var(--pearl); border-radius:50%; box-shadow:0 0 0 1.5px var(--wash-usual) }
 .trace.below-usual .pearl { background:var(--ember) }
-#reading .loop-choice { margin:0 0 18px; width:min(100%,350px); padding:3px; border:none; background:color-mix(in srgb,var(--primary) 7%,var(--wash-usual)) }
+#reading .loop-choice { margin:0 0 14px; width:min(100%,350px); padding:3px; border:none; background:color-mix(in srgb,var(--primary) 7%,var(--wash-usual)) }
 #reading .loop-choice button { padding-inline:5px }
 #reading .loop-choice b { color:var(--pine) }
 #reading .loop-choice button+button b { color:var(--climb) }
@@ -412,8 +412,8 @@ details p { color: var(--muted); font-size: var(--copy); text-wrap: pretty; padd
   .read { margin-top: 11px }
 
   .route-label { margin-bottom: 13px }
-  .library .section { padding-block:54px }
-  .questions { gap:18px; padding-block:54px 25px }
+  .library .section { padding-block:46px }
+  .questions { gap:18px; padding-block:44px 20px }
   summary { gap: 20px; padding-block: 21px }
   .questions .story { display:contents }
   .questions .works { margin:0 }
@@ -1243,16 +1243,16 @@ html:not(.enhanced) .contribution[hidden] { display:block; margin-top: 20px }
 .voice { margin:0; text-align:left; color:var(--ink) }
 .voice blockquote { margin:0; text-wrap:pretty; letter-spacing:-.025em }
 .voice-list {
-  --gap:clamp(14px,1.4vw,24px);
+  --gap:clamp(22px,2.4vw,36px);
   display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
   gap:var(--gap); width:min(86%,1250px); margin:auto;
 }
 .voice-list .voice {
-  padding:clamp(22px,2.1vw,34px); border-radius:clamp(20px,1.8vw,28px);
-  background:color-mix(in srgb,var(--pine) 6%,var(--wash-voices));
+  padding:clamp(8px,1vw,14px) clamp(10px,1.2vw,18px);
+  background:transparent;
 }
 .voice-list figcaption { display:flex; align-items:center; gap:8px; min-height:24px; color:var(--green); font:710 var(--copy)/1.2 var(--round) }
-.voice-list blockquote { margin-top:14px; font:660 clamp(20px,1.65vw,26px)/1.28 var(--round) }
+.voice-list blockquote { margin-top:10px; font:660 clamp(20px,1.65vw,26px)/1.3 var(--round) }
 .stars { color:var(--stars); font:var(--copy)/1 system-ui,sans-serif; letter-spacing:.08em }
 .voice-list.flowing {
   width:min(100%,1840px); grid-template-columns:min(calc(100% - 58px),clamp(320px,29vw,456px));
@@ -1270,12 +1270,12 @@ html:not(.enhanced) .contribution[hidden] { display:block; margin-top: 20px }
   .voice-head { width:90%; margin-bottom:18px; gap:8px }
   .voice-head h2 { font-size:clamp(23px,6.7vw,32px) }
   .voice-controls { gap:2px }
-  .voice-list.flowing { --gap:12px; grid-template-columns:min(calc(100% - 60px),400px) }
-  .voice-list .voice { padding:20px 22px }
-  .voice-list blockquote { margin-top:10px }
+  .voice-list.flowing { --gap:16px; grid-template-columns:min(calc(100% - 60px),400px) }
+  .voice-list .voice { padding:8px 6px }
+  .voice-list blockquote { margin-top:8px }
 }
 @media (max-width:359px) {
   .voice-list.flowing { grid-template-columns:calc(100% - 44px) }
-  .voice-list .voice { padding:18px }
+  .voice-list .voice { padding:6px 4px }
   .voice-list blockquote { font-size:19px }
 }
