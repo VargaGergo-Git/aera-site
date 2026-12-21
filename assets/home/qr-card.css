@@ -1,0 +1,93 @@
+.qr-card {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 300px;
+  padding: 12px 40px 12px 12px;
+  border-radius: 22px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, var(--panel));
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 36px #142b221f, 0 2px 6px #142b2210;
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+:root[data-theme="dark"] .qr-card {
+  background: color-mix(in srgb, var(--panel) 94%, var(--paper));
+  box-shadow: 0 14px 40px #00000059;
+}
+.qr-card.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+html:has(dialog[open]) .qr-card {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+.qr-card-code {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px #142b2212;
+}
+.qr-card-copy {
+  margin: 0;
+  font: 740 19px/1.22 var(--round);
+  letter-spacing: -.022em;
+  color: var(--ink);
+  max-width: 12ch;
+  text-wrap: balance;
+}
+.qr-card-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.qr-card-close svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.1;
+}
+.qr-card-close:focus-visible {
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .qr-card-close:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qr-card {
+    transition: opacity .32s var(--ease), transform .32s var(--ease), visibility .32s;
+  }
+  .qr-card-close {
+    transition: background-color .2s, color .2s;
+  }
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  .qr-card {
+    display: none !important;
+  }
+}

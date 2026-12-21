@@ -1,6 +1,7 @@
 """Render the three in-app route examples without loading the editor or analytics."""
 from html import escape
 import json
+import re
 from journal.layout import BASE, FILES, HOME, ROOT, data, shell
 from journal.languages import LANGUAGES, alternates, kit, translate
 from journal.covers import cover, image_tags
@@ -33,6 +34,7 @@ def render(lang):
     rel = '' if lang=='en' else '../'
     _,nav,foot,install,_,theme = shell(lang,urls,url)
     nav = nav[nav.index('<header'):].replace('/get/nav/', '/get/planner/')
+    foot = re.sub(r'(<summary [^>]+>.*?<span>)[^<]+', lambda m: m[1]+LANGUAGES[lang], foot, count=1, flags=re.S)
     title = t('Routes in Aera')
     desc = t('Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.')
     cta_title = t('Plan this in Aera')
@@ -76,8 +78,9 @@ def render(lang):
 <script type="application/ld+json">{data(schema)}</script>
 {theme}
 <link rel="stylesheet" href="assets/home/shell.css?v=5-21">
+<link rel="stylesheet" href="assets/home/qr-card.css?v=1">
 <link rel="stylesheet" href="{rel}courses.css?v=5-22">
-<script defer src="assets/home/shell.js?v=5-21"></script>
+<script defer src="assets/home/shell.js?v=5-22"></script>
 </head>
 <body class="plan-page" id="top">
 <button type="button" class="skip">{t('Skip to route controls')}</button>

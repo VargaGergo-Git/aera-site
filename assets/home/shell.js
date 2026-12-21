@@ -1,4 +1,5 @@
 const root = document.documentElement;
+const shellScript = document.currentScript?.src || '';
 root.classList.add('enhanced');
 const darkMode = matchMedia('(prefers-color-scheme: dark)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -134,6 +135,85 @@ if (!iOS && install?.showModal) {
     const rect = install.getBoundingClientRect();
     if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) install.close();
   });
+}
+
+const qrLines = {
+  en: 'Scan to get Aera',
+  hu: 'Olvasd be az Aera letöltéséhez',
+  de: 'Scannen und Aera laden',
+  es: 'Escanea para descargar Aera',
+  fr: 'Scanne pour télécharger Aera',
+  it: 'Inquadra per scaricare Aera',
+  ja: '読み取ってAeraを入手',
+  'pt-BR': 'Escaneie para baixar o Aera',
+  'pt-PT': 'Lê o código para obter a Aera',
+  'zh-Hant': '掃描取得 Aera',
+};
+const android = /Android/i.test(navigator.userAgent);
+const desktopQR = matchMedia('(min-width: 1024px) and (pointer: fine)');
+let qrDismissed = false;
+try { qrDismissed = localStorage.getItem('aera-qr-dismissed') === '1'; } catch {}
+const qrSource = install?.querySelector('.qr');
+if (!iOS && !android && !qrDismissed && qrSource) {
+  if (shellScript && !document.querySelector('link[href*="qr-card.css"]')) {
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = new URL('qr-card.css?v=1', shellScript).href;
+    document.head.append(sheet);
+  }
+  const card = document.createElement('aside');
+  card.className = 'qr-card';
+  card.setAttribute('aria-hidden', 'true');
+  card.inert = true;
+  const closeLabel = install.querySelector('form button')?.getAttribute('aria-label') || 'Close';
+  const line = qrLines[root.lang] || qrLines.en;
+  card.setAttribute('aria-label', line);
+  const code = document.createElement('img');
+  code.className = 'qr-card-code';
+  code.src = qrSource.getAttribute('src');
+  code.alt = qrSource.getAttribute('alt') || line;
+  code.width = 88;
+  code.height = 88;
+  code.loading = 'lazy';
+  const copy = document.createElement('p');
+  copy.className = 'qr-card-copy';
+  copy.textContent = line;
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.className = 'qr-card-close';
+  dismiss.setAttribute('aria-label', closeLabel);
+  dismiss.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>';
+  card.append(code, copy, dismiss);
+  document.body.append(card);
+
+  const firstScreen = document.querySelector('.hero, .vista');
+  const syncQR = () => {
+    if (qrDismissed) return;
+    const past = firstScreen
+      ? firstScreen.getBoundingClientRect().bottom <= 120
+      : scrollY >= Math.max(innerHeight * 0.75, 520);
+    const modalOpen = !!document.querySelector('dialog[open]');
+    const show = desktopQR.matches && past && !modalOpen;
+    card.classList.toggle('visible', show);
+    card.setAttribute('aria-hidden', String(!show));
+    card.inert = !show;
+  };
+  dismiss.addEventListener('click', () => {
+    qrDismissed = true;
+    try { localStorage.setItem('aera-qr-dismissed', '1'); } catch {}
+    removeEventListener('scroll', syncQR);
+    removeEventListener('resize', syncQR);
+    desktopQR.removeEventListener('change', syncQR);
+    card.remove();
+  });
+  syncQR();
+  addEventListener('scroll', syncQR, {passive: true});
+  addEventListener('resize', syncQR, {passive: true});
+  desktopQR.addEventListener('change', syncQR);
+  if (install) {
+    install.addEventListener('close', syncQR);
+    new MutationObserver(syncQR).observe(install, {attributes: true, attributeFilter: ['open']});
+  }
 }
 
 if (location.protocol === 'file:') {
