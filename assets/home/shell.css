@@ -16,9 +16,12 @@
 }
 :root {
   --text-floor: 19px;
-  --paper: #f6f4ef;
-  --ink: #173c30;
-  --green: #205e46;
+  --cream: #f6f4ef;
+  --deep-pine: #173c30;
+  --paper: var(--cream);
+  --ink: var(--deep-pine);
+  --pine: #205e46;
+  --green: var(--pine);
   --muted: #43544a;
   --round: ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;
   --ease: cubic-bezier(.22,1,.36,1);
@@ -64,7 +67,7 @@ h1,h2,h3 { font-family: var(--round); text-wrap: balance }
   --paper: #1c1c1e;
   --panel: #2c2c2e;
   --ink: #f7f5eb;
-  --green: #9fdbbc;
+  --pine: #9fdbbc;
   --muted: #ccdad7;
   --rule: #c5e1db40;
   --focus: #ffbf89;
@@ -77,7 +80,7 @@ html { scroll-padding-top: 85px }
 .skip:focus { transform: none }
 dialog { background: transparent; padding: 0; border: 0; overflow: visible; text-align: center; color: white }
 dialog::backdrop { background: #051310ee; backdrop-filter: blur(16px) }
-dialog .get { white-space: nowrap; border-radius: 40px; padding: 10px 19px; background: #e2f5e7; color: #193d30; font: 730 var(--text-floor)/1.26 var(--round); text-decoration: none }
+dialog .get { white-space: nowrap; border-radius: 40px; padding: 10px 19px; background: #e2f5e7; color: var(--deep-pine); font: 730 var(--text-floor)/1.26 var(--round); text-decoration: none }
 dialog button { position: absolute; right: 0; top: -53px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff2 }
 dialog a { text-decoration: underline }
 html:has(dialog[open]) { overflow: hidden }
