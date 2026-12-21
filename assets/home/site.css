@@ -251,7 +251,7 @@ h2 { font-size: clamp(42px,4.4vw,70px); letter-spacing: -.046em; font-weight: 78
 .reference { stroke:var(--reference); stroke-width:1.25; stroke-dasharray:2 5; opacity:.8 }
 .samples { stroke:var(--pulse); stroke-width:1.5; opacity:.27; vector-effect:non-scaling-stroke }
 [data-theme=dark] .samples { opacity:.82; mix-blend-mode:screen }
-.trend { stroke:var(--primary); stroke-width:var(--weight,3); stroke-dasharray:1; vector-effect:non-scaling-stroke }
+.trend { stroke:var(--primary); stroke-width:var(--weight,3); vector-effect:non-scaling-stroke }
 .pearl { position:absolute; z-index:1; top:var(--y,93.59%); left:var(--x,100%); transform:translate(-50%,-50%); width:clamp(12px,1.2vw,18px); aspect-ratio:1; background:var(--pearl); border-radius:50%; box-shadow:0 0 0 1.5px var(--wash-usual) }
 .trace.below-usual .pearl { background:var(--ember) }
 #reading .loop-choice { margin:0 0 14px; width:min(100%,350px); padding:3px; border:none; background:color-mix(in srgb,var(--primary) 7%,var(--wash-usual)) }
@@ -270,7 +270,7 @@ h2 { font-size: clamp(42px,4.4vw,70px); letter-spacing: -.046em; font-weight: 78
   .pearl,.trace::after { transition:top .34s var(--ease),left .22s var(--ease),background-color .24s,border-color .24s }
   .trace:has(:active) .pearl,.trace:has(:active)::after { transition:none }
 }
-@keyframes draw { from { stroke-dashoffset:1 } }
+@keyframes draw { from { stroke-dasharray:1; stroke-dashoffset:1 } to { stroke-dasharray:1; stroke-dashoffset:0 } }
 @keyframes rise { from { opacity:0; transform:scaleY(.26) } }
 @media (max-width:800px) {
   .proof .section { gap:20px; padding-block:42px }
