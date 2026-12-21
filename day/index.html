@@ -30,8 +30,8 @@
     <div class="lanes">
       <div class="lane" data-k="hrv"><i class="bar"></i><i class="band"></i><span class="n">Awake</span><span class="nv"></span><label for="r-hrv">HRV</label><output for="r-hrv"><b>71</b> ms</output><input id="r-hrv" type="range" min="45" max="84" step="1" value="71"></div>
       <div class="lane" data-k="rest"><i class="bar"></i><i class="band"></i><span class="n">REM</span><span class="nv"></span><label for="r-rest">Resting</label><output for="r-rest"><b>50</b> bpm</output><input id="r-rest" type="range" min="45" max="59" step="1" value="50"></div>
-      <div class="lane" data-k="asleep"><i class="bar"></i><i class="band"></i><span class="n">Light</span><span class="nv"></span><label for="r-asleep">Asleep</label><output for="r-asleep"><b>53</b> bpm</output><input id="r-asleep" type="range" min="49" max="63" step="1" value="53"></div>
-      <div class="lane" data-k="breath"><i class="bar"></i><i class="band"></i><span class="n">Deep</span><span class="nv"></span><label for="r-breath">Breath</label><output for="r-breath"><b>15.0</b> /min</output><input id="r-breath" type="range" min="12.2" max="17" step="0.1" value="15"></div>
+      <div class="lane" data-k="breath"><i class="bar"></i><i class="band"></i><span class="n">Light</span><span class="nv"></span><label for="r-breath">Breath</label><output for="r-breath"><b>15.0</b> /min</output><input id="r-breath" type="range" min="12.2" max="17" step="0.1" value="15"></div>
+      <div class="lane" data-k="oxygen"><i class="bar"></i><i class="band"></i><span class="n">Deep</span><span class="nv"></span><label for="r-oxygen">Oxygen</label><output for="r-oxygen"><b>97</b> %</output><input id="r-oxygen" type="range" min="94.8" max="99.6" step="0.1" value="97"></div>
     </div>
     <canvas class="ribbon" aria-hidden="true"></canvas>
     <i class="needle" aria-hidden="true"></i>
@@ -66,7 +66,8 @@
     <div class="beat work">
       <h2>And here’s the work.</h2>
       <ol><li>Take your last 14 nights of HRV.</li><li>Find the middle.</li><li>Add how far you normally swing.</li></ol>
-      <p class="usual"><b>58–71<small>ms</small></b> is your usual. <span>Last night was 71.</span></p>
+      <p class="mark middle"><b>64.5</b> the middle</p><p class="mark less"><b>−6.7</b></p><p class="mark more"><b>+6.7</b></p><p class="mark lastly">Last night <b>71</b></p>
+      <p class="usual"><b>58–71<small>ms</small></b> is your usual.</p>
       <p class="sample">Shown with sample data. <a href="/learn/how-aera-works-out-your-usual.html">How Aera finds your usual</a></p>
     </div>
   </div>

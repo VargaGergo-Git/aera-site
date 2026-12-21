@@ -17,9 +17,13 @@ const big = m => { m = Math.round(m); return `${m / 60 | 0}<small>h</small> ${St
 
 /* How long each stage had run by any point of the night, ending on the app's own totals. */
 const RUN = (() => {
-  const t = [[0, 0, 0, 0, 0]];
-  for (let i = 1; i < LINE.length; i++) { const l = t[i - 1].slice(); l[0] = LINE[i][0]; l[1 + Math.round((LINE[i][1] + LINE[i - 1][1]) / 2)] += LINE[i][0] - LINE[i - 1][0]; t.push(l); }
-  const e = t.at(-1).slice(1); return t.map(r => [r[0], ...r.slice(1).map((v, k) => v / e[k] * TOTAL[k])]);
+  /* heights that split this line into 2 h 10 m REM, 4 h 29 m Light and 1 h 19 m Deep; five brief wakings hold the rest of Awake */
+  const stage = y => y < .98 ? 0 : y < 1.587 ? 1 : y < 2.478 ? 2 : 3, t = [[0, 0, 0, 0, 0]];
+  for (let i = 1; i < LINE.length; i++) {
+    const l = t[i - 1].slice(), d = (LINE[i][0] - LINE[i - 1][0]) * 522, k = 1 + stage((LINE[i][1] + LINE[i - 1][1]) / 2), woke = 1.6 * WAKINGS.filter(w => w > LINE[i - 1][0] && w <= LINE[i][0]).length;
+    l[0] = LINE[i][0]; l[k] += d - woke; l[1] += woke; t.push(l);
+  }
+  const e = t.at(-1).slice(1); console.assert(e.every((v, k) => Math.abs(v - TOTAL[k]) < 4), e); return t.map(r => [r[0], ...r.slice(1).map((v, k) => v + (TOTAL[k] - e[k]) * r[0])]);
 })();
 const at = x => { let a = 0, b = LINE.length - 1; while (b - a > 1) { const m = a + b >> 1; LINE[m][0] <= x ? a = m : b = m; } const f = clamp((x - LINE[a][0]) / Math.max(1e-6, LINE[b][0] - LINE[a][0])); return { i: a, f, y: mix(LINE[a][1], LINE[b][1], f), run: RUN[a].map((v, k) => mix(v, RUN[b][k], f)) }; };
 
@@ -27,8 +31,8 @@ const at = x => { let a = 0, b = LINE.length - 1; while (b - a > 1) { const m = 
 const ROWS = {
   hrv: { name: 'HRV', lo: 58, hi: 71, v: 71, worse: -1, dp: 0 },
   rest: { name: 'Resting heart rate', lo: 50, hi: 54, v: 50, worse: 1, dp: 0 },
-  asleep: { name: 'Heart rate asleep', lo: 54, hi: 58, v: 53, worse: 1, dp: 0 },
   breath: { name: 'Breathing', lo: 13.8, hi: 15.4, v: 15, worse: 1, dp: 1 },
+  oxygen: { name: 'Blood oxygen', lo: 96.4, hi: 98, v: 97, worse: -1, dp: 0, floor: true },
 };
 const NIGHTS = [64, 57, 69, 66, 60, 73, 63, 55, 67, 72, 62, 65, 58, 75];
 const sorted = [...NIGHTS].sort((a, b) => a - b), MID = (sorted[6] + sorted[7]) / 2;
@@ -47,7 +51,7 @@ async function start() {
   const pearls = lanes.map(l => { const e = document.createElement('i'); e.className = 'pearl'; e.dataset.k = l.key; stage.append(e); return e; });
   const dots = NIGHTS.map((v, i) => { const e = document.createElement('i'); e.className = 'dot' + (Math.abs(v - MID) < 1 ? ' mid' : ''); stage.append(e); return { e, v, i, x0: (i * .618) % 1 }; });
   const beats = Object.fromEntries(['hero', 'night', 'morning', 'work'].map(k => [k, $('.' + k)]));
-  const clock = $('.clock'), needle = $('.needle'), sum = $('.sum b'), ends = $$('.ends span'), steps = $$('.work li'), usual = $('.usual'), note = $('.sample'), lastly = $('.usual span'), say = $('.say'), back2 = $('.try button'), hint = $('.try span');
+  const clock = $('.clock'), needle = $('.needle'), sum = $('.sum b'), ends = $$('.ends span'), steps = $$('.work li'), marks = ['.middle', '.less', '.more', '.lastly'].map(s => $(s)), usual = $('.usual'), note = $('.sample'), say = $('.say'), back2 = $('.try button'), hint = $('.try span');
 
   function size() {
     W = stage.clientWidth; H = stage.clientHeight; small = W < 760; dpr = Math.min(devicePixelRatio || 1, W * H > 1.9e6 ? 1.5 : 2);
@@ -62,7 +66,7 @@ async function start() {
     G.pad = small ? 60 : Math.min(42, H * .046) / 2;
     G.night = [0, 1, 2, 3].map(i => small ? { x: E, y: H * .375 + i * H * .098, w: W - 2 * E, h: 30 } : { x: E + 92, y: H * .37 + i * H * .078, w: W - 2 * E - 92 - 118, h: Math.min(42, H * .046) });
     const lx = small ? E : W * .50 + 60;
-    G.day = [0, 1, 2, 3].map(i => small ? { x: E, y: H * .365 + i * H * .094, w: W - 2 * E, h: 30 } : { x: lx + 60, y: H * .235 + i * H * .125, w: W - E - 135 - lx - 60, h: 36 });
+    G.day = [0, 1, 2, 3].map(i => small ? { x: E, y: H * .365 + i * H * .094, w: W - 2 * E, h: 30 } : { x: lx + 60, y: H * .215 + i * H * .108, w: W - E - 135 - lx - 60, h: 36 });
     G.work = small ? { x: E, y: H * .60, w: W - 2 * E, h: 40 } : { x: E, y: H * .60, w: W - 2 * E, h: 58 };
     const h2 = small ? clamp(W * .097, 38, 78) : clamp(W * .046, 38, 78);
     const m = $('h2', beats.morning), top = m.offsetTop + m.offsetHeight;
@@ -75,7 +79,7 @@ async function start() {
   }
   const scale = l => { const r = ROWS[l.key], span = r.hi - r.lo; return { a: r.lo - span, b: r.hi + span }; };
   const PAD = .034, toX = (l, v) => { const r = ROWS[l.key], f = (v - r.lo) / (r.hi - r.lo); return f < 0 ? clamp(1 / 3 - PAD + f / 3, .03) : f > 1 ? clamp(2 / 3 + PAD + (f - 1) / 3, 0, .97) : 1 / 3 + PAD + f * (1 / 3 - 2 * PAD); };
-  lanes.forEach(l => { const s = scale(l); l.input.min = s.a.toFixed(1); l.input.max = s.b.toFixed(1); l.input.step = ROWS[l.key].dp ? .1 : 1; l.input.value = ROWS[l.key].v; });
+  lanes.forEach(l => { const s = scale(l); l.input.min = s.a.toFixed(1); l.input.max = s.b.toFixed(1); l.input.step = ROWS[l.key].hi - ROWS[l.key].lo < 3 ? .1 : 1; l.input.value = ROWS[l.key].v; });
 
   /* What the morning says, in the app's own words. */
   const now = Object.fromEntries(lanes.map(l => [l.key, { v: ROWS[l.key].v, x: toX(l, ROWS[l.key].v) }]));
@@ -83,14 +87,14 @@ async function start() {
   function read() {
     const offs = []; let worst = 0;
     for (const l of lanes) {
-      const r = ROWS[l.key], v = +l.input.value; now[l.key].v = v; l.out.innerHTML = `<b>${v.toFixed(r.dp)}</b> ${{ hrv: 'ms', breath: '/min' }[l.key] || 'bpm'}`;
+      const r = ROWS[l.key], v = +l.input.value; now[l.key].v = v; l.out.innerHTML = `<b>${v.toFixed(r.dp)}</b> ${{ hrv: 'ms', breath: '/min', oxygen: '%' }[l.key] || 'bpm'}`;
       l.input.setAttribute('aria-valuetext', `${v.toFixed(r.dp)}, ${v < r.lo ? 'below' : v > r.hi ? 'above' : 'in'} your usual`);
-      const o = v < r.lo ? -1 : v > r.hi ? 1 : 0; if (o) { offs.push([r.name, o, r.worse]); if (o === r.worse) worst = Math.max(worst, (o < 0 ? r.lo - v : v - r.hi) / (r.hi - r.lo)); }
+      const o = v < r.lo ? -1 : v > r.hi && !r.floor ? 1 : 0; if (o) { offs.push([r.name, o, r.worse]); if (o === r.worse) worst = Math.max(worst, (o < 0 ? r.lo - v : v - r.hi) / (r.hi - r.lo)); }
     }
     hazeTo = clamp(worst * 1.15);
     const side = o => o < 0 ? 'below' : 'above', low = s => s === 'HRV' ? s : s.toLowerCase(), better = k => offs[k][1] !== offs[k][2];
-    say.textContent = !offs.length ? 'All four sat at your usual.'
-      : offs.length === 1 ? `${offs[0][0]} ${better(0) ? 'was better than usual' : `sat ${side(offs[0][1])} your usual`}. The other three sat at your usual.`
+    say.textContent = !offs.length ? 'All four sat in your usual.'
+      : offs.length === 1 ? `${offs[0][0]} ${better(0) ? 'was better than usual' : `sat ${side(offs[0][1])} your usual`}. The other three sat in it.`
       : offs.length === 2 ? `${offs[0][0]} sat ${side(offs[0][1])} your usual, ${low(offs[1][0])} ${side(offs[1][1])} it.`
       : `${offs.length === 4 ? 'All four' : 'Three of the four'} sat outside your usual.`;
     const moved = lanes.some(l => +l.input.value !== ROWS[l.key].v); back2.hidden = !moved; hint.hidden = moved; if (H) layout();
@@ -102,7 +106,7 @@ async function start() {
   let night = root.dataset.theme === 'dark' ? 1 : 0;
   $('.look').addEventListener('click', () => { const d = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = d; try { localStorage.setItem('aera-look', d); } catch {} dirty = true; });
 
-  let p = 0, dirty = true, mx = 0, my = 0, px = 0, py = 0, last = 0, born = performance.now(), lastPaint = 0;
+  let held = false, p = 0, dirty = true, mx = 0, my = 0, px = 0, py = 0, last = 0, born = performance.now(), lastPaint = 0;
   const goal = () => clamp((scrollY - story.offsetTop) / H, 0, 8.4);
   const REST = [0, 3.8, 5.6, 8.2];
   const show = (el, o, y = 0) => { const on = o > .01; el.classList.toggle('on', on); if (on) { el.style.opacity = o; el.style.transform = y ? `translateY(${y}px)` : ''; } };
@@ -112,7 +116,8 @@ async function start() {
   function frame(ts) {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts;
-    if (document.hidden || scrollY > story.offsetTop + story.offsetHeight) return;
+    $('.top').classList.toggle('away', scrollY > story.offsetTop + story.offsetHeight - H + 40);
+    if (held || document.hidden || scrollY > story.offsetTop + story.offsetHeight) return;
     let g = goal(); if (calm.matches) g = REST.reduce((a, b) => Math.abs(b - g) < Math.abs(a - g) ? b : a);
     const p0 = p; p = calm.matches ? g : mix(p, g, 1 - Math.exp(-dt * 11)); if (Math.abs(p - g) < .0006) p = g;
     const n0 = night, nt = root.dataset.theme === 'dark' ? 1 : 0; night = calm.matches ? nt : mix(night, nt, 1 - Math.exp(-dt * 2.6)); if (Math.abs(night - nt) < .002) night = nt;
@@ -126,14 +131,14 @@ async function start() {
   function paint(ts) {
     /* 1. the hour */
     const sunset = io(seg(p, .22, 1.22)), first = seg(p, 2.9, 3.75), rise = io(seg(p, 3.92, 5.0));
-    const lift = p < 2 ? 1 - sunset : mix(first * .13, 1, rise), light = lift, dusk = p < 2 ? .285 * (1 - sunset) : mix(first * .10, .285, rise);
-    const t = mix(light, dusk, night) * (p > 4 ? 1 - haze * mix(.38, .5, night) : 1);
+    const lift = p < 2 ? 1 - sunset : mix(first * .13, 1, rise), light = lift, dusk = p < 2 ? .40 * (1 - sunset) : mix(first * .10, .40, rise);
+    const t = mix(light, dusk, night) * (p > 4 ? 1 - haze * mix(.30, .25, night) : 1);
     const dark = t < .58; if ((stage.dataset.sky === 'night') !== dark) stage.dataset.sky = dark ? 'night' : 'day', $('.top').dataset.sky = stage.dataset.sky, $('.top').style.setProperty('--paper', '');
     if (p > 6.2 && !back2.hidden) { lanes.forEach(l => l.input.value = ROWS[l.key].v); read(); }
     const work = io(seg(p, 6.1, 6.7)), pan = io(seg(p, .2, 1.4)), pan2 = io(seg(p, 3.95, 5.05));
     const fx = tall ? mix(mix(.52, .60, pan), .30, pan2) + work * .15 : mix(mix(.45, .74, pan), .10, pan2) + work * .25;
     const zoom = 1.035 + .035 * pan + .03 * pan2 + .02 * work, time = ts / 1000;
-    const s = { t, mist: .42 + (p > 4 ? haze * 1.5 : 0) + .15 * (1 - Math.abs(2 * t - 1)), time, zoom, fx, fy: 1, px: px * .022, py: py * .010, lift: mix(1, .97, night) };
+    const s = { t, mist: .42 + (p > 4 ? haze * .75 : 0) + .15 * (1 - Math.abs(2 * t - 1)), time, zoom, fx, fy: 1, px: px * .022, py: py * .010, deep: night, gloom: p > 4 ? haze : 0 };
     back.draw(s);
     const f = p < 1.15 ? .66 : p > 3.95 && p < 4.75 ? 0 : -1;
     cv.front.style.visibility = f < 0 ? 'hidden' : 'visible'; if (f >= 0) front.draw({ ...s, cut: f });
@@ -210,13 +215,16 @@ async function start() {
       const x = L.x + L.w * workX(v), y = L.y + L.h / 2, drop = f < .72 ? (f / .72) ** 2 : 1 - Math.sin((f - .72) / .28 * Math.PI) * .045;
       const m = seg(p, 7.0, 7.2), isMid = Math.abs(v - MID) < 1, r = DD * (isMid ? 1 + .28 * settle(m) : 1 - .12 * m);
       e.style.width = e.style.height = r + 'px'; e.style.opacity = Math.min(1, f * 5) * (isMid ? 1 : 1 - .30 * m);
-      e.style.background = isMid && m > .1 ? 'var(--pine)' : ''; e.style.transform = `translate(${mix(W * (.1 + .8 * x0), x, Math.min(1, drop)) - r / 2}px,${mix(-40, y, drop) - r / 2}px)`;
+      e.style.background = isMid && m > .1 ? 'var(--pine)' : ''; e.style.transform = `translate(${mix(mix(x, W * (.1 + .8 * x0), .35), x, Math.min(1, drop)) - r / 2}px,${mix(H * (small ? .36 : .33) + (i % 4) * H * .025, y, drop) - r / 2}px) scale(${settle(clamp(f * 5))})`;
     });
     show(beats.work, seg(p, 6.25, 6.5), (1 - out(seg(p, 6.25, 6.5))) * 26);
     [6.45, 7.0, 7.34].forEach((b, i) => { const o = seg(p, b, b + .18); steps[i].style.opacity = .22 + .78 * o; });
-    const uo = seg(p, 7.55, 7.75), C = G.work; lastly.style.opacity = seg(p, 7.8, 7.95); usual.style.opacity = uo;
+    const uo = seg(p, 7.55, 7.75), C = G.work; usual.style.opacity = uo;
     usual.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + 28}px)${small ? '' : ' translateX(-50%)'}`;
     note.style.opacity = uo; note.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? 128 : 122)}px)${small ? '' : ' translateX(-50%)'}`;
+    /* the sum itself, written on the lane */
+    const at0 = C.x + C.w * workX(MID), sw = C.w * (workX(MID + SWING) - workX(MID)), up = C.y - (small ? 40 : 52), ox = [at0, at0 - sw * .62, at0 + sw * .62, C.x + C.w * workX(71)];
+    marks.forEach((e, i) => { const o = seg(p, [7.06, 7.42, 7.42, 7.86][i], [7.22, 7.58, 7.58, 8.0][i]); e.style.opacity = o; e.style.transform = `translate(${ox[i] + (i === 3 ? (small ? 0 : -14) : 0)}px,${(i === 3 ? (small ? up - 34 : up) : up) + (1 - out(o)) * 12}px) translateX(${i === 3 ? (small ? '-50%' : '0') : '-50%'})`; });
     pearls[0].style.opacity = work > 0 ? Math.max(1 - seg(p, 6.1, 6.3), seg(p, 7.7, 7.9)) : 1;
   }
   const workX = v => small ? clamp((v - 53.5) / 23, .03, .97) : clamp((v - 49) / 31, .02, .98);
@@ -233,6 +241,8 @@ async function start() {
   });
 
   read(); size(); p = goal(); requestAnimationFrame(frame);
-  window.__day = { ROWS, read, lanes, go: v => { scrollTo(0, story.offsetTop + v * H); p = v; dirty = true; born = -1e4; }, get p() { return p; } };
+  window.__day = { ROWS, read, lanes, go: v => { scrollTo(0, story.offsetTop + v * H); p = v; dirty = true; born = -1e4; }, get p() { return p; },
+    /* one exact frame, for filming */
+    still(v, sec, hrv = 71) { if (!held) { held = true; born = 0; } p = v; scrollTo(0, story.offsetTop + v * H); if (+lanes[0].input.value !== hrv) { lanes[0].input.value = hrv; read(); } now.hrv.x = toX(lanes[0], hrv); for (const l of lanes.slice(1)) now[l.key].x = toX(l, now[l.key].v); haze = mix(haze, hazeTo, .12); paint(sec * 1000); } };
 }
 start();
