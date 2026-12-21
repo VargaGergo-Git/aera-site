@@ -3,10 +3,11 @@ from html import escape, unescape
 import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+from build_editions import shared
 from build_film import TITLE as STORY
 from build_whats_new import date_label
 from journal.layout import BASE, FILES, ROOT, draw, icon, link
-from journal.languages import HOME, LANGUAGES, kit, translate
+from journal.languages import LANGUAGES, kit, translate
 from journal.press import APP_STORE, CONTACT, SCREENS, DESCRIPTIONS, FACTS
 from journal.releases import RELEASES
 
@@ -37,7 +38,7 @@ def filename(lang, slug, look):
 
 def edition(lang):
     t = kit(lang)
-    home = (ROOT / (HOME[lang][1:] or 'index.html')).read_text()
+    home = shared(lang)
     captions = dict(re.findall(r'<img class="screen" src="([^"]+)"[^>]+alt="([^"]+)"', home))
     screens = [(slug,t(name),unescape(captions[preview(lang,slug,'light')])) for slug,name in SCREENS.items()]
     descriptions = [(t(title),'\n\n'.join(t(p) for p in body.split('\n\n'))) for title,body in DESCRIPTIONS]

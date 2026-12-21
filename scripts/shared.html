@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<!-- What the inner pages share: menu, footer, installation panel, map credits, press captions and the drawings of the web story. English source; build_editions.shared() translates it with home.json. Not a public page. -->
+<head>
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://aerahealth.app/assets/og-en.jpg?v=20261213">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aera shows five overnight vitals on an iPhone above a sunlit mountain trail.">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4fc0403d67364f1ab92526387bdd0b81"}'></script>
+<link rel="preload" href="assets/home/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try {
+    const look = localStorage.getItem('aera-look');
+    if (look === 'light' || look === 'dark') document.documentElement.dataset.look = look;
+  } catch {}
+  document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+</head>
+<body>
+<a class="skip" href="#body">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
+    <nav id="menu" aria-label="Main"><a href="#body">Inside Aera</a><a href="/plan/">Routes</a><a href="/learn/">Learn</a><a href="/whats-new.html">What’s new</a><a href="/requests.html">Feature requests</a><a href="/support.html">Help</a><div class="sky" role="group" aria-label="Appearance"><button type="button" aria-label="Light" title="Light" data-look="light"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button><button type="button" aria-label="Dark" title="Dark" data-look="dark"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11.1 11.1Z"/></svg></button></div></nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>EN</span></summary><div><a lang="hu" hreflang="hu" href="/hu.html">Magyar</a><a lang="de" hreflang="de" href="/de.html">Deutsch</a><a lang="es" hreflang="es" href="/es.html">Español</a><a lang="fr" hreflang="fr" href="/fr.html">Français</a><a lang="it" hreflang="it" href="/it.html">Italiano</a><a lang="ja" hreflang="ja" href="/ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/zh-hant.html">繁體中文</a></div></details>
+      <a class="get" href="/get/nav/en/">Get Aera <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
+      <button class="menu-key" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top"><img alt="" src="assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>The app</h3><a href="#body">Inside Aera</a><a href="/flyover.html">Flyover</a><a href="/film/">Aera in a minute</a><a href="/plan/">Routes</a><a id="new" href="/whats-new.html">What’s new</a></div>
+      <div><h3>More</h3><a href="/learn/">Learn</a><a href="/guides/">Guides</a><a href="/press/">Press</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>Help</h3><a href="/support.html">Help</a><a href="/requests.html">Feature requests</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+      <div><h3>Language</h3><details class="language"><summary aria-label="Language · EN"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>English</span></summary><div><a lang="hu" hreflang="hu" href="/hu.html">Magyar</a><a lang="de" hreflang="de" href="/de.html">Deutsch</a><a lang="es" hreflang="es" href="/es.html">Español</a><a lang="fr" hreflang="fr" href="/fr.html">Français</a><a lang="it" hreflang="it" href="/it.html">Italiano</a><a lang="ja" hreflang="ja" href="/ja.html">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/pt-br.html">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/pt-pt.html">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/zh-hant.html">繁體中文</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Apple Health and Apple Watch are trademarks of Apple Inc.</p>
+      <div class="themes" role="group" aria-label="Appearance"><button data-look="light" type="button">Light</button><button data-look="dark" type="button">Dark</button></div>
+    </div>
+  </div>
+</footer>
+<dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-nav-en&amp;mt=8" data-hero="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-hero-en&amp;mt=8" data-closing="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-closing-en&amp;mt=8">
+  <form method="dialog"><button type="submit" aria-label="Close"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+  <div class="install-top"><img src="assets/icon-180.png" width="79" height="79" alt=""></div>
+  <h2 id="install-title">Get Aera on iPhone</h2>
+  <p id="scan-help">Scan with your iPhone camera to open Aera in the App Store.</p>
+  <img class="qr" src="assets/qr-en.svg" loading="lazy" width="222" height="222" alt="Download on the App Store">
+  <a class="get" href="https://apps.apple.com/app/id6762456252?pt=128795793&amp;ct=site-hero-en&amp;mt=8">Open the App Store<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+  <p class="fine"><a href="#free">Free to start. No account.</a></p>
+</dialog>
+<dialog id="credits" aria-label="Map credits">
+    <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+    <h3>Map credits</h3>
+    <p><b>Budapest</b> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a></p>
+    <p>Route © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. Profile via <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a>.</p>
+    <p><a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AOrthoimagery%3AAerial-2023-RGB">2023 aerial photographs</a> © Provincia Autonoma di Bolzano, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, colour graded and projected onto the province’s <a href="https://geonetwork1.civis.bz.it/geonetwork/geonetwork/api/records/p_bz%3AElevation%3ADigitalTerrainModel-2.5m">2.5 m elevation model</a>.</p>
+    <p lang="en">Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+    <p lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=23">Licence</a></p>
+  </dialog>
+<img class="screen" src="assets/screens/en/vitals.webp" alt="All five readings are steady. At 71 ms, heart rate variability is at the top of this person’s normal range of 58–71 ms.">
+<img class="screen" src="assets/screens/en/sleep-room.webp" alt="On Wednesday, 7 h 58 m of sleep matched the night’s estimated need exactly. The Sleep score was 92.">
+<img class="screen" src="assets/screens/en/age.webp" alt="The flower shows a Body age of 35 years and 10 months. The Heart petal accounts for four months off the estimate.">
+<img class="screen" src="assets/screens/en/movement.webp" alt="With 4,622 steps, you’re 3,500 ahead of your normal pace for this time on a Wednesday.">
+<img class="screen" src="assets/screens/en/mile.webp" alt="Aera found a new 5 km best of 23:40. The previous best was 25:19.">
+<img class="screen" src="assets/screens/en/heart.webp" alt="Heart rate typically fell 39 bpm in the first minute after workouts, compared with 37 bpm in August.">
+<div class="score"><strong>82</strong></div>
+<div class="score"><strong>44</strong></div>
+<b id="sat-hrv">69</b>
+<b id="mon-hrv">52</b>
+<svg class="bloom" viewBox="0 0 600 610" role="group" aria-label="Body age">
+      <defs>
+        <path id="wedge" d="M-111-254 A277 277 0 0 1 111-254 Q129-246 119-229 L61-129 Q53-113 37-118 A124 124 0 0 0-37-118 Q-53-113-61-129 L-119-229Q-129-246-111-254Z"/>
+        <linearGradient id="glass" x2="0" y2="1">
+          <stop stop-color="white" stop-opacity=".14"/>
+          <stop offset=".08" stop-color="white" stop-opacity=".025"/>
+          <stop offset=".9" stop-color="white" stop-opacity="0"/>
+          <stop offset="1" stop-color="white" stop-opacity=".1"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(300 300) rotate(0)">
+        <g class="petal tone0" role="button" data-part="0" aria-label="Fitness, 1 year 7 months younger" tabindex="0" aria-pressed="false" style="--step:0">
+          <use href="#wedge"/>
+          <use href="#wedge" fill="url(#glass)"/>
+          <g transform="translate(0 -198) rotate(0)"><g class="symbol" transform="translate(0 -14) scale(1.85)"><path d="M3-2V-6C3-11 9-11 10-6L13.3 5.3C14 8.4 12.7 10 9.5 9.2L4.5 8C2.8 7.6 2.7 6.1 2.7 4.2V2.3L7.5 4.7C9.2 5.6 10.2 3.8 8.8 3L6.7 1.9L8.7-.3C9.8-1.7 8.3-2.8 7.1-1.7L4.8.7 3-.4Z" stroke="none" fill="currentColor"/><g transform="scale(-1 1)"><path d="M3-2V-6C3-11 9-11 10-6L13.3 5.3C14 8.4 12.7 10 9.5 9.2L4.5 8C2.8 7.6 2.7 6.1 2.7 4.2V2.3L7.5 4.7C9.2 5.6 10.2 3.8 8.8 3L6.7 1.9L8.7-.3C9.8-1.7 8.3-2.8 7.1-1.7L4.8.7 3-.4Z" stroke="none" fill="currentColor"/></g><path d="M0-9V0M-4.3 2.5 0 0 4.3 2.5"/></g><text class="long" y="30">1 year 7 months</text><text class="split" y="17">1 year</text><text class="split" y="49">7 months</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(60)">
+        <g class="petal tone1" role="button" data-part="1" aria-label="Movement, 6 months younger" tabindex="0" aria-pressed="false" style="--step:1">
+          <use href="#wedge"/>
+          <use href="#wedge" fill="url(#glass)"/>
+          <g transform="translate(0 -198) rotate(-60)"><g class="symbol" transform="translate(0 -14) scale(1.85)"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M-6 9C-11 3-4-1-6-5Q-4-5-2-3C-2-6-3-9-5-11C1-12 10-6 9 3C8.5 12-2 14-6 9ZM-1 2Q0 4 1 4.5Q2 3 1.5-.4C7 3 4 9 1 8.8C-2 8.8-3.3 6.4-1 2Z"/></g><text y="30">6 months</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(120)">
+        <g class="petal tone2" role="button" data-part="4" aria-label="Strength, Shown for context" tabindex="0" aria-pressed="false" style="--step:2">
+          <use href="#wedge"/>
+          <use href="#wedge" fill="url(#glass)"/>
+          <g transform="translate(0 -198) rotate(-120)"><g class="symbol" transform="translate(0 0) scale(1.95)"><circle cx="0" cy="-10" r="2.4" fill="currentColor" stroke="none"/><path d="M-11 1H11M-9-2V4M9-2V4M-5 1L-3-4H3L5 1M-2-3L-1-1H1L2-3M-4 11L-2 5H2L4 11"/></g></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(180)">
+        <g class="petal tone3" role="button" data-part="2" aria-label="Heart, 4 months younger" tabindex="0" aria-pressed="true" style="--step:3">
+          <use href="#wedge"/>
+          <use href="#wedge" fill="url(#glass)"/>
+          <g transform="translate(0 -198) rotate(-180)"><g class="symbol" transform="translate(0 -14) scale(1.85)"><path fill="currentColor" stroke="none" d="M0 10.6C-1.6 10.6-11.6 3-11.6-3.4C-11.6-10.4-3.4-12.4 0-6.8C3.4-12.4 11.6-10.4 11.6-3.4C11.6 3 1.6 10.6 0 10.6Z"/></g><text y="30">4 months</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(240)">
+        <g class="petal tone4" role="button" data-part="3" aria-label="Sleep, 2 months younger" tabindex="0" aria-pressed="false" style="--step:4">
+          <use href="#wedge"/>
+          <use href="#wedge" fill="url(#glass)"/>
+          <g transform="translate(0 -198) rotate(-240)"><g class="symbol" transform="translate(0 -14) scale(1.85)"><path d="M-9 0h8l-8 9h8m2-15h6l-6 7h6M-8-9h4l-4 5h4"/></g><text y="30">2 months</text></g>
+        </g>
+      </g>
+      <g transform="translate(300 300) rotate(300)">
+        <g class="petal tone5" role="button" data-part="5" aria-label="Walking pace, Shown for context" tabindex="0" aria-pressed="false" style="--step:5">
+          <use href="#wedge"/>
+          <use href="#wedge" fill="url(#glass)"/>
+          <g transform="translate(0 -198) rotate(-300)"><g class="symbol" transform="translate(0 0) scale(1.95)"><circle cx="1.6" cy="-10" r="2.35" fill="currentColor" stroke="none"/><path d="M-5 11L-2 6.5-1.4 2.4M-6-.5L-5.4-3.6-1.3-6 .3-5.7 3-2.3 7-1M-.5-5.1L-1.3.5 2.5 5 4.8 11"/></g></g>
+        </g>
+      </g>
+      <g class="core" transform="translate(300 300)">
+        <circle r="109"/>
+        <text class="years calendar" aria-hidden="true" y="11">38</text>
+        <text class="years interim" aria-hidden="true" y="11">36</text>
+        <text class="years" y="11">35</text><text class="long" y="50">years 10 months</text><text class="split" y="31">years</text><text class="split" y="64">10 months</text>
+      </g>
+      </svg>
+</body>
+</html>

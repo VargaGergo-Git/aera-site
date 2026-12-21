@@ -1,8 +1,9 @@
-"""Inner pages share Aera's real home navigation, colour picker and App Store dialog."""
+"""Inner pages share one navigation, colour picker and App Store dialog."""
 from html import escape
 import json
 import re
 
+from build_editions import shared
 from .languages import BASE, FILES, HOME, LANG, MENU, ROOT, pickers
 from .covers import ART, image_tags
 
@@ -49,7 +50,7 @@ def link(href, label, symbol='arrow'):
 
 
 def shell(lang, urls, current):
-    src = (ROOT / (HOME[lang][1:] or 'index.html')).read_text()
+    src = shared(lang)
 
     def take(first, last):
         start = src.index(first)

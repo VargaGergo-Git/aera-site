@@ -1,4 +1,5 @@
 """Build the translated front doors from the English homepage. Every phrase must have a translation."""
+from functools import lru_cache
 from html import escape, unescape
 import json
 import re
@@ -106,6 +107,12 @@ def front(source, lang):
     doc = re.sub(r'(?:<link rel="alternate" hreflang="[^>]*>\n)+',alternates(HOME),doc)
     doc = pickers(doc,lang,HOME)
     return re.sub(r'(<footer>.*?<summary [^>]+>.*?<span>)[^<]+', lambda m: m[1]+LANGUAGES[lang], doc, flags=re.S)
+
+
+@lru_cache(None)
+def shared(lang):
+    """The menu, footer, installation panel, credits and captions the inner pages share."""
+    return front((ROOT/'scripts/shared.html').read_text(), lang)
 
 
 if __name__ == '__main__':

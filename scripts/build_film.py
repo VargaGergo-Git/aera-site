@@ -1,6 +1,8 @@
 """A one-minute, self-paced introduction built from the same examples as the homepage."""
 import re
 from html import escape
+
+from build_editions import shared
 from journal.languages import BASE, FILES, HOME, LANGUAGES, ROOT, translate
 from journal.layout import draw, icon, link
 from journal.film import artwork
@@ -41,7 +43,7 @@ MOMENTS = (
 
 def build(lang):
     t = lambda key: translate(key,lang,'home')
-    home = (ROOT / (HOME[lang].lstrip('/') or 'index.html')).read_text()
+    home = shared(lang)
     credits = re.search(r'<dialog id="credits".*?</h3>(.*?)</dialog>',home,re.S)[1].rstrip()
     url = BASE+FILES['film'][lang]
     pages = {**{k:v[lang] for k,v in FILES.items() if lang in v},'home':HOME[lang],'get':'/get/closing/'+lang.lower()+'/'}
