@@ -78,6 +78,19 @@ h2{font-size:clamp(38px,4.6vw,78px)}
 .phone .d{opacity:0;transition:opacity .8s}
 [data-theme=dark] .phone .d{opacity:1}
 
+/* without the moving story: the same words on the painting, with a real screen beside the night */
+html:not(.live) .top:not(.solid){position:absolute}
+.phone.still{width:min(300px,38vw)}
+.live .phone.still{display:none}
+html:not(.live) .stage{display:flex;flex-direction:column;padding-top:70px}
+html:not(.live) .beat{padding-block:7vh}
+html:not(.live) .beat.hero{order:-1;padding-bottom:3vh}
+html:not(.live) .mark,html:not(.live) .say,html:not(.live) .try,html:not(.live) .sum{display:none}
+html:not(.live) .night{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px}
+html:not(.live) .night,html:not(.live) .morning,html:not(.live) .work{background:#fdf6e9}
+[data-theme=dark]:not(.live) .beat{--ink:var(--cream);--soft:var(--dew)}
+html[data-theme=dark]:not(.live) .night,html[data-theme=dark]:not(.live) .morning,html[data-theme=dark]:not(.live) .work{background:#0b1f27}
+
 /* the night */
 .live .night>div{position:absolute;left:var(--edge);top:13.5vh}
 .night p{margin-top:.5em}
@@ -161,7 +174,7 @@ main>section:not(.story) .phone,.ride .phone{width:var(--w);max-width:none;flex:
 .pair .phone,.film .phone{--w:calc(var(--h)*.489)}
 .phone video,.watch video{display:block;background:#0c1512}
 
-.out::before,.close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(110px,11vw,190px);background:url(art/ferns.webp) 50% 100%/auto 100% repeat-x;pointer-events:none}
+.out::before,.close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(104px,12.5vw,200px);background:url(art/ferns.svg) 50% 100%/auto 100% repeat-x;pointer-events:none}
 section.out,section.age{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(30px,5vw,90px);padding-block:clamp(90px,12vh,150px) clamp(170px,24vh,300px)}
 .pair{position:relative;display:flex;align-items:flex-start;--h:min(80vh,860px)}
 .out .pair .phone.draw{--h:min(70vh,750px);margin-top:min(24vh,230px)}
@@ -206,7 +219,8 @@ section.ask{padding-top:clamp(50px,8vh,100px);padding-inline:0;overflow-x:clip}
 .ask .words{padding-inline:var(--edge)}
 .shelf{margin:clamp(34px,6vh,64px) 0 0;padding:0 var(--edge);list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,1.9vw,34px);overflow:hidden;height:calc(170px + 17vw + 120px)}
 .shelf li{display:flex;flex-direction:column}
-.shelf h3{margin:0;font-size:25px;line-height:1.12;font-weight:750;letter-spacing:-.02em}
+.nb{white-space:nowrap}
+.shelf h3{margin:0;font-size:clamp(20px,1.62vw,26px);line-height:1.12;font-weight:750;letter-spacing:-.02em}
 .shelf p{font-size:19px;line-height:1.35;color:var(--soft);margin-top:.5em;min-height:2.7em}
 main .shelf .phone{--w:100%;margin-top:18px;translate:0 calc(var(--up,0)*60%)}
 .watch{position:relative;width:88%;margin:18px auto 0;aspect-ratio:560/880;translate:0 calc(var(--up,0)*60%)}
@@ -248,6 +262,16 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .pair,.age .pair{--h:min(70vh,calc((100vw - 2*var(--edge))*1.13))}
   .out .pair .phone.draw,.age .pair .phone:first-child{--h:min(62vh,calc((100vw - 2*var(--edge))*1));margin-top:14vh}
 }
+@media (min-width:761px) and (max-width:1180px){
+  .live .hero .buy{flex-direction:column;align-items:flex-start;gap:4px}
+  .live .hero .terms{top:calc(16vh + clamp(46px,6.1vw,104px)*3.32 + 122px);max-width:14em}
+  .live .middle{font-size:0}
+  .shelf h3{font-size:24px}
+}
+@media (min-width:761px) and (max-width:1180px) and (orientation:portrait){
+  .live .hero .buy{flex-direction:row;align-items:center;gap:22px}
+  .live .hero .terms{top:calc(16vh + clamp(46px,6.1vw,104px)*3.32 + 70px);max-width:none}
+}
 @media (max-width:760px){
   body{font-size:18px}
   .top{padding:14px 20px;gap:8px}
@@ -255,13 +279,15 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .look{margin-left:auto}
   .get{padding:10px 17px;font-size:17px}
   .live .hero h1{top:11.5svh;max-width:none}
-  h1{font-size:clamp(40px,11.6vw,54px)}
-  .live .hero .buy{top:calc(11.5svh + clamp(40px,11.6vw,54px)*3.2)}
+  h1{font-size:clamp(38px,11.6vw,54px)}
+  h2{font-size:clamp(30px,9.7vw,54px)}
+  .live .hero .buy{top:calc(11.5svh + clamp(38px,11.6vw,54px)*3.2)}
   .live .hero .buy img{width:144px;height:48px}
   .live .hero .terms{display:none}
   .hero .buy{gap:14px}
   .rewind{font-size:17px;gap:7px;padding-inline:0}
   .rewind svg{width:21px;height:21px}
+  @media (max-width:379px){.live .hero .buy{gap:10px}.live .hero .buy img{width:126px;height:42px}.rewind{letter-spacing:-.01em;gap:5px}}
   .live .night>div,.live .work h2{top:11.5svh}
   .live .night .sum{right:auto;left:20px;top:auto;bottom:calc(100lvh - 100svh + 6svh);text-align:left;font-size:18px}
   .live .morning h2{top:11.5svh}

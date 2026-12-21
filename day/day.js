@@ -39,7 +39,7 @@ const sorted = [...NIGHTS].sort((a, b) => a - b), MID = (sorted[6] + sorted[7]) 
 const away = NIGHTS.map(v => Math.abs(v - MID)).sort((a, b) => a - b), SWING = 1.4826 * (away[6] + away[7]) / 2;
 
 async function start() {
-  let W, H, small, dpr, art, back, front, tall;
+  let W, H, small, upright, short, dpr, art, back, front, tall;
   const cv = { back: $('.back'), front: $('.front'), ribbon: $('.ribbon') };
   tall = innerWidth / innerHeight < .72;
   try { art = await loadArt(tall); back = new Valley(cv.back, art); front = new Valley(cv.front, art, true); } catch (e) { console.warn('The valley stays a painting:', e.message); return; }
@@ -54,7 +54,9 @@ async function start() {
   const clock = $('.clock'), needle = $('.needle'), sum = $('.sum b'), ends = $$('.ends span'), steps = $$('.work li'), marks = ['.middle', '.less', '.more', '.lastly'].map(s => $(s)), usual = $('.usual'), note = $('.sample'), say = $('.say'), back2 = $('.try button'), hint = $('.try span');
 
   function size() {
-    W = stage.clientWidth; H = stage.clientHeight; small = W < 760; dpr = Math.min(devicePixelRatio || 1, W * H > 1.9e6 ? 1.5 : 2);
+    /* a phone on its side is too low for the pinned story: it gets the plain page */
+    short = innerHeight < 480; root.classList.toggle('live', !short); if (short) return;
+    W = stage.clientWidth; H = stage.clientHeight; small = W < 760; upright = !small && W / H < .95; dpr = Math.min(devicePixelRatio || 1, W * H > 1.9e6 ? 1.5 : 2);
     back.size(W, H, dpr); front.size(W, H, dpr); cv.ribbon.width = W * dpr; cv.ribbon.height = H * dpr; layout();
   }
   /* Every resting place on the stage, in pixels. */
@@ -62,17 +64,14 @@ async function start() {
   function layout() {
     const edge = parseFloat(getComputedStyle(root).getPropertyValue('--edge')) || clamp(W * .052, 20, 84), E = small ? 20 : clamp(W * .052, 20, 84);
     G.E = E;
-    G.pw = small ? Math.min(W * .56, H * .54 * .489) : Math.min(H * .72 * .489, W * .225); G.ph = G.pw / .489;
+    G.pw = small ? Math.min(W * .56, H * .54 * .489) : upright ? Math.min(W * .40, H * .50 * .489) : Math.min(H * .72 * .489, W * .225); G.ph = G.pw / .489;
     G.pad = small ? 60 : Math.min(42, H * .046) / 2;
     G.night = [0, 1, 2, 3].map(i => small ? { x: E, y: H * .375 + i * H * .098, w: W - 2 * E, h: 30 } : { x: E + 92, y: H * .37 + i * H * .078, w: W - 2 * E - 92 - 118, h: Math.min(42, H * .046) });
-    const lx = small ? E : W * .50 + 60;
-    G.day = [0, 1, 2, 3].map(i => small ? { x: E, y: H * .365 + i * H * .094, w: W - 2 * E, h: 30 } : { x: lx + 60, y: H * .215 + i * H * .108, w: W - E - 135 - lx - 60, h: 36 });
-    G.work = small ? { x: E, y: H * .60, w: W - 2 * E, h: 40 } : { x: E, y: H * .60, w: W - 2 * E, h: 58 };
-    const h2 = small ? clamp(W * .097, 38, 78) : clamp(W * .046, 38, 78);
-    const m = $('h2', beats.morning), top = m.offsetTop + m.offsetHeight;
-    beats.morning.style.setProperty('--p1', top + 18 + 'px');
-    const p = $$('p', beats.morning);
-    const y2 = small ? H * .735 : top + 18 + p[0].offsetHeight + 34;
+    G.work = small ? { x: E, y: H * .60, w: W - 2 * E, h: 40 } : { x: E, y: H * (H < 800 ? .52 : .60), w: W - 2 * E, h: 58 };
+    const m = $('h2', beats.morning), p1 = m.offsetTop + m.offsetHeight + 18; beats.morning.style.setProperty('--p1', p1 + 'px');
+    const under = p1 + $('p', beats.morning).offsetHeight, lx = W * .50 + 120, y0 = Math.max(H * .365, under + 44), step = Math.min(H * .094, (H * .80 - y0) / 4);
+    G.day = [0, 1, 2, 3].map(i => small ? { x: E, y: y0 + i * step, w: W - 2 * E, h: Math.min(30, step * .5) } : upright ? { x: E + 110, y: H * .37 + i * H * .075, w: W - 2 * E - 250, h: 36 } : { x: lx, y: H * .215 + i * H * .108, w: W - E - 135 - lx, h: 36 });
+    const y2 = small ? y0 + 3 * step + 54 : upright ? H * .69 : under + 34;
     beats.morning.style.setProperty('--p2', y2 + 'px'); beats.morning.style.setProperty('--p3', y2 + say.offsetHeight + (small ? 10 : 22) + 'px');
     phones.forEach(o => o.el.style.setProperty('--pw', G.pw * (o.k ? .87 : 1) + 'px'));
     dirty = true;
@@ -120,7 +119,7 @@ async function start() {
   function frame(ts) {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts;
-    if (held || document.hidden || scrollY > story.offsetTop + story.offsetHeight) return;
+    if (held || short || document.hidden || scrollY > story.offsetTop + story.offsetHeight) return;
     let g = goal(); if (calm.matches) g = REST.reduce((a, b) => Math.abs(b - g) < Math.abs(a - g) ? b : a);
     const p0 = p; p = calm.matches ? g : mix(p, g, 1 - Math.exp(-dt * 11)); if (Math.abs(p - g) < .0006) p = g;
     const n0 = night, nt = root.dataset.theme === 'dark' ? 1 : 0; night = calm.matches ? nt : mix(night, nt, 1 - Math.exp(-dt * 2.6)); if (Math.abs(night - nt) < .002) night = nt;
@@ -134,12 +133,12 @@ async function start() {
   function paint(ts) {
     /* 1. the hour */
     const sunset = io(seg(p, .22, 1.22)), first = seg(p, 2.9, 3.75), rise = io(seg(p, 3.92, 5.0));
-    const lift = p < 2 ? 1 - sunset : mix(first * .13, 1, rise), light = lift, dusk = p < 2 ? .40 * (1 - sunset) : mix(first * .10, .40, rise);
+    const lift = p < 2 ? 1 - sunset : mix(first * .13, 1, rise), light = lift, dusk = p < 2 ? .40 * (1 - sunset) : mix(first * .10, small ? .25 : .30, rise);
     const t = mix(light, dusk, night) * (p > 4 ? 1 - haze * mix(.30, .25, night) : 1);
     const dark = t < .58; if ((stage.dataset.sky === 'night') !== dark) stage.dataset.sky = dark ? 'night' : 'day', $('.top').dataset.sky = stage.dataset.sky, $('.top').style.setProperty('--paper', '');
     if (p > 6.2 && !back2.hidden) { lanes.forEach(l => l.input.value = ROWS[l.key].v); read(); }
     const work = io(seg(p, 6.1, 6.7)), pan = io(seg(p, .2, 1.4)), pan2 = io(seg(p, 3.95, 5.05));
-    const fx = tall ? mix(mix(.52, .60, pan), .30, pan2) + work * .15 : mix(mix(.45, .74, pan), .10, pan2) + work * .25;
+    const fx = tall ? mix(mix(.52, .60, pan), .30, pan2) + work * .15 : mix(mix(.45, .74, pan), .10, pan2) + work * .62;
     const zoom = 1.035 + .035 * pan + .03 * pan2 + .02 * work, time = ts / 1000;
     const s = { t, mist: .42 + (p > 4 ? haze * .75 : 0) + .15 * (1 - Math.abs(2 * t - 1)), time, zoom, fx, fy: 1, px: px * .022, py: py * .010, deep: night, gloom: p > 4 ? haze : 0 };
     back.draw(s);
@@ -147,7 +146,7 @@ async function start() {
     cv.front.style.visibility = f < 0 ? 'hidden' : 'visible'; if (f >= 0) front.draw({ ...s, cut: f });
 
     /* 2. the phones stand in the meadow, then sink behind the ferns */
-    const born2 = (ts - born) / 1000, gap = small ? W * .335 : G.pw * .78, cx = small ? W * .5 : W - G.E - G.pw * .435 - gap, base = small ? H * .93 : H * .915;
+    const born2 = (ts - born) / 1000, gap = small ? W * .335 : G.pw * (upright ? .68 : .78), cx = small || upright ? W * .5 : W - G.E - G.pw * .435 - gap, base = small ? H * .93 : H * .915;
     phones.forEach(({ el, k }) => {
       const w = G.pw * (k ? .87 : 1), h = w / .489, up = calm.matches ? 1 : settle(clamp((born2 - .15 - (k ? .16 : 0)) / 1.25)), d = inq(seg(p, .08 + (k ? 0 : .10), .92 + (k ? 0 : .10)));
       const y = base - h - (k ? H * .012 : 0) + (1 - up) * H * .8 + d * H * 1.02;
