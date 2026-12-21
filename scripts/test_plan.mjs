@@ -382,29 +382,22 @@ test('scrubbing follows the iPhone clock through climbs and repeated laps', asyn
 });
 
 const origin = process.env.AERA_PLAN_ORIGIN;
-test('the two Budapest runs start together and match their workout distances', { skip:!origin }, async () => {
+test('the two example Budapest runs start together and close', { skip:!origin }, async () => {
   const tiles = new AeraPaths((url, opts) => fetch(new URL(url, origin), opts));
-  const doc = file('index.html');
   const plans = ['898hJo5m0D2eptB1eptB1eqtB', '898hJo5m0D7hBiyB8hBkyB8hBjyB'].map(points =>
     decodeLink('#v=2&s=r&p=' + points + '&t=v13&shape=loop&suggest=1&n=Budapest'));
   assert.deepEqual(plans[0].points[0], plans[1].points[0]);
-  const workout = doc.match(/<p class="run-distance">(.+?)<\/p>/)[1];
-  const cards = [...doc.matchAll(/class="loop-stats"><span>([\d.]+) km/g)];
   for (const [i, plan] of plans.entries()) {
     const line = await buildLine(plan, tiles);
     assert.deepEqual(line.coords[0], line.coords.at(-1));
     assert.equal(line.rounded, [4050, 4920][i]);
-    const km = line.rounded / 1000;
-    assert.equal(cards[i][1], km.toLocaleString('en', { minimumFractionDigits:1, maximumFractionDigits:1 }));
-    assert.ok(workout.includes(`<span>${km} km</span>`));
   }
 });
 
-test('the homepage hike follows the full Seceda loop', { skip:!origin }, async () => {
+test('the example hike follows the full Seceda loop', { skip:!origin }, async () => {
   const tiles = new AeraPaths((url, opts) => fetch(new URL(url, origin), opts));
   const hash = '#v=2&s=h&p=m0q8I-i2nCsFgK-JgjCrBWovB4KqkBn1G13Dg4C&t=v13&shape=loop&n=Seceda';
-  assert.ok(file('index.html').includes('Seceda, Dolomites'));
-  const line = await buildLine(decodeLink(hash.replaceAll('&amp;', '&')), tiles);
+  const line = await buildLine(decodeLink(hash), tiles);
   assert.equal(line.rounded, 10260);
   assert.deepEqual(line.coords[0], line.coords.at(-1));
 });

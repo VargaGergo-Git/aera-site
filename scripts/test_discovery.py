@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from build_discovery import GRAPH, answers_path, file_for, full_text, home, public_pages, questions, summary
+from build_editions import shared
 from build_press import KIT
 from journal.layout import BASE, FILES, HOME, LANG, ROOT
 from journal.covers import ALT, asset
@@ -57,11 +58,14 @@ class Page(HTMLParser):
             self.links.append((tag,attrs['content']))
 
 
+def own_words(text, lang):
+    return text if lang == 'en' else json.loads((ROOT/f'scripts/locales/{lang}/front.json').read_text())[text]
+
+
 class DiscoveryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.docs = public_pages()
-        cls.clips = json.loads((ROOT/'scripts/seawall.json').read_text())
         cls.pages = {path:Page(source) for path,source in cls.docs.items()}
 
     def destination(self, path, href):
@@ -71,9 +75,6 @@ class DiscoveryTests(unittest.TestCase):
         dest = unquote(url.path)
         if dest.endswith('/index.html'):
             dest = dest.removesuffix('index.html')
-        if dest.startswith('/media/web/seawall-'):
-            self.assertEqual(dest, '/media/web/'+self.clips[self.pages[path].lang.lower()]['file'])
-            return
         if dest not in self.pages:
             self.assertTrue(file_for(dest).is_file(), (path,href))
             return
@@ -91,28 +92,15 @@ class DiscoveryTests(unittest.TestCase):
             for group in re.findall(r'<div class="(?:sky|themes)"[^>]*>(.*?)</div>',doc):
                 self.assertEqual(re.findall(r'data-look="([^"]+)"',group),['light','dark'],path)
 
-    def test_native_flyovers(self):
-        self.assertEqual(set(self.clips), {lang.lower() for lang in HOME})
-        for lang, path in HOME.items():
-            code = lang.lower()
-            clip = self.clips[code]
-            self.assertRegex(clip['file'], rf'^seawall-{code}-[a-f0-9]{{10}}\.mp4$')
-            url = '/media/web/'+clip['file']
-            self.assertIn(('video', url), self.pages[path].links)
-            self.assertIn(('a', url), self.pages[path].links)
-            self.assertIn(('video', f'assets/screens/{code}/seawall.webp'), self.pages[path].links)
-            preview = f'assets/screens/{code}/seawall-preview.mp4'
-            self.assertIn(f'data-preview="{preview}"',self.docs[path])
-            self.assertTrue((ROOT/preview).is_file(),path)
-            self.assertIn(('a', '#replay'), self.pages[path].links)
-            self.assertIn(('a', '#age'), self.pages[path].links)
-            self.assertRegex(self.docs[path], r'<label class="run-pace">\s*<input type="range"[^>]+aria-controls="seawall-run"')
-            self.assertRegex(self.docs[path], r'<button class="run-rate"[^>]+aria-controls="seawall-run"[^>]*>1×</button>')
-            frames = [f for f, _, _ in clip['samples']]
-            self.assertEqual(frames, sorted(set(frames)))
-            self.assertEqual(frames[0], 0)
-            self.assertLess(frames[-1], 270)
-            self.assertIn('data-samples="'+json.dumps(clip['samples'],separators=(',',':'))+'"', self.docs[path])
+    def test_front_page_clips(self):
+        for path in HOME.values():
+            clips = re.findall(r'<video ([^>]*)>(.*?)</video>',self.docs[path],re.S)
+            self.assertEqual(len(clips),5,path)
+            for attrs,inside in clips:
+                for need in ('muted','playsinline','preload="none"','poster="day/clips/','width="','height="'):
+                    self.assertIn(need,attrs,path)
+                self.assertTrue('aria-label="' in attrs or 'aria-hidden="true"' in attrs,path)
+                self.assertRegex(inside,r'<source src="day/clips/[^"]+\.mp4" type="video/mp4">',path)
 
     def test_seceda_assets(self):
         source = (ROOT/'assets/home/seceda.js').read_text()
@@ -306,7 +294,7 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(items['WebPage']['mainEntity']['@id'],app['@id'])
             self.assertIn('property="og:image" content="'+items['WebPage']['primaryImageOfPage']['url']+'"',doc)
             answers = items['FAQPage']['mainEntity']
-            self.assertEqual(len(answers),6)
+            self.assertEqual(len(answers),5)
             self.assertEqual([(a['url'].split('#')[1],a['name'],a['acceptedAnswer']['text']) for a in answers],questions(doc))
 
     def test_public_faq_text(self):
@@ -324,75 +312,62 @@ class DiscoveryTests(unittest.TestCase):
                             self.assertIn(item['name'],visible,path)
                             self.assertIn(item['acceptedAnswer']['text'],visible,path)
 
-    def test_app_overview(self):
+    def test_front_page_order(self):
         for lang,path in HOME.items():
             doc = self.docs[path]
-            self.assertEqual(re.findall(r'data-peek="([^"]+)"',doc),['movement','age','seawall'],path)
-            guide = doc.split('<nav class="chapters"',1)[1].split('</nav>',1)[0]
-            self.assertEqual(re.findall(r'<a [^>]*href="#([^"]+)"',guide),['inside','routes','workout','age'],path)
+            places = [doc.index(f'id="{name}"') for name in ('story','routes','replay','bests','age','inside','year','questions','words')]
+            self.assertEqual(places,sorted(places),path)
+            for name in ('body','sleep','recovery','usual'):
+                self.assertRegex(doc,rf'<span class="spot to-(night|day)" id="{name}"></span>',path)
             self.assertIn(f'href="{FILES["plan"][lang]}"',doc,path)
-            self.assertNotIn('<a data-run=',doc,path)
-            self.assertLess(doc.index('class="next-day"'),doc.index('class="relief"'),path)
-            for name in ('routes','workout'):
-                scene = doc.split(f'<section id="{name}"',1)[1].split('</section>',1)[0]
-                self.assertEqual(re.findall(r'aria-pressed="(true|false)"[^>]*data-morning="(sat|mon)"',scene),
-                                 [('false','sat'),('true','mon')],path)
-            self.assertEqual(doc.count('data-run="sat" inert'),doc.count('data-run="mon"'),path)
-            self.assertIn('class="read record" href="#mile"',doc,path)
-            for article in ('how-aera-works-out-your-recovery-score','how-strain-score-works','how-stress-score-works'):
-                self.assertIn(f'href="{FILES["learn"][lang]}{article}.html"',doc,path)
-            for name in ('sleep-room','vitals','age','movement'):
-                self.assertEqual(doc.count(f'handset {name}-view"'),1,path)
-            for name in ('movement','age','seawall'):
-                link = doc.split(f'data-peek="{name}"',1)[1].split('</a>',1)[0]
-                self.assertIn(f'src="assets/screens/{lang.lower()}/{name}.webp"',link,path)
+            self.assertIn(f'href="{FILES["film"][lang]}"',doc,path)
+            self.assertEqual(doc.count('/get/hero/'+lang.lower()+'/'),1,path)
+            self.assertEqual(doc.count('/get/closing/'+lang.lower()+'/'),1,path)
+            closer = doc.split('<section class="close">',1)[1].split('</section>',1)[0]
+            self.assertNotIn('<section',doc.split(closer,1)[1],path)
+            self.assertEqual([re.sub('<[^>]+>','',h) for h in re.findall(r'<h2>(.*?)</h2>',closer)],[own_words('Your health numbers stay on your iPhone. No account.',lang)],path)
 
-    def test_optional_details(self):
-        for path in HOME.values():
+    def test_spoken_words(self):
+        shape = lambda x: {k:shape(v) for k,v in x.items()} if isinstance(x,dict) else [shape(v) for v in x] if isinstance(x,list) else sorted(re.findall(r'\{\w+\}',x))
+        words = {lang:json.loads(re.search(r'<script type="application/json" id="words">(.*?)</script>',self.docs[path],re.S)[1]) for lang,path in HOME.items()}
+        for lang,said in words.items():
+            self.assertEqual(shape(said),shape(words['en']),lang)
+            self.assertNotIn('""',json.dumps(said),lang)
+
+    def test_front_page_sums(self):
+        """The numbers the page works out in front of the reader have to add up, in every language."""
+        clock = lambda t: int(t.split(':')[0])*60+int(t.split(':')[1])
+        for lang,path in HOME.items():
             doc = self.docs[path]
-            pairs = re.findall(r'class="detail-open" aria-haspopup="dialog" aria-controls="([^"]+)" hidden',doc)
-            self.assertEqual(pairs,['overnight-detail','run-detail'],path)
-            for name in pairs:
-                self.assertEqual(self.pages[path].ids.count(name),1,path)
-            self.assertLess(doc.index('class="score"'),doc.index('id="overnight-detail"'),path)
-            self.assertLess(doc.index('class="paces"'),doc.index('id="run-detail"'),path)
-
-    def test_workout_comparison(self):
-        for path in HOME.values():
-            workout = self.docs[path].split('<section id="workout"',1)[1].split('</section>',1)[0]
-            paces = workout.split('<dl class="paces">',1)[1].split('</dl>',1)[0]
-            answer = workout.split('class="pace-answer"',1)[1].split('</p>',1)[0]
-            routes = self.docs[path].split('<section id="routes"',1)[1].split('</section>',1)[0]
-            self.assertIn('class="hills"',routes,path)
-            self.assertNotIn('class="hills"',workout,path)
-            adjustment = workout.split('class="adjustment"',1)[1].split('</div>',1)[0]
-            self.assertNotIn('<button',paces,path)
-            for day in ('sat','mon'):
-                tag = rf'<span data-run="{day}"(?: inert)?>'
-                values = re.findall(tag+r'(\d+):(\d+)</span>',paces)
-                pace, flat = [int(m)*60+int(s) for m,s in values]
-                difference = pace-flat
-                self.assertEqual(re.findall(tag+r'(\d+):(\d+)</span>',adjustment),[values[1]],path)
-                self.assertRegex(adjustment,tag+rf'−0:{difference:02}</span>',path)
-                self.assertRegex(answer,tag+rf'[^<]*(?<!\d){difference}(?!\d)',path)
+            runs = re.findall(r'data-t="(\d+)"><p><span>[^<]+</span><b>(\d+:\d+)</b>',doc)
+            self.assertEqual([clock(t) for _,t in runs],[int(n) for n,_ in runs],path)
+            self.assertEqual(len(runs),3,path)
+            race = re.search(r'<div class="race" role="img" aria-label="([^"]+)"',doc)[1]
+            self.assertTrue(all(t in race for _,t in runs),path)
+            left = 5000*(1-int(runs[0][0])/int(runs[2][0]))
+            self.assertLess(abs(left-350),10)
+            self.assertIn('350',race,path)
+            gap = re.search(r'<p class="gap">(.*?)</p>',doc,re.S)[1]
+            self.assertIn('350',gap,path)
+            bpm = re.search(r'<output for="r-hrv"><b>(\d+)</b>',doc)[1]
+            work = doc.split('<section class="out"')[0]
+            self.assertGreaterEqual(work.count(bpm),2,path)
+            low, high = map(int,re.search(r'(\d+)–(\d+)(?:</span>)?<small>ms',work).groups())
+            middle = float(re.findall(r'(\d\d[.,]\d)</b>',work)[-1].replace(',','.'))
+            self.assertEqual((low+high)/2,middle,path)
 
     def test_local_screens(self):
         for lang,path in HOME.items():
             doc = self.docs[path]
-            captions = re.findall(r'data-caption="([^"]+)"',doc)
-            self.assertEqual(len(set(captions)),11,path)
-            if lang != 'en':
-                self.assertTrue(all(caption not in self.docs[HOME['en']] for caption in captions),path)
-            day = re.findall(r'<img class="screen" src="([^"]+)"[^>]+alt="[^"]+"',doc)
-            self.assertEqual(len(set(day)),11,path)
-            poster = f'assets/screens/{lang.lower()}/seawall.webp'
-            self.assertIn(poster,day,path)
-            self.assertTrue(all(src.startswith(f'assets/screens/{lang.lower()}/') for src in day),path)
-            night = [src.replace('.webp','-night.webp') for src in day if src != poster]
-            self.assertEqual([url for tag,url in self.pages[path].links if tag=='source' and url.startswith('assets/screens/')],night)
+            light = re.findall(r'<img class="l" src="(day/screens/[^"]+)\.webp"',doc)
+            self.assertEqual(light,re.findall(r'<img class="d" src="(day/screens/[^"]+)-dark\.webp"',doc),path)
+            self.assertEqual(len(set(light)),11,path)
+            own = ROOT/'day/screens'/lang.lower()
+            if own.is_dir():
+                self.assertEqual({src.split('/')[-2] for src in light},{lang.lower()},path)
             graph = json.loads(GRAPH.search(doc)[2])['@graph']
             app = next(item for item in graph if item['@type']=='MobileApplication')
-            self.assertEqual(app['screenshot'],[BASE+'/'+src for src in day])
+            self.assertEqual(app['screenshot'],[f'{BASE}/{src}.webp' for src in dict.fromkeys(light)],path)
 
     def test_press_kit(self):
         names = set()
@@ -414,21 +389,13 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_homepage_feedback(self):
         for lang,path in HOME.items():
-            doc = self.docs[path]
-            voices = re.search(r'<section id="voices".*?</section>',doc,re.S)[0]
-            self.assertEqual(voices.count('<figure class="voice">'),10,lang)
-            self.assertEqual(voices.count('<button type="button"'),3,lang)
-            self.assertEqual(voices.count('<a '),1,lang)
-            self.assertEqual(doc.count('see-all=reviews'),1,lang)
-            market = '' if lang == 'en' else REGIONS[lang].split('_')[1].lower()+'/'
-            self.assertIn(f'href="https://apps.apple.com/{market}app/id6762456252?see-all=reviews"',voices)
-            feedback = ''.join(re.findall(r'<figure class="voice">.*?</figure>',doc,re.S))
-            self.assertEqual(len(set(re.findall(r'<blockquote>([^<]+)</blockquote>',feedback))),11,lang)
-            self.assertEqual(feedback.count('★★★★★'),9,lang)
-            self.assertNotRegex(feedback,r'<a |<img |cite=|pod-note')
-            translated = re.findall(r'<span data-original="([^"]+)">[^<]+</span>',feedback)
-            original = ('en','hu','de','hu','en','de','en','hu','hu','en','en')
-            self.assertEqual(translated,[code for code in original if code!=lang])
+            quotes = re.findall(r'<blockquote><span>([^<]+)</span><cite data-original="(\w+)">([^<]+)</cite></blockquote>',self.docs[path])
+            self.assertEqual([code for _,code,_ in quotes],['de','hu','en'],lang)
+            self.assertEqual(len({text for text,_,_ in quotes}),3,lang)
+            self.assertTrue(all(cite.startswith('★★★★★ ') for _,_,cite in quotes),lang)
+            for _,code,cite in quotes:
+                name = {'de':', translated from German','hu':', translated from Hungarian','en':', translated from English'}[code]
+                self.assertEqual(cite,own_words('★★★★★ App Store review'+('' if code == lang else name),lang),lang)
 
 
     def test_one_minute_story(self):
@@ -439,14 +406,14 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(story['@id'], app['subjectOf']['@id'])
             self.assertEqual(story['inLanguage'], lang)
             self.assertEqual(len(story['hasPart']),9)
-            self.assertIn('class="browse" href="'+path+'"',self.docs[HOME[lang]])
+            self.assertIn('href="'+path+'"',self.docs[HOME[lang]])
             self.assertIn('type="range" min="0" max="60"',doc)
             self.assertRegex(doc,r'data-replay="[^"]+"')
             self.assertIn('class="home-link" href="'+HOME[lang]+'"',doc)
             self.assertIn('href="'+HOME[lang]+'#free"',doc)
             self.assertEqual(doc.count('<text class="years'),1,path)
             self.assertIn('<a class="art morning-land" href="'+HOME[lang]+'#age"',doc)
-            source = self.docs[HOME[lang]]
+            source = shared(lang)
             scores = re.findall(r'<div class="score"[^>]*><strong>(\d+)</strong>',source)
             readings = re.findall(r'<b id="(?:sat|mon)-hrv">(\d+)',source)
             self.assertEqual(re.findall(r'<b>(\d+)</b><span>',doc),scores)
