@@ -301,7 +301,7 @@ footer nav p:last-child b{flex-basis:100%}
 footer b{color:var(--cream);font-weight:700;margin-bottom:4px}
 footer a{text-decoration:none;padding:5px 0}
 footer a:hover{text-decoration:underline;text-underline-offset:4px}
-.legal{margin-top:44px}
+.legal{margin-top:44px}.legal+.legal{margin-top:10px}
 
 @media (max-width:1120px){
   .out .words,.out .pair,.out .aside{grid-column:1;grid-row:auto}
