@@ -5,7 +5,7 @@
 .first-look > [data-peek] { display:none }
 .instruments { grid-area:1/1; width:100%; position:relative; --primary:var(--ink); --secondary:var(--muted); --heart:var(--vitals) }
 .instruments::before { content:""; position:absolute; inset:-10% -14% -8%; z-index:-1; pointer-events:none;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 62%,var(--panel) 38%) 60%,transparent) }
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 48%,transparent) 55%,transparent) }
 [data-theme=dark] .instruments::before { background:radial-gradient(closest-side,color-mix(in srgb,var(--sky) 91%,transparent) 62%,transparent) }
 .instruments figure { margin:0 }
 .first-look .tour { top:calc(100% + 34px) }
