@@ -10,25 +10,25 @@ watchFor($$('video[data-play]'), (v, on) => { if (calm.matches) return; if (on) 
 /* the finger draws once, rests on the finished route, then draws again */
 const draw = $('.draw video'); draw.addEventListener('ended', () => setTimeout(() => { if (!calm.matches && draw.getBoundingClientRect().top < innerHeight && draw.getBoundingClientRect().bottom > 0) draw.play().catch(() => {}); }, 3200));
 
-/* 2. the header gets out of the way going down, and comes back on the section's own colour going up */
-let lastY = scrollY, up = false;
+/* 2. after the story the header stays, painted in the colour of the section under it */
 function header() {
-  const y = scrollY, end = story.offsetTop + story.offsetHeight - innerHeight + 40; if (Math.abs(y - lastY) > 6) { up = y < lastY; lastY = y; }
-  const past = y > end; top.classList.toggle('away', past && !up); top.classList.toggle('solid', past);
+  const past = scrollY > story.offsetTop + story.offsetHeight - 70; top.classList.toggle('solid', past); top.classList.toggle('away', !past && scrollY > story.offsetTop + story.offsetHeight - innerHeight + 40);
   if (!past) { top.dataset.sky = stage.dataset.sky || ''; return; }
-  const s = $$('main>section,.ride>section,footer').filter(e => e.getBoundingClientRect().top < 60).at(-1); if (!s) return;
+  const s = $$('main>section,.ride>section,footer').filter(e => e.getBoundingClientRect().top < 34).at(-1); if (!s) return;
   top.style.setProperty('--bar', getComputedStyle(s).backgroundColor); top.dataset.sky = s.dataset.ink || root.dataset.theme === 'dark' ? 'night' : 'day';
 }
 
-/* 3. the trail leaves the planner, passes under the flight and straightens into the winning lane */
+/* 3. the trail leaves the flight, follows the hill and straightens into the winning lane */
 const ride = $('.ride'), svg = $('.trail'), casing = $('.casing', svg), line = $('.line', svg), runs = $$('.run'), lane = $('div', runs[0]);
 let len = 0, turn = 0, ys = [];
 function trail() {
   const R = ride.getBoundingClientRect(), at = (e, x, y) => { const r = e.getBoundingClientRect(); return [r.left - R.left + r.width * x, r.top - R.top + r.height * y]; };
-  const a = at($('.draw'), .5, .9), b = at($('.fly'), .5, .8), l = at(lane, 0, .5), hill = $('.bests').getBoundingClientRect().top - R.top, q = innerWidth < 760;
+  const b = at($('.fly'), .5, .85), foot = at($('.fly'), .5, 1), l = at(lane, 0, .5), hill = $('.bests').getBoundingClientRect().top - R.top;
   /* along the hill to the left margin, then down past the words and round into the lane */
-  const x = q ? 9 : Math.max(16, l[0] - 38), y = Math.max(hill - (q ? 14 : 30), b[1] + 120), r = q ? 11 : 38;
-  const d = `M${a} C${a[0] + 60} ${a[1] + 190},${b[0] - 60} ${a[1] + 170},${b[0]} ${b[1]} C${b[0] + 40} ${b[1] + (y - b[1]) * 1.25},${mix(x, b[0], .62)} ${y - 30},${mix(x, b[0], .42)} ${y + 10} S${x} ${y - 20},${x} ${y + 130} V${l[1] - r} Q${x} ${l[1]},${x + r} ${l[1]} H${l[0] + 6}`;
+  const low = innerWidth <= 1120, x = low ? Math.min(8 + (innerWidth > 760 ? 10 : 0), l[0] - 11) : Math.max(16, l[0] - 38), y = Math.max(hill - 30, b[1] + 120), r = l[0] - x;
+  const d = low
+    ? `M${b} V${foot[1] + 4} C${b[0]} ${foot[1] + 64},${x} ${foot[1] - 6},${x} ${foot[1] + 92} V${l[1] - r} Q${x} ${l[1]},${x + r} ${l[1]} H${l[0] + 6}`
+    : `M${b} C${b[0] + 40} ${b[1] + (y - b[1]) * 1.25},${mix(x, b[0], .62)} ${y - 30},${mix(x, b[0], .42)} ${y + 10} S${x} ${y - 20},${x} ${y + 130} V${l[1] - r} Q${x} ${l[1]},${x + r} ${l[1]} H${l[0] + 6}`;
   casing.setAttribute('d', d); line.setAttribute('d', d); len = line.getTotalLength(); svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
   for (const p of [casing, line]) p.style.strokeDasharray = len + 40;
   ys = Array.from({ length: 81 }, (_, i) => line.getPointAtLength(len * i / 80).y); turn = R.top + scrollY;
@@ -43,7 +43,7 @@ let shown = 0;
 /* 4. the race: three real times at an even pace, stopped the moment the best one finishes */
 const time = $('.time'), race = $('.race'), BEST = 1420, T = runs.map(r => +r.dataset.t); let raceId = 0;
 const clock = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`;
-function setRace(s) { time.textContent = clock(s); runs.forEach((r, i) => r.style.setProperty('--x', Math.min(1, s / T[i]).toFixed(4))); race.style.setProperty('--gap', s >= BEST ? 1 : 0); }
+function setRace(s) { time.textContent = clock(s); runs.forEach((r, i) => r.style.setProperty('--x', Math.min(1, s / T[i]).toFixed(4))); }
 function go() { const me = ++raceId, t0 = performance.now(); (function f(t) { if (me !== raceId) return; const k = clamp((t - t0) / 4600); setRace(BEST * k); if (k < 1) requestAnimationFrame(f); })(t0); }
 if (!calm.matches) setRace(0); else setRace(BEST);
 let raced = false; watchFor([race], (_, on) => { if (on && !raced && !calm.matches) { raced = true; setTimeout(go, 250); } }, { threshold: .55 });

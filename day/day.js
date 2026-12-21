@@ -51,7 +51,7 @@ async function start() {
   const pearls = lanes.map(l => { const e = document.createElement('i'); e.className = 'pearl'; e.dataset.k = l.key; stage.append(e); return e; });
   const dots = NIGHTS.map((v, i) => { const e = document.createElement('i'); e.className = 'dot' + (Math.abs(v - MID) < 1 ? ' mid' : ''); stage.append(e); return { e, v, i, x0: (i * .618) % 1 }; });
   const beats = Object.fromEntries(['hero', 'night', 'morning', 'work'].map(k => [k, $('.' + k)]));
-  const clock = $('.clock'), needle = $('.needle'), sum = $('.sum b'), ends = $$('.ends span'), steps = $$('.work li'), marks = ['.middle', '.less', '.more', '.lastly'].map(s => $(s)), usual = $('.usual'), note = $('.sample'), say = $('.say'), back2 = $('.try button'), hint = $('.try span');
+  const clock = $('.clock'), needle = $('.needle'), sum = $('.sum b'), score = $('.score'),ends = $$('.ends span'), steps = $$('.work li'), marks = ['.middle', '.less', '.more', '.lastly'].map(s => $(s)), usual = $('.usual'), note = $('.sample'), say = $('.say'), back2 = $('.try button'), hint = $('.try span');
 
   function size() {
     /* a phone on its side is too low for the pinned story: it gets the plain page */
@@ -64,7 +64,9 @@ async function start() {
   function layout() {
     const edge = parseFloat(getComputedStyle(root).getPropertyValue('--edge')) || clamp(W * .052, 20, 84), E = small ? 20 : clamp(W * .052, 20, 84);
     G.E = E;
-    G.pw = small ? Math.min(W * .56, H * .54 * .489) : upright ? Math.min(W * .40, H * .50 * .489) : Math.min(H * .72 * .489, W * .225); G.ph = G.pw / .489;
+    /* on a narrow screen the phones take the room the hero's words leave */
+    const words = Math.max(...[...beats.hero.children].map(e => e.offsetTop + e.offsetHeight));
+    G.pw = small ? Math.min(W * .56, (H * .93 - words - 16) * .489) : upright ? Math.min(W * .40, (H * .915 - words - 28) * .489) : Math.min(H * .72 * .489, W * .225); G.ph = G.pw / .489;
     G.pad = small ? 60 : Math.min(42, H * .046) / 2;
     G.night = [0, 1, 2, 3].map(i => small ? { x: E, y: H * .375 + i * H * .098, w: W - 2 * E, h: 30 } : { x: E + 92, y: H * .37 + i * H * .078, w: W - 2 * E - 92 - 118, h: Math.min(42, H * .046) });
     G.work = small ? { x: E, y: H * .60, w: W - 2 * E, h: 40 } : { x: E, y: H * (H < 800 ? .52 : .60), w: W - 2 * E, h: 58 };
@@ -101,16 +103,28 @@ async function start() {
   lanes.forEach(l => l.input.addEventListener('input', read));
   back2.addEventListener('click', () => { lanes.forEach(l => l.input.value = ROWS[l.key].v); read(); lanes[0].input.focus({ preventScroll: true }); });
 
+  /* The first time you reach the morning, HRV leaves its band and comes back by itself, so you see what the row is for. */
+  let shownHow = false, demo = 0;
+  const hands = () => { shownHow = true; demo = 0; };
+  for (const l of lanes) for (const e of ['pointerdown', 'keydown']) l.input.addEventListener(e, hands);
+  function show1(ts) {
+    if (!shownHow && !demo && p > 5.2 && p < 5.9) demo = ts;
+    if (!demo) return;
+    const t = (ts - demo) / 1000 - .9, v = t < 0 ? 71 : t < 1.1 ? mix(71, 49, io(t / 1.1)) : t < 3.3 ? 49 : mix(49, 71, io(clamp((t - 3.3) / 1.1))), done = t > 4.4 || p < 5.05 || p > 6.02;
+    const to = done ? 71 : Math.round(v); if (+lanes[0].input.value !== to) { lanes[0].input.value = to; read(); }
+    if (done) hands();
+  }
+
   /* Theme: switching it moves the sun, not just the colours. */
   let night = root.dataset.theme === 'dark' ? 1 : 0;
   $('.look').addEventListener('click', () => { const d = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = d; try { localStorage.setItem('aera-look', d); } catch {} dirty = true; });
 
   let held = false, p = 0, dirty = true, mx = 0, my = 0, px = 0, py = 0, last = 0, born = performance.now(), lastPaint = 0;
   /* Scroll is time, but not evenly: the drawn parts run faster than the parts you read. */
-  const MAP = [[0, 0], [.1, .1], [1.05, 1.6], [2.2, 3.7], [2.35, 3.95], [3.15, 5.1], [3.65, 6.1], [4.8, 8.0], [5.1, 8.3]];
+  const MAP = [[0, 0], [.08, .1], [.8, 1.6], [1.75, 3.7], [1.9, 3.95], [2.5, 5.1], [3.05, 6.1], [4.0, 8.0], [4.2, 8.3]];
   const along = (v, i, o) => { for (let k = 1; k < MAP.length; k++) if (v <= MAP[k][i] || k === MAP.length - 1) return mix(MAP[k - 1][o], MAP[k][o], seg(v, MAP[k - 1][i], MAP[k][i])); };
   const beat = s => along(s, 0, 1), spot = v => story.offsetTop + along(v, 1, 0) * H;
-  const goal = () => beat(clamp((scrollY - story.offsetTop) / H, 0, 5.1));
+  const goal = () => beat(clamp((scrollY - story.offsetTop) / H, 0, 4.2));
   const REST = [0, 3.8, 5.6, 8.2];
   const show = (el, o, y = 0) => { const on = o > .01; el.classList.toggle('on', on); if (on) { el.style.opacity = o; el.style.transform = y ? `translateY(${y}px)` : ''; } };
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / W - .5; my = e.clientY / H - .5; } }, { passive: true });
@@ -124,6 +138,7 @@ async function start() {
     const p0 = p; p = calm.matches ? g : mix(p, g, 1 - Math.exp(-dt * 11)); if (Math.abs(p - g) < .0006) p = g;
     const n0 = night, nt = root.dataset.theme === 'dark' ? 1 : 0; night = calm.matches ? nt : mix(night, nt, 1 - Math.exp(-dt * 2.6)); if (Math.abs(night - nt) < .002) night = nt;
     haze = mix(haze, hazeTo, 1 - Math.exp(-dt * 3)); if (!calm.matches) { px = mix(px, mx, 1 - Math.exp(-dt * 4)); py = mix(py, my, 1 - Math.exp(-dt * 4)); }
+    if (!calm.matches) show1(ts);
     let live = p !== p0 || night !== n0 || dirty || Math.abs(haze - hazeTo) > .003 || Math.abs(px - mx) > .002 || ts - born < 2200;
     for (const l of lanes) { const t = toX(l, now[l.key].v), o = now[l.key]; if (Math.abs(o.x - t) > .0005) { o.x = mix(o.x, t, 1 - Math.exp(-dt * 26)); live = true; } }
     if (!live && (calm.matches || ts - lastPaint < 40)) return;
@@ -133,7 +148,7 @@ async function start() {
   function paint(ts) {
     /* 1. the hour */
     const sunset = io(seg(p, .22, 1.22)), first = seg(p, 2.9, 3.75), rise = io(seg(p, 3.92, 5.0));
-    const lift = p < 2 ? 1 - sunset : mix(first * .13, 1, rise), light = lift, dusk = p < 2 ? .40 * (1 - sunset) : mix(first * .10, small ? .25 : .30, rise);
+    const lift = p < 2 ? 1 - sunset : mix(first * .13, 1, rise), light = lift, dusk = p < 2 ? .30 * (1 - sunset) : mix(first * .10, small ? .25 : .30, rise);
     const t = mix(light, dusk, night) * (p > 4 ? 1 - haze * mix(.30, .25, night) : 1);
     const dark = t < .58; if ((stage.dataset.sky === 'night') !== dark) stage.dataset.sky = dark ? 'night' : 'day', $('.top').dataset.sky = stage.dataset.sky, $('.top').style.setProperty('--paper', '');
     if (p > 6.2 && !back2.hidden) { lanes.forEach(l => l.input.value = ROWS[l.key].v); read(); }
@@ -146,11 +161,11 @@ async function start() {
     cv.front.style.visibility = f < 0 ? 'hidden' : 'visible'; if (f >= 0) front.draw({ ...s, cut: f });
 
     /* 2. the phones stand in the meadow, then sink behind the ferns */
-    const born2 = (ts - born) / 1000, gap = small ? W * .335 : G.pw * (upright ? .68 : .78), cx = small || upright ? W * .5 : W - G.E - G.pw * .435 - gap, base = small ? H * .93 : H * .915;
+    const born2 = (ts - born) / 1000, gap = small ? W * .335 : G.pw * (upright ? .68 : .83), cx = small || upright ? W * .5 : W - G.E - G.pw * .435 - gap, base = small ? H * .93 : H * .915;
     phones.forEach(({ el, k }) => {
       const w = G.pw * (k ? .87 : 1), h = w / .489, up = calm.matches ? 1 : settle(clamp((born2 - .15 - (k ? .16 : 0)) / 1.25)), d = inq(seg(p, .08 + (k ? 0 : .10), .92 + (k ? 0 : .10)));
       const y = base - h - (k ? H * .012 : 0) + (1 - up) * H * .8 + d * H * 1.02;
-      el.style.visibility = p < 1.1 ? 'visible' : 'hidden';
+      el.style.visibility = p < 1.1 && !(k && y > H * .915) ? 'visible' : 'hidden';
       if (p < 1.1) el.style.transform = `translate3d(${cx - w / 2 + k * gap - px * (k ? 9 : 15)}px,${y - py * 6}px,0)`;
     });
     show(beats.hero, 1 - seg(p, .10, .42), -seg(p, .10, .42) * 50);
@@ -197,7 +212,7 @@ async function start() {
       if (sink < .02 && run > 0) { ink.fillStyle = '#fff'; ink.beginPath(); ink.arc(X(run), Y(a.y), lw * .92, 0, 7); ink.fill(); ink.fillStyle = tone(a.y); ink.beginPath(); ink.arc(X(run), Y(a.y), lw * .56, 0, 7); ink.fill(); }
     }
     show(beats.night, Math.min(seg(p, 1.45, 1.7), 1 - seg(p, 3.92, 4.12)), (1 - out(seg(p, 1.45, 1.7))) * 26);
-    sum.innerHTML = big(a.run[2] + a.run[3] + a.run[4]);
+    sum.innerHTML = big(a.run[2] + a.run[3] + a.run[4]); score.style.opacity = seg(p, 3.62, 3.72); ends[1].style.opacity = 1 - seg(run, .88, .95); needle.style.opacity = nOp * .9 * (1 - seg(run, .97, 1));
     ends[0].style.transform = `translate(${small ? N3.x + G.pad - 8 : N3.x}px,${N3.y + N3.h + 18}px)`; ends[1].style.transform = `translate(${N3.x + N3.w}px,${N3.y + N3.h + 18}px) translateX(-100%)`;
 
     /* 6. the night leaves four readings; each one flies to its row */
