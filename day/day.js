@@ -121,7 +121,7 @@ async function start() {
 
   let held = false, p = 0, dirty = true, mx = 0, my = 0, px = 0, py = 0, last = 0, born = performance.now(), lastPaint = 0;
   /* Scroll is time, but not evenly: the drawn parts run faster than the parts you read. */
-  const MAP = [[0, 0], [.08, .1], [.8, 1.6], [1.75, 3.7], [1.9, 3.95], [2.5, 5.1], [3.05, 6.1], [4.0, 8.0], [4.2, 8.3]];
+  const MAP = [[0, 0], [.08, .1], [.8, 1.6], [1.75, 3.7], [1.9, 3.95], [2.5, 5.1], [3.05, 6.1], [4.0, 8.0], [4.2, 8.3]].map(([v, b]) => [v * (innerWidth <= 760 ? .81 : 1), b]);
   const along = (v, i, o) => { for (let k = 1; k < MAP.length; k++) if (v <= MAP[k][i] || k === MAP.length - 1) return mix(MAP[k - 1][o], MAP[k][o], seg(v, MAP[k - 1][i], MAP[k][i])); };
   const beat = s => along(s, 0, 1), spot = v => story.offsetTop + along(v, 1, 0) * H;
   const goal = () => beat(clamp((scrollY - story.offsetTop) / H, 0, 4.2));
@@ -148,7 +148,7 @@ async function start() {
   function paint(ts) {
     /* 1. the hour */
     const sunset = io(seg(p, .22, 1.22)), first = seg(p, 2.9, 3.75), rise = io(seg(p, 3.92, 5.0));
-    const lift = p < 2 ? 1 - sunset : mix(first * .13, 1, rise), light = lift, dusk = p < 2 ? .30 * (1 - sunset) : mix(first * .10, small ? .25 : .30, rise);
+    const lift = p < 2 ? 1 - sunset : mix(first * .13, 1, rise), light = lift, dusk = p < 2 ? .18 * (1 - sunset) : mix(first * .10, small ? .14 : .17, rise);
     const t = mix(light, dusk, night) * (p > 4 ? 1 - haze * mix(.30, .25, night) : 1);
     const dark = t < .58; if ((stage.dataset.sky === 'night') !== dark) stage.dataset.sky = dark ? 'night' : 'day', $('.top').dataset.sky = stage.dataset.sky, $('.top').style.setProperty('--paper', '');
     if (p > 6.2 && !back2.hidden) { lanes.forEach(l => l.input.value = ROWS[l.key].v); read(); }

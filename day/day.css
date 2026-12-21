@@ -153,6 +153,7 @@ html[data-theme=dark]:not(.live) .night,html[data-theme=dark]:not(.live) .mornin
 .work .usual b{font:800 clamp(38px,4.6vw,72px)/1 var(--figures);letter-spacing:-.03em;color:var(--ink)}
 .live .work .usual{position:absolute;white-space:nowrap}
 .live .work .sample{position:absolute;white-space:nowrap;font-size:19px}
+.beat .terms,.beat .sample,.beat .try{color:var(--ink)}
 .sample a{text-underline-offset:4px;font-weight:600}
 
 /* ───── after the morning: the rest of the day, on flat paper hills ───── */
@@ -201,8 +202,8 @@ section.bests>.phone{grid-column:2;grid-row:1/5;margin-bottom:calc(var(--w)*-.35
 .run b{font:750 26px/1.2 var(--figures);color:var(--ink);font-variant-numeric:tabular-nums}
 .run div{position:relative;height:8px;margin-top:20px;border-radius:9px;background:color-mix(in oklab,var(--ink) 13%,transparent)}
 .run div::before{content:"";position:absolute;inset:0;border-radius:9px;transform-origin:0 50%;transform:scaleX(var(--x,1));background:var(--medal)}
-.run:nth-child(2){--medal:var(--ember)}.run:nth-child(3){--medal:#8f9aa6}.run:nth-child(4){--medal:#bd6a45}
-.run i{position:absolute;top:50%;left:calc(var(--x,1)*100%);width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:grid;place-items:center;background:var(--medal);color:#fff;font:800 20px/1 var(--figures);box-shadow:0 0 0 4px var(--cream)}
+.run:nth-child(2){--medal:var(--ember)}.run:nth-child(3){--medal:#8f9aa6}.run:nth-child(4){--medal:#cf825c}
+.run i{position:absolute;top:50%;left:calc(var(--x,1)*100%);width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:grid;place-items:center;background:var(--medal);color:#0e2a24;font:800 20px/1 var(--figures);box-shadow:0 0 0 4px var(--cream)}
 .run:nth-child(2) i{color:var(--pine)}
 .gap{margin-top:40px;color:var(--soft);font-size:clamp(21px,1.6vw,25px)}
 .bests .more{margin-top:18px;padding-bottom:clamp(120px,20vh,230px)}
@@ -286,6 +287,11 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media (max-width:760px){
   body{font-size:18px}
+  .live .story{height:440vh;height:440lvh}
+  section.out,section.age{padding-block:72px 130px}
+  .wide{display:none}
+  section.five{padding-block:28px 72px}
+  section.close{min-height:82vh;min-height:82svh;padding-block:19vh 26vh}
   .top{padding:14px 20px;gap:8px}
   .top nav{display:none}
   .look{margin-left:auto}
@@ -327,7 +333,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .wrist p,.five small,.shelf p{font-size:18px}
   .night .score{font-size:20px;margin-top:.3em}
   section.bests{display:block;--w:min(74vw,320px)}
-  section.bests>.phone{margin:0 auto calc(var(--w)*-.3)}
+  section.bests>.phone{margin:0 auto calc(var(--w)*-.95)}
   .words p,.gap{font-size:19px}
   .bests .more{padding-bottom:0;margin-bottom:44px}
   .pair{width:100%}
@@ -338,7 +344,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   .age .pair .phone:first-child{display:none}
   .run p{font-size:18px}.run b{font-size:23px}
   .run i{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:18px}
-  .film{--h:min(78vh,150vw)}
+  .film{--h:min(72vh,140vw)}
   .trail .casing{stroke-width:9}.trail .line{stroke-width:5}
   .run div{height:6px}
   .five dl div{grid-template-columns:minmax(0,1fr)}

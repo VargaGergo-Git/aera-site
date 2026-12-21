@@ -12,9 +12,9 @@ const draw = $('.draw video'); draw.addEventListener('ended', () => setTimeout((
 
 /* 2. after the story the header stays, painted in the colour of the section under it */
 function header() {
-  const past = scrollY > story.offsetTop + story.offsetHeight - 70; top.classList.toggle('solid', past); top.classList.toggle('away', !past && scrollY > story.offsetTop + story.offsetHeight - innerHeight + 40);
+  const past = scrollY > story.offsetTop + story.offsetHeight - 34; top.classList.toggle('solid', past); top.classList.toggle('away', !past && scrollY > story.offsetTop + story.offsetHeight - innerHeight + 40);
   if (!past) { top.dataset.sky = stage.dataset.sky || ''; return; }
-  const s = $$('main>section,.ride>section,footer').filter(e => e.getBoundingClientRect().top < 34).at(-1); if (!s) return;
+  const s = $$('main>section,.ride>section,footer').filter(e => e.getBoundingClientRect().top - (e.querySelector(':scope>.seam')?.clientHeight || 0) / 2 < 35).at(-1); if (!s) return;
   top.style.setProperty('--bar', getComputedStyle(s).backgroundColor); top.dataset.sky = s.dataset.ink || root.dataset.theme === 'dark' ? 'night' : 'day';
 }
 
