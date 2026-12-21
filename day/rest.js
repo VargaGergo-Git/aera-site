@@ -57,8 +57,20 @@ const shelf = $('.shelf'), items = $$('.phone,.watch', shelf);
 function rise() { const r = shelf.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; const k = calm.matches ? 1 : (innerHeight * .92 - r.top) / (innerHeight * .5); items.forEach((e, i) => e.style.setProperty('--up', (1 - out(clamp(k * 1.5 - i * .09))).toFixed(3))); }
 
 /* 7. the Year film spills its own colours across the page */
-const film = $('.film video'), cv = $('.film canvas'), g = cv.getContext('2d');
-function spill(src, w, h) { try { g.drawImage(src, 3, 0, 1, h, 0, 0, 1, cv.height); g.drawImage(src, w - 5, 0, 1, h, 1, 0, 1, cv.height); } catch {} }
+const film = $('.film video'), cv = $('.film canvas'), g = cv.getContext('2d', { willReadFrequently: true });
+function spill(src, w, h) {
+  try {
+    g.drawImage(src, 3, 0, 1, h, 0, 0, 1, cv.height); g.drawImage(src, w - 5, 0, 1, h, 1, 0, 1, cv.height);
+    /* video noise would show as streaks, so each flat stretch gets its one average colour */
+    const im = g.getImageData(0, 0, 2, cv.height), d = im.data, n = cv.height;
+    for (let c = 0; c < 2; c++) for (let a = 0, y = 0, m = [0, 0, 0]; y <= n; y++) {
+      const k = (y * 2 + c) * 4, len = y - a;
+      if (y === n || (len && Math.max(Math.abs(d[k] - m[0] / len), Math.abs(d[k + 1] - m[1] / len), Math.abs(d[k + 2] - m[2] / len)) > 13)) { for (let q = a; q < y; q++) for (let j = 0; j < 3; j++) d[(q * 2 + c) * 4 + j] = m[j] / len; a = y; m = [0, 0, 0]; }
+      if (y < n) for (let j = 0; j < 3; j++) m[j] += d[k + j];
+    }
+    g.putImageData(im, 0, 0);
+  } catch {}
+}
 const poster = new Image(); poster.onload = () => { if (film.paused) spill(poster, poster.naturalWidth, poster.naturalHeight); }; poster.src = film.poster;
 const follow = () => { if (film.videoWidth) spill(film, film.videoWidth, film.videoHeight); if (!film.paused) film.requestVideoFrameCallback ? film.requestVideoFrameCallback(follow) : requestAnimationFrame(follow); };
 film.addEventListener('play', follow); film.addEventListener('seeked', follow);
