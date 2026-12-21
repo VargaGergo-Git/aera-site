@@ -387,4 +387,4 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* a low laptop window: the opening tightens so the runner keeps clear of the small print */
 @media (min-width:1121px) and (max-height:760px){.live .hero{padding-top:13.5vh}.hero h1{font-size:min(5.7vw,10.4vh)}.beat .what{font-size:21px;margin-top:.8em}.hero .buy{margin-top:20px}.hero .terms{margin-top:12px}}
-@media (min-width:1121px) and (max-width:1240px){.shelf li>p{min-height:2.75em}}
+@media (min-width:1121px) and (max-width:1400px){.shelf li>p{min-height:2.75em}}
