@@ -107,7 +107,11 @@ async function start() {
   $('.look').addEventListener('click', () => { const d = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = d; try { localStorage.setItem('aera-look', d); } catch {} dirty = true; });
 
   let held = false, p = 0, dirty = true, mx = 0, my = 0, px = 0, py = 0, last = 0, born = performance.now(), lastPaint = 0;
-  const goal = () => clamp((scrollY - story.offsetTop) / H, 0, 8.4);
+  /* Scroll is time, but not evenly: the drawn parts run faster than the parts you read. */
+  const MAP = [[0, 0], [.1, .1], [1.05, 1.6], [2.2, 3.7], [2.35, 3.95], [3.15, 5.1], [3.65, 6.1], [4.8, 8.0], [5.1, 8.3]];
+  const along = (v, i, o) => { for (let k = 1; k < MAP.length; k++) if (v <= MAP[k][i] || k === MAP.length - 1) return mix(MAP[k - 1][o], MAP[k][o], seg(v, MAP[k - 1][i], MAP[k][i])); };
+  const beat = s => along(s, 0, 1), spot = v => story.offsetTop + along(v, 1, 0) * H;
+  const goal = () => beat(clamp((scrollY - story.offsetTop) / H, 0, 5.1));
   const REST = [0, 3.8, 5.6, 8.2];
   const show = (el, o, y = 0) => { const on = o > .01; el.classList.toggle('on', on); if (on) { el.style.opacity = o; el.style.transform = y ? `translateY(${y}px)` : ''; } };
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / W - .5; my = e.clientY / H - .5; } }, { passive: true });
@@ -116,7 +120,6 @@ async function start() {
   function frame(ts) {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts;
-    $('.top').classList.toggle('away', scrollY > story.offsetTop + story.offsetHeight - H + 40);
     if (held || document.hidden || scrollY > story.offsetTop + story.offsetHeight) return;
     let g = goal(); if (calm.matches) g = REST.reduce((a, b) => Math.abs(b - g) < Math.abs(a - g) ? b : a);
     const p0 = p; p = calm.matches ? g : mix(p, g, 1 - Math.exp(-dt * 11)); if (Math.abs(p - g) < .0006) p = g;
@@ -235,14 +238,14 @@ async function start() {
   const stop = () => { playing = 0; };
   for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, stop, { passive: true });
   $('.rewind').addEventListener('click', () => {
-    if (calm.matches) return scrollTo(0, story.offsetTop + 3.8 * H);
+    if (calm.matches) return scrollTo(0, spot(3.8));
     const me = playing = Math.random(), LEGS = [[0, 1.6, 3600], [1.6, 3.8, 6200], [3.8, 5.5, 4200]]; let k = 0, t0 = performance.now();
-    (function go(t) { if (playing !== me) return; const [a, b, d] = LEGS[k], f = clamp((t - t0) / d); scrollTo(0, story.offsetTop + mix(a, b, k === 1 ? f : io(f)) * H); if (f >= 1) { t0 = t + (k ? 500 : 0); if (++k === LEGS.length) return stop(); } requestAnimationFrame(go); })(t0);
+    (function go(t) { if (playing !== me) return; const [a, b, d] = LEGS[k], f = clamp((t - t0) / d); scrollTo(0, spot(mix(a, b, k === 1 ? f : io(f)))); if (f >= 1) { t0 = t + (k ? 500 : 0); if (++k === LEGS.length) return stop(); } requestAnimationFrame(go); })(t0);
   });
 
   read(); size(); p = goal(); requestAnimationFrame(frame);
-  window.__day = { ROWS, read, lanes, go: v => { scrollTo(0, story.offsetTop + v * H); p = v; dirty = true; born = -1e4; }, get p() { return p; },
+  window.__day = { ROWS, read, lanes, spot, go: v => { scrollTo(0, spot(v)); p = v; dirty = true; born = -1e4; }, get p() { return p; },
     /* one exact frame, for filming */
-    still(v, sec, hrv = 71) { if (!held) { held = true; born = 0; } p = v; scrollTo(0, story.offsetTop + v * H); if (+lanes[0].input.value !== hrv) { lanes[0].input.value = hrv; read(); } now.hrv.x = toX(lanes[0], hrv); for (const l of lanes.slice(1)) now[l.key].x = toX(l, now[l.key].v); haze = mix(haze, hazeTo, .12); paint(sec * 1000); } };
+    still(v, sec, hrv = 71) { if (!held) { held = true; born = 0; } p = v; scrollTo(0, spot(v)); if (+lanes[0].input.value !== hrv) { lanes[0].input.value = hrv; read(); } now.hrv.x = toX(lanes[0], hrv); for (const l of lanes.slice(1)) now[l.key].x = toX(l, now[l.key].v); haze = mix(haze, hazeTo, .12); paint(sec * 1000); } };
 }
 start();
