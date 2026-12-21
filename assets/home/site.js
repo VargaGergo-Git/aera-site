@@ -504,6 +504,7 @@ function exploreWeeks() {
     const day = current ? dayName : dates.format(new Date(2026,7,26+7*i));
     trace.style.setProperty('--x', i*100/12 + '%');
     trace.style.setProperty('--y', top + '%');
+    panel.classList.toggle('below-usual', ms < 58);
     trace.classList.toggle('below-usual', ms < 58);
     result.value = ms;
     label.textContent = current ? '' : day;
