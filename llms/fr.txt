@@ -24,31 +24,27 @@ Gergő Varga développe Aera en indépendant, en Hongrie. Tu peux commencer grat
 
 [Confidentialité](https://aerahealth.app/privacy-fr.html) · [Conditions d’utilisation](https://aerahealth.app/terms-fr.html) · [Proposer une idée](https://aerahealth.app/requests-fr.html) · hello@aerahealth.app
 
-## [Dans Aera](https://aerahealth.app/fr.html#faq)
+## [Dans Aera](https://aerahealth.app/fr.html#questions)
 
-### [Qu’est-ce qu’Aera ?](https://aerahealth.app/fr.html#what-is-aera)
+### [Comparé à qui ?](https://aerahealth.app/fr.html#your-usual)
 
-Aera est une app de santé et de remise en forme pour iPhone. Elle compare ton sommeil, tes données cardiaques et ton activité du jour à ton historique dans l’app Santé. Touche un chiffre pour voir comment Aera l’a calculé ou revis en 3D une séance avec tracé GPS. Aera nécessite iOS 26 ou une version ultérieure.
+À toi. Aera compare ton sommeil, ton cœur et tes efforts à tes valeurs habituelles, pas à la moyenne d’inconnus. Aera ne te compare aux gens de ton âge que pour l’âge corporel et la condition cardio.
 
-### [Faut-il une Apple Watch ?](https://aerahealth.app/fr.html#apple-watch)
+### [Comment tu le sais ?](https://aerahealth.app/fr.html#the-work)
 
-Non. Aera utilise les données de l’app Santé sur ton iPhone. Tu peux commencer avec tes pas et tes séances. Une montre, une bague ou une app compatible peut fournir des données sur ton sommeil et ton cœur. Les mesures qui en dépendent apparaissent dès qu’Aera reçoit ces données.
+Touche-le. Chaque score s’ouvre et montre ce qui le compose, et 55 articles gratuits expliquent la science.
 
-### [Qu’est-ce qui est gratuit ?](https://aerahealth.app/fr.html#free)
+### [Quelle montre me faut-il ?](https://aerahealth.app/fr.html#apple-watch)
 
-Tes scores des 30 derniers jours, ton âge corporel actuel et jusqu’à cinq parcours enregistrés sont gratuits. Si tu installes Aera pour la première fois, Flyover te permet de revoir ta dernière séance avec tracé GPS. Si tu avais déjà accès aux Flyovers des sept derniers jours, tu gardes cet accès. Avec Premium, tu retrouves tout ton historique et les anciens Flyovers, et tu suis l’évolution de ton âge corporel.
+Celle que tu as. Apple Watch, Garmin, Polar, COROS, une bague connectée ou l’iPhone seul. Aera lit ce qu’ils partagent avec Apple Health, donc ton historique reste si tu changes.
 
-### [Comment Aera calcule ma récupération ?](https://aerahealth.app/fr.html#recovery-score)
+### [Qui voit mes chiffres ?](https://aerahealth.app/fr.html#health-data)
 
-Aera compare tes données cardiaques de la nuit, dont la VFC et la fréquence cardiaque au repos, à ton historique. Ton score de sommeil indique comment tu as dormi. Les deux scores peuvent donc différer.
+Toi. Aera calcule tes scores sur ton iPhone, et ils y restent, sauf si tu les partages.
 
-### [Comment Aera estime mon âge corporel ?](https://aerahealth.app/fr.html#body-age)
+### [Qu’est-ce qui est gratuit ?](https://aerahealth.app/fr.html#free)
 
-Aera compare ta forme, ton activité, ta fréquence cardiaque au repos et ton sommeil aux données publiées sur la population générale. Tu vois la part de chaque mesure dans le calcul. L’âge corporel est une estimation pour ton bien-être au quotidien, sans valeur médicale.
-
-### [Où vont mes données ?](https://aerahealth.app/fr.html#health-data)
-
-Aera calcule tes scores sur ton iPhone. Tu choisis les données que l’app peut consulter dans Santé et celles que tu veux exporter ou partager. Tu peux utiliser Aera sans créer de compte.
+Ce que tu utilises chaque jour. Tes 30 derniers jours de scores, ton âge corporel, le planificateur, les cartes hors ligne et l’enregistrement. Premium ajoute tout ton historique, le guidage à chaque virage et les anciens Flyovers.
 
 ## [Aide](https://aerahealth.app/support-fr.html)
 

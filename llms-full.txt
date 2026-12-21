@@ -24,31 +24,27 @@ Gergő Varga makes Aera independently in Hungary. It’s free to start, with opt
 
 [Privacy](https://aerahealth.app/privacy.html) · [Terms](https://aerahealth.app/terms.html) · [Feature requests](https://aerahealth.app/requests.html) · hello@aerahealth.app
 
-## [Inside Aera](https://aerahealth.app/#faq)
+## [Inside Aera](https://aerahealth.app/#questions)
 
-### [What is Aera?](https://aerahealth.app/#what-is-aera)
+### [Compared with whom?](https://aerahealth.app/#your-usual)
 
-Aera is a health and fitness app for iPhone. It compares today’s sleep, heart readings and activity with your own history in Apple Health. Tap a number to see what went into it or replay a workout with a GPS route in 3D. Aera requires iOS 26 or later.
+With you. Your sleep, heart and effort sit next to your own usual, not a stranger’s average. Only body age and cardio fitness look at other people your age.
 
-### [Do I need an Apple Watch?](https://aerahealth.app/#apple-watch)
+### [How do you know?](https://aerahealth.app/#the-work)
 
-No. Aera reads Apple Health on your iPhone. You can start with steps and workouts. A compatible watch, ring or app can add sleep and heart data. Readings that depend on those signals wait until they’re available.
+Tap it. Every score opens to show what went into it, and 55 free articles explain the science.
+
+### [Which watch do I need?](https://aerahealth.app/#apple-watch)
+
+The one you have. Apple Watch, Garmin, Polar, COROS, a smart ring or iPhone alone. Aera reads what they share with Apple Health, so your history stays when you switch.
+
+### [Who sees my numbers?](https://aerahealth.app/#health-data)
+
+You. Aera works out your scores on your iPhone, and they stay there unless you share them.
 
 ### [What’s free?](https://aerahealth.app/#free)
 
-Your last 30 days of daily scores, current body age and up to five saved routes are free. New installs include a Flyover of your latest workout with a route. If you already had seven days of Flyovers, you keep that access. Premium opens your full history, older Flyovers and your body age over time.
-
-### [What goes into Recovery?](https://aerahealth.app/#recovery-score)
-
-Aera compares overnight heart signals, including HRV and resting heart rate, with your own history. Your sleep score answers a different question about how the night went, so the two scores can differ.
-
-### [How is body age estimated?](https://aerahealth.app/#body-age)
-
-Aera compares signals such as fitness, activity, resting heart rate and sleep with published population data. Each part shows its contribution. Body age is an estimate for everyday wellbeing, not a medical assessment.
-
-### [Where does my data go?](https://aerahealth.app/#health-data)
-
-Aera calculates your scores on your iPhone. You choose what it can read in Apple Health and what you export or share. You can use Aera without creating an account.
+The part you use every day. Your last 30 days of scores, your body age, the route planner, offline maps and recording. Premium adds your full history, turn cues and older Flyovers.
 
 ## [Help](https://aerahealth.app/support.html)
 

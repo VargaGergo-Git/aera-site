@@ -32,7 +32,7 @@
 - [Heart rate variability and personal ranges](https://aerahealth.app/learn/how-aera-works-out-your-usual.html)
 - [Sleep need and sleep debt](https://aerahealth.app/learn/how-sleep-need-and-debt-work.html)
 - [How Aera works out Recovery](https://aerahealth.app/learn/how-aera-works-out-your-recovery-score.html)
-- [Movement and personal bests](https://aerahealth.app/#motion)
+- [Movement and personal bests](https://aerahealth.app/#bests)
 - [3D Flyover and video sharing](https://aerahealth.app/flyover.html)
 - [Routes in Aera](https://aerahealth.app/plan/)
 - [What goes into a body age estimate](https://aerahealth.app/learn/how-body-age-works.html)

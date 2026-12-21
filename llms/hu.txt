@@ -24,31 +24,27 @@ Az Aerát Varga Gergő független fejlesztő készíti Magyarországon. Ingyen e
 
 [Adatvédelem](https://aerahealth.app/adatvedelem.html) · [Feltételek](https://aerahealth.app/felhasznalasi-feltetelek.html) · [Ötletek](https://aerahealth.app/otletek.html) · hello@aerahealth.app
 
-## [Az appban](https://aerahealth.app/hu.html#faq)
+## [Az appban](https://aerahealth.app/hu.html#questions)
 
-### [Mi az Aera?](https://aerahealth.app/hu.html#what-is-aera)
+### [Kihez képest?](https://aerahealth.app/hu.html#your-usual)
 
-Az Aera egy egészség- és fitneszapp iPhone-ra. Az alvásodat, a szíved működését és a mozgásodat az Egészség appban tárolt korábbi adataidhoz hasonlítja. Koppints egy értékre, és látod, miből áll össze. A GPS-szel rögzített útvonaladat 3D-ben is visszanézheted. Az Aerához iOS 26 vagy újabb rendszer kell.
+Hozzád képest. Az Aera az alvásodat, a szívedet és a terhelésedet a szokásos értékeidhez méri, nem idegenek átlagához. Csak a testkornál és a kardiofittségnél hasonlít össze a veled egykorúakkal.
 
-### [Kell hozzá Apple Watch?](https://aerahealth.app/hu.html#apple-watch)
+### [Honnan tudja?](https://aerahealth.app/hu.html#the-work)
 
-Nem. Az Aera az iPhone-odon lévő Egészség appból olvas. Kezdheted a lépéseiddel és az edzéseiddel. A pulzusodat és az alvásodat egy kompatibilis óra, gyűrű vagy app is rögzítheti. Az ezekre épülő értékek akkor jelennek meg, ha már van hozzájuk adat.
+Koppints rá. Minden pontszám kinyitható, és látod, miből áll össze. A tudományos hátteret 55 ingyenes cikk magyarázza el.
+
+### [Milyen óra kell hozzá?](https://aerahealth.app/hu.html#apple-watch)
+
+Az, amid van. Apple Watch, Garmin, Polar, COROS, okosgyűrű vagy csak az iPhone. Az Aera azt olvassa be, amit ezek megosztanak az Egészség appal, így óracsere után is megmaradnak a korábbi adataid.
+
+### [Ki látja az adataimat?](https://aerahealth.app/hu.html#health-data)
+
+Te. Az Aera az iPhone-odon számolja ki a pontszámaidat, és ott is maradnak, hacsak meg nem osztod őket.
 
 ### [Mi ingyenes?](https://aerahealth.app/hu.html#free)
 
-Ingyen láthatod az elmúlt 30 nap pontszámait és a mostani testkorodat, és öt útvonalat menthetsz. Ha most telepíted az Aerát, a Flyoverben a legutóbbi útvonalas edzésedet nézheted vissza. Ha eddig az utolsó hét nap Flyovereihez fértél hozzá, ez így is marad. A Premiummal eléred a teljes előzményedet, a régebbi Flyovereket és a testkorod alakulását is.
-
-### [Mi alapján méri az Aera a regenerálódást?](https://aerahealth.app/hu.html#recovery-score)
-
-Az Aera az éjszakai szívadataidat, köztük a HRV-t és a nyugalmi pulzust, a korábbi értékeidhez hasonlítja. Az alváspontszám azt mutatja, hogyan telt az éjszakád. Ezért a két pontszám eltérhet.
-
-### [Hogyan becsüli meg az Aera a testkoromat?](https://aerahealth.app/hu.html#body-age)
-
-Az Aera az erőnlétedet, az aktivitásodat, a nyugalmi pulzusodat és az alvásodat kutatásokban közzétett népességi adatokhoz hasonlítja. Látod, melyik tényező mennyit számít. A testkor tájékoztató becslés, orvosi vizsgálatot nem helyettesít.
-
-### [Hová kerülnek az adataim?](https://aerahealth.app/hu.html#health-data)
-
-Az Aera a pontszámokat az iPhone-odon számolja ki. Te döntöd el, mit olvashat az Egészség appból, és mit exportálsz vagy osztasz meg. Fiók nélkül használhatod.
+Amit mindennap használsz. Az utolsó 30 nap pontszámai, a testkorod, az útvonaltervező, az offline térképek és a rögzítés. A Premiummal az összes korábbi adatod, a kanyarjelzések és a régebbi Flyoverek is elérhetők.
 
 ## [Súgó](https://aerahealth.app/sugo.html)
 

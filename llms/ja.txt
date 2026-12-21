@@ -24,31 +24,27 @@ AeraはハンガリーでGergő Vargaが個人で開発しています。無料�
 
 [プライバシー](https://aerahealth.app/privacy-ja.html) · [利用規約](https://aerahealth.app/terms-ja.html) · [機能のリクエスト](https://aerahealth.app/requests-ja.html) · hello@aerahealth.app
 
-## [Aeraの機能](https://aerahealth.app/ja.html#faq)
+## [Aeraの機能](https://aerahealth.app/ja.html#questions)
 
-### [Aeraとは？](https://aerahealth.app/ja.html#what-is-aera)
+### [誰と比べているの？](https://aerahealth.app/ja.html#your-usual)
 
-AeraはiPhone用のヘルスケア＆フィットネスアプリです。今日の睡眠、心拍、活動量を「ヘルスケア」アプリの過去の記録と比べます。数値をタップして計算の根拠を確認したり、GPSルートのあるワークアウトを3Dで再生したりできます。iOS 26以降が必要です。
+あなた自身です。睡眠や心拍、運動の負荷は、他人の平均ではなく、あなたの普段の値と比べます。同年代の人と比べるのは、体の年齢と心肺機能だけです。
 
-### [Apple Watchは必要ですか？](https://aerahealth.app/ja.html#apple-watch)
+### [なぜわかるの？](https://aerahealth.app/ja.html#the-work)
 
-いいえ。AeraはiPhoneの「ヘルスケア」アプリからデータを読み込みます。まずは歩数やワークアウトの記録だけで始められます。対応するウォッチやスマートリング、アプリで睡眠や心拍も記録できます。こうしたデータが必要な項目は、記録がそろうと表示されます。
+タップしてみてください。 どのスコアも開けば中身が見えます。科学的な背景は55本の無料記事で説明しています。
 
-### [無料で使える機能は？](https://aerahealth.app/ja.html#free)
+### [どのウォッチが必要？](https://aerahealth.app/ja.html#apple-watch)
 
-直近30日分のスコアと現在の体の年齢を無料で確認でき、ルートは5本まで保存できます。初めてAeraをインストールした方は、ルートの記録がある最新のワークアウトをFlyoverで無料再生できます。これまで直近7日分のFlyoverを無料で利用できた方は、引き続き同じ条件で利用できます。Premiumでは、すべての履歴、過去のFlyover、体の年齢の推移を確認できます。
+いまお持ちのもので。 Apple Watch、Garmin、Polar、COROS、スマートリング、iPhoneだけでも。Apple Healthに共有されたデータを読み取るので、買い替えても履歴は残ります。
 
-### [回復スコアは何をもとにしていますか？](https://aerahealth.app/ja.html#recovery-score)
+### [私の数値は誰が見るの？](https://aerahealth.app/ja.html#health-data)
 
-Aeraは睡眠中の心拍変動（HRV）や安静時心拍数などを過去の記録と比べます。睡眠スコアはその夜の眠りを評価するので、回復スコアとは違う値になることがあります。
+あなただけです。 スコアはiPhoneの中で計算され、あなたが共有しないかぎり、そこから出ません。
 
-### [体の年齢はどうやって推定しますか？](https://aerahealth.app/ja.html#body-age)
+### [無料で使えるのは？](https://aerahealth.app/ja.html#free)
 
-心肺機能、活動量、安静時心拍数、睡眠などを公表されている集団の統計データと比べます。各項目が推定値にどれだけ影響したかもわかります。体の年齢は日々の健康状態を知るための目安です。医学的な評価ではありません。
-
-### [データはどう扱われますか？](https://aerahealth.app/ja.html#health-data)
-
-スコアはiPhoneの中で計算されます。「ヘルスケア」アプリからAeraが読み込む項目も、書き出したり共有したりする内容も、自分で選べます。アカウントを作らずに使えます。
+毎日使うところです。 直近30日のスコア、体の年齢、ルート作成、オフラインマップ、記録。Premiumでは、すべての履歴、曲がり角の案内、過去のFlyoverが加わります。
 
 ## [ヘルプ](https://aerahealth.app/support-ja.html)
 

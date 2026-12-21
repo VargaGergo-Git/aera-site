@@ -24,31 +24,27 @@ Hinter Aera steht Gergő Varga, ein unabhängiger Entwickler in Ungarn. Du kanns
 
 [Datenschutz](https://aerahealth.app/datenschutz.html) · [Bedingungen](https://aerahealth.app/nutzungsbedingungen.html) · [Wünsche](https://aerahealth.app/wuensche.html) · hello@aerahealth.app
 
-## [In der App](https://aerahealth.app/de.html#faq)
+## [In der App](https://aerahealth.app/de.html#questions)
 
-### [Was ist Aera?](https://aerahealth.app/de.html#what-is-aera)
+### [Verglichen mit wem?](https://aerahealth.app/de.html#your-usual)
 
-Aera ist eine Gesundheits- und Fitness-App fürs iPhone. Sie vergleicht deinen Schlaf, deine Herzwerte und deine Bewegung mit deinem eigenen Verlauf in Apple Health. Tippe auf einen Wert, um zu sehen, wie er zustande kommt. Trainings mit GPS-Route kannst du in 3D noch einmal erleben. Aera setzt iOS 26 oder neuer voraus.
+Mit dir. Aera vergleicht Schlaf, Herz und Belastung mit deinen üblichen Werten statt mit fremden Durchschnittswerten. Nur für Körperalter und Ausdauerfitness zieht Aera Gleichaltrige heran.
 
-### [Brauche ich eine Apple Watch?](https://aerahealth.app/de.html#apple-watch)
+### [Woher weißt du das?](https://aerahealth.app/de.html#the-work)
 
-Nein. Aera liest Daten aus Apple Health auf deinem iPhone. Du kannst mit Schritten und Trainings anfangen. Eine kompatible Uhr, ein Ring oder eine App kann Schlaf- und Herzdaten ergänzen. Sobald sie vorliegen, siehst du die zugehörigen Werte.
+Tipp darauf. Jeder Wert lässt sich öffnen und zeigt, was in ihm steckt. 55 kostenlose Artikel erklären die Wissenschaft dahinter.
+
+### [Welche Uhr brauche ich?](https://aerahealth.app/de.html#apple-watch)
+
+Die, die du hast. Apple Watch, Garmin, Polar, COROS, ein Smart Ring oder nur das iPhone. Aera liest, was sie mit Apple Health teilen. So bleibt dein Verlauf, auch wenn du wechselst.
+
+### [Wer sieht meine Werte?](https://aerahealth.app/de.html#health-data)
+
+Du. Aera berechnet deine Werte auf deinem iPhone, und dort bleiben sie, solange du sie nicht teilst.
 
 ### [Was ist kostenlos?](https://aerahealth.app/de.html#free)
 
-Die Tageswerte der letzten 30 Tage, dein aktuelles Körperalter und bis zu fünf gespeicherte Routen sind kostenlos. Wenn du Aera neu installierst, siehst du dein letztes Training mit Route als Flyover. Hattest du bisher Zugriff auf die Flyover der letzten sieben Tage, behältst du ihn. Mit Premium siehst du den ganzen Verlauf, ältere Flyover und die Entwicklung deines Körperalters.
-
-### [Wie ermittelt Aera meine Erholung?](https://aerahealth.app/de.html#recovery-score)
-
-Aera vergleicht Herzwerte aus der Nacht wie HRV und Ruhepuls mit deinem eigenen Verlauf. Dein Schlafwert zeigt, wie die Nacht selbst war. Deshalb können die Werte voneinander abweichen.
-
-### [Wie schätzt Aera mein Körperalter?](https://aerahealth.app/de.html#body-age)
-
-Aera vergleicht Fitness, Bewegung, Ruhepuls und Schlaf mit veröffentlichten Bevölkerungsdaten. Du siehst den Beitrag jedes einzelnen Werts. Das Körperalter ist eine Schätzung zur Orientierung und ersetzt keine medizinische Untersuchung.
-
-### [Wo bleiben meine Daten?](https://aerahealth.app/de.html#health-data)
-
-Aera berechnet deine Werte auf dem iPhone. Du entscheidest, was Aera aus Apple Health lesen darf und was du exportierst oder teilst. Du brauchst kein Konto.
+Das, was du jeden Tag nutzt. Deine Werte der letzten 30 Tage, dein Körperalter, der Routenplaner, Offline-Karten und die Aufzeichnung. Mit Premium kommen dein ganzer Verlauf, Abbiegehinweise und ältere Flyover dazu.
 
 ## [Hilfe](https://aerahealth.app/hilfe.html)
 

@@ -24,31 +24,27 @@ Gergő Varga desenvolve a Aera de forma independente na Hungria. Começa grátis
 
 [Privacidade](https://aerahealth.app/privacy-pt-pt.html) · [Termos](https://aerahealth.app/terms-pt-pt.html) · [Sugerir melhorias](https://aerahealth.app/requests-pt-pt.html) · hello@aerahealth.app
 
-## [Conhece a Aera](https://aerahealth.app/pt-pt.html#faq)
+## [Conhece a Aera](https://aerahealth.app/pt-pt.html#questions)
 
-### [O que é a Aera?](https://aerahealth.app/pt-pt.html#what-is-aera)
+### [Comparado com quem?](https://aerahealth.app/pt-pt.html#your-usual)
 
-A Aera é uma app de saúde e atividade física para iPhone. Compara o sono, os dados do coração e a atividade de hoje com o teu histórico na app Saúde. Toca num número para veres como foi calculado ou revê em 3D um treino com percurso GPS. Requer o iOS 26 ou posterior.
+Contigo. O sono, os batimentos e o esforço são comparados com o habitual, não com a média de outras pessoas. Só a idade do corpo e a cardiofitness usam dados de pessoas da tua idade.
 
-### [Preciso de um Apple Watch?](https://aerahealth.app/pt-pt.html#apple-watch)
+### [Como é que sabes?](https://aerahealth.app/pt-pt.html#the-work)
 
-Não. A Aera consulta os dados da app Saúde no iPhone. Podes começar pelos passos e pelos treinos. Os dados do sono e do coração podem vir de um relógio, de um anel ou de uma app compatível. A Aera só mostra os indicadores que dependem desses dados quando os recebe.
+Toca nela. Vê como se calcula cada pontuação. Os 55 artigos gratuitos explicam a base científica.
+
+### [De que relógio preciso?](https://aerahealth.app/pt-pt.html#apple-watch)
+
+Do que já tens. Apple Watch, Garmin, Polar, COROS, um anel inteligente ou só o iPhone. A Aera lê o que eles partilham com o Apple Health, por isso o teu histórico fica quando mudas.
+
+### [Quem vê os meus números?](https://aerahealth.app/pt-pt.html#health-data)
+
+Tu. A Aera calcula as tuas pontuações no teu iPhone, e elas ficam lá, a menos que as partilhes.
 
 ### [O que é grátis?](https://aerahealth.app/pt-pt.html#free)
 
-Podes consultar as pontuações diárias dos últimos 30 dias e a idade atual do teu corpo. Podes também guardar até cinco percursos. Se instalares agora a Aera pela primeira vez, tens o Flyover do treino mais recente com percurso. Se já tinhas acesso gratuito aos Flyovers dos últimos sete dias, manténs esse acesso. Com o Premium, tens acesso a todo o histórico, aos Flyovers mais antigos e à evolução da idade do teu corpo.
-
-### [Como se calcula a Recuperação?](https://aerahealth.app/pt-pt.html#recovery-score)
-
-A Aera compara os dados do coração durante a noite, como a VFC e a frequência cardíaca em repouso, com o teu histórico. A pontuação do sono indica como dormiste. Por isso, as duas pontuações podem ser diferentes.
-
-### [Como se estima a idade do corpo?](https://aerahealth.app/pt-pt.html#body-age)
-
-A Aera compara a tua forma física, a atividade, a frequência cardíaca em repouso e o sono com dados publicados sobre a população. Podes ver quanto pesa cada fator no cálculo. A idade do corpo é uma estimativa de bem-estar para o dia a dia. Não é uma avaliação médica.
-
-### [Para onde vão os meus dados?](https://aerahealth.app/pt-pt.html#health-data)
-
-A Aera calcula as tuas pontuações no iPhone. Escolhes os dados a que a Aera pode aceder na app Saúde e o que queres exportar ou partilhar. Podes usar a Aera sem criar conta.
+A parte que usas todos os dias. As tuas pontuações dos últimos 30 dias, a idade do corpo, o planeador de percursos, os mapas offline e a gravação. O Premium junta todo o teu histórico, os avisos de curva e os Flyovers mais antigos.
 
 ## [Ajuda](https://aerahealth.app/support-pt-pt.html)
 

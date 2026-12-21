@@ -24,31 +24,27 @@ Aera 由 Gergő Varga 在匈牙利獨立開發。可以免費開始使用，也�
 
 [隱私權](https://aerahealth.app/privacy-zh-hant.html) · [使用條款](https://aerahealth.app/terms-zh-hant.html) · [功能建議](https://aerahealth.app/requests-zh-hant.html) · hello@aerahealth.app
 
-## [認識 Aera](https://aerahealth.app/zh-hant.html#faq)
+## [認識 Aera](https://aerahealth.app/zh-hant.html#questions)
 
-### [Aera 是什麼？](https://aerahealth.app/zh-hant.html#what-is-aera)
+### [和誰比？](https://aerahealth.app/zh-hant.html#your-usual)
 
-Aera 是一款 iPhone 上的健康與健身 App，會將今天的睡眠、心率和活動量，與「健康」App 裡的過往紀錄相比。點一下數字，就能看到計算依據。你也能用 3D 重溫有 GPS 路線的訓練。需要 iOS 26 或以上版本。
+和你自己比。睡眠、心率和負荷都跟你平常的數值比，不跟陌生人的平均值比。只有身體年齡和心適能會參考同齡人的資料。
 
-### [需要 Apple Watch 嗎？](https://aerahealth.app/zh-hant.html#apple-watch)
+### [你怎麼知道？](https://aerahealth.app/zh-hant.html#the-work)
 
-不用。Aera 會讀取 iPhone 上「健康」App 的資料。只要有步數和訓練紀錄就能開始使用。搭配相容的手錶、智慧戒指或 App，還能加入睡眠和心率資料。需要這些資料才能計算的項目會等到有紀錄後才顯示。
+點一下就知道。點開分數，就能看到計算依據。還有 55 篇免費文章說明背後的科學原理。
 
-### [哪些功能免費？](https://aerahealth.app/zh-hant.html#free)
+### [我需要哪種手錶？](https://aerahealth.app/zh-hant.html#apple-watch)
 
-可以免費查看最近 30 天的每日分數和目前的身體年齡，還能儲存最多 5 條路線。第一次安裝 Aera，可以用 Flyover 免費重溫最近一次有路線紀錄的訓練。如果你原本就能免費觀看最近 7 天的 Flyover，現在仍可繼續享有這項權益。使用 Premium 可以查看完整紀錄、重溫更早的 Flyover，並追蹤身體年齡的變化。
+你現有的就行。 Apple Watch、Garmin、Polar、COROS、智慧戒指，或只用 iPhone。Aera 讀取它們分享到 Apple Health 的資料，換了裝置，紀錄也還在。
 
-### [恢復分數會參考哪些資料？](https://aerahealth.app/zh-hant.html#recovery-score)
+### [誰看得到我的數據？](https://aerahealth.app/zh-hant.html#health-data)
 
-Aera 會把睡眠時的心率變異（HRV）、靜止心率等資料和過去的紀錄相比。睡眠分數反映的是當晚睡得如何，所以兩個分數可能不同。
+只有你。 Aera 在你的 iPhone 上計算分數，除非你分享，否則都留在那裡。
 
-### [身體年齡是怎麼估算的？](https://aerahealth.app/zh-hant.html#body-age)
+### [哪些免費？](https://aerahealth.app/zh-hant.html#free)
 
-Aera 會將心適能、活動量、靜止心率和睡眠等資料，與已發表的群體統計資料相比。你可以看到各項數值對估計結果的影響。身體年齡只用來了解日常健康狀況，不能當作醫療評估。
-
-### [我的資料會去哪裡？](https://aerahealth.app/zh-hant.html#health-data)
-
-Aera 在你的 iPhone 上計算分數。你可以選擇讓 Aera 讀取「健康」App 裡的哪些資料，也能決定要匯出或分享哪些內容。不需要建立帳號就能使用。
+你每天會用到的部分。 最近 30 天的分數、身體年齡、路線規劃、離線地圖和記錄功能。Premium 另外提供完整紀錄、轉彎提示和較早的 Flyover。
 
 ## [使用說明](https://aerahealth.app/support-zh-hant.html)
 

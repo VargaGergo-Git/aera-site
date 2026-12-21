@@ -24,31 +24,27 @@ Gergő Varga sviluppa Aera in modo indipendente in Ungheria. Puoi iniziare grati
 
 [Privacy](https://aerahealth.app/privacy-it.html) · [Termini d’uso](https://aerahealth.app/terms-it.html) · [Proponi una funzione](https://aerahealth.app/requests-it.html) · hello@aerahealth.app
 
-## [Dentro Aera](https://aerahealth.app/it.html#faq)
+## [Dentro Aera](https://aerahealth.app/it.html#questions)
 
-### [Che cos’è Aera?](https://aerahealth.app/it.html#what-is-aera)
+### [Rispetto a chi?](https://aerahealth.app/it.html#your-usual)
 
-Aera è un’app per la salute e il fitness su iPhone. Confronta sonno, dati cardiaci e attività di oggi con il tuo storico nell’app Salute. Tocca un numero per vedere come viene calcolato o rivivi in 3D un allenamento con tracciato GPS. Aera richiede iOS 26 o versioni successive.
+A te. Aera confronta sonno, cuore e sforzo con i tuoi valori abituali, non con la media di sconosciuti. Solo per età biologica e tono cardiovascolare ti confronta con i tuoi coetanei.
 
-### [Serve un Apple Watch?](https://aerahealth.app/it.html#apple-watch)
+### [Come fai a saperlo?](https://aerahealth.app/it.html#the-work)
 
-No. Aera usa i dati dell’app Salute su iPhone. Puoi iniziare con i passi e gli allenamenti. Con un orologio, un anello o un’app compatibile puoi aggiungere i dati sul sonno e sul cuore. I valori che ne dipendono compaiono appena Aera riceve questi dati.
+Toccalo. Vedrai come viene calcolato. 55 articoli gratuiti spiegano le basi scientifiche.
 
-### [Cosa posso fare gratis?](https://aerahealth.app/it.html#free)
+### [Che orologio mi serve?](https://aerahealth.app/it.html#apple-watch)
 
-Puoi vedere i punteggi degli ultimi 30 giorni e la tua età biologica attuale. Puoi anche salvare fino a cinque percorsi. Se installi Aera per la prima volta, con Flyover puoi rivedere l’ultimo allenamento con tracciato GPS. Se avevi già accesso ai Flyover degli ultimi sette giorni, lo mantieni. Con Premium puoi consultare tutto lo storico, rivedere i Flyover precedenti e seguire l’evoluzione della tua età biologica.
+Quello che hai. Apple Watch, Garmin, Polar, COROS, un anello intelligente o solo l’iPhone. Aera legge ciò che condividono con Apple Health, quindi la tua cronologia resta anche se cambi.
 
-### [Come si calcola il recupero?](https://aerahealth.app/it.html#recovery-score)
+### [Chi vede i miei numeri?](https://aerahealth.app/it.html#health-data)
 
-Aera confronta i dati cardiaci della notte, tra cui l’HRV e la frequenza cardiaca a riposo, con il tuo storico. Il punteggio del sonno indica invece come hai dormito. Per questo i due punteggi possono essere diversi.
+Tu. Aera calcola i punteggi sul tuo iPhone, e lì restano, a meno che tu non li condivida.
 
-### [Come si stima la mia età biologica?](https://aerahealth.app/it.html#body-age)
+### [Cosa è gratis?](https://aerahealth.app/it.html#free)
 
-Aera confronta forma fisica, attività, frequenza cardiaca a riposo e sonno con i dati pubblicati sulla popolazione generale. Puoi vedere quanto incide ogni dato. L’età biologica è una stima per il benessere quotidiano. Non è una valutazione medica.
-
-### [Dove vanno i miei dati?](https://aerahealth.app/it.html#health-data)
-
-Aera calcola i punteggi sul tuo iPhone. Scegli tu quali dati può consultare nell’app Salute e quali esportare o condividere. Puoi usare Aera senza creare un account.
+La parte che usi ogni giorno. I punteggi degli ultimi 30 giorni, l’età biologica, il pianificatore di percorsi, le mappe offline e la registrazione. Premium aggiunge tutta la cronologia, gli avvisi di svolta e i Flyover meno recenti.
 
 ## [Aiuto](https://aerahealth.app/support-it.html)
 
