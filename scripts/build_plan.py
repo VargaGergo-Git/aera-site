@@ -2,7 +2,7 @@
 from html import escape
 import json
 import re
-from journal.layout import BASE, FILES, HOME, ROOT, data, shell
+from journal.layout import BASE, FILES, ROOT, data, shell
 from journal.languages import LANGUAGES, alternates, kit, translate
 from journal.covers import cover, image_tags
 
@@ -39,7 +39,7 @@ def render(lang):
     desc = t('Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.')
     cta_title = t('Plan this in Aera')
     cta_body = t('Plan a loop, take it with you on your iPhone or Apple Watch, then see how the run unfolded.')
-    cta_button = t('Get Aera')
+    badge = translate('Download on the App Store', lang, 'home')
     free_note = translate('Free to start. No account.', lang, 'home')
     schema = {
         '@context':'https://schema.org', '@type':'CollectionPage', '@id':BASE+url, 'url':BASE+url,
@@ -79,7 +79,7 @@ def render(lang):
 {theme}
 <link rel="stylesheet" href="assets/home/shell.css?v=5-21">
 <link rel="stylesheet" href="assets/home/qr-card.css?v=1">
-<link rel="stylesheet" href="{rel}courses.css?v=5-22">
+<link rel="stylesheet" href="{rel}courses.css?v=5-23">
 <script defer src="assets/home/shell.js?v=5-22"></script>
 </head>
 <body class="plan-page" id="top">
@@ -93,10 +93,7 @@ def render(lang):
     </picture>
     <div class="plan-wrap">
       <div class="course-toolbar">
-        <div class="plan-intro">
-          <h1>{escape(title)}</h1>
-          <p class="plan-lead">{escape(desc)}</p>
-        </div>
+        <h1>{escape(title)}</h1>
         <div class="towns" role="group" aria-label="{escape(words['Routes'])}"></div>
       </div>
       <div class="examples"><noscript>{escape(desc)}</noscript></div>
@@ -105,18 +102,18 @@ def render(lang):
   <div class="plan-paper">
     <div class="plan-wrap">
       <p class="course-note">{escape(t('On iPhone, Aera estimates your time from your recent runs and hikes.'))}</p>
+      <div class="course-credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · AWS Terrain Tiles<br>
+        <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
       <section class="plan-handoff" aria-labelledby="plan-cta-title">
         <div class="plan-handoff-copy">
           <h2 id="plan-cta-title">{escape(cta_title)}</h2>
           <p>{escape(cta_body)}</p>
         </div>
         <div class="plan-handoff-actions">
-          <a class="get plan-cta" href="/get/planner/{lang.lower()}/">{escape(cta_button)} <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
-          <p class="fine"><a href="{HOME[lang]}#free">{escape(free_note)}</a></p>
+          <a class="plan-cta" href="/get/planner/{lang.lower()}/"><img src="assets/home/store-{lang.lower()}.svg" width="153" height="51" alt="{escape(badge)}"></a>
+          <p class="fine">{escape(free_note)}</p>
         </div>
       </section>
-      <div class="course-credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · AWS Terrain Tiles<br>
-        <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
     </div>
   </div>
 </main>
