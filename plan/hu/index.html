@@ -44,10 +44,10 @@
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <link rel="stylesheet" href="../../assets/home/shell.css?v=5-21">
-<link rel="stylesheet" href="../courses.css?v=5-21">
+<link rel="stylesheet" href="../courses.css?v=5-22">
 <script defer src="../../assets/home/shell.js?v=5-21"></script>
 </head>
-<body>
+<body class="plan-page" id="top">
 <button type="button" class="skip">Ugrás az útvonal vezérlőihez</button>
 <header class="mast">
   <div class="wrap bar">
@@ -61,15 +61,55 @@
   </div>
 </header>
 <main class="courses">
-  <div class="course-toolbar">
-    <h1>Útvonalak az Aerában</h1>
-    <div class="towns" role="group" aria-label="Útvonalak"></div>
+  <div class="plan-stage">
+    <picture class="plan-valley" aria-hidden="true">
+      <source data-night media="(prefers-color-scheme: dark)" srcset="../../assets/home/night.webp">
+      <img src="../../assets/home/day.webp" width="1774" height="887" fetchpriority="high" alt="">
+    </picture>
+    <div class="plan-wrap">
+      <div class="course-toolbar">
+        <div class="plan-intro">
+          <h1>Útvonalak az Aerában</h1>
+          <p class="plan-lead">Járj be három útvonalat az Aerával. Nézd meg az emelkedőket, a burkolatot és a látnivalókat Zermattban, New Yorkban és Budapesten.</p>
+        </div>
+        <div class="towns" role="group" aria-label="Útvonalak"></div>
+      </div>
+      <div class="examples"><noscript>Járj be három útvonalat az Aerával. Nézd meg az emelkedőket, a burkolatot és a látnivalókat Zermattban, New Yorkban és Budapesten.</noscript></div>
+    </div>
   </div>
-  <div class="examples"><noscript>Járj be három útvonalat az Aerával. Nézd meg az emelkedőket, a burkolatot és a látnivalókat Zermattban, New Yorkban és Budapesten.</noscript></div>
-  <p class="course-note">Az iPhone-on az Aera a legutóbbi futásaid és túráid alapján becsüli meg, mennyi időre lesz szükséged.</p>
-  <div class="course-credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · AWS Terrain Tiles<br>
-    <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+  <div class="plan-paper">
+    <div class="plan-wrap">
+      <p class="course-note">Az iPhone-on az Aera a legutóbbi futásaid és túráid alapján becsüli meg, mennyi időre lesz szükséged.</p>
+      <section class="plan-handoff" aria-labelledby="plan-cta-title">
+        <div class="plan-handoff-copy">
+          <h2 id="plan-cta-title">Tervezd meg az Aerában</h2>
+          <p>Tervezz egy kört, vidd magaddal az iPhone-odon vagy az Apple Watchodon, majd nézd vissza, hogyan alakult a futásod.</p>
+        </div>
+        <div class="plan-handoff-actions">
+          <a class="get plan-cta" href="/get/planner/hu/">Letöltés <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
+          <p class="fine"><a href="/hu.html#free">Ingyen elkezdheted. Fiók nélkül.</a></p>
+        </div>
+      </section>
+      <div class="course-credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · AWS Terrain Tiles<br>
+        <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+    </div>
+  </div>
 </main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="/hu.html"><img alt="" src="../../assets/icon-180.png" width="43" height="43">Aera</a>
+      <div><h3>Az app</h3><a href="/hu.html#body">Az appban</a><a href="/flyover-hu.html">Flyover</a><a href="/film/hu/">Az Aera egy percben</a><a href="/plan/hu/">Útvonalak</a><a id="new" href="/ujdonsagok.html">Újdonságok</a></div>
+      <div><h3>Továbbiak</h3><a href="/learn/hu/">Tudástár</a><a href="/guides/hu/">Útmutatók</a><a href="/press/hu/">Sajtó</a><a href="https://www.youtube.com/@aerahealthapp">YouTube</a></div>
+      <div><h3>Súgó</h3><a href="/sugo.html">Súgó</a><a href="/otletek.html">Ötletek</a><a href="/adatvedelem.html">Adatvédelem</a><a href="/felhasznalasi-feltetelek.html">Feltételek</a></div>
+      <div><h3>Nyelv</h3><details class="language"><summary aria-label="Nyelv · HU"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M12 2v20M5 5q7 4 14 0M5 19q7-4 14 0"/></svg><span>HU</span></summary><div><a lang="en" hreflang="en" href="/plan/">English</a><a lang="de" hreflang="de" href="/plan/de/">Deutsch</a><a lang="es" hreflang="es" href="/plan/es/">Español</a><a lang="fr" hreflang="fr" href="/plan/fr/">Français</a><a lang="it" hreflang="it" href="/plan/it/">Italiano</a><a lang="ja" hreflang="ja" href="/plan/ja/">日本語</a><a lang="pt-BR" hreflang="pt-BR" href="/plan/pt-br/">Português (Brasil)</a><a lang="pt-PT" hreflang="pt-PT" href="/plan/pt-pt/">Português (Portugal)</a><a lang="zh-Hant" hreflang="zh-Hant" href="/plan/zh-hant/">繁體中文</a></div></details></div>
+    </div>
+    <div class="base">
+      <p>© 2026 Aera. Az Apple Health és az Apple Watch az Apple Inc. védjegye.</p>
+      <div class="themes" role="group" aria-label="Megjelenés"><button data-look="light" type="button">Világos</button><button data-look="dark" type="button">Sötét</button></div>
+    </div>
+  </div>
+</footer>
 <dialog id="install" aria-labelledby="install-title" aria-describedby="scan-help" data-nav="https://apps.apple.com/hu/app/id6762456252?pt=128795793&amp;ct=site-nav-hu&amp;mt=8" data-hero="https://apps.apple.com/hu/app/id6762456252?pt=128795793&amp;ct=site-hero-hu&amp;mt=8" data-closing="https://apps.apple.com/hu/app/id6762456252?pt=128795793&amp;ct=site-closing-hu&amp;mt=8">
   <form method="dialog"><button type="submit" aria-label="Bezárás"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
   <div class="install-top"><img src="../../assets/icon-180.png" width="79" height="79" alt=""></div>
@@ -80,6 +120,6 @@
   <p class="fine"><a href="/hu.html#free">Ingyen elkezdheted. Fiók nélkül.</a></p>
 </dialog>
 <script id="course-copy" type="application/json">{"Distance":"Távolság","Time":"Idő","Elevation":"Emelkedés","Surface":"Burkolat","Grade":"Meredekség","Way":"Úttípus","Map":"Térkép","Satellite":"Műhold","Whole route":"Teljes útvonal","Hike":"Túra","Run":"Futás","Play":"Lejátszás","Pause":"Szünet","Replay":"Újrajátszás","Next":"Következő","Previous":"Előző","Water stop":"Frissítőpont","Sights":"Látnivalók","Loop":"Kör","One way":"Egy irányba","Steepest":"Legmeredekebb","Other":"Egyéb","Downhill":"Lejtő","Dirt":"Földút","Paved":"Aszfalt","Gravel":"Murva","Footpath":"Gyalogút","Quiet street":"Csendes utca","Busy road":"Forgalmas út","Road":"Közút","Cycle path":"Kerékpárút","Track":"Földút","Steps":"Lépcső","Your own trail":"Saját ösvényed","Across fields":"Mezőn át","Across grass":"Réten át","Through woods":"Erdőn át","Routes":"Útvonalak","Start":"Kezdőpont","Finish":"Cél","Unavailable":"Nem elérhető","flat":"5% alatt","up":"Emelkedő","pace":"Alaptempó"}</script>
-<script type="module" src="../courses.mjs?v=5-21"></script>
+<script type="module" src="../courses.mjs?v=5-22"></script>
 </body>
 </html>

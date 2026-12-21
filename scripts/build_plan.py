@@ -1,8 +1,8 @@
 """Render the three in-app route examples without loading the editor or analytics."""
 from html import escape
 import json
-from journal.layout import BASE, FILES, ROOT, data, shell
-from journal.languages import LANGUAGES, alternates, kit
+from journal.layout import BASE, FILES, HOME, ROOT, data, shell
+from journal.languages import LANGUAGES, alternates, kit, translate
 from journal.covers import cover, image_tags
 
 APP = json.loads((ROOT / 'plan/app-copy.json').read_text())
@@ -31,10 +31,14 @@ def render(lang):
     path = ROOT / url[1:] / 'index.html'
     path.parent.mkdir(parents=True,exist_ok=True)
     rel = '' if lang=='en' else '../'
-    _,nav,_,install,_,theme = shell(lang,urls,url)
+    _,nav,foot,install,_,theme = shell(lang,urls,url)
     nav = nav[nav.index('<header'):].replace('/get/nav/', '/get/planner/')
     title = t('Routes in Aera')
     desc = t('Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.')
+    cta_title = t('Plan this in Aera')
+    cta_body = t('Plan a loop, take it with you on your iPhone or Apple Watch, then see how the run unfolded.')
+    cta_button = t('Get Aera')
+    free_note = translate('Free to start. No account.', lang, 'home')
     schema = {
         '@context':'https://schema.org', '@type':'CollectionPage', '@id':BASE+url, 'url':BASE+url,
         'name':title, 'description':desc, 'inLanguage':lang,
@@ -72,25 +76,51 @@ def render(lang):
 <script type="application/ld+json">{data(schema)}</script>
 {theme}
 <link rel="stylesheet" href="assets/home/shell.css?v=5-21">
-<link rel="stylesheet" href="{rel}courses.css?v=5-21">
+<link rel="stylesheet" href="{rel}courses.css?v=5-22">
 <script defer src="assets/home/shell.js?v=5-21"></script>
 </head>
-<body>
+<body class="plan-page" id="top">
 <button type="button" class="skip">{t('Skip to route controls')}</button>
 {nav}
 <main class="courses">
-  <div class="course-toolbar">
-    <h1>{escape(title)}</h1>
-    <div class="towns" role="group" aria-label="{escape(words['Routes'])}"></div>
+  <div class="plan-stage">
+    <picture class="plan-valley" aria-hidden="true">
+      <source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/night.webp">
+      <img src="assets/home/day.webp" width="1774" height="887" fetchpriority="high" alt="">
+    </picture>
+    <div class="plan-wrap">
+      <div class="course-toolbar">
+        <div class="plan-intro">
+          <h1>{escape(title)}</h1>
+          <p class="plan-lead">{escape(desc)}</p>
+        </div>
+        <div class="towns" role="group" aria-label="{escape(words['Routes'])}"></div>
+      </div>
+      <div class="examples"><noscript>{escape(desc)}</noscript></div>
+    </div>
   </div>
-  <div class="examples"><noscript>{escape(desc)}</noscript></div>
-  <p class="course-note">{t('On iPhone, Aera estimates your time from your recent runs and hikes.')}</p>
-  <div class="course-credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · AWS Terrain Tiles<br>
-    <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+  <div class="plan-paper">
+    <div class="plan-wrap">
+      <p class="course-note">{escape(t('On iPhone, Aera estimates your time from your recent runs and hikes.'))}</p>
+      <section class="plan-handoff" aria-labelledby="plan-cta-title">
+        <div class="plan-handoff-copy">
+          <h2 id="plan-cta-title">{escape(cta_title)}</h2>
+          <p>{escape(cta_body)}</p>
+        </div>
+        <div class="plan-handoff-actions">
+          <a class="get plan-cta" href="/get/planner/{lang.lower()}/">{escape(cta_button)} <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 2v13m-5-5 5 5 5-5M5 18h10"/></svg></a>
+          <p class="fine"><a href="{HOME[lang]}#free">{escape(free_note)}</a></p>
+        </div>
+      </section>
+      <div class="course-credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · AWS Terrain Tiles<br>
+        <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+    </div>
+  </div>
 </main>
+{foot}
 {install}
 <script id="course-copy" type="application/json">{data(words)}</script>
-<script type="module" src="{rel}courses.mjs?v=5-21"></script>
+<script type="module" src="{rel}courses.mjs?v=5-22"></script>
 </body>
 </html>
 '''

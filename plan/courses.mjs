@@ -251,7 +251,7 @@ function read() {
   cursor();
 }
 function chart() {
-  const svg=$('.profile'), w=plot.clientWidth, h=plot.clientHeight-21;
+  const svg=$('.profile'), w=plot.clientWidth, h=plot.clientHeight-28;
   const curve=course.curve, lo=Math.min(...curve), hi=Math.max(...curve), span=Math.max(40,hi-lo);
   const top=hi+.12*span,bottom=lo-.3*span;
   chartY=v=>2+(h-4)*(top-v)/(top-bottom);
@@ -266,7 +266,7 @@ function chart() {
   const guides=lines.map(([y,v])=>`<path d="M0 ${y}h${w}" stroke-dasharray="2 3" opacity=".22"/><text x="${w+7}" y="${y+4}">${number(v)} m</text>`).join('');
   const step=course.metres>20000?10000:2000;
   let ticks='';
-  for(let m=step;m<=course.metres;m+=step)ticks+=`<text x="${x(m)}" y="${h+17}" text-anchor="middle">${m/1000}${m+step>course.metres?' km':''}</text>`;
+  for(let m=step;m<=course.metres;m+=step)ticks+=`<text x="${x(m)}" y="${h+23}" text-anchor="middle">${m/1000}${m+step>course.metres?' km':''}</text>`;
   const road=look==='surface'?course.way.filter(r=>r[2]==='Busy road').map(([a,b])=>
     `<rect x="${x(a)}" width="${x(b-a)}" height="4" y="${h-4}" fill="${tone('Busy road',dark())}"/>`).join(''):'';
   svg.innerHTML=`<defs><clipPath id="slope"><path d="${path} V${h} H0Z"/></clipPath>
@@ -433,7 +433,7 @@ async function open(index) {
     course=data;current=index;pos=null;selected=0;
     slider.max=Math.ceil(course.metres);
     const hike=course.sport==='hike';
-    main.querySelector('h2').textContent=local(course.title);
+    $('.course-sheet h2').textContent=local(course.title);
     $('.course-kind span').innerHTML=marks[course.sport];
     $('.course-kind b').textContent=t(hike?'Hike':'Run')+' · '+t(course.shape==='loop'?'Loop':'One way');
     $('.course-kind small').textContent=t('pace');
