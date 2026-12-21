@@ -67,10 +67,10 @@
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <script defer src="assets/home/shell.js?v=5-22"></script>
-<script defer src="assets/home/site.js?v=5-28"></script>
+<script defer src="assets/home/site.js?v=5-29"></script>
 <link rel="stylesheet" href="assets/home/shell.css?v=5-28">
 <link rel="stylesheet" href="assets/home/qr-card.css?v=1">
-<link rel="stylesheet" href="assets/home/site.css?v=5-31">
+<link rel="stylesheet" href="assets/home/site.css?v=5-32">
 </head>
 <body id="top">
 <a class="skip" href="#body">Aller au contenu</a>
@@ -357,6 +357,7 @@
 <section id="workout" class="workout">
   <div class="wrap pair">
     <div class="story">
+      <p class="room workout-day" aria-live="polite"><span class="by-day"><span data-run="sat" inert><span>Samedi</span> · <span>Boucle de Buda</span></span><span data-run="mon"><span>Lundi</span> · <span>Boucle de Pest</span></span></span></p>
       <h2>Et sur le plat ?</h2>
       <p class="pace-answer"><strong class="by-day" aria-live="polite"><span data-run="sat" inert>À effort égal, tu gagnerais environ 52 secondes par kilomètre.</span><span data-run="mon">À effort égal, tu gagnerais environ 11 secondes par kilomètre.</span></strong></p>
     </div>
@@ -554,7 +555,7 @@
       <a class="read" href="/learn/fr/how-aera-works-out-your-usual.html">Comment Aera définit ta plage habituelle<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       <a class="read" href="/tools/hrv-baseline-fr.html">Calcule ta plage de VFC<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
-    <figure id="reading" data-motion>
+    <figure id="reading" class="below-usual" data-motion>
       <div class="loop-choice" role="group" aria-label="Récupération">
         <button type="button" aria-pressed="false" aria-controls="inside river-loop workout usual" data-morning="sat">Samedi <b>82</b></button>
         <button type="button" aria-pressed="true" aria-controls="inside river-loop workout usual" data-morning="mon">Lundi <b>44</b></button>

@@ -1024,7 +1024,9 @@ html:not(.enhanced) .contribution[hidden] { display:block; margin-top: 20px }
   .loop-stats { gap:4px 8px }
 }
 .workout { background:var(--wash-workout) }
-.workout .pair { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); max-width:1130px; gap:28px 6%; padding-block:clamp(30px,3.4vw,64px) clamp(22px,2.4vw,44px) }
+.workout .room { color:var(--green); font:770 var(--copy)/1.2 var(--round); margin:0 0 10px }
+.workout .room [data-run=mon] { color:var(--climb) }
+.workout .pair { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); max-width:1130px; gap:28px 6%; padding-block:clamp(26px,3.2vw,60px) clamp(20px,2.2vw,42px) }
 .workout .loop-choice b { color:inherit; font-weight:650; font-size:var(--copy) }
 .pace-answer strong { display:grid; font-weight:inherit }
 .next-day {

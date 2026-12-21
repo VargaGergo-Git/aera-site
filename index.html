@@ -67,10 +67,10 @@
   document.documentElement.dataset.theme = document.documentElement.dataset.look || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <script defer src="assets/home/shell.js?v=5-22"></script>
-<script defer src="assets/home/site.js?v=5-28"></script>
+<script defer src="assets/home/site.js?v=5-29"></script>
 <link rel="stylesheet" href="assets/home/shell.css?v=5-28">
 <link rel="stylesheet" href="assets/home/qr-card.css?v=1">
-<link rel="stylesheet" href="assets/home/site.css?v=5-31">
+<link rel="stylesheet" href="assets/home/site.css?v=5-32">
 </head>
 <body id="top">
 <a class="skip" href="#body">Skip to content</a>
@@ -357,6 +357,7 @@
 <section id="workout" class="workout">
   <div class="wrap pair">
     <div class="story">
+      <p class="room workout-day" aria-live="polite"><span class="by-day"><span data-run="sat" inert><span>Saturday</span> · <span>Buda loop</span></span><span data-run="mon"><span>Monday</span> · <span>Pest loop</span></span></span></p>
       <h2>What if it were flat?</h2>
       <p class="pace-answer"><strong class="by-day" aria-live="polite"><span data-run="sat" inert>At the same effort, about 52 seconds faster per km.</span><span data-run="mon">At the same effort, about 11 seconds faster per km.</span></strong></p>
     </div>
@@ -554,7 +555,7 @@
       <a class="read" href="/learn/how-aera-works-out-your-usual.html">How Aera finds your range<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
       <a class="read" href="/tools/hrv-baseline.html">Find your own HRV range<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
-    <figure id="reading" data-motion>
+    <figure id="reading" class="below-usual" data-motion>
       <div class="loop-choice" role="group" aria-label="Recovery">
         <button type="button" aria-pressed="false" aria-controls="inside river-loop workout usual" data-morning="sat">Saturday <b>82</b></button>
         <button type="button" aria-pressed="true" aria-controls="inside river-loop workout usual" data-morning="mon">Monday <b>44</b></button>
