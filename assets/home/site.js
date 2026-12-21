@@ -707,10 +707,10 @@ function reviewLoop() {
   const reviews = [...list.children];
   const controls = document.querySelector('.voice-controls');
   const [back, toggle, next] = controls.querySelectorAll('button');
-  const compact = matchMedia('(max-width:680px)');
+  const compact = matchMedia('(max-width:820px)');
   const half = reviews.length / 2;
   const edge = half / 2;
-  let position = compact.matches || reduced.matches ? 0 : -.22;
+  let position = 0;
   let paused = reduced.matches;
   let visible = false;
   let drag, slide, frameID, lastTime, rest;
