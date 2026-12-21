@@ -20,23 +20,23 @@ function header() {
 
 /* 3. the trail leaves the flight, follows the hill and straightens into the winning lane */
 const ride = $('.ride'), svg = $('.trail'), casing = $('.casing', svg), line = $('.line', svg), runs = $$('.run'), lane = $('div', runs[0]);
-let len = 0, turn = 0, ys = [];
+let len = 0, hem = 0, turn = 0, ys = [];
 function trail() {
   const R = ride.getBoundingClientRect(), at = (e, x, y) => { const r = e.getBoundingClientRect(); return [r.left - R.left + r.width * x, r.top - R.top + r.height * y]; };
   const b = at($('.fly'), .5, .85), foot = at($('.fly'), .5, 1), l = at(lane, 0, .5), hill = $('.bests').getBoundingClientRect().top - R.top;
-  /* along the hill to the left margin, then down past the words and round into the lane */
-  const low = innerWidth <= 1120, x = low ? Math.min(8 + (innerWidth > 760 ? 10 : 0), l[0] - 11) : Math.max(16, l[0] - 38), y = Math.max(hill - 30, b[1] + 120), r = l[0] - x;
+  /* along the hill and off the left edge, then back in from the side as the winning lane */
+  const low = innerWidth <= 1120, x = -26, y = Math.max(hill - 30, b[1] + 120);
   const d = low
-    ? `M${b} V${foot[1] + 4} C${b[0]} ${foot[1] + 64},${x} ${foot[1] - 6},${x} ${foot[1] + 92} V${l[1] - r} Q${x} ${l[1]},${x + r} ${l[1]} H${l[0] + 6}`
-    : `M${b} C${b[0] + 40} ${b[1] + (y - b[1]) * 1.25},${mix(x, b[0], .62)} ${y - 30},${mix(x, b[0], .42)} ${y + 10} S${x} ${y - 20},${x} ${y + 130} V${l[1] - r} Q${x} ${l[1]},${x + r} ${l[1]} H${l[0] + 6}`;
-  casing.setAttribute('d', d); line.setAttribute('d', d); len = line.getTotalLength(); svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
-  for (const p of [casing, line]) p.style.strokeDasharray = len + 40;
+    ? `M${b} V${foot[1] + 4} C${b[0]} ${foot[1] + 64},${x} ${foot[1] - 6},${x} ${foot[1] + 92}`
+    : `M${b} C${b[0] + 40} ${b[1] + (y - b[1]) * 1.25},${mix(x, b[0], .62)} ${y - 30},${mix(x, b[0], .42)} ${y + 10} S${x} ${y - 20},${x} ${y + 130}`;
+  casing.setAttribute('d', d); line.setAttribute('d', `${d} V${l[1]} H${l[0] + 6}`); hem = casing.getTotalLength(); len = line.getTotalLength(); svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
+  casing.style.strokeDasharray = hem + 40; line.style.strokeDasharray = len + 40;
   ys = Array.from({ length: 81 }, (_, i) => line.getPointAtLength(len * i / 80).y); turn = R.top + scrollY;
 }
 function drawTrail() {
   const y = scrollY + innerHeight * .72 - turn; let i = 0; if (calm.matches) i = 80; else while (i < 80 && Math.max(...ys.slice(0, i + 1)) < y) i++;
   const f = i === 0 ? 0 : i >= 80 ? 1 : i / 80; shown += (f - shown) * (calm.matches ? 1 : .16); if (Math.abs(f - shown) < .002) shown = f;
-  for (const p of [casing, line]) p.style.strokeDashoffset = (len + 40) * (1 - shown);
+  const run = (len + 40) * shown; line.style.strokeDashoffset = len + 40 - run; casing.style.strokeDashoffset = Math.max(0, hem + 40 - run);
 }
 let shown = 0;
 

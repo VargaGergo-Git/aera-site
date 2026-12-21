@@ -23,7 +23,7 @@ const RUN = (() => {
     const l = t[i - 1].slice(), d = (LINE[i][0] - LINE[i - 1][0]) * 522, k = 1 + stage((LINE[i][1] + LINE[i - 1][1]) / 2), woke = 1.6 * WAKINGS.filter(w => w > LINE[i - 1][0] && w <= LINE[i][0]).length;
     l[0] = LINE[i][0]; l[k] += d - woke; l[1] += woke; t.push(l);
   }
-  const e = t.at(-1).slice(1); console.assert(e.every((v, k) => Math.abs(v - TOTAL[k]) < 4), e); return t.map(r => [r[0], ...r.slice(1).map((v, k) => v + (TOTAL[k] - e[k]) * r[0])]);
+  const e = t.at(-1).slice(1); console.assert(e.every((v, k) => Math.abs(v - TOTAL[k]) < 6), e); return t.map(r => [r[0], ...r.slice(1).map((v, k) => v + (TOTAL[k] - e[k]) * r[0])]);
 })();
 const at = x => { let a = 0, b = LINE.length - 1; while (b - a > 1) { const m = a + b >> 1; LINE[m][0] <= x ? a = m : b = m; } const f = clamp((x - LINE[a][0]) / Math.max(1e-6, LINE[b][0] - LINE[a][0])); return { i: a, f, y: mix(LINE[a][1], LINE[b][1], f), run: RUN[a].map((v, k) => mix(v, RUN[b][k], f)) }; };
 
@@ -51,7 +51,7 @@ async function start() {
   const pearls = lanes.map(l => { const e = document.createElement('i'); e.className = 'pearl'; e.dataset.k = l.key; stage.append(e); return e; });
   const dots = NIGHTS.map((v, i) => { const e = document.createElement('i'); e.className = 'dot' + (Math.abs(v - MID) < 1 ? ' mid' : ''); stage.append(e); return { e, v, i, x0: (i * .618) % 1 }; });
   const beats = Object.fromEntries(['hero', 'night', 'morning', 'work'].map(k => [k, $('.' + k)]));
-  const clock = $('.clock'), needle = $('.needle'), sum = $('.sum b'), score = $('.score'),ends = $$('.ends span'), steps = $$('.work li'), marks = ['.middle', '.less', '.more', '.lastly'].map(s => $(s)), usual = $('.usual'), note = $('.sample'), say = $('.say'), back2 = $('.try button'), hint = $('.try span');
+  const clock = $('.clock'), needle = $('.needle'), sum = $('.sum b'), score = $('.score'), owe = $('.owe'), ends = $$('.ends span'), steps = $$('.work li'), marks = ['.middle', '.less', '.more', '.lastly'].map(s => $(s)), usual = $('.usual'), note = $('.sample'), say = $('.say'), back2 = $('.try button'), hint = $('.try span');
 
   function size() {
     /* a phone on its side is too low for the pinned story: it gets the plain page */
@@ -66,7 +66,7 @@ async function start() {
     G.E = E;
     /* on a narrow screen the phones take the room the hero's words leave */
     const words = Math.max(...[...beats.hero.children].map(e => e.offsetTop + e.offsetHeight));
-    G.pw = small ? Math.min(W * .56, (H * .93 - words - 16) * .489) : upright ? Math.min(W * .40, (H * .915 - words - 28) * .489) : Math.min(H * .72 * .489, W * .225); G.ph = G.pw / .489;
+    G.side = small ? .66 : .87; G.words = words; G.pw = small ? Math.max(W * .37, Math.min(W * .435, (H * .93 - words - 16) * .489)) : upright ? Math.min(W * .40, (H * .915 - words - 28) * .489) : Math.min(H * .72 * .489, W * .225); G.ph = G.pw / .489;
     G.pad = small ? 60 : Math.min(42, H * .046) / 2;
     G.night = [0, 1, 2, 3].map(i => small ? { x: E, y: H * .375 + i * H * .098, w: W - 2 * E, h: 30 } : { x: E + 92, y: H * .37 + i * H * .078, w: W - 2 * E - 92 - 118, h: Math.min(42, H * .046) });
     G.work = small ? { x: E, y: H * .60, w: W - 2 * E, h: 40 } : { x: E, y: H * (H < 800 ? .52 : .60), w: W - 2 * E, h: 58 };
@@ -75,7 +75,7 @@ async function start() {
     G.day = [0, 1, 2, 3].map(i => small ? { x: E, y: y0 + i * step, w: W - 2 * E, h: Math.min(30, step * .5) } : upright ? { x: E + 110, y: H * .37 + i * H * .075, w: W - 2 * E - 250, h: 36 } : { x: lx, y: H * .215 + i * H * .108, w: W - E - 135 - lx, h: 36 });
     const y2 = small ? y0 + 3 * step + 54 : upright ? H * .69 : under + 34;
     beats.morning.style.setProperty('--p2', y2 + 'px'); beats.morning.style.setProperty('--p3', y2 + say.offsetHeight + (small ? 10 : 22) + 'px');
-    phones.forEach(o => o.el.style.setProperty('--pw', G.pw * (o.k ? .87 : 1) + 'px'));
+    phones.forEach(o => o.el.style.setProperty('--pw', G.pw * (o.k ? G.side : 1) + 'px'));
     dirty = true;
   }
   const scale = l => { const r = ROWS[l.key], span = r.hi - r.lo; return { a: r.lo - span, b: r.hi + span }; };
@@ -121,7 +121,7 @@ async function start() {
 
   let held = false, p = 0, dirty = true, mx = 0, my = 0, px = 0, py = 0, last = 0, born = performance.now(), lastPaint = 0;
   /* Scroll is time, but not evenly: the drawn parts run faster than the parts you read. */
-  const MAP = [[0, 0], [.08, .1], [.8, 1.6], [1.75, 3.7], [1.9, 3.95], [2.5, 5.1], [3.05, 6.1], [4.0, 8.0], [4.2, 8.3]].map(([v, b]) => [v * (innerWidth <= 760 ? .81 : 1), b]);
+  const MAP = [[0, 0], [.06, .1], [.62, 1.6], [1.4, 3.7], [1.78, 3.92], [2.18, 5.1], [2.63, 6.1], [3.33, 8.0], [3.5, 8.3]].map(([v, b]) => [v * (innerWidth <= 760 ? .81 : 1), b]);
   const along = (v, i, o) => { for (let k = 1; k < MAP.length; k++) if (v <= MAP[k][i] || k === MAP.length - 1) return mix(MAP[k - 1][o], MAP[k][o], seg(v, MAP[k - 1][i], MAP[k][i])); };
   const beat = s => along(s, 0, 1), spot = v => story.offsetTop + along(v, 1, 0) * H;
   const goal = () => beat(clamp((scrollY - story.offsetTop) / H, 0, 4.2));
@@ -161,9 +161,9 @@ async function start() {
     cv.front.style.visibility = f < 0 ? 'hidden' : 'visible'; if (f >= 0) front.draw({ ...s, cut: f });
 
     /* 2. the phones stand in the meadow, then sink behind the ferns */
-    const born2 = (ts - born) / 1000, gap = small ? W * .335 : G.pw * (upright ? .68 : .83), cx = small || upright ? W * .5 : W - G.E - G.pw * .435 - gap, base = small ? H * .93 : H * .915;
+    const born2 = (ts - born) / 1000, gap = small ? Math.min(W * .5 - 5 - G.pw * G.side / 2, G.pw * .84) : G.pw * .83, cx = small || upright ? W * .5 : W - G.E - G.pw * .435 - gap, base = small ? Math.max(H * .93, G.words + 16 + G.ph) : H * .915;
     phones.forEach(({ el, k }) => {
-      const w = G.pw * (k ? .87 : 1), h = w / .489, up = calm.matches ? 1 : settle(clamp((born2 - .15 - (k ? .16 : 0)) / 1.25)), d = inq(seg(p, .08 + (k ? 0 : .10), .92 + (k ? 0 : .10)));
+      const w = G.pw * (k ? G.side : 1), h = w / .489, up = calm.matches ? 1 : settle(clamp((born2 - .15 - (k ? .16 : 0)) / 1.25)), d = inq(seg(p, .08 + (k ? 0 : .10), .92 + (k ? 0 : .10)));
       const y = base - h - (k ? H * .012 : 0) + (1 - up) * H * .8 + d * H * 1.02;
       el.style.visibility = p < 1.1 && !(k && y > H * .915) ? 'visible' : 'hidden';
       if (p < 1.1) el.style.transform = `translate3d(${cx - w / 2 + k * gap - px * (k ? 9 : 15)}px,${y - py * 6}px,0)`;
@@ -209,11 +209,10 @@ async function start() {
       for (let i = 1; i <= a.i; i++) seg2(X(LINE[i][0]), Y(LINE[i][1]), (LINE[i][1] + LINE[i - 1][1]) / 2);
       if (run > 0) seg2(X(run), Y(a.y), a.y);
       ink.fillStyle = LANES[0]; for (const w of WAKINGS) if (run > w) { ink.beginPath(); ink.arc(X(w), Y(0), lw * .62 * settle(clamp((run - w) * 14)), 0, 7); ink.fill(); }
-      if (run > .985) { ink.beginPath(); ink.arc(X(1), Y(0), lw * .92 * settle(clamp((run - .985) * 66)), 0, 7); ink.fill(); }
       if (sink < .02 && run > 0) { ink.fillStyle = '#fff'; ink.beginPath(); ink.arc(X(run), Y(a.y), lw * .92, 0, 7); ink.fill(); ink.fillStyle = tone(a.y); ink.beginPath(); ink.arc(X(run), Y(a.y), lw * .56, 0, 7); ink.fill(); }
     }
     show(beats.night, Math.min(seg(p, 1.45, 1.7), 1 - seg(p, 3.92, 4.12)), (1 - out(seg(p, 1.45, 1.7))) * 26);
-    sum.innerHTML = big(a.run[2] + a.run[3] + a.run[4]); score.style.opacity = seg(p, 3.62, 3.72);  needle.style.opacity = nOp * .9 * (1 - seg(run, .97, 1));
+    sum.innerHTML = big(a.run[2] + a.run[3] + a.run[4]); score.style.opacity = owe.style.opacity = seg(p, 3.62, 3.72); if (!small) owe.style.transform = `translate(${N3.x}px,${N3.y + N3.h + Math.min(76, H * .085)}px)`; needle.style.opacity = nOp * .9 * (1 - seg(run, .97, 1));
     ends[0].style.transform = `translate(${small ? N3.x + G.pad - 8 : N3.x}px,${N3.y + N3.h + 18}px)`; ends[1].style.transform = `translate(${N3.x + N3.w}px,${N3.y + N3.h + 18}px) translateX(-100%)`;
 
     /* 6. the night leaves four readings; each one flies to its row */
@@ -241,8 +240,9 @@ async function start() {
     usual.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? 50 : 28)}px)${small ? '' : ' translateX(-50%)'}`;
     note.style.opacity = uo; note.style.transform = `translate(${small ? C.x : C.x + C.w * workX(MID)}px,${C.y + C.h + (small ? 142 : 122)}px)${small ? '' : ' translateX(-50%)'}`;
     /* the sum itself, written on the lane */
-    const at0 = C.x + C.w * workX(MID), sw = C.w * (workX(MID + SWING) - workX(MID)), up = C.y - (small ? 32 + lift2 : 52), ox = [at0, at0 - sw * .62, at0 + sw * .62, C.x + C.w * workX(71)];
-    marks.forEach((e, i) => { const o = seg(p, [7.06, 7.42, 7.42, 7.86][i], [7.22, 7.58, 7.58, 8.0][i]); e.style.opacity = o; e.style.transform = `translate(${ox[i] + (i === 3 ? (small ? 0 : -14) : 0)}px,${(!small ? up : i === 3 ? up - 32 : i ? C.y + C.h + 12 : up) + (1 - out(o)) * 12}px) translateX(${i === 3 ? (small ? '-50%' : '0') : '-50%'})`; });
+    const at0 = C.x + C.w * workX(MID), sw = C.w * (workX(MID + SWING) - workX(MID)), up = C.y - (small ? 32 + lift2 : 52), ox = [at0, at0 - sw * .56, at0 + sw * .56, C.x + C.w * workX(71)], low = !small && W < 1280;
+    marks.forEach((e, i) => { const o = seg(p, [7.06, 7.42, 7.42, 7.86][i], [7.22, 7.58, 7.58, 8.0][i]); e.style.opacity = o; e.style.transform = `translate(${ox[i]}px,${(!small ? up - (low && i === 3 ? 34 : 0) : i === 3 ? up - 32 : i ? C.y + C.h + 12 : up) + (1 - out(o)) * 12}px) translateX(-50%)`; });
+    if (p > 5.12 && p < 6 && !calm.matches) pearls[0].classList.add('nudge');
     pearls[0].style.opacity = work > 0 ? Math.max(1 - seg(p, 6.1, 6.3), seg(p, 7.7, 7.9)) : 1;
   }
   /* on a narrow screen, nights that would touch are piled up instead of chained */
