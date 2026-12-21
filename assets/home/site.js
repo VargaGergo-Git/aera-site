@@ -468,17 +468,24 @@ function prepareRun(video,controls) {
 }
 prepareRun(player,mainControls);
 
+let syncUsualDay = () => {};
 function exploreWeeks() {
   const panel = document.querySelector('#reading');
   const input = panel.querySelector('#week');
   const label = panel.querySelector('.week-date');
   const result = panel.querySelector('output');
-  const last = panel.querySelector('.dates span');
+  const last = panel.querySelector('.dates > span');
   const trace = panel.querySelector('.trace');
   const dates = new Intl.DateTimeFormat(document.documentElement.lang, {month:'short', day:'numeric'});
   const curve = panel.querySelector('#weekly-line');
-  // Sample the original curve at the 13 vertical strokes, not at equal arc lengths.
-  const readings = Array.from({length:13}, (_, i) => {
+  const basePath = curve.getAttribute('d').split('H400')[0] + 'H400';
+  const dayData = {
+    sat: { tail: 'C436 68 450 54 480 36', top: 36 / 156 * 100, ms: 69 },
+    mon: { tail: 'C436 68 450 112 480 146', top: 146 / 156 * 100, ms: 52 }
+  };
+  let activeDay = document.querySelector('main')?.dataset.day === 'sat' ? 'sat' : 'mon';
+  // Sample the original curve at the 12 earlier vertical strokes, not at equal arc lengths.
+  const readings = Array.from({length:12}, (_, i) => {
     let low = 0, high = curve.getTotalLength();
     for (let step=0; step<14; step++) {
       const middle = (low+high)/2;
@@ -488,20 +495,31 @@ function exploreWeeks() {
     const y = curve.getPointAtLength(high).y;
     return {top: y/156*100, ms: Math.round(71-(y-20)/8)};
   });
+  readings.push({top: dayData[activeDay].top, ms: dayData[activeDay].ms});
   function reflect() {
     const i = input.valueAsNumber;
     const {top,ms} = readings[i];
     const current = i === readings.length-1;
-    const day = current ? last.textContent : dates.format(new Date(2026,7,26+7*i));
+    const dayName = last.querySelector('[data-run="' + activeDay + '"]')?.textContent || last.textContent;
+    const day = current ? dayName : dates.format(new Date(2026,7,26+7*i));
     trace.style.setProperty('--x', i*100/12 + '%');
     trace.style.setProperty('--y', top + '%');
+    trace.classList.toggle('below-usual', ms < 58);
     result.value = ms;
     label.textContent = current ? '' : day;
     input.setAttribute('aria-valuetext', day + ', ' + ms + ' ms');
     last.classList.toggle('earlier', !current);
   }
+  syncUsualDay = day => {
+    activeDay = day === 'sat' ? 'sat' : 'mon';
+    const next = dayData[activeDay];
+    curve.setAttribute('d', basePath + next.tail);
+    readings[12] = {top: next.top, ms: next.ms};
+    input.value = input.max;
+    reflect();
+  };
   input.hidden = false;
-  reflect();
+  syncUsualDay(activeDay);
   input.addEventListener('input', reflect);
   input.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
@@ -585,17 +603,34 @@ function selectSegment(button, animate) {
   ], {duration:295,easing:'cubic-bezier(.22,1,.36,1)'});
 }
 
-const mornings = document.querySelectorAll('.loop-choice button');
+const main = document.querySelector('main');
+const mornings = [...document.querySelectorAll('[data-morning]')];
+function selectMorning(targetDay, animate) {
+  if (main) main.dataset.day = targetDay;
+  for (const other of mornings) {
+    const active = other.dataset.morning === targetDay;
+    other.setAttribute('aria-pressed', active);
+    if (active && other.closest('.loop-choice')) selectSegment(other, animate && !reduced.matches);
+  }
+  for (const item of document.querySelectorAll('[data-run]')) item.inert = item.dataset.run !== targetDay;
+  syncUsualDay(targetDay);
+}
 for (const day of mornings) {
-  if (day.getAttribute('aria-pressed') === 'true') selectSegment(day, false);
+  if (day.getAttribute('aria-pressed') === 'true' && day.closest('.loop-choice')) selectSegment(day, false);
   day.addEventListener('click', () => {
     if (day.getAttribute('aria-pressed') === 'true') return;
-    for (const other of mornings) {
-      const active = other.dataset.morning === day.dataset.morning;
-      other.setAttribute('aria-pressed', active);
-      if (active) selectSegment(other, !reduced.matches);
-    }
-    for (const item of document.querySelectorAll('[data-run]')) item.inert = item.dataset.run !== day.dataset.morning;
+    selectMorning(day.dataset.morning, true);
+  });
+  day.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const group = day.closest('[role="group"]');
+    const siblings = group ? [...group.querySelectorAll('[data-morning]')] : [];
+    if (siblings.length < 2) return;
+    event.preventDefault();
+    const next = siblings[(siblings.indexOf(day) + (event.key === 'ArrowRight' ? 1 : siblings.length - 1)) % siblings.length];
+    selectMorning(next.dataset.morning, true);
+    next.focus();
   });
 }
 

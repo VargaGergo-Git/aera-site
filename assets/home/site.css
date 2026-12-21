@@ -246,13 +246,19 @@ h2 { font-size: clamp(42px,4.4vw,70px); letter-spacing: -.046em; font-weight: 78
   mask-image:linear-gradient(90deg,transparent,black 24px,black calc(100% - 10px),transparent)
 }
 [data-theme=dark] .trace::before { background:color-mix(in srgb,var(--reference) 32%,transparent) }
-.trace::after { content:""; position:absolute; inset:var(--y,12.82%) auto 2% var(--x,100%); border-right:1.5px dashed var(--pearl); opacity:.65 }
+.trace::after { content:""; position:absolute; inset:var(--y,93.59%) auto 2% var(--x,100%); border-right:1.5px dashed var(--pearl); opacity:.65 }
+.trace.below-usual::after { border-right-color:var(--ember) }
 .trace svg { position:relative; width:100%; height:100%; overflow:visible }
 .reference { stroke:var(--reference); stroke-width:1.25; stroke-dasharray:2 5; opacity:.8 }
 .samples { stroke:var(--pulse); stroke-width:1.5; opacity:.27; vector-effect:non-scaling-stroke }
 [data-theme=dark] .samples { opacity:.82; mix-blend-mode:screen }
 .trend { stroke:var(--primary); stroke-width:var(--weight,3); stroke-dasharray:1; vector-effect:non-scaling-stroke }
-.pearl { position:absolute; z-index:1; top:var(--y,12.82%); left:var(--x,100%); transform:translate(-50%,-50%); width:clamp(12px,1.2vw,18px); aspect-ratio:1; background:var(--pearl); border-radius:50%; box-shadow:0 0 0 1.5px var(--paper) }
+.pearl { position:absolute; z-index:1; top:var(--y,93.59%); left:var(--x,100%); transform:translate(-50%,-50%); width:clamp(12px,1.2vw,18px); aspect-ratio:1; background:var(--pearl); border-radius:50%; box-shadow:0 0 0 1.5px var(--paper) }
+.trace.below-usual .pearl { background:var(--ember) }
+#reading .loop-choice { margin:0 0 18px; width:min(100%,350px); padding:3px; border:none }
+#reading .loop-choice button { padding-inline:5px }
+#reading .loop-choice b { color:var(--pine) }
+#reading .loop-choice button+button b { color:var(--climb) }
 .scale { position:absolute; inset:12.82% auto 20.51% calc(100% + 12px); font:650 var(--copy)/1 var(--round); color:var(--green) }
 .scale span { position:absolute; transform:translateY(-50%) }
 .scale span:nth-child(2) { top:46.15%; color:var(--secondary) }
@@ -262,6 +268,8 @@ h2 { font-size: clamp(42px,4.4vw,70px); letter-spacing: -.046em; font-weight: 78
 .sample-note { color:var(--muted); font:550 var(--copy)/1.35 var(--round); margin-top:16px }
 @media (prefers-reduced-motion:no-preference) {
   .enhanced #reading:not(.played) :is(.trace-line,.pearl),.enhanced #reading:not(.played) .trace::before { opacity:0 }
+  .pearl,.trace::after { transition:top .34s var(--ease),left .22s var(--ease),background-color .24s,border-color .24s }
+  .trace:has(:active) .pearl,.trace:has(:active)::after { transition:none }
 }
 @keyframes draw { from { stroke-dashoffset:1 } }
 @keyframes rise { from { opacity:0; transform:scaleY(.26) } }
@@ -553,6 +561,40 @@ details p { color: var(--muted); font-size: var(--copy); text-wrap: pretty; padd
   color:var(--primary); background:var(--paper); box-shadow:0 20px 50px color-mix(in srgb,var(--night) 25%,transparent);
 }
 .morning { position:relative; text-align:center; padding:35px 7px 92px }
+.morning h3 button { font:inherit; color:inherit }
+.morning h3 button::after { content:""; position:absolute; inset:0; z-index:1 }
+.morning h3 button:focus-visible { outline:none }
+.morning:has(button:focus-visible) { outline:3px solid var(--focus); outline-offset:-5px; z-index:2 }
+.enhanced .morning:has([aria-pressed=false]) { opacity:.68 }
+[data-theme=dark] .enhanced .morning:has([aria-pressed=false]) { opacity:.6 }
+.enhanced .morning.primed:has([aria-pressed=true]) { box-shadow:inset 0 0 0 3px var(--recovery) }
+.enhanced .morning.tired:has([aria-pressed=true]) { box-shadow:inset 0 0 0 3px var(--ember) }
+@media (hover:hover) {
+  .enhanced .morning:has([aria-pressed=false]):hover { opacity:.9 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .enhanced .morning { transition:opacity .24s var(--ease),box-shadow .24s var(--ease) }
+}
+.day-vitals { display:grid; margin-top:24px }
+.day-vitals dl {
+  display:flex; flex-wrap:wrap; gap:14px 26px;
+  margin:0; padding-top:18px; border-top:1px solid color-mix(in srgb,var(--cream) 18%,transparent);
+  font-family:var(--round);
+}
+.day-vitals dt { font-size:var(--copy); font-weight:620; color:var(--muted) }
+.day-vitals dd { margin:4px 0 0; font-size:clamp(22px,1.9vw,28px); font-weight:820; letter-spacing:-.03em; color:var(--cream); white-space:nowrap; font-variant-numeric:tabular-nums }
+.day-vitals dd span { font-size:var(--copy); font-weight:600; color:var(--muted) }
+.day-vitals dd.off-range b { color:var(--sun) }
+.enhanced .day-vitals dl:not([inert]) { animation:step-in .24s var(--ease) }
+@media (prefers-reduced-motion:reduce) {
+  .enhanced .day-vitals dl:not([inert]) { animation:none }
+}
+main[data-day=sat] .reading-days span:last-child,
+main[data-day=sat] .readings .signal:last-child,
+main[data-day=mon] .reading-days span:first-child,
+main[data-day=mon] .readings .signal:first-child { opacity:.52 }
+main[data-day=sat] .reading-days span:first-child { color:var(--pine) }
+main[data-day=mon] .reading-days span:last-child { color:var(--climb) }
 @media (prefers-reduced-motion:no-preference) {
   .played .wave { animation:ridge-in .9s var(--ease) backwards }
   .played .tired .wave { animation-delay:.15s }

@@ -85,7 +85,7 @@
     </div>
   </div>
 </header>
-<main>
+<main data-day="mon">
 <section class="hero">
   <picture class="valley"><source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/night.webp"><img alt="" src="assets/home/day.webp" loading="lazy" width="1774" height="887" fetchpriority="high"></picture>
   <svg class="swifts" viewBox="0 0 148 76" aria-hidden="true">
@@ -192,11 +192,23 @@
     <div class="story" id="sleep">
       <h2>As mesmas horas de sono. Outra manhã.</h2>
       <p>Dormiste 7 h e 46 min nas duas noites. Na segunda-feira, a tua pulsação em repouso estava mais alta.</p>
+      <div class="day-vitals" aria-live="polite">
+        <dl data-run="sat" inert>
+          <div><dt>VFC</dt><dd><b>69</b> <span>ms</span></dd></div>
+          <div><dt>Em repouso</dt><dd><b>50</b> <span>bpm</span></dd></div>
+          <div><dt>Resp.</dt><dd><b>15,0 <span>/min</span></b></dd></div>
+        </dl>
+        <dl data-run="mon">
+          <div><dt>VFC</dt><dd class="off-range"><b>52</b> <span>ms</span></dd></div>
+          <div><dt>Em repouso</dt><dd class="off-range"><b>57</b> <span>bpm</span></dd></div>
+          <div><dt>Resp.</dt><dd><b>15,0 <span>/min</span></b></dd></div>
+        </dl>
+      </div>
     </div>
     <div class="mornings" id="recovery" data-motion>
-      <div class="compare">
+      <div class="compare" role="group" aria-label="Recuperação">
         <div class="morning primed">
-          <h3>Sábado</h3>
+          <h3><button type="button" aria-pressed="false" aria-controls="inside river-loop workout usual" data-morning="sat">Sábado</button></h3>
           <div class="score" role="group" aria-label="Recuperação"><strong>82</strong><b>No ponto</b></div>
           <svg class="wave" viewBox="0 0 390 68" preserveAspectRatio="none" aria-hidden="true">
             <g id="ridge">
@@ -207,7 +219,7 @@
           </svg>
         </div>
         <div class="morning tired">
-          <h3>Segunda-feira</h3>
+          <h3><button type="button" aria-pressed="true" aria-controls="inside river-loop workout usual" data-morning="mon">Segunda-feira</button></h3>
           <div class="score" role="group" aria-label="Recuperação"><strong>44</strong><b>Cansaço</b></div>
           <svg class="wave" viewBox="0 0 390 68" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge"/></svg>
         </div>
@@ -296,8 +308,8 @@
     </div>
     <div id="river-loop" data-motion>
       <div class="loop-choice" role="group" aria-label="Recuperação">
-        <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat">Sábado <b>82</b></button>
-        <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon">Segunda-feira <b>44</b></button>
+        <button type="button" aria-pressed="false" aria-controls="inside river-loop workout usual" data-morning="sat">Sábado <b>82</b></button>
+        <button type="button" aria-pressed="true" aria-controls="inside river-loop workout usual" data-morning="mon">Segunda-feira <b>44</b></button>
       </div>
       <div class="budapest">
         <picture><source data-night media="(prefers-color-scheme: dark)" srcset="assets/home/budapest-night.webp?v=5-21"><img src="assets/home/budapest.webp?v=5-21" width="1360" height="828" loading="lazy" alt=""></picture>
@@ -368,8 +380,8 @@
         <div class="advanced" id="run-detail">
           <h3>Detalhes do treino</h3>
           <div class="loop-choice" role="group" aria-label="Detalhes do treino">
-            <button type="button" aria-pressed="false" aria-controls="river-loop workout" data-morning="sat"><span>Buda</span> <b>↑ 131 <span>m</span></b></button>
-            <button type="button" aria-pressed="true" aria-controls="river-loop workout" data-morning="mon"><span>Pest</span> <b>↑ 49 <span>m</span></b></button>
+            <button type="button" aria-pressed="false" aria-controls="inside river-loop workout usual" data-morning="sat"><span>Buda</span> <b>↑ 131 <span>m</span></b></button>
+            <button type="button" aria-pressed="true" aria-controls="inside river-loop workout usual" data-morning="mon"><span>Pest</span> <b>↑ 49 <span>m</span></b></button>
           </div>
           <h3><span class="by-day"><span data-run="sat" inert>Sábado de manhã</span><span data-run="mon">Segunda-feira de manhã</span></span></h3>
           <p class="run-distance"><span class="by-day"><span data-run="sat" inert><span>4,05 km</span> · 26:45 · <span>Buda</span></span><span data-run="mon"><span>4,92 km</span> · 29:51 · <span>Pest</span></span></span></p>
@@ -551,21 +563,25 @@
       <a class="read" href="/tools/hrv-baseline-pt-pt.html">Calcula o teu intervalo de VFC<svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
     <figure id="reading" data-motion>
-      <div class="stat"><strong><output for="week">71</output><small> ms</small></strong><span>O teu intervalo habitual <b>58–71 ms</b></span></div>
+      <div class="loop-choice" role="group" aria-label="Recuperação">
+        <button type="button" aria-pressed="false" aria-controls="inside river-loop workout usual" data-morning="sat">Sábado <b>82</b></button>
+        <button type="button" aria-pressed="true" aria-controls="inside river-loop workout usual" data-morning="mon">Segunda-feira <b>44</b></button>
+      </div>
+      <div class="stat"><strong><output for="week">52</output><small> ms</small></strong><span>O teu intervalo habitual <b>58–71 ms</b></span></div>
       <div class="weekly"><span>Médias semanais</span><span class="week-date"></span></div>
-      <div class="trace">
+      <div class="trace below-usual">
         <svg viewBox="0 0 480 156" preserveAspectRatio="none" aria-hidden="true">
           <path class="reference" d="M0 68H480"/>
-          <path id="weekly-spread" class="samples" d="M0 32V97M40 12V112M80 47V88M120 26V92M160 35V109M200 45V108M240 37V83M280 32V84M320 16V91M360 53V98M400 37V139M440 40V93M480 20V106"/>
+          <path id="weekly-spread" class="samples" d="M0 32V97M40 12V112M80 47V88M120 26V92M160 35V109M200 45V108M240 37V83M280 32V84M320 16V91M360 53V98M400 37V139M440 40V93M480 36V146"/>
           <g class="trace-line">
-            <path id="weekly-line" class="trend" pathLength="1" d="M0 60Q32 65 80 65C96 65 102 60 120 60S148 69 160 72S187 78 200 78S224 62 240 62S264 59 280 59S300 57 320 57S343 68 360 68H400C436 68 450 68 480 20"/>
+            <path id="weekly-line" class="trend" pathLength="1" d="M0 60Q32 65 80 65C96 65 102 60 120 60S148 69 160 72S187 78 200 78S224 62 240 62S264 59 280 59S300 57 320 57S343 68 360 68H400C436 68 450 112 480 146"/>
           </g>
         </svg>
         <i class="pearl"></i>
         <input hidden id="week" type="range" min="0" max="12" value="12" aria-label="Explorar o gráfico">
         <div class="scale"><span>71</span><span>65</span><span>58</span></div>
       </div>
-      <div class="dates"><time datetime="08-26">26 ago.</time><time datetime="10-07">7 out.</time><span>Ontem à noite</span></div>
+      <div class="dates"><time datetime="08-26">26 ago.</time><time datetime="10-07">7 out.</time><span class="by-day"><span data-run="sat" inert>Sábado</span><span data-run="mon">Segunda-feira</span></span></div>
       <figcaption class="sample-note">Dados de exemplo.</figcaption>
     </figure>
   </div>
