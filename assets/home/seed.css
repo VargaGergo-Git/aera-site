@@ -82,6 +82,9 @@
   /* narrow enough that "6 months" stays on one line inside the 16 px gutter */
   .dial { width:min(92%,340px,calc((50vw - 92px) * 3.16)); margin-top:44px }
   .age-dial figcaption { margin-top:24px }
+  /* label over value, so the caption stays narrow and clear of the painted hiker */
+  .age-dial figcaption span { display:block }
+  .age-dial figcaption > span + span { margin-top:10px }
   .chapters .seed-line { padding-top:36px }
   .chapters .seed-line + .wrap { padding-top:28px }
   .seed-mark { width:56px; height:56px; margin-block:-8px }
