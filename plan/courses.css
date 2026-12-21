@@ -9,9 +9,8 @@
 .plan-page .foot h3,
 .plan-page .base,
 .plan-page .themes button,
-.plan-page #install #scan-help,
-.plan-page #install .fine,
-.plan-page #install .get { font-size: var(--copy) }
+.plan-page #install :is(#scan-help, .fine, .get) { font-size: var(--copy) }
+.plan-page #install { --copy: inherit }
 
 .plan-page .foot { overflow-wrap: anywhere }
 
