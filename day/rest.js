@@ -60,7 +60,7 @@ function rise() { const r = shelf.getBoundingClientRect(); if (r.top > innerHeig
 const rows = $$('.five dl>div'), shots = $$('.proof .shot');
 function prove() { let k = 0; rows.forEach((r, i) => { if (r.getBoundingClientRect().top < innerHeight * .55) k = i; }); shots.forEach((e, i) => e.classList.toggle('up', i <= k)); }
 /* 6c. the last hill: night, then the morning you started from */
-const end = $('.close'); if (!calm.matches) { end.classList.add('asleep'); watchFor([end], (e, on) => { if (!on) return; e.classList.remove('asleep'); for (const t of [60, 900, 1700]) setTimeout(header, t); }, { threshold: .42 }); }
+const end = $('.close'); if (!calm.matches) { end.classList.add('asleep'); watchFor([end], (e, on) => { if (!on) return; e.classList.remove('asleep'); const t0 = performance.now(), dawn = () => { header(); if (performance.now() - t0 < 1900) requestAnimationFrame(dawn); }; dawn(); }, { threshold: .42 }); }
 
 /* 7. the Year film spills its own colours across the page */
 const film = $('.film video'), cv = $('.film canvas'), g = cv.getContext('2d', { willReadFrequently: true });
