@@ -38,7 +38,7 @@ def render(lang):
     title = t('Routes in Aera')
     desc = t('Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.')
     cta_title = t('Plan this in Aera')
-    cta_body = t('Plan a loop, take it with you on your iPhone or Apple Watch, then see how the run unfolded.')
+    cta_body = t('Plan a loop, take it with you on your iPhone or Apple Watch, then look back at your route.')
     badge = translate('Download on the App Store', lang, 'home')
     free_note = translate('Free to start. No account.', lang, 'home')
     schema = {
@@ -79,7 +79,7 @@ def render(lang):
 {theme}
 <link rel="stylesheet" href="assets/home/shell.css?v=5-21">
 <link rel="stylesheet" href="assets/home/qr-card.css?v=1">
-<link rel="stylesheet" href="{rel}courses.css?v=5-23">
+<link rel="stylesheet" href="{rel}courses.css?v=5-24">
 <script defer src="assets/home/shell.js?v=5-22"></script>
 </head>
 <body class="plan-page" id="top">
@@ -108,11 +108,10 @@ def render(lang):
         <div class="plan-handoff-copy">
           <h2 id="plan-cta-title">{escape(cta_title)}</h2>
           <p>{escape(cta_body)}</p>
-        </div>
-        <div class="plan-handoff-actions">
           <a class="plan-cta" href="/get/planner/{lang.lower()}/"><img src="assets/home/store-{lang.lower()}.svg" width="153" height="51" alt="{escape(badge)}"></a>
           <p class="fine">{escape(free_note)}</p>
         </div>
+        <img class="plan-qr" src="assets/qr-{lang.lower()}.svg" width="143" height="143" alt="{escape(translate('Scan with your iPhone camera to open Aera in the App Store.', lang, 'home'))}">
       </section>
     </div>
   </div>

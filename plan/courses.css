@@ -324,20 +324,17 @@
   color: var(--muted);
   text-wrap: pretty;
 }
-.plan-handoff-actions {
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
+.plan-cta { display: block; width: fit-content; margin-top: 22px }
 .plan-cta img { height: 54px; width: auto }
-.plan-handoff-actions .fine {
-  margin: 0;
-  font-size: var(--label);
-  color: var(--muted);
-  text-align: center;
-  text-wrap: balance;
+.plan-handoff .fine { font-size: var(--label) }
+.plan-qr { display: none }
+@media (min-width: 801px) and (pointer: fine) {
+  .plan-qr {
+    display: block;
+    padding: 10px;
+    border-radius: 18px;
+    background: white;
+  }
 }
 
 .course-credits {
@@ -368,8 +365,6 @@
   .source { bottom: calc(10px + var(--radius)) }
   .courses .course-sheet h2 { font-size: clamp(26px, 4.8vw, 34px) }
   .plot { height: 132px }
-  .plan-handoff { flex-direction: column; align-items: flex-start; gap: 20px }
-  .plan-handoff-actions { align-self: center }
 }
 
 @media (max-width: 800px) {
@@ -405,10 +400,14 @@
   .plan-handoff { padding: 24px 20px; border-radius: var(--radius) }
   .plan-handoff h2 { font-size: clamp(26px, 7vw, 34px) }
   .plan-handoff-copy p { font-size: 17px }
+  .plan-cta { margin: 20px auto 0 }
+  .plan-handoff .fine { text-align: center; text-wrap: balance }
   .course-credits { font-size: 13px; padding: 0 4px }
 }
 
 @media (max-width: 370px) {
+  .towns { width: calc(100% + 12px); margin-inline: -6px }
+  .towns button { flex-basis: auto; white-space: nowrap }
   .course-kind { gap: 4px 6px }
   .maps button, .watch { padding-inline: 8px }
   .courses dl { gap: 6px }
