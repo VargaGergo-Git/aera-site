@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aera knows your normal. And shows its work.</title>
+<meta name="description" content="Aera is an iPhone app that reads your sleep, heart and activity against your own usual, and shows how it worked each number out. Free to start. No account.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fdf1dd">
+<link rel="icon" href="../favicon.ico">
+<script>try{const l=localStorage.getItem('aera-look');document.documentElement.dataset.theme=l==='light'||l==='dark'?l:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+<link rel="preload" as="image" href="screens/home.webp">
+<link rel="stylesheet" href="day.css">
+<script type="module" src="day.js"></script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="../assets/icon-180.png" alt="" width="40" height="40">Aera</a>
+  <nav aria-label="Main"><a href="/plan/">Routes</a><a href="/learn/">Learn</a><a href="/whats-new.html">What’s new</a><a href="/support.html">Help</a></nav>
+  <button class="look" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <a class="get" href="/get/nav/en/">Get Aera</a>
+</header>
+
+<main id="top">
+<section class="story" id="story">
+  <div class="stage">
+    <canvas class="back" aria-hidden="true"></canvas>
+
+    <div class="lanes">
+      <div class="lane" data-k="hrv"><i class="bar"></i><i class="band"></i><span class="n">Awake</span><span class="nv"></span><label for="r-hrv">HRV</label><output for="r-hrv"><b>71</b> ms</output><input id="r-hrv" type="range" min="45" max="84" step="1" value="71"></div>
+      <div class="lane" data-k="rest"><i class="bar"></i><i class="band"></i><span class="n">REM</span><span class="nv"></span><label for="r-rest">Resting</label><output for="r-rest"><b>50</b> bpm</output><input id="r-rest" type="range" min="45" max="59" step="1" value="50"></div>
+      <div class="lane" data-k="asleep"><i class="bar"></i><i class="band"></i><span class="n">Light</span><span class="nv"></span><label for="r-asleep">Asleep</label><output for="r-asleep"><b>53</b> bpm</output><input id="r-asleep" type="range" min="49" max="63" step="1" value="53"></div>
+      <div class="lane" data-k="breath"><i class="bar"></i><i class="band"></i><span class="n">Deep</span><span class="nv"></span><label for="r-breath">Breath</label><output for="r-breath"><b>15.0</b> /min</output><input id="r-breath" type="range" min="12.2" max="17" step="0.1" value="15"></div>
+    </div>
+    <canvas class="ribbon" aria-hidden="true"></canvas>
+    <i class="needle" aria-hidden="true"></i>
+
+    <div class="phones">
+      <figure class="phone left"><img class="l" src="screens/sleep.webp" alt="Sleep in Aera: 92, Full night, 7 hours 58 minutes asleep" width="804" height="1748"><img class="d" src="screens/sleep-dark.webp" alt="" width="804" height="1748"><img class="case" src="../h/frame.webp" alt="" width="1100" height="2249"></figure>
+      <figure class="phone right"><img class="l" src="screens/age.webp" alt="Body age in Aera: 36 years 11 months, 1 year 7 months younger" width="804" height="1748"><img class="d" src="screens/age-dark.webp" alt="" width="804" height="1748"><img class="case" src="../h/frame.webp" alt="" width="1100" height="2249"></figure>
+      <figure class="phone mid"><img class="l" src="screens/home.webp" alt="Home in Aera: Plenty of room. Recovery is about your usual after a normal night." width="804" height="1748"><img class="d" src="screens/home-dark.webp" alt="" width="804" height="1748"><img class="case" src="../h/frame.webp" alt="" width="1100" height="2249"></figure>
+    </div>
+    <canvas class="front" aria-hidden="true"></canvas>
+    <p class="clock" aria-hidden="true">09:41</p>
+
+    <div class="beat hero">
+      <h1>Aera knows your normal. <em>And shows its work.</em></h1>
+      <p class="buy"><a href="/get/hero/en/"><img src="../assets/home/store-en.svg" width="168" height="56" alt="Download on the App Store"></a><button class="rewind" type="button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M11.5 6.2v11.6L3.4 12zM20.6 6.2v11.6L12.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Rewind to last night</span></button></p>
+      <p class="terms">iPhone app · iOS 26+ · Free to start. No account.</p>
+    </div>
+
+    <div class="beat night">
+      <div><h2>Start with last night.</h2><p>Aera reads the night your watch or ring recorded.</p></div>
+      <p class="sum"><b>7<small>h</small> 58<small>m</small></b> asleep</p>
+      <p class="ends" aria-hidden="true"><span>22:26</span><span>07:09</span></p>
+    </div>
+
+    <div class="beat morning">
+      <h2>Then your morning, next to your usual.</h2>
+      <p>The green band is what’s normal for you. Each dot is last night.</p>
+      <p class="say" aria-live="polite"></p>
+      <p class="try"><span>Drag a dot out of its band.</span><button type="button" hidden>Put them back</button></p>
+    </div>
+
+    <div class="beat work">
+      <h2>And here’s the work.</h2>
+      <ol><li>Take your last 14 nights of HRV.</li><li>Find the middle.</li><li>Add how far you normally swing.</li></ol>
+      <p class="usual"><b>58–71<small>ms</small></b> is your usual. <span>Last night was 71.</span></p>
+      <p class="sample">Shown with sample data. <a href="/learn/how-aera-works-out-your-usual.html">How Aera finds your usual</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <h2>Your health numbers stay on your iPhone. No account.</h2>
+  <a href="/get/closing/en/"><img src="../assets/home/store-en.svg" width="168" height="56" alt="Download on the App Store"></a>
+</section>
+</main>
+</body>
+</html>
