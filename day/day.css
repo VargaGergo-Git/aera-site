@@ -38,6 +38,11 @@ img,canvas{display:block}
 
 .story{position:relative}
 .live .story{height:450vh;height:450lvh}
+/* old links to the night and the morning still land there */
+.spot{position:absolute;top:0;--k:1}
+.live .spot.to-night{top:calc(var(--k)*166vh)}
+.live .spot.to-day{top:calc(var(--k)*222vh)}
+.five dl>div[id],.fly{scroll-margin-top:104px}
 .stage{position:relative;min-height:100vh;overflow:clip;background:#fdf1dd url(art/morning.webp) 50% 100%/cover}
 [data-theme=dark] .stage{background-image:url(art/night.webp);background-color:#04212b}
 .live .stage{position:sticky;top:0;height:100vh;height:100lvh;min-height:0}
@@ -317,6 +322,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:760px){
   body{font-size:18px}
   .live .story{height:384vh;height:384lvh}
+  .spot{--k:.81}
   section.out,section.age{padding-block:72px 130px}
   .wide{display:none}
   .age .words{margin-top:0}

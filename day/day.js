@@ -11,9 +11,12 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const LANES = ['#eda25c', '#5fc6dd', '#7d9df2', '#8f6ff2'], TOTAL = [44, 130, 269, 79];
 const BED = 22 * 60 + 26, WAKE = 7 * 60 + 9 + 1440, MORNING = 9 * 60 + 41 + 1440;
 const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
-const dur = m => { m = Math.round(m); return m < 60 ? `${m} m` : `${m / 60 | 0} h ${String(m % 60).padStart(2, '0')} m`; };
+/* Words, units and number shapes come from the page, so every language says them its own way. */
+const WORDS = JSON.parse($('#words').textContent), fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+const figure = (v, dp) => v.toLocaleString(root.lang, { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const dur = m => { m = Math.round(m); return m < 60 ? fill(WORDS.m, { m }) : fill(WORDS.hm, { h: m / 60 | 0, m: String(m % 60).padStart(2, '0') }); };
 
-const big = m => { m = Math.round(m); return `${m / 60 | 0}<small>h</small> ${String(m % 60).padStart(2, '0')}<small>m</small>`; };
+const big = m => dur(m).replace(/\s?([^\d\s]+)/g, '<small>$1</small>');
 
 /* How long each stage had run by any point of the night, ending on the app's own totals. */
 const RUN = (() => {
@@ -29,10 +32,10 @@ const at = x => { let a = 0, b = LINE.length - 1; while (b - a > 1) { const m = 
 
 /* Last night against your usual: the band is drawn from lo to hi on each row's own scale. */
 const ROWS = {
-  hrv: { name: 'HRV', lo: 58, hi: 71, v: 71, worse: -1, dp: 0 },
-  rest: { name: 'Resting heart rate', lo: 50, hi: 54, v: 50, worse: 1, dp: 0 },
-  breath: { name: 'Breathing', lo: 13.8, hi: 15.4, v: 15, worse: 1, dp: 1 },
-  oxygen: { name: 'Blood oxygen', lo: 96.4, hi: 98, v: 97, worse: -1, dp: 0, floor: true },
+  hrv: { lo: 58, hi: 71, v: 71, worse: -1, dp: 0 },
+  rest: { lo: 50, hi: 54, v: 50, worse: 1, dp: 0 },
+  breath: { lo: 13.8, hi: 15.4, v: 15, worse: 1, dp: 1 },
+  oxygen: { lo: 96.4, hi: 98, v: 97, worse: -1, dp: 0, floor: true },
 };
 const NIGHTS = [64, 57, 69, 66, 60, 73, 63, 55, 67, 72, 62, 65, 58, 75];
 const sorted = [...NIGHTS].sort((a, b) => a - b), MID = (sorted[6] + sorted[7]) / 2;
@@ -90,16 +93,15 @@ async function start() {
   function read() {
     const offs = []; let worst = 0;
     for (const l of lanes) {
-      const r = ROWS[l.key], v = +l.input.value; now[l.key].v = v; l.out.innerHTML = `<b>${v.toFixed(r.dp)}</b> ${{ hrv: 'ms', breath: '/min', oxygen: '%' }[l.key] || 'bpm'}`;
-      l.input.setAttribute('aria-valuetext', `${v.toFixed(r.dp)}, ${v < r.lo ? 'below' : v > r.hi ? 'above' : 'in'} your usual`);
-      const o = v < r.lo ? -1 : v > r.hi && !r.floor ? 1 : 0; if (o) { offs.push([r.name, o, r.worse]); if (o === r.worse) worst = Math.max(worst, (o < 0 ? r.lo - v : v - r.hi) / (r.hi - r.lo)); }
+      const r = ROWS[l.key], v = +l.input.value; now[l.key].v = v; l.out.innerHTML = `<b>${figure(v, r.dp)}</b> ${WORDS.units[l.key]}`;
+      l.input.setAttribute('aria-valuetext', fill(WORDS.spoken[v < r.lo ? 0 : v > r.hi ? 2 : 1], { v: figure(v, r.dp) }));
+      const o = v < r.lo ? -1 : v > r.hi && !r.floor ? 1 : 0; if (o) { offs.push([l.key, o > 0 ? 1 : 0]); if (o === r.worse) worst = Math.max(worst, (o < 0 ? r.lo - v : v - r.hi) / (r.hi - r.lo)); }
     }
     hazeTo = clamp(worst * 1.15);
-    const side = o => o < 0 ? 'below' : 'above', low = s => s === 'HRV' ? s : s.toLowerCase(), better = k => offs[k][1] !== offs[k][2];
-    say.textContent = !offs.length ? 'All four sat in your usual.'
-      : offs.length === 1 ? `${offs[0][0]} ${better(0) ? 'was better than usual' : `sat ${side(offs[0][1])} your usual`}. The other three sat in it.`
-      : offs.length === 2 ? `${offs[0][0]} sat ${side(offs[0][1])} your usual, ${low(offs[1][0])} ${side(offs[1][1])} it.`
-      : `${offs.length === 4 ? 'All four' : 'Three of the four'} sat outside your usual.`;
+    say.textContent = !offs.length ? WORDS.all
+      : offs.length === 1 ? WORDS.one[offs[0][0]][offs[0][1]]
+      : offs.length === 2 ? fill(WORDS.two, { first: WORDS.first[offs[0][0]][offs[0][1]], second: WORDS.second[offs[1][0]][offs[1][1]] })
+      : offs.length === 4 ? WORDS.four : WORDS.three;
     const moved = lanes.some(l => +l.input.value !== ROWS[l.key].v); back2.hidden = !moved; hint.hidden = moved; if (H) layout();
   }
   lanes.forEach(l => l.input.addEventListener('input', read));

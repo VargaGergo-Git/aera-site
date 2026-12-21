@@ -5,6 +5,7 @@ import re
 import subprocess
 from xml.sax.saxutils import escape
 
+from build_editions import plain
 from build_film import TITLE as STORY
 from build_press import edition
 from journal.reading import TEXT
@@ -13,7 +14,7 @@ from journal.press import APP_STORE, CONTACT
 from journal.languages import HRV, DISTANCE, LANGUAGES, pick, translate
 
 DISCOVER = ('learn', 'guides', 'film', 'notes', 'tools', 'press', 'plan')
-FAQ = re.compile(r'<details id="([^"]+)"><summary>(.*?)</summary><p>(.*?)</p>',re.S)
+FAQ = re.compile(r'<div id="([^"]+)"><dt>(.*?)(?:<small>.*?)?</dt><dd>(.*?)</dd>',re.S)
 GRAPH = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)',re.S)
 
 
@@ -22,7 +23,7 @@ def file_for(path):
 
 
 def questions(page):
-    return [(slug, unescape(q), unescape(a)) for slug,q,a in FAQ.findall(page)]
+    return [(slug, plain(q), plain(a)) for slug,q,a in FAQ.findall(page)]
 
 
 def home(lang, doc=None):
@@ -36,7 +37,7 @@ def home(lang, doc=None):
            'inLanguage':list(LANGUAGES),
            'url':BASE+'/', 'downloadUrl':APP_STORE, 'installUrl':APP_STORE, 'sameAs':APP_STORE,
            'description':desc, 'featureList':features, 'image':BASE+'/assets/icon.png',
-           'screenshot':[BASE+'/'+src for src in re.findall(r'<img class="screen" src="(assets/screens/[^"]+)"',doc)],
+           'screenshot':[BASE+'/'+src for src in dict.fromkeys(re.findall(r'<img class="l" src="(day/screens/[^"]+)"',doc))],
            'softwareHelp':{'@type':'WebPage','url':BASE+FILES['support'][lang]},
            'releaseNotes':BASE+FILES['log'][lang], 'subjectOf':{'@id':BASE+FILES['film'][lang]+'#story'},
            'author':{'@id':BASE+'/#maker'},'publisher':{'@id':BASE+'/#org'},
@@ -47,7 +48,7 @@ def home(lang, doc=None):
            'sameAs':['https://www.youtube.com/@aerahealthapp']}
     site = {'@type':'WebSite','@id':BASE+'/#site','name':'Aera','url':BASE+'/',
             'inLanguage':list(LANGUAGES),'publisher':{'@id':org['@id']}}
-    faq = {'@type':'FAQPage','@id':BASE+path+'#faq','inLanguage':lang,'about':{'@id':app['@id']},
+    faq = {'@type':'FAQPage','@id':BASE+path+'#questions','inLanguage':lang,'about':{'@id':app['@id']},
            'isPartOf':{'@id':site['@id']},'mainEntity':[
                {'@type':'Question','url':BASE+path+'#'+slug,'name':question,
                 'acceptedAnswer':{'@type':'Answer','text':answer}} for slug,question,answer in questions(doc)]}
@@ -129,7 +130,7 @@ def summary():
             ('Heart rate variability and personal ranges','/learn/how-aera-works-out-your-usual.html'),
             ('Sleep need and sleep debt','/learn/how-sleep-need-and-debt-work.html'),
             ('How Aera works out Recovery','/learn/how-aera-works-out-your-recovery-score.html'),
-            ('Movement and personal bests','/#motion'), ('3D Flyover and video sharing','/flyover.html'),
+            ('Movement and personal bests','/#bests'), ('3D Flyover and video sharing','/flyover.html'),
             ('Routes in Aera','/plan/'), ('What goes into a body age estimate','/learn/how-body-age-works.html'),
             ('HRV calculator',HRV['en']), ('Running distance calculator',DISTANCE['en']),
             ('Field notes','/learn/#field-notes'), ('Field notes RSS','/notes/feed.xml')):
@@ -160,7 +161,7 @@ def full_text(pages, lang):
         out.append(f'- **{name}** · {value}')
     out += ['',link(label('Privacy'),urls['privacy'])+' · '+link(label('Terms'),urls['terms'])+' · '+
             link(label('Feature requests'),urls['board'])+' · '+CONTACT,'',
-            '## '+link(label('Inside Aera'),home_url+'#faq'),'']
+            '## '+link(label('Inside Aera'),home_url+'#questions'),'']
     for slug,question,answer in questions(pages[home_url]):
         out.extend(['### '+link(question,home_url+'#'+slug),'',answer,''])
     out += ['## '+link(label('Help'),urls['support']),'']
