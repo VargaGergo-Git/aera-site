@@ -47,7 +47,10 @@ $('.examples').innerHTML = `
       <button class="watch glass"></button>
     </div>
     <button class="whole glass" aria-label="${t('Whole route')}" hidden>${icon('M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6')}</button>
-    <a class="source" target="_blank" rel="noopener"></a>
+    <div class="course-credits">
+      <a class="source" target="_blank" rel="noopener"></a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+      <button type="button" aria-controls="credits" aria-haspopup="dialog" aria-label="${t('Map credits')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1M12 7.6v.2"/></svg></button>
+    </div>
   </div>
   <section class="course-sheet">
     <div class="course-kind"><span></span><b></b><small></small></div>
@@ -71,11 +74,15 @@ $('.examples').innerHTML = `
   </section>
 </div>
 <p class="unavailable" role="alert" hidden>${t('Unavailable')}</p>`;
+$('.course-credits button').onclick = () => {
+  if (playing) pause();
+  $('#credits').showModal();
+};
 $('.skip').onclick = () => ($('.towns button[aria-pressed=true]') || $('.towns button')).focus();
 const scene = $('.scene'), img = $('.ground'), ctx = $('.scene canvas').getContext('2d');
 const ruler = $('.ruler'), slider = $('#metres'), plot = $('.plot'), marker = $('.marker');
 let course, look='grade', focus, current, selected=0, satellite=true, playing=false;
-let pos, width, height, visibleWidth, visibleHeight, cam, segments, arrows, chartY, box, seq=0, shot=0;
+let pos, width, height, visibleWidth, cam, segments, arrows, chartY, box, seq=0, shot=0;
 let playFrame, cameraFrame;
 const touchSelection = () => course.stops[selected];
 const scale = point => [(point[0]-cam.x)*cam.size+width/2,(point[1]-cam.y)*cam.size+height/2];
@@ -95,7 +102,7 @@ function showMap(src) {
   img.src=src;
   const source=$('.source');
   const [credit,url]=!satellite
-    ? ['© OpenStreetMap','https://www.openstreetmap.org/copyright']
+    ? ['OpenFreeMap','https://openfreemap.org/']
     : new URL(src).pathname.endsWith('zermatt-five-lakes-satellite.webp')
       ? ['©swisstopo','https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices']
       : ['EOxCloudless','https://cloudless.eox.at/'];
@@ -119,12 +126,12 @@ async function layers() {
 }
 function mapSize(points, zoom=false) {
   const [x0,y0,x1,y1] = bounds(points);
-  const w = visibleWidth-60, h = visibleHeight-122;
+  const w = visibleWidth-60, h = height-122;
   const max = Math.min(w/box[0],h/box[1]);
   const size = Math.max(width,height,Math.min(w/(x1-x0),h/(y1-y0),max*(zoom?3.5:1)));
   const x = limit((x0+x1)/2+(width-visibleWidth)/(2*size),width/(2*size),1-width/(2*size));
   const offset = course.sport==='hike' && !zoom && visibleWidth<530 ? 42 : 20;
-  const y = limit((y0+y1)/2+((height-visibleHeight)/2-offset)/size,height/(2*size),1-height/(2*size));
+  const y = limit((y0+y1)/2-offset/size,height/(2*size),1-height/(2*size));
   return {x,y,size};
 }
 function camera(points=course.points,animate=true) {
@@ -179,7 +186,7 @@ function paint() {
   for(const el of pins) {
     const i=+el.dataset.i, [x,y]=scale(course.point(course.stops[i].at));
     const collision=placed.some(p=>Math.hypot(p[0]-x,p[1]-y)<31);
-    el.hidden=collision||x<14||x>visibleWidth-14||y<75||y>visibleHeight-17;
+    el.hidden=collision||x<14||x>visibleWidth-14||y<75||y>height-17;
     if(!el.hidden) placed.push([x,y]);
     el.style.left=x+'px';el.style.top=y+'px';
   }
@@ -205,7 +212,6 @@ function locate() {
   width=scene.clientWidth;height=scene.clientHeight;
   const rect=scene.getBoundingClientRect(), sheet=$('.course-sheet').getBoundingClientRect();
   visibleWidth=sheet.left>rect.left+1?sheet.left-rect.left:width;
-  visibleHeight=sheet.top>rect.top+1?sheet.top-rect.top:height;
   const ratio=Math.min(3,devicePixelRatio);
   ctx.canvas.width=width*ratio;ctx.canvas.height=height*ratio;ctx.scale(ratio,ratio);
   const [x,y,u,v]=bounds(course.points);

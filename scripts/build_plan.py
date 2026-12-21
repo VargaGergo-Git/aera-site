@@ -2,7 +2,7 @@
 from html import escape
 import json
 import re
-from journal.layout import BASE, FILES, ROOT, data, shell
+from journal.layout import BASE, FILES, ROOT, data, icon, shell
 from journal.languages import LANGUAGES, alternates, kit, translate
 from journal.covers import cover, image_tags
 
@@ -55,6 +55,7 @@ def render(lang):
     )}
     words['flat'], words['up'] = GRADE[lang]
     words['pace'] = SAMPLE_PACE[lang]
+    words['Map credits'] = translate('Map credits', lang, 'home')
     doc = f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -102,8 +103,6 @@ def render(lang):
   <div class="plan-paper">
     <div class="plan-wrap">
       <p class="course-note">{escape(t('On iPhone, Aera estimates your time from your recent runs and hikes.'))}</p>
-      <div class="course-credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · AWS Terrain Tiles<br>
-        <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
       <section class="plan-handoff" aria-labelledby="plan-cta-title">
         <div class="plan-handoff-copy">
           <h2 id="plan-cta-title">{escape(cta_title)}</h2>
@@ -117,9 +116,16 @@ def render(lang):
   </div>
 </main>
 {foot}
+<dialog id="credits" aria-labelledby="credits-title">
+  <form method="dialog"><button aria-label="{escape(translate('Close', lang, 'home'))}">{icon('close',22)}</button></form>
+  <h2 id="credits-title">{escape(words['Map credits'])}</h2>
+  <p>© <a href="https://www.openstreetmap.org/copyright">{escape(translate('OpenStreetMap contributors', lang, 'home'))}</a> · OSRM · <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a></p>
+  <p>Zermatt · <a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices">©swisstopo</a></p>
+  <p lang="en">New York · Budapest · <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</dialog>
 {install}
 <script id="course-copy" type="application/json">{data(words)}</script>
-<script type="module" src="{rel}courses.mjs?v=5-22"></script>
+<script type="module" src="{rel}courses.mjs?v=5-24"></script>
 </body>
 </html>
 '''
