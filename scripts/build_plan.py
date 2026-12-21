@@ -38,7 +38,7 @@ def render(lang):
     title = t('Routes in Aera')
     desc = t('Explore three routes in Aera. Follow the climbs, surfaces and sights in Zermatt, New York and Budapest.')
     cta_title = t('Plan this in Aera')
-    cta_body = t('Plan a loop, take it with you on your iPhone or Apple Watch, then look back at your route.')
+    cta_body = t('Choose where to start and finish. Take your route with you on your iPhone or Apple Watch.')
     badge = translate('Download on the App Store', lang, 'home')
     free_note = translate('Free to start. No account.', lang, 'home')
     schema = {
