@@ -278,7 +278,7 @@ RELEASES = [
                 ('Nights', 'Part of one no longer replaces the whole, and late corrections arrive.'),
                 ('Stress history', 'It fills in on a new iPhone.'),
                 ('Other devices', 'Their nights, workouts and zones read correctly.'),
-                ('Walkers', 'Your watch gives a walker’s time to the top.'),
+                ('Walkers', 'On a walk, your watch gives the time to the top.'),
                 ('Deleting your data', 'It clears widgets and settings too.'))),
             ('Since retired', (
                 ('Today’s session', 'Fitness picked a session and a place for it, and Control Center could start it.'),)),
@@ -309,7 +309,7 @@ RELEASES = [
                 ('Settings', 'Shorter, in seven rows.'))),
             ('Looking back', (
                 ('Your month', 'A story in six chapters.'),)),
-            ('Your data and access', (
+            ('Your data and accessibility', (
                 ('Export', 'An Excel workbook, FIT files, GPX tracks, JSON and a PDF season report.'),
                 ('Sources', 'Shown in every explainer.'),
                 ('VoiceOver', 'Reads the charts aloud, and nineteen of them play as sound.'),
@@ -330,7 +330,7 @@ RELEASES = [
         first=(
             ('The method behind every number', 'Learn says how each one is worked out, the research behind it, and what it can’t tell you.'),
             ('Your night on one chart', 'Stages, vitals and restlessness together, with the sleep you need and the debt you carry.'),
-            ('Your day, hour by hour', 'Movement measured against your own typical weekday.'),
+            ('Your day, hour by hour', 'Movement, against what’s usual for you on that day of the week.'),
         ),
         all=(
             ('New', (
