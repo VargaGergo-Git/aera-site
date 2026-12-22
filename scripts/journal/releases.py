@@ -27,7 +27,7 @@ RELEASES = [
                 ('Good news looks like good news', 'A change for the better no longer looks like a warning.'),
                 ('Without a watch', 'Empty spots say what would fill them: a watch or a ring.'))),
             ('Sleep and Recovery', (
-                ('Your cycle', 'Turn it on at the foot of Recovery, and each morning is read against the usual of its own half.'),
+                ('Your cycle', 'Turn it on at the foot of Recovery, and each morning is read against what’s usual for that half of your cycle.'),
                 ('Sleep debt widget', 'On your Home Screen and Lock Screen: what short nights have left you owing, and how it’s paid back.'))),
             ('iPhone Duo', (
                 ('Both halves of the screen', 'Aera uses them when it’s open.'),)),
@@ -37,7 +37,7 @@ RELEASES = [
                 ('Flyover films', 'They now end on “Your health data, in plain words.”'),
                 ('Year Book', 'Your newest one became free for everyone.'))),
             ('Fixed', (
-                ('iPhone', 'Three crashes and freezes.'),
+                ('iPhone', 'Three problems that could close or freeze Aera.'),
                 ('Apple Watch', 'One crash.'))),
         ))),
     ('4.1', '2026-11-25T07:39:46Z', '72b627369 20fbd16a1', dict(

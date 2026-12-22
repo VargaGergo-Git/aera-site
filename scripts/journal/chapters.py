@@ -1,8 +1,7 @@
 """The poster and the pictures of each version: its own place, its own colour, real screens."""
 import json
-import re
 
-from .languages import ROOT
+from .languages import ROOT, translate
 
 # Each painting is 1774 x 887. The route follows the path that is painted in it, from the foot of the
 # picture to where the path ends: (x, y, how wide the path looks there).
@@ -75,7 +74,8 @@ def twin(lang, name):
     return f'assets/screens/{lang.lower()}/{name}.webp', f'assets/screens/{lang.lower()}/{name}-night.webp', (828, 1800)
 
 
-def phone(lang, kind, name, said):
+def phone(lang, kind, name, said, page=None):
+    said = translate(said, page or lang, 'updates')
     case = '<img class="case" src="h/frame.webp" alt="" width="1100" height="2249" loading="lazy">'
     if kind == 'clip':
         folder = '' if lang == 'en' else lang.lower() + '/'
@@ -87,6 +87,7 @@ def phone(lang, kind, name, said):
 
 
 def wrist(lang, name, said):
+    said = translate(said, lang, 'updates')
     folder = '' if lang == 'en' else lang.lower() + '/'
     return (f'<figure class="wrist"><video poster="day/clips/{folder}{name}.webp" width="416" height="496" muted loop playsinline preload="none" '
             f'data-roll aria-label="{said}"><source src="day/clips/{folder}{name}.mp4" type="video/mp4"></video>'
@@ -163,42 +164,42 @@ SPEAKS = (('de', 'recovery', 'Recovery in Aera, in German'), ('ja', 'home', 'Hom
 # art: the place and the colours. hands: what stands in the poster. tiles: one picture for each of the version's first three lines
 # (kind, name, what it shows). A screen appears once on the page, and shows what its line says.
 POSTERS = {
-    '4.2': dict(art='winter', shape='big', hands=lambda l: land('winter', way('winter')) + phone(l, 'screen', 'home', 'Home in Aera: Plenty of room, with Recovery, Stress and Strain'),
-                tiles=(('screen', 'sleep', 'Sleep in Aera: 92, Full night'), ('screen', 'recovery', 'Recovery in Aera: 65, Ready'),
+    '4.2': dict(art='winter', shape='big', hands=lambda l: land('winter', way('winter')) + phone(l, 'screen', 'home', 'Home in Aera, with Recovery, Stress and Strain'),
+                tiles=(('screen', 'sleep', 'Sleep in Aera: last night’s score and its word'), ('screen', 'recovery', 'Recovery in Aera: this morning’s score'),
                        ('both', 'vitals', 'Vitals in Aera by day and by night'))),
     '4.1': dict(art='november', shape='big', hands=lambda l: land('november', way('november')) + wrist(l, 'watch', 'A route on Apple Watch with the next turn'),
-                tiles=(('clip', 'draw', 'A route drawn on the map with one finger'), ('screen', 'races', 'Race predictions in Aera: 5 km in 31:22, 10 km in 1:05:24'),
-                       ('screen', 'step', 'Movement, one part of body age: 13,400 steps a day would take off 2 months'))),
+                tiles=(('clip', 'draw', 'A route drawn on the map with one finger'), ('screen', 'races', 'Race predictions in Aera'),
+                       ('screen', 'step', 'Movement, one part of your body age, and its next step'))),
     '4.0.1': dict(art='film', shape='slim'),
     '4.0': dict(art='film', shape='big', hands=lambda l: land('film') + phone(l, 'clip', 'fly', 'Flyover follows a mountain route in 3D'),
-                tiles=(('screen', 'settle', 'A trend in Aera: heart rate recovery, 39 bpm, Steady'), ('screen', 'fastest', 'Personal bests in Aera: the three fastest 5 km, from 31:15'),
-                       ('screen', 'wear', 'What do you wear? Apple Watch, Garmin, Polar, Oura and more'))),
-    '3.3': dict(art='park', shape='big', hands=lambda l: land('park', way('park')) + phone(l, 'screen', 'pressure', 'Blood pressure in Aera: 115 over 75, In range'),
-                tiles=(('screen', 'day', 'Your day in Aera: 75, Plenty left'), ('screen', 'vo2', 'A run in Aera: VO₂ max 48.6, plus 1.0 in a month'),
-                       ('screen', 'nearby', 'A loop around the reservoir on Aera’s map'))),
+                tiles=(('screen', 'settle', 'Heart rate recovery over months in Aera'), ('screen', 'fastest', 'Personal bests in Aera, with the three fastest'),
+                       ('screen', 'wear', 'The list of watches and rings Aera asks about'))),
+    '3.3': dict(art='park', shape='big', hands=lambda l: land('park', way('park')) + phone(l, 'screen', 'pressure', 'Blood pressure on Home in Aera'),
+                tiles=(('screen', 'day', 'Your day in Aera, as one line'), ('screen', 'vo2', 'A run in Aera, with its VO₂ max'),
+                       ('screen', 'nearby', 'A loop from the middle of a city, on Aera’s map'))),
     '3.2': dict(art='river', shape='wide', hands=lambda l: river(),
-                tiles=(('screen', 'replay', 'Flyover over a whole run'), ('screen', 'downtown', 'A 56-minute walk past the sights of Central Park'),
-                       ('screen', 'history', 'All outings in Aera, 89 since September'))),
+                tiles=(('screen', 'replay', 'Flyover over a whole run'), ('screen', 'downtown', 'A walk past the sights, on Aera’s map'),
+                       ('screen', 'history', 'All your outings in Aera, month by month'))),
     '3.1.1': dict(art='orchid', shape='slim'),
-    '3.1': dict(art='tongues', shape='wide', hands=lambda l: '<div class="fan">' + ''.join(phone(*x[:1], 'screen', *x[1:]) for x in SPEAKS) + '</div>',
-                tiles=(('turn', 'turn', 'A route on Apple Watch: 90 m, turn left'), ('screen', 'cardio', 'Cardio fitness in Aera: 47.4, Steady'),
-                       ('screen', 'zones', 'Heart rate zones in Aera and how they moved'))),
+    '3.1': dict(art='tongues', shape='wide', hands=lambda l: '<div class="fan">' + ''.join(phone(shown, 'screen', name, said, l) for shown, name, said in SPEAKS) + '</div>',
+                tiles=(('turn', 'turn', 'A route on Apple Watch and the next turn'), ('screen', 'cardio', 'Cardio fitness over months in Aera'),
+                       ('screen', 'zones', 'Heart rate zones in Aera, and how they moved'))),
     '3.0': dict(art='lake', shape='big', hands=lambda l: land('lake') + phone(l, 'screen', 'outing', 'A hike in Aera, drawn on the map'),
-                tiles=(('screen', 'sights', 'A planned walk in Aera: 4.48 km, 56 min, 43 m of climb'), ('clip', 'year', 'The Year Book in Aera'),
-                       ('screen', 'fitness', 'Fitness in Aera: weeks and this week’s outings'))),
-    '2.3': dict(art='book', shape='big', hands=lambda l: land('book') + phone(l, 'screen', 'age', 'Body age in Aera: 36, 1 year 7 months younger'),
-                tiles=(('screen', 'reads', 'Learn in Aera: 55 articles by topic'), ('screen', 'night', 'A night in Aera, stage by stage'),
-                       ('screen', 'hours', 'Movement in Aera: 6,222 steps by the afternoon, ahead of a usual day'))),
+                tiles=(('screen', 'sights', 'A planned route in Aera, with its climb'), ('clip', 'year', 'The Year Book in Aera'),
+                       ('screen', 'fitness', 'Fitness in Aera, with your weeks and sessions'))),
+    '2.3': dict(art='book', shape='big', hands=lambda l: land('book') + phone(l, 'screen', 'age', 'Body age in Aera, and what each part adds or takes away'),
+                tiles=(('screen', 'reads', 'Learn in Aera, by topic'), ('screen', 'night', 'A night in Aera, stage by stage'),
+                       ('screen', 'hours', 'Movement in Aera, against your usual day'))),
     '1.3.5': dict(art='glide', shape='slim'),
-    '1.3': dict(art='paper', shape='small', tiles=(('screen', 'export', 'Export in Aera, with a PDF of your workouts'),)),
-    '1.2': dict(art='bed', shape='small', tiles=(('screen', 'bedtimes', 'Sleep in Aera: when each night of the week began and ended'),)),
-    '1.0': dict(art='hut', shape='big', hands=lambda l: land('hut') + phone(l, 'screen', 'ready', 'Recovery in Aera: 63, Ready'), tiles=()),
+    '1.3': dict(art='paper', shape='small', tiles=(('screen', 'export', 'Export in Aera, with its reports and files'),)),
+    '1.2': dict(art='bed', shape='small', tiles=(('screen', 'bedtimes', 'The bedtime reminder in Aera'),)),
+    '1.0': dict(art='hut', shape='big', hands=lambda l: land('hut') + phone(l, 'screen', 'ready', 'A strength workout in Aera'), tiles=()),
 }
 
 
 def tile(lang, kind, name, said):
     if kind == 'turn':
-        inside = (f'<figure class="wrist"><img class="face" src="day/screens/{name}.webp" alt="{said}" width="416" height="496" loading="lazy">'
+        inside = (f'<figure class="wrist"><img class="face" src="day/screens/{name}.webp" alt="{translate(said, lang, "updates")}" width="416" height="496" loading="lazy">'
                   '<img src="day/art/watch.webp" alt="" width="560" height="880" loading="lazy"></figure>')
     else:
         inside = phone(lang, kind, name, said)

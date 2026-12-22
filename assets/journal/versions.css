@@ -85,6 +85,7 @@
 .fan .phone:nth-child(2) { top:3.4vw }
 
 /* the format every version keeps */
+.log:lang(ja) :is(h2,h3,p,li,b,summary) { word-break:auto-phrase }
 .log .release :is(h2,h3),.whole summary { word-spacing:.07em }
 .ground { background:var(--floor); padding-block:clamp(40px,4vw,68px) clamp(48px,4.8vw,84px) }
 .ground header { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:10px clamp(30px,5vw,90px); align-items:start }

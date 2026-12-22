@@ -11,9 +11,6 @@ from journal.releases import RELEASES
 from journal.chapters import POSTERS, tile
 
 TEXT = {
-    'intro': ('Every version of Aera since April 2026, and everything each one brought.',
-              'Az első alváspontszámtól az offline térképekig. Minden frissítés 2026 áprilisa óta.',
-              'Vom ersten Schlafwert bis zur Offlinekarte. Alle Updates seit April 2026.'),
     'feed': ('Follow via Atom', 'Atom-hírcsatorna', 'Atom-Feed'),
     'earlier': ('All versions', 'Verziók', 'Versionen'),
     'filter': ('Search updates', 'Keresés a frissítésekben', 'Updates durchsuchen'),
@@ -22,10 +19,14 @@ TEXT = {
     'permalink': ('Link to Aera', 'Közvetlen link · Aera', 'Link zu Aera'),
     'next': ('What would you like to see next?', 'Te minek örülnél legközelebb?', 'Was wünschst du dir als Nächstes?'),
     'results': ('Matching updates', 'Találatok', 'Gefundene Updates'),
-    'whole': ('All {n} changes in {version}', 'A {version} összes változása ({n})', 'Alle {n} Änderungen in {version}'),
-    'more': ('{n} more changes in {version}', 'A {version} további {n} változása', '{n} weitere Änderungen in {version}'),
-    'today': ('Pictures show Aera as it looks today.', 'A képek a mai Aerát mutatják.', 'Die Bilder zeigen Aera, wie es heute aussieht.'),
     'machine': ('Updates as JSON', 'Frissítések JSON-ban', 'Updates als JSON'),
+}
+# Said in every language's updates.json, with the versions themselves.
+WORDS = {
+    'intro': 'Every version of Aera since April 2026, and everything each one brought.',
+    'whole': 'All {n} changes in {version}',
+    'more': '{n} more changes in {version}',
+    'today': 'Pictures show Aera as it looks today.',
 }
 MONTHS = {
     'en': 'January February March April May June July August September October November December',
@@ -126,7 +127,7 @@ def story(row, words, lang, t):
 
 
 def build(lang):
-    t = {k:pick(v,lang) for k,v in TEXT.items()}
+    t = {k:pick(v,lang) for k,v in TEXT.items()} | {k:translate(v,lang,'updates') for k,v in WORDS.items()}
     urls = FILES['log']
     title = MENU[lang][2] + (' · Versionsverlauf' if lang == 'de' else ' · Aera')
     rows, stories = [], []
