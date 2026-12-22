@@ -59,16 +59,9 @@ def way(art):
             f'<path class="line" d="{ribbon(line,1)}"/></g><circle class="end" cx="{x}" cy="{y}" r="{w*1.25:.1f}"/></svg>')
 
 
-# Taken by day only so far, in English.
-SOLO = ('pressure', 'outing', 'races', 'step', 'downtown', 'sights', 'replay', 'history', 'nearby', 'cardio', 'zones', 'export', 'bedtimes', 'vo2', 'settle',
-        'fastest', 'reads', 'hours', 'ready')
-
-
 # Real screens, by where the site keeps them. Screens with a night twin follow the page's own light and dark.
 def twin(lang, name):
     folder = '' if lang == 'en' else lang.lower() + '/'
-    if name in SOLO:
-        return f'day/screens/{name}.webp', f'day/screens/{name}.webp', (804, 1748)
     if (ROOT/'day/screens'/f'{name}.webp').exists():
         return f'day/screens/{folder}{name}.webp', f'day/screens/{folder}{name}-dark.webp', (804, 1748)
     return f'assets/screens/{lang.lower()}/{name}.webp', f'assets/screens/{lang.lower()}/{name}-night.webp', (828, 1800)
@@ -172,7 +165,7 @@ POSTERS = {
                        ('screen', 'step', 'Movement, one part of your body age, and its next step'))),
     '4.0.1': dict(art='film', shape='slim'),
     '4.0': dict(art='film', shape='big', hands=lambda l: land('film') + phone(l, 'clip', 'fly', 'Flyover follows a mountain route in 3D'),
-                tiles=(('screen', 'settle', 'Heart rate recovery over months in Aera'), ('screen', 'fastest', 'Personal bests in Aera, with the three fastest'),
+                tiles=(('screen', 'settle', 'Heart rate recovery over months in Aera'), ('screen', 'bests', 'Personal bests in Aera, with the three fastest'),
                        ('screen', 'wear', 'The list of watches and rings Aera asks about'))),
     '3.3': dict(art='park', shape='big', hands=lambda l: land('park', way('park')) + phone(l, 'screen', 'pressure', 'Blood pressure on Home in Aera'),
                 tiles=(('screen', 'day', 'Your day in Aera, as one line'), ('screen', 'vo2', 'A run in Aera, with its VO₂ max'),
@@ -192,14 +185,15 @@ POSTERS = {
                        ('screen', 'hours', 'Movement in Aera, against your usual day'))),
     '1.3.5': dict(art='glide', shape='slim'),
     '1.3': dict(art='paper', shape='small', tiles=(('screen', 'export', 'Export in Aera, with its reports and files'),)),
-    '1.2': dict(art='bed', shape='small', tiles=(('screen', 'bedtimes', 'The bedtime reminder in Aera'),)),
-    '1.0': dict(art='hut', shape='big', hands=lambda l: land('hut') + phone(l, 'screen', 'ready', 'A strength workout in Aera'), tiles=()),
+    '1.2': dict(art='bed', shape='small', tiles=(('screen', 'reminder', 'The bedtime reminder in Aera'),)),
+    '1.0': dict(art='hut', shape='big', hands=lambda l: land('hut') + phone(l, 'screen', 'lifts', 'A strength workout in Aera'), tiles=()),
 }
 
 
 def tile(lang, kind, name, said):
     if kind == 'turn':
-        inside = (f'<figure class="wrist"><img class="face" src="day/screens/{name}.webp" alt="{translate(said, lang, "updates")}" width="416" height="496" loading="lazy">'
+        folder = '' if lang == 'en' else lang.lower() + '/'
+        inside = (f'<figure class="wrist"><img class="face" src="day/screens/{folder}{name}.webp" alt="{translate(said, lang, "updates")}" width="416" height="496" loading="lazy">'
                   '<img src="day/art/watch.webp" alt="" width="560" height="880" loading="lazy"></figure>')
     else:
         inside = phone(lang, kind, name, said)
