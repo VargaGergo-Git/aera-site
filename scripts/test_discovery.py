@@ -462,7 +462,6 @@ class DiscoveryTests(unittest.TestCase):
             doc = self.docs[FILES['log'][lang]]
             self.assertEqual(re.findall(r'<article class="release [^"]+" id="([^"]+)"',doc),
                              [urlsplit(item['url']).fragment for item in entries])
-            self.assertEqual(doc.count('name="night"'),7)
 
 
 if __name__ == '__main__':

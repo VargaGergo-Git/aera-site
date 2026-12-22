@@ -172,115 +172,329 @@ Os teus dados de saúde ficam no teu iPhone. Sem conta.
 
 [Atom](https://aerahealth.app/updates/pt-pt.xml) · [JSON](https://aerahealth.app/updates/pt-pt.json)
 
-### [Aera 4.2 · Uma palavra ao lado da pontuação do sono](https://aerahealth.app/whats-new-pt-pt.html#v4-2)
+### [Aera 4.2 · O teu dia em palavras simples](https://aerahealth.app/whats-new-pt-pt.html#v4-2)
 
 2026-11-27
 
-- Antes, a Aera classificava uma noite com 95 pontos como «Excelente». Agora vês se dormiste o tempo de que precisavas.
-- Noite completa ou noite curta? Abre Sono para comparares o tempo que dormiste com o tempo de que precisavas. Se dormiste o suficiente ou te faltou até meia hora, vês «Noite completa». Se te faltaram mais de 30 minutos, vês «Noite curta».
-- Dívida de sono no ecrã bloqueado. Uma noite completa pode vir depois de várias noites curtas. Adiciona o widget Dívida de sono ao ecrã bloqueado ou ao ecrã principal para veres quanto sono ainda tens de recuperar.
-- Dia e noite. Os ecrãs Movimento e Vitais têm cada um o seu céu. Toca num deles para veres o dia dar lugar à noite.
-- Recuperação e ciclo menstrual. Ativa «O teu ciclo» no fim do ecrã Recuperação. A Aera passa a comparar as medições da noite com as de outras noites na mesma metade do ciclo.
-- Início, Sono e Recuperação passam a descrever o teu dia. Decisões como a hora de te deitares ficam contigo.
-- Em Início, mantém premido um cartão ou um número fixado e arrasta-o para onde quiseres.
-- Se só usas o iPhone, a Aera explica agora quais das medições em falta poderias obter com um relógio ou anel.
-- As ligações para provas abrem agora o percurso exato que a organização traçou.
-- Corrigi uma falha no Apple Watch e três problemas que podiam fazer com que a Aera fechasse ou bloqueasse.
+- A Aera diz-te como estás. O resto é contigo.
+- Noite completa ou Noite curta. Uma palavra ao lado da pontuação do sono diz-te se dormiste o suficiente esta noite.
+- Uma sugestão, nunca uma ordem. Início, Sono e Recuperação descrevem o teu dia. Já não te dizem a que horas te deitar ou quando abrandar.
+- Um céu em cada página. Cada página tem a sua própria paisagem pintada, de dia e de noite.
+- Na ordem que preferires. Mantém o dedo num cartão ou num número fixado e arrasta-o para onde quiseres.
+- Boas notícias sem alarmes. Quando alguma coisa melhora, já não parece um aviso.
+- Sem relógio. Nos espaços em branco, vês se precisas de um relógio ou de um anel para obter esses dados.
+- O teu ciclo. Ativa esta opção no fundo da página Recuperação. Todas as manhãs, a Aera compara os teus valores com os habituais nessa metade do ciclo.
+- Widget de dívida de sono. No ecrã principal e no ecrã bloqueado, vê quanto sono tens em dívida das noites mais curtas e como o vais recuperando.
+- As duas metades do ecrã. Quando abres o iPhone Duo, a Aera ocupa o ecrã todo.
+- Mapa mais fluido. Ao planear, desenhar e mudar a escala do mapa.
+- Percursos de provas. Se abrires a ligação enviada pela organização, o percurso segue à risca o traçado da prova.
+- Filmes do Flyover. Passam a terminar com «Os teus dados de saúde, em palavras simples.»
+- Livro do ano. A edição mais recente passou a ser gratuita para todos.
+- iPhone. Corrigi três problemas que faziam a app fechar-se ou deixar de responder.
+- Apple Watch. Corrigi uma falha que fazia a app fechar-se sozinha.
 
-### [Aera 4.1 · Mapas offline e percursos no Apple Watch](https://aerahealth.app/whats-new-pt-pt.html#v4-1)
+### [Aera 4.1 · Leva o mapa contigo](https://aerahealth.app/whats-new-pt-pt.html#v4-1)
 
 2026-11-25
 
-- Descarrega o mapa de uma cidade, região ou país antes de saíres. Mesmo que fiques sem rede, podes continuar a consultar o mapa.
-- Desenha um percurso. Traça uma linha aproximada com o dedo no mapa. A Aera ajusta o percurso aos caminhos e às ruas e mostra-te a distância e a subida. Também podes pedir um circuito por tempo ou distância.
-- Segue o percurso no relógio. Abre no Apple Watch um percurso do iPhone para veres a próxima mudança de direção. Define um intervalo de ritmo ou de frequência cardíaca. O relógio avisa-te com um toque no pulso quando sais desse intervalo.
-- Em Início, fixa até quatro números e oculta as secções que não usas.
-- Vê os tempos estimados para 5 km, 10 km, meia maratona ou maratona com base nas tuas corridas.
-- Importa exercícios de musculação do Hevy ou de um ficheiro exportado pelo Strong.
+- Planeia o percurso pelas ruas e pelos trilhos da zona, descarrega o mapa e segue as indicações no iPhone ou no Apple Watch.
+- Desenha com um dedo. A linha que desenhas segue as ruas e os caminhos que encontras no terreno. Também podes pedir uma volta que tenha em conta as subidas.
+- Quanto tempo vais fazer na prova? Previsões para os 5 km, os 10 km, a meia maratona e a maratona. Cada previsão aparece assim que tiveres corrido o suficiente para a calcular.
+- Idade do corpo, parte a parte. Cada parte tem uma página própria que te mostra o passo com maior impacto.
+- Voltas que têm em conta as subidas. Escolhe a distância ou, se fores correr ou andar de bicicleta, o tempo.
+- Uma sugestão de cada vez. Sempre com a razão da escolha.
+- Mapas offline. Descarrega o mapa de uma cidade, de uma região ou de um país inteiro. A transferência continua mesmo que saias da Aera. Os mapas maiores ficam à espera de Wi-Fi.
+- Trilhos assinalados na Hungria. Com as marcas pintadas que encontras no caminho.
+- Caminhos fora do mapa de ruas. Caminhos florestais, trilhos pedestres e ciclovias.
+- Onde vale a pena parar. Pontos de interesse com fotografia e história, e ainda casas de banho públicas.
+- O relevo em três dimensões. Inclina o mapa para veres o relevo do terreno.
+- Até ao ponto de partida. Quando inicias um percurso, a Aera guia-te até ao ponto de partida.
+- Quanto falta. A cada viragem, tens indicações no ecrã e por voz, com a distância que falta percorrer.
+- De volta ao percurso. Se te desviares, a Aera traça o caminho de regresso ao percurso.
+- Uma nova app para Apple Watch. Tens os percursos do iPhone com o respetivo mapa e a próxima viragem. Se saíres do intervalo de ritmo ou de frequência cardíaca, sentes um toque no pulso.
+- A partir do mostrador. Podes começar um treino logo ali.
+- Treinos de força. Vê na página Ginásio os dados do Hevy ou de uma exportação do Strong.
+- Editar Início. Oculta secções e fixa até quatro números.
+- Partilha um Flyover. Podes partilhar gratuitamente em vídeo qualquer saída dos últimos 7 dias. O filme termina com o cartão da Aera.
+- Aprender. Reescrevi a secção artigo a artigo.
+- Mais fácil de ler e ouvir. Texto maior, VoiceOver e Inversão inteligente em toda a app.
 
-### [Aera 4.0.1 · Correção de um bloqueio ao abrir a app](https://aerahealth.app/whats-new-pt-pt.html#v4-0-1)
+### [Aera 4.0.1 · A app já não bloqueia após a atualização](https://aerahealth.app/whats-new-pt-pt.html#v4-0-1)
 
 2026-11-12
 
-- Depois da atualização para a versão 4.0, a Aera podia bloquear poucos segundos depois de a abrires. Corrigi esse problema e outro bloqueio mais raro no planeador de percursos. Peço desculpa se isto te aconteceu.
+- Depois de atualizares para a versão 4.0, a Aera podia deixar de responder poucos segundos depois de a abrires. Corrigi esse problema e outro, mais raro, ao planear percursos. Se te aconteceu, peço desculpa.
 
-### [Aera 4.0 · Revê treinos em 3D e avalia o esforço](https://aerahealth.app/whats-new-pt-pt.html#v4-0)
+### [Aera 4.0 · A tua saída em filme](https://aerahealth.app/whats-new-pt-pt.html#v4-0)
 
 2026-11-09
 
-- Abre uma corrida e toca em Flyover. À medida que a câmara segue o percurso, vês a distância, o ritmo, a frequência cardíaca e o tempo a mudar em conjunto.
-- A tua corrida em filme. Muda o ângulo da câmara ou o estilo do mapa e partilha um vídeo vertical de 20 segundos. Nesta versão, com o cartão da Aera no fim do vídeo, podias partilhar gratuitamente o Flyover de qualquer atividade dos últimos sete dias.
-- Quanto esforço sentiste no treino? Avalia de 1 a 10 a intensidade que sentiste no treino. Com a tua autorização, a Aera guarda a avaliação na app Saúde. Em Melhores marcas, vês também em que lugar ficou esta corrida entre as tuas.
-- Importa um ficheiro FIT, GPX ou TCX com o traçado GPS para reveres um treino.
-- Assinala os dias em que estiveste doente ou fora para que a Aera os tenha em conta no cálculo das pontuações.
-- Usa a Siri para iniciar, pausar ou terminar um treino.
+- É a maior atualização de sempre da Aera. Refiz o Flyover com dados em tempo real, vários ângulos de câmara e estilos de mapa, e um vídeo de 20 segundos para partilhares.
+- O que mudou mesmo? Em Tendências, acompanha o Cardiofitness, a FC em repouso, a intensidade e a resistência. A Aera diz-te quando há uma mudança real.
+- Em que lugar ficou esta corrida? Em Melhores marcas, comparas esta corrida com todas as outras. Por exemplo, foi a 2.ª mais rápida de 41.
+- Com ou sem relógio. Garmin, Polar, COROS e todos os relógios que gravam dados na app Saúde da Apple têm páginas próprias. Cada uma indica o que a Aera consegue ler.
+- Flyover renovado. Quatro valores em tempo real, vários ângulos de câmara e estilos de mapa.
+- Vinte segundos para partilhares. Um vídeo da tua saída, em formato vertical.
+- Intensidade sentida. Em qualquer treino, escolhe um valor de 1 a 10. Se autorizares, a Aera guarda-o na app Saúde da Apple.
+- Ligação direta à Polar. Para ir buscar os teus dados de sono e de treinos.
+- Importar. Importa os dados que exportaste da Garmin ou abre ficheiros FIT, GPX ou TCX. Podes logo rever os trajetos registados por GPS.
+- Pontuação do sono. Vê como evoluiu ao longo das semanas e dos meses e partilha a última noite num cartão.
+- Relatório de tensão arterial. Em PDF, numa folha de cálculo ou num código QR que o médico pode ler na consulta.
+- Satélite ao abrir. Roda e inclina o mapa.
+- O melhor tempo e o mais recente. Num troço que fazes várias vezes, podes pôr as duas passagens a competir.
+- Páginas do Apple Watch. Escolhe as páginas de cada desporto e segue as indicações em cada viragem.
+- Siri. Pede à Siri para iniciar, pôr em pausa ou terminar um treino.
+- Central de controlo. Podes planear um percurso a partir daí.
+- Como foi hoje? Diz como te sentes hoje. A Aera tem isso em conta nas pontuações e nos avisos.
+- Até três avisos por dia. «A tua manhã», «Como foi hoje?» e «Tensão arterial».
+- Mais para ler em Aprender. Reescrevi 16 artigos e juntei mais 10, todos com as respetivas fontes.
+- Grátis. Todas as pontuações diárias com o histórico dos últimos 30 dias e a possibilidade de rever as saídas da última semana.
+- O Premium mudou. Dá-te acesso ao histórico completo e aos relatórios de períodos mais longos. Podes rever todas as tuas saídas.
+- Cor. Uma terceira opção a par dos modos claro e escuro.
 
-### [Aera 3.3 · Circuitos na cidade e tensão arterial](https://aerahealth.app/whats-new-pt-pt.html#v3-3)
+### [Aera 3.3 · Circuitos no centro da cidade e tensão arterial](https://aerahealth.app/whats-new-pt-pt.html#v3-3)
 
 2026-10-11
 
-- Começa um circuito em pleno centro de uma cidade movimentada, procura locais ou ativa a indicação de bebedouros. Se saíres a meio do desenho de um percurso, o mapa guarda o que já traçaste.
-- O ecrã Hoje ganhou três anéis para Recuperação, Stress e Esforço. Mantém premido cada anel para veres a pontuação.
-- Consulta as medições de tensão arterial da app Saúde por hora do dia, com as médias da manhã e da noite.
+- Pede um percurso circular em pleno centro da cidade. Vê as medições do tensiómetro a par dos restantes dados do dia.
+- O teu dia numa linha. Na Cronologia vês os teus treinos, a hora atual e a hora de te deitares esta noite. Desliza para trás para rever a semana.
+- VO₂ max na própria corrida. Nos treinos ao ar livre, vês o VO₂ max e a sua evolução no último mês. Para os outros dados, podes comparar cada valor com o habitual.
+- Voltas pela cidade. A Aera já encontra percursos circulares a partir do centro da cidade. E nos outros sítios também há mais por onde escolher.
+- Pesquisar. Encontra um lugar no mapa.
+- Água potável. Ativa a opção para veres os bebedouros.
+- Onde estiveste. Filtra por desporto ou por ano.
+- Modo claro. Disponível no estilo Ruas.
+- Percursos por acabar. Ficam no mapa até retomares o traçado.
+- Planeador de percursos. Num só cartão, tens a distância e os botões Anular e Guardar.
+- Toca sem soltar. Todas as opções do alfinete num só cartão.
+- Do teu tensiómetro. Consulta as médias, vê num gráfico o intervalo de valores de cada dia e compara as manhãs com as noites.
+- Etiquetas. Assinala se bebeste café ou se dormiste pouco na noite anterior.
+- Para o teu médico. Com o Premium, podes levar um relatório em PDF ou numa folha de cálculo.
+- Resumo. Em Início, vês Recuperação, Stress e Esforço lado a lado.
+- Stress. Uma linha mostra o teu dia, identifica os períodos de tensão e avisa-te se algum ainda estiver a decorrer.
+- Idade do corpo. Aparece ao lado da tua idade cronológica.
+- Margem para treinar. Em Fitness, vês que margem tens hoje para treinar e o que a limita.
+- Voltas. Dá dois toques para marcar uma volta.
+- Comprimento da piscina. Define-o antes de começares a nadar.
+- A próxima viragem. Vê-a no mapa do relógio.
+- O teu dia. Agora numa página própria.
+- Páginas de treino à tua medida. Podes personalizá-las com o Premium.
+- Intervalo de ritmo ou batimento. Com o Premium, sentes um toque no pulso se saíres do intervalo.
+- Ritmo ajustado ao declive. Só aparece quando o declive fez diferença no teu ritmo.
+- Mapa do treino. Escolhe entre Ruas e Satélite.
+- Parciais. Toca numa parcial para veres esse troço no gráfico.
+- Cartão Lugar. Escolhe os dados que queres mostrar no cartão que partilhas.
+- Gráficos do sono. Podes ver todas as medições por trás da tendência da frequência cardíaca. As fases do sono estão mais claras e as sestas aparecem junto da noite correspondente.
+- Um aspeto mais leve. Um fundo desenhado substitui as fotografias de natureza em toda a app.
+- Notificações. Numa só página, vês o que diz cada aviso.
+- Aprender. Pesquisa por qualquer palavra que apareça num artigo.
+- Sugestões. A Aera mostra-te cada gesto uma vez. Podes desligar as sugestões.
+- Idioma e unidades. Passaram a estar na mesma linha.
+- Textos. Mais naturais em todas as línguas.
+- Stress. O regresso à calma depois de uma corrida intensa já não conta como tensão. E duas semanas de stress já não passam a ser a tua referência.
+- Gráficos do sono. Mostram apenas os dados da noite.
+- Voltas após uma pausa. Já aparecem no sítio certo na app Saúde da Apple.
+- Vídeos do Flyover. Tal como nos cartões que partilhas, ficam de fora os primeiros e os últimos 50 m.
+- Texto maior. Já não corta os títulos nem o histórico da tensão arterial.
+- Páginas de percursos e mapas. A imagem já não salta ao abrir ou fechar estas páginas.
+- Três anéis. Em Início, Recuperação, Stress e Esforço apareciam em anéis. Bastava manter o dedo num deles para ver a pontuação.
 
-### [Aera 3.2 · Edita um percurso no mapa](https://aerahealth.app/whats-new-pt-pt.html#v3-2)
+### [Aera 3.2 · Muda o traçado com o dedo](https://aerahealth.app/whats-new-pt-pt.html#v3-2)
 
 2026-09-29
 
-- Escolheste a margem errada do rio? Arrasta esse troço para a outra margem. Uma lupa mostra o caminho por baixo do dedo e podes anular cada alteração.
-- O Flyover passou a permitir a partilha de vídeos. A Aera passou também a manter o cronómetro a contar nas subidas íngremes e a deixar a Recuperação em branco nos dias sem registos do relógio.
+- Ficaste do lado errado do rio? Arrasta esse troço para a outra margem. Uma lupa mostra-te o terreno por baixo do polegar.
+- Uma curta com o Flyover. O filme começa bem alto, com todo o percurso à vista, e depois segue o traçado.
+- Uma volta pelos pontos de interesse. Passa pelos locais mais conhecidos, numerados e com fotografias, e pode levar-te a um miradouro a tempo do pôr do sol.
+- Todo o teu histórico. O mapa, os percursos e os recordes pessoais passam a incluir todos os treinos que já registaste.
+- Mais formas de mudar o traçado. Arrasta uma curva ou toca no ponto onde queres dar meia-volta. Anular e Refazer ficam sempre à mão.
+- À tua medida. Mantém o dedo no mapa onde quiseres começar e escolhe a distância ou a duração em minutos.
+- Trilhos assinalados. Os percursos circulares dão preferência a trilhos e ciclovias sinalizados, evitam terreno demasiado difícil para a modalidade e mostram o desnível positivo acumulado.
+- Pausas no Flyover para os destaques. As tuas fotografias, a parcial mais rápida e o topo da subida.
+- Parciais e intervalos. Vês a cadência em cada parcial e intervalo, com as pausas assinaladas no gráfico.
+- Elevação. A altitude a que estás e o ponto mais alto do percurso, com precisão.
+- Cartões de partilha. Altera o texto à vontade e escolhe a cor que quiseres. O novo estilo Intensidade mostra o esforço que fizeste.
+- A cada volta da Digital Crown. Primeiro, Sono com a pontuação e as fases. A seguir, Corpo e Fitness.
+- Pilha inteligente. De manhã, vês como dormiste. À noite, a hora de te deitares.
+- Mapas no pulso. Tens um mapa com curvas de nível para cada percurso, mesmo sem rede.
+- Para o teu médico. Com o Premium, podes preparar um relatório só com as medições úteis para o médico.
+- De outra app. A partir do ficheiro exportado, importa anos de treinos para a app Saúde da Apple, sem duplicados.
+- Subidas acentuadas. O cronómetro continua a contar.
+- Um dia sem registo no relógio. Esse dia fica em branco, sem pontuação de recuperação.
+- Após a sincronização. A app já não bloqueia.
+- Palavras por inteiro. Já não ficam cortadas nos widgets, no relógio nem nos gráficos, nas dez línguas.
+- Três tipos de circuito. Conhecido, Novo para ti e Fora de estrada apareciam lado a lado. Agora a Aera sugere um de cada vez e explica porquê.
+- Plano de hoje no relógio. Era a primeira coisa que vias ao abrir a app. Podias começar pela Siri, pela Central de controlo ou pelo botão Ação.
 
-### [Aera 3.1.1 · Correção nas caminhadas registadas no Apple Watch](https://aerahealth.app/whats-new-pt-pt.html#v3-1-1)
+### [Aera 3.1.1 · Caminhadas com o tempo certo](https://aerahealth.app/whats-new-pt-pt.html#v3-1-1)
 
 2026-09-26
 
-- Uma caminhada iniciada no iPhone e registada no Apple Watch mantém agora o tempo e a distância. Se terminares um treino no iPhone, também termina no relógio.
-- Os circuitos sugeridos respeitam as tuas preferências de percurso para cada modalidade. Os ecrãs Fitness e Recuperação abrem mesmo quando há medições em falta ou repetidas.
+- Quando começas uma caminhada no iPhone e a registas no Apple Watch, o tempo e a distância ficam certos.
+- Os teus percursos. O percurso que guardas no telemóvel também te guia no relógio.
+- Caminhadas. O tempo e a distância ficam bem registados.
+- Terminar um treino. Se terminares o treino no telemóvel, também termina no relógio.
+- Todos os dias há novidades. Os percursos circulares sugeridos variam de dia para dia.
+- Ao teu gosto. Seguem o tipo de percurso que escolhes para cada modalidade e podem evitar estradas com muito trânsito.
+- Voltas mais longas. Até 100 km de bicicleta e 42 km a correr.
+- Pisos e pontos de interesse. Aparecem mais depressa e as fotografias demoram menos a carregar.
+- Localização. O Mapa pede acesso à localização da primeira vez que o abres.
+- Horas de deitar e de acordar. Os horários já aparecem por inteiro em todas as línguas.
+- Traduções. Em todos os ecrãs, no relógio e nos widgets.
+- Fitness e Recuperação. Já abrem mesmo quando há dados em falta ou repetidos nesse dia.
 
-### [Aera 3.1 · Sugestões de circuitos e indicações de voz](https://aerahealth.app/whats-new-pt-pt.html#v3-1)
+### [Aera 3.1 · Dez línguas e indicações por voz a cada viragem](https://aerahealth.app/whats-new-pt-pt.html#v3-1)
 
 2026-09-26
 
-- Escolhe uma distância e a Aera sugere até três circuitos a partir de onde estás. As indicações de voz guiam-te mesmo com o ecrã bloqueado.
-- Abre um ficheiro GPX a partir de uma mensagem ou da app Ficheiros. Também podes registar um percurso no Apple Watch e deixar o iPhone em casa.
+- A Aera já fala alemão, espanhol, francês, húngaro, italiano, japonês, português de Portugal e do Brasil e chinês tradicional.
+- Ouve onde virar. No ecrã bloqueado e no pulso, mesmo sem rede. A Aera avisa-te quando te desvias do percurso e quando voltas a ele.
+- Estás a ficar em melhor forma? O Cardiofitness, o ritmo para o mesmo esforço, a FC em repouso e a Recuperação da FC ajudam-te a perceber se estás a evoluir.
+- Zonas à tua medida. Define a tua frequência cardíaca máxima, em repouso e no limiar. As zonas ajustam-se aos valores que indicares.
+- Escolhe a distância da volta. A Aera traça uma volta a partir de onde estás, por caminhos conhecidos, por sítios novos ou pelas ruas mais sossegadas.
+- Ficheiros GPX. Abre um ficheiro na app Ficheiros ou numa mensagem e o percurso fica pronto a seguir.
+- Os percursos são teus. Mantém o dedo num percurso para lhe mudares o nome, o traçado ou a atividade.
+- Caminhadas que repetes. Passam a percursos com o nome do sítio onde começam.
+- Pontos de interesse pelo caminho. O percurso assinala os pontos de interesse por onde passa. Tu escolhes quais queres ver.
+- O que planeaste e o que fizeste. No mapa do treino, o caminho que fizeste aparece sobre o traçado que planeaste.
+- Deixa o telemóvel em casa. Regista o treino só com o relógio, com pausa automática.
+- Segue um percurso. Sentes um toque a cada viragem e vês a próxima no mostrador.
+- A última noite no pulso. Frequência cardíaca, VFC e temperatura do pulso, além do teu último treino.
+- O treino inteiro numa imagem. O ritmo de cada parcial, a frequência cardíaca por zona e todas as subidas.
+- Tempos de prova. Vê se estás a fazer melhores tempos.
+- Começa onde te der mais jeito. Podes começar o treino em Início, Fitness ou Mapa.
+- Uma imagem para partilhar. Oito estilos para qualquer treino e um pequeno vídeo animado.
+- O que mudou. Em Início, aparece primeiro o valor que mais mudou. Podes recuar dia a dia.
+- Recuperação, Stress e Esforço. Uma frase simples por indicador, com uma comparação com os teus valores habituais.
+- Mais nove sinais vitais. Com vista diária da VFC, da respiração e do oxigénio no sangue.
+- Enquanto a Aera te vai conhecendo. Em vez de um ecrã em branco, vês quanto falta para a Aera reunir os dados de que precisa.
+- Numa palavra. A seguir, vês a pontuação e o tempo que dormiste, com a ponderação usada nos estudos publicados.
+- Cada fase. Compara com o que é habitual em ti. Toca numa fase para saberes mais.
+- Sestas. Também contam para o total de horas de sono.
+- Dez línguas. Escolhe a tua nas Definições.
+- Modo claro. A Aera acompanha o modo do telemóvel.
+- Mais fácil de ver. Reduzir movimento, mais contraste e cores mais fáceis de distinguir para quem tem daltonismo.
+- Catorze widgets. Mostram o que fizeste, sem pontuações.
+- Fontes. Cada estudo citado em Aprender tem uma ligação para o artigo original.
+- Guias rápidos. Na primeira vez que abres cada ecrã, vês como funciona.
+- Gráficos. Doze meses de histórico em cada gráfico.
+- Todos os recordes pessoais. E os filmes de resumo.
+- Flyover. Para qualquer saída dos últimos sete dias.
+- Os teus dados. Exporta em JSON ou GPX para as datas que escolheres.
+- Ao abrir a app. Passou de três segundos para cerca de um quarto de segundo.
+- Na primeira utilização. Demora poucos segundos, quando antes podia levar meio minuto.
+- Traçar numa cidade nova. Cerca de 15 segundos para traçar todo o percurso.
+- Mapa. Continua fluido mesmo com milhares de trilhos.
+- Noites. Um registo parcial já não substitui a noite inteira e as correções feitas mais tarde também chegam à Aera.
+- Histórico de stress. Volta a ficar completo num iPhone novo.
+- Outros dispositivos. A Aera já interpreta corretamente as noites, os treinos e as zonas destes dispositivos.
+- Para quem caminha. O relógio estima quanto tempo demoras a chegar ao topo a andar.
+- Ao apagar os teus dados. Os dados dos widgets e as definições também são apagados.
+- Treino de hoje. Em Fitness, a Aera escolhia um treino e um sítio onde o fazer. Podias iniciá-lo na Central de controlo.
 
-### [Aera 3.0 · O separador Mapa e as fotografias do percurso](https://aerahealth.app/whats-new-pt-pt.html#v3-0)
+### [Aera 3.0 · Por onde tens andado](https://aerahealth.app/whats-new-pt-pt.html#v3-0)
 
 2026-09-20
 
-- O quarto separador da Aera reúne as tuas caminhadas, corridas e voltas de bicicleta num só mapa. Abre uma atividade para veres as fotografias nos locais onde as tiraste.
-- A Siri e o Spotlight encontram um treino ou uma noite de sono. Os novos widgets mostram os passos, as fases do sono e os sinais vitais da noite.
+- O Mapa ganhou um separador. Vês o traçado de cada caminhada, corrida ou volta de bicicleta, com as fotografias nos sítios onde as tiraste.
+- Planeia o percurso e segue-o. Vê o piso, as subidas e onde vale a pena parar. Pelo caminho, vê a próxima viragem e o tempo que falta até ao topo.
+- Livro do ano. Os meses do teu ano reunidos num livro que podes folhear e partilhar.
+- Fitness renovado. As tuas semanas e os teus treinos no mesmo sítio, com uma página só para os recordes pessoais.
+- Um separador só para o Mapa. Com um mapa de calor de todos os caminhos por onde já passaste.
+- Fora do percurso. A Aera avisa-te se te afastares do percurso.
+- Os teus percursos. Podes levá-los contigo mesmo sem rede.
+- As tuas fotos. Assinaladas no ponto do percurso onde as tiraste.
+- Zonas cardíacas. Quatro formas de as definir, cada uma com a indicação da sua origem.
+- Dez widgets. A tua semana, os teus passos, a última noite e o último treino, sem pontuações.
+- Pergunta à Siri. «Como dormi?» «O que fiz esta semana?» «Como correu o meu último treino?»
+- Início. Em vez de várias pontuações seguidas, uma ideia em palavras simples.
+- Sono. Revê cada noite a par do teu relógio biológico.
+- Notificações. A Aera aprende a que horas costumas acordar e adormecer.
+- Definições. Tudo em apenas sete linhas.
+- O teu mês. Uma história em seis capítulos.
+- Exportar. Um livro do Excel, ficheiros FIT, trajetos GPX, JSON e um relatório da época em PDF.
+- Fontes. Cada explicação indica as fontes.
+- VoiceOver. Lê os gráficos em voz alta. Em dezanove deles, também podes ouvir como variam os valores.
+- Cor. Há sempre outra indicação além da cor.
+- Texto maior e Reduzir movimento. Toda a app respeita estas preferências.
+- Fechos inesperados. Ao traçar um percurso e no Flyover.
+- Treinos com percurso. Já abrem sem bloquear.
+- Corridas perdidas. Se a app se fechar a meio de uma corrida, recuperas o registo com os dados do relógio.
+- Sestas. Já não contam para o sono da noite anterior.
+- Etiquetas. O texto já não fica cortado nas parciais, nos cartões do relógio nem nos mapas.
+- Spotlight. Antes encontrava as tuas noites e os teus treinos. Agora só encontra artigos de Aprender, para que os teus dados de saúde fiquem fora da pesquisa.
 
-### [Aera 2.3 · Idade do corpo e resumos mensais](https://aerahealth.app/whats-new-pt-pt.html#v2-3)
+### [Aera 2.3 · Que idade tem o teu corpo?](https://aerahealth.app/whats-new-pt-pt.html#v2-3)
 
 2026-08-08
 
-- A Aera estima a idade do teu corpo e mostra quanto cada fator acrescenta ou retira à estimativa. O resumo do mês reúne o teu sono e os teus passos e deixa-te rever um treino em destaque.
-- O Guia de campo passou a explicar como se calcula cada número, com os estudos e os limites de cada estimativa.
+- Chegou a Idade do corpo. Vê quanto cada fator acrescenta ou tira à tua idade. Aproveitei para refazer quase todos os outros ecrãs.
+- Como se chega a cada número. Em Aprender, vês como se calcula cada valor, em que estudos se baseia e o que não te pode dizer.
+- A tua noite num só gráfico. Fases do sono, sinais vitais e agitação, a par do sono de que precisas e do que tens em dívida.
+- O teu dia, hora a hora. Em Movimento, compara a tua atividade com o que é habitual nesse dia da semana.
+- Idade do corpo. A estimativa parte de sete sinais. Na mesma página, vês os limites desse cálculo.
+- Os teus percursos e lugares. No iPhone, a Aera reconhece os percursos que repetes a correr, cronometra cada passagem e diz-te se corres mais depressa à mesma frequência cardíaca.
+- Resumo do mês. Passos, intensidade, sono e um Flyover do treino em destaque.
+- Janela para deitar. A Aera calcula este intervalo a partir das tuas noites. Tens também um lembrete e um widget.
+- Peso. Distingue as mudanças de peso das oscilações de líquidos no corpo.
+- Flyover. Revê qualquer percurso em 3D sobre o relevo do terreno.
+- Parciais. A cor de cada parcial indica a zona cardíaca.
+- Subidas. Ritmo ajustado ao declive.
+- Acabaste em força ou abrandaste? Vê como acabaste o treino e se mantiveste o ritmo à medida que a frequência cardíaca variava.
+- Técnica e recordes. Técnica de corrida, períodos de esforço e descanso, calor e recordes pessoais.
+- Necessidade, reserva e dívida de sono. O cálculo tem em conta o desgaste do treino.
+- A tua hora de deitar. Vê se varia mais a hora de deitar ou a de acordar e quanto ganhas em manter horários certos.
+- Recuperação. Vê o que variou com a recuperação e quanto te costuma custar um dia exigente.
+- Stress e Esforço. Refiz ambos de raiz.
+- Manhãs mais calmas do que o habitual. A Aera já não toma essa calma por sinal de que podes puxar mais por ti.
+- Início. O teu dia em destaque, com um fundo que muda consoante a hora.
+- Widgets. Redesenhei os widgets para se lerem bem mesmo sobre imagens de fundo com muitos pormenores.
+- Apple Watch. Tens a mesma informação no mostrador do relógio.
+- Exportar. Escolhe as datas e exporta em JSON, folha de cálculo ou PDF.
+- Temas e unidades. Sistema métrico ou imperial.
+- Primeiros passos. Uma nova forma de configurar a app no primeiro dia.
+- O separador Labs. As análises mais úteis passaram para junto dos números que ajudam a interpretar.
+- Mais estável. A sincronização é retomada automaticamente. Corrigi uma falha que fechava a app quando havia muito histórico e resolvi mais de vinte outros problemas.
+- Prontidão para treinar. A Aera sugeria puxar por ti, ir com calma ou descansar, com um treino a condizer.
 
-### [Aera 1.3.5 · Deslocação mais fluida em ecrãs ProMotion](https://aerahealth.app/whats-new-pt-pt.html#v1-3-5)
+### [Aera 1.3.5 · Mais fluida, mais rápida, mais tranquila](https://aerahealth.app/whats-new-pt-pt.html#v1-3-5)
 
 2026-04-29
 
-- Nos ecrãs ProMotion, a deslocação é mais fluida em Esforço, Stress e Sono. A Aera abre também mais depressa, com transições mais curtas durante a configuração e a primeira sincronização.
+- Nos ecrãs ProMotion, as páginas Esforço, Stress e Sono deslizam com mais fluidez. A Aera também abre mais depressa.
+- Primeira sincronização. A espera parece mais curta, tal como na configuração inicial.
+- Textos. Mais simples, com menos termos clínicos.
+- Estabilidade. Correções em toda a app.
 
-### [Aera 1.3 · Exporta treinos em PDF](https://aerahealth.app/whats-new-pt-pt.html#v1-3)
+### [Aera 1.3 · Todos os treinos num só PDF](https://aerahealth.app/whats-new-pt-pt.html#v1-3)
 
 2026-04-28
 
-- Guarda todos os teus treinos num só PDF. Ao tocares num lembrete da hora de deitar, vais agora diretamente para Sono.
+- Exporta todos os treinos num único documento para levares à consulta ou guardares para ti.
+- Deitar. A hora de deitar desta noite, a duração do sono e a hora de acordar já batem certo.
+- Lembrete para deitar. Chega à hora certa. Um toque abre a página Sono.
+- Primeira sincronização. Já mostra o progresso real.
+- Sono. A página está toda traduzida.
+- Correções. Corrigi falhas que fechavam a app nas tendências, nos sinais vitais durante o sono, nos cartões de partilha e na exportação.
 
-### [Aera 1.2 · Lembretes da hora de deitar](https://aerahealth.app/whats-new-pt-pt.html#v1-2)
+### [Aera 1.2 · Um lembrete antes de te deitares](https://aerahealth.app/whats-new-pt-pt.html#v1-2)
 
 2026-04-26
 
-- Escolhe a hora a que queres acordar e, se quiseres, recebe um lembrete na noite anterior. Os recordes por distância ganharam um histórico e um PDF para partilhar.
+- Escolhe a hora a que queres acordar e recebe um lembrete discreto na noite anterior.
+- Cartões de partilha. Sete estilos para os teus treinos.
+- Recordes pessoais por distância. Com o histórico e um PDF para partilhares.
+- Pontuações mais precisas. Novos cálculos para o sono e a prontidão, e uma curva de stress mais suave.
+- Depois da meia-noite. O dia de hoje já não aparece em branco.
+- Sono. Carrega cerca de cinco vezes mais depressa.
+- Configuração e páginas de detalhe. Refiz estas páginas para serem mais claras.
+- Correções. Corrigi dezenas de pormenores no iPhone 13 mini, no modo claro e na sincronização.
 
 ### [Aera 1.0 · A primeira versão](https://aerahealth.app/whats-new-pt-pt.html#v1-0)
 
 2026-04-21
 
-- A Aera chegou ao iPhone com informações sobre sono e prontidão, além dos pormenores dos treinos, com base nos dados da app Saúde.
+- A Aera chega ao iPhone com dados da app Saúde da Apple para veres o sono, a prontidão e os pormenores dos treinos.
 
 ## [Guias práticos](https://aerahealth.app/guides/pt-pt/)
 
