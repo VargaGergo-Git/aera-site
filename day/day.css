@@ -405,3 +405,4 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .shelf{row-gap:0!important;grid-template-rows:auto auto minmax(0,1fr)}.shelf li{display:grid;grid-row:1/span 3;grid-template-rows:subgrid}
 @media (max-width:374px){html:not(:lang(en)) .stage h2{font-size:29px}}
 @media (max-width:350px){.live .night .score{display:none}.live .morning h2{font-size:28px;max-width:none;text-wrap:wrap}}
+@media not all and (min-aspect-ratio:18/25){.stage{background-image:url(art/morning-tall.webp)}[data-theme=dark] .stage{background-image:url(art/night-tall.webp)}.close::before,.close::after{background-position:13% 100%}.close::before{background-image:url(art/night-tall.webp)}.close::after{background-image:url(art/morning-tall.webp)}}
